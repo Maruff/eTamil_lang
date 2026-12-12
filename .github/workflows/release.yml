@@ -283,10 +283,29 @@ jobs:
     needs: [package, deb, rpm, apt]
     runs-on: ubuntu-latest
     steps:
+      # Named, not "everything": a run also holds the Docker build record and the NuGet
+      # packages, which do not belong on a release, and downloading the build record
+      # failed the whole job.
       - uses: actions/download-artifact@v4
         with:
+          pattern: etamil-*
           path: dist
           merge-multiple: true
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: deb-packages
+          path: dist
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: rpm-packages
+          path: dist
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: apt-index
+          path: dist
 
       - name: List what will be published
         run: ls -lh dist
