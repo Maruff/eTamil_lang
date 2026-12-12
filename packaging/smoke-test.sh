@@ -27,7 +27,16 @@ trap 'rm -rf "$WORK"' EXIT
 cd "$WORK"
 
 case "$BASE" in
-    *.zip)    unzip -q "$ARCHIVE" ;;
+    # The Windows runner's Git Bash has no unzip (the image dropped it), and its
+    # tar is GNU tar, which cannot read zip. Python's zipfile is on every runner.
+    *.zip)
+        if command -v unzip >/dev/null 2>&1; then
+            unzip -q "$ARCHIVE"
+        else
+            PY="$(command -v python3 || command -v python)" || { echo "need unzip or python to open $BASE" >&2; exit 2; }
+            "$PY" -m zipfile -e "$ARCHIVE" .
+        fi
+        ;;
     # -o: do not restore the archive's owner. A non-root user cannot, and
     # Android's tar fails the whole extraction trying; GNU tar and macOS's
     # bsdtar read -o the same way.
