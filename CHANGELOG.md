@@ -8,6 +8,56 @@ GitHub's generated notes list the commits; this file says what they add up to.
 
 ---
 
+## 2.0.1 — 2026-12-12
+
+Security updates to dependencies, and the first release published to every channel.
+The language, and what every program means, are unchanged.
+
+### Security
+
+- **rusqlite 0.32 → 0.41**, which carries libsqlite3-sys 0.30.1 → 0.39.1, for
+  [RUSTSEC-2026-0459](https://rustsec.org/advisories/RUSTSEC-2026-0459): the bundled
+  SQLite is patched for CVE-2026-119375 (medium, 6.8). The SQLite adapter changed in three
+  small places to follow the new API; its behaviour did not.
+- **libz-sys 1.1.31 → 1.1.33**, for
+  [RUSTSEC-2026-0544](https://rustsec.org/advisories/RUSTSEC-2026-0544): a heap buffer
+  overflow.
+- **serde_json 1.0.149 → 1.0.157**, for
+  [RUSTSEC-2026-0649](https://rustsec.org/advisories/RUSTSEC-2026-0649) and
+  [RUSTSEC-2026-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650): `RawValue` skipped
+  JSON validation, and parsing untrusted input could overflow the stack.
+- **url 2.5.8 → 2.5.9**, for
+  [RUSTSEC-2026-0592](https://rustsec.org/advisories/RUSTSEC-2026-0592): a stack overflow
+  in `Url::origin()` on nested `blob:` URLs.
+- Yanked releases of `pin-project-lite`, `ecdsa` and `serde` are replaced, in the compiler,
+  the Android app and the language server.
+- **chrono is unmaintained**
+  ([RUSTSEC-2026-0543](https://rustsec.org/advisories/RUSTSEC-2026-0543)) and has no fixed
+  release. It is a notice, not a vulnerability. It is accepted in `.cargo/audit.toml` with
+  the reason, and replacing it is planned after this release.
+
+`cargo audit --deny warnings` is clean for the compiler and the Android library.
+
+### Changed
+
+- **Building from source needs Rust 1.89**, up from 1.88: rusqlite 0.41 requires it.
+  Prebuilt packages are unaffected.
+
+### Fixed
+
+- **The release workflow's publish job** downloaded every artifact of the run, including
+  Docker's build record, which failed to download. It now fetches only the files a release
+  carries.
+
+### Release note
+
+2.0.0 was tagged on 2026-11-06, and its NuGet packages were published, but the publish job
+above failed, so it has no GitHub release, npm package or Homebrew update. 2.0.1 is the first
+release published to every channel; use it in place of 2.0.0. (The date on the 2.0.0 heading is
+when its notes were written.)
+
+---
+
 ## 2.0.0 — 2026-10-25
 
 ### Added

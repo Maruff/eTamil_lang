@@ -10,7 +10,7 @@
 
 [package]
 name = "etamil_compiler"
-version = "2.0.0"
+version = "2.0.1"
 edition = "2024"          # edition 2024 itself needs 1.85; the floor below is higher
 # 1.89 is what rusqlite 0.41 requires, the first release on a libsqlite3-sys that
 # fixes RUSTSEC-2026-0459. It was 1.88 for the `time` and `zip` releases, and held at
