@@ -12,10 +12,11 @@
 name = "etamil_compiler"
 version = "2.0.0"
 edition = "2024"          # edition 2024 itself needs 1.85; the floor below is higher
-# 1.88 is what the current `time` and `zip` releases require. Held at 1.85 until
-# RUSTSEC-2026-0009 (a stack-exhaustion DoS in time, reached through jsonwebtoken)
-# made the choice one between a known advisory and a higher floor.
-rust-version = "1.88"
+# 1.89 is what rusqlite 0.41 requires, the first release on a libsqlite3-sys that
+# fixes RUSTSEC-2026-0459. It was 1.88 for the `time` and `zip` releases, and held at
+# 1.85 until RUSTSEC-2026-0009 (a stack-exhaustion DoS in time, reached through
+# jsonwebtoken) made the choice one between a known advisory and a higher floor.
+rust-version = "1.89"
 authors = ["Esan Maruff <esan@etamil.in>"]
 description = "Bilingual (Tamil/Latin) FinTech DSL Compiler for Indian Regulatory Compliance"
 # `license` alone. Cargo warns that only one of the two is necessary, and
@@ -128,7 +129,7 @@ ureq = { version = "2.10", default-features = false, features = ["tls", "gzip"],
 # Blocking drivers throughout, which suit a synchronous VM behind a
 # thread-per-request server. "bundled" compiles SQLite itself so there is no
 # system dependency.
-rusqlite = { version = "0.32", features = ["bundled", "functions"], optional = true }
+rusqlite = { version = "0.41", features = ["bundled", "functions"], optional = true }
 postgres = { version = "0.19", optional = true }
 # "minimal" leaves out TLS and the compression backends: a driver pulling in
 # OpenSSL would put a C build back in the way of a plain `cargo build`, which

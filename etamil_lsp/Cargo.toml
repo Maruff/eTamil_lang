@@ -10,7 +10,7 @@
 name = "etamil_lsp"
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.88"
+rust-version = "1.89"
 authors = ["Esan Maruff <esan@etamil.in>"]
 description = "Language server for eTamil: diagnostics, completion, hover and go to definition"
 license = "AGPL-3.0-or-later"
