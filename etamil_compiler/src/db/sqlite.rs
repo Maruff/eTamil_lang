@@ -127,11 +127,7 @@ impl Database for SqliteDatabase {
             .prepare(sql)
             .map_err(|e| format!("வினா தயாரிக்க முடியவில்லை  (cannot prepare query): {}", e))?;
 
-        let column_names: Vec<String> = statement
-            .column_names()
-            .iter()
-            .map(|c| c.to_string())
-            .collect();
+        let column_names: Vec<String> = statement.column_names().map(|c| c.to_string()).collect();
 
         let bound: Vec<Bound<'_>> = params.iter().map(Bound).collect();
         let refs: Vec<&dyn ToSql> = bound.iter().map(|b| b as &dyn ToSql).collect();
@@ -163,16 +159,25 @@ impl Database for SqliteDatabase {
         name: &str,
         arity: i32,
         numbers: Numbers,
-        mut function: RowFunction,
+        function: RowFunction,
     ) -> Result<(), String> {
         use rusqlite::functions::FunctionFlags;
+
+        // SQLite calls a function through a shared reference from here on, while a
+        // RowFunction is FnMut; one connection runs one call at a time, so the lock is
+        // never contended.
+        let function = std::sync::Mutex::new(function);
 
         self.connection
             .create_scalar_function(name, arity, FunctionFlags::SQLITE_UTF8, move |context| {
                 let arguments: Vec<Value> = (0..context.len())
                     .map(|index| value_from(context.get_raw(index)))
                     .collect();
-                let result = function(&arguments).and_then(|value| into_sql(value, numbers));
+                let result = match function.lock() {
+                    Ok(mut function) => function(&arguments),
+                    Err(_) => Err("செயல் முந்தைய அழைப்பில் தோல்வியடைந்தது  (the function failed on an earlier call)".to_string()),
+                }
+                .and_then(|value| into_sql(value, numbers));
                 result.map_err(|message| rusqlite::Error::UserFunctionError(message.into()))
             })
             .map_err(|e| {
@@ -190,7 +195,7 @@ impl Database for SqliteDatabase {
 
     fn unregister_functions(&mut self) {
         for (name, arity) in self.functions.drain(..) {
-            let _ = self.connection.remove_function(&name, arity);
+            let _ = self.connection.remove_function(name.as_str(), arity);
         }
     }
 }
