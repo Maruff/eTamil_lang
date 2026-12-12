@@ -4,4 +4,7 @@
 [advisories]
 ignore = [
     "RUSTSEC-2025-0134",
+    # chrono is unmaintained, accepted for the compiler it builds; see
+    # etamil_compiler/.cargo/audit.toml for the reason and what would close it.
+    "RUSTSEC-2026-0543",
 ]

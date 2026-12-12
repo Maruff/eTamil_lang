@@ -26,4 +26,12 @@ ignore = [
     # Accepted by the owner on 2026-10-08. Close this by moving to an rsa release that
     # fixes the advisory.
     "RUSTSEC-2023-0071",
+
+    # chrono is marked unmaintained. It is a notice, not a vulnerability: there is no
+    # advisory against any chrono release, and no fixed version to move to. The compiler
+    # uses it for dates and times only (database values, logging, token expiry).
+    # Accepted by the owner on 2026-12-12. Close this by replacing chrono with a
+    # maintained time library, which touches every date and time builtin, so it is
+    # planned after 2.0.1 rather than rushed into it.
+    "RUSTSEC-2026-0543",
 ]
