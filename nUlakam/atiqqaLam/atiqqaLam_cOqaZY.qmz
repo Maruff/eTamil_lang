@@ -1,0 +1,63 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Isha Maruff and Esan Maruff
+// __atiqqaLam_சோதனை — tests for the kernel slice__
+இறக்கு "../cOqaZY/cOqaZY.qmz";
+இறக்கு "atiqqaLam.qmz";
+இறக்கு "../atippatY/poruL.qmz";
+
+ஓட்டம் = சோதனை_தொடக்கம்("atiqqaLam — அடித்தளம்");
+
+// __--- validation accumulates ----------------------------------------------__
+ச = atiqqaLam_சரிபார்ப்பு_புதிது();
+ச = atiqqaLam_தேவை(ச, "name", "", "பெயர் வேண்டும்");
+ச = atiqqaLam_தேவை(ச, "gstin", இன்மை, "GSTIN வேண்டும்");
+ச = atiqqaLam_தேவை(ச, "phone", "9", "சரி");
+ஓட்டம் = சமம்(ஓட்டம், நீளம்(ச.பிழைகள்), 2, "both missing fields are reported, not just the first");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை atiqqaLam_சரியா(ச), "and the validation is not ok");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், atiqqaLam_சரியா(atiqqaLam_சரிபார்ப்பு_புதிது()), "an empty validation is ok");
+அ = atiqqaLam_சரிபார்ப்பு_புதிது();
+ஆ = atiqqaLam_பிழை_சேர்(அ, "f", "code", "msg");
+ஓட்டம் = சமம்(ஓட்டம், நீளம்(அ.பிழைகள்), 0, "adding an error does not change the original");
+
+// __--- numbers -------------------------------------------------------------__
+ஓட்டம் = சமம்(ஓட்டம், atiqqaLam_நிதியாண்டு("2026-12-13", 4), "2026-27", "December 2026 is in 2026-27");
+ஓட்டம் = சமம்(ஓட்டம், atiqqaLam_நிதியாண்டு("2027-03-31", 4), "2026-27", "31 March ends the year");
+ஓட்டம் = சமம்(ஓட்டம், atiqqaLam_நிதியாண்டு("2027-04-01", 4), "2027-28", "1 April starts the next");
+ஓட்டம் = சமம்(ஓட்டம், atiqqaLam_நிதியாண்டு("2026-12-13", 1), "2026", "a January start is the calendar year");
+ஓட்டம் = சமம்(ஓட்டம், atiqqaLam_நிதியாண்டு("2099-04-01", 4), "2099-00", "the century wraps in the two-digit end");
+ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(atiqqaLam_ஆவண_எண்("SI", "2026-27", 7)), "SI/2026-27/000007", "a document number");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(atiqqaLam_ஆவண_எண்("SI", "2026-27", 0)), "a counter of 0 is refused");
+
+// __--- permissions -----------------------------------------------------------__
+பா = { pharmacist: ["sales.create", "stock.read"], admin: ["*"], clerk: [] };
+ஒருவர் = { குறி: "u1", பாத்திரங்கள்: ["pharmacist"], குத்தகை: "t1", நிறுவனம்: "c1" };
+ஓட்டம் = உறுதிசெய்(ஓட்டம், atiqqaLam_அனுமதி_உண்டா(பா, ஒருவர், "sales.create"), "a role grants its permission");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை atiqqaLam_அனுமதி_உண்டா(பா, ஒருவர், "ledger.post"), "and nothing else");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், atiqqaLam_அனுமதி_உண்டா(பா, { குறி: "u2", பாத்திரங்கள்: ["admin"], குத்தகை: "t1", நிறுவனம்: "c1" }, "ledger.post"), "the wildcard grants everything");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை atiqqaLam_அனுமதி_உண்டா(பா, { குறி: "u3", பாத்திரங்கள்: [], குத்தகை: "t1", நிறுவனம்: "c1" }, "sales.create"), "no role, no permission");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை atiqqaLam_அனுமதி_உண்டா(பா, { குறி: "u4", பாத்திரங்கள்: ["ghost"], குத்தகை: "t1", நிறுவனம்: "c1" }, "sales.create"), "an unknown role grants nothing");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், atiqqaLam_பதிவு_உரிமை(ஒருவர், { குத்தகை: "t1", நிறுவனம்: "c1" }), "own company's record");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை atiqqaLam_பதிவு_உரிமை(ஒருவர், { குத்தகை: "t1", நிறுவனம்: "c2" }), "another company's record is not visible");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை atiqqaLam_பதிவு_உரிமை(ஒருவர், { குத்தகை: "t2", நிறுவனம்: "c1" }), "another tenant's record is not visible");
+
+பயனர்கள் = [{ குறி: "a", மேலாளர்: மெய், செயலில்: மெய் }, { குறி: "b", மேலாளர்: மெய், செயலில்: பொய் }, { குறி: "c", மேலாளர்: பொய், செயலில்: மெய் }];
+ஓட்டம் = உறுதிசெய்(ஓட்டம், atiqqaLam_கடைசி_மேலாளர்(பயனர்கள், "a"), "a is the last ACTIVE manager (b is inactive)");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை atiqqaLam_கடைசி_மேலாளர்(பயனர்கள், "c"), "demoting c leaves a");
+
+// __--- the list query --------------------------------------------------------__
+நெ = ["name", "mrp", "created_at"];
+வி = மதிப்பு(atiqqaLam_வினா_ஆக்கு("product", நெ, [atiqqaLam_வடிகட்டி("mrp", "ge", 1000), atiqqaLam_வடிகட்டி("name", "like", "%para%")], "name", பொய், 2, 20, "t1", "c1"));
+ஓட்டம் = சமம்(ஓட்டம், வி.அளவுருக்கள், ["t1", "c1", 1000, "%para%"], "values travel as parameters, tenant first");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், கொண்டுள்ளதா(வி.வினா, "tenant_id = $1 AND company_id = $2"), "the tenant and company predicate is always present");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், கொண்டுள்ளதா(வி.வினா, "LIMIT 20 OFFSET 20"), "page 2 of 20 starts at offset 20");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், கொண்டுள்ளதா(வி.வினா, "mrp >= $3 AND name ILIKE $4"), "filter placeholders are numbered after the tenant and company");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை கொண்டுள்ளதா(வி.வினா, "para"), "no value is spliced into the SQL text");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், கொண்டுள்ளதா(வி.எண்ணிக்கை_வினா, "COUNT(*)"), "a count query is returned with it");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், கொண்டுள்ளதா(வி.வினா, "SELECT name, mrp, created_at FROM product"), "it selects the allow-listed columns, not *");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(atiqqaLam_வினா_ஆக்கு("product", நெ, [atiqqaLam_வடிகட்டி("name; DROP TABLE x", "eq", 1)], "name", பொய், 1, 20, "t1", "c1")), "an injected column name is refused");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(atiqqaLam_வினா_ஆக்கு("product", நெ, [], "evil", பொய், 1, 20, "t1", "c1")), "an unlisted sort column is refused");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(atiqqaLam_வினா_ஆக்கு("product", நெ, [atiqqaLam_வடிகட்டி("name", "OR 1=1 --", 1)], "name", பொய், 1, 20, "t1", "c1")), "an unknown operator is refused");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(atiqqaLam_வினா_ஆக்கு("product", நெ, [], "name", பொய், 1, 501, "t1", "c1")), "a page size above 500 is refused");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(atiqqaLam_வினா_ஆக்கு("product", நெ, [], "name", பொய், 0, 20, "t1", "c1")), "page 0 is refused");
+
+சோதனை_முடிவு(ஓட்டம்);

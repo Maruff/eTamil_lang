@@ -1,0 +1,88 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Isha Maruff and Esan Maruff
+// __nUlakam/vaNikam/vilY.qmz — விலை: pricing a retail line from its MRP, in whole paise__
+// எம்ஆர்பியிலிருந்து விற்பனை வரியின் விலை, முழுப் பைசாவில்
+//
+// __Every amount is a whole number of paise. Rounding happens ONCE per line, half up, and__
+// __a document's total is the sum of its rounded lines, so a total always equals its lines.__
+// __Rates are arguments: no GST rate is written here (open question Q6). A rate that is not a__
+// __non-negative number is refused, never read as zero.__
+// __MRP is tax-INCLUSIVE, as on a pack: the tax is carved out of the price, not added to it.__
+
+// vaNikam_வீதம்_சரியா(வீதம்) — a rate is a number between 0 and 100
+செயல் vaNikam_வீதம்_சரியா(வீதம்) {
+    திரும்பு வீதம் >= 0 மற்றும் வீதம் <= 100;
+}
+
+// vaNikam_வரியைப்_பிரி(மொத்தம், வீதம்) — சரி({அடிப்படை, வரி}); அடிப்படை + வரி = மொத்தம்
+// __split a tax-inclusive amount: base rounded half up, tax is whatever is left, so they add back__
+செயல் vaNikam_வரியைப்_பிரி(மொத்தம், வீதம்) {
+    (இல்லை vaNikam_வீதம்_சரியா(வீதம்) அல்லது மொத்தம் < 0) எனில் {
+        திரும்பு தவறு("வீதம் அல்லது தொகை செல்லாதது  (invalid rate or amount)");
+    }
+    அடிப்படை = வட்டமிடு(மொத்தம் * 100 / (100 + வீதம்), 0);
+    திரும்பு சரி({ அடிப்படை: அடிப்படை, வரி: மொத்தம் - அடிப்படை });
+}
+
+// vaNikam_மாநிலப்_பிரிப்பு(வரி, உள்_மாநிலம்) — {மத்தி, மாநிலம், ஒருங்கு}; கூட்டுத்தொகை = வரி
+// __inside the state: half CGST, the rest SGST (so an odd paisa is never lost). Across states: all IGST.__
+செயல் vaNikam_மாநிலப்_பிரிப்பு(வரி, உள்_மாநிலம்) {
+    (இல்லை உள்_மாநிலம்) எனில் { திரும்பு { மத்தி: 0, மாநிலம்: 0, ஒருங்கு: வரி }; }
+    பாதி = தரை(வரி / 2);
+    திரும்பு { மத்தி: பாதி, மாநிலம்: வரி - பாதி, ஒருங்கு: 0 };
+}
+
+// vaNikam_தள்ளுபடி_விலை(எம்ஆர்பி, அளவு, தள்ளுபடி_சதவீதம்)
+// __the amount payable for `அளவு` units at MRP less a percentage, rounded half up, once__
+செயல் vaNikam_தள்ளுபடி_விலை(எம்ஆர்பி, அளவு, தள்ளுபடி_சதவீதம்) {
+    (தள்ளுபடி_சதவீதம் < 0 அல்லது தள்ளுபடி_சதவீதம் > 100 அல்லது அளவு <= 0 அல்லது எம்ஆர்பி < 0) எனில் {
+        திரும்பு தவறு("தள்ளுபடி, அளவு அல்லது எம்ஆர்பி செல்லாதது  (invalid discount, quantity or MRP)");
+    }
+    திரும்பு சரி(வட்டமிடு(எம்ஆர்பி * அளவு * (100 - தள்ளுபடி_சதவீதம்) / 100, 0));
+}
+
+// vaNikam_வரி_ஆக்கு(எம்ஆர்பி, அளவு, தள்ளுபடி_சதவீதம், வீதம், உள்_மாநிலம், செலவு)
+// __one priced line: payable, base, tax split, and the cost of goods so the margin is knowable__
+செயல் vaNikam_வரி_ஆக்கு(எம்ஆர்பி, அளவு, தள்ளுபடி_சதவீதம், வீதம், உள்_மாநிலம், செலவு) {
+    த = vaNikam_தள்ளுபடி_விலை(எம்ஆர்பி, அளவு, தள்ளுபடி_சதவீதம்);
+    (தவறா(த)) எனில் { திரும்பு த; }
+    பி = vaNikam_வரியைப்_பிரி(மதிப்பு(த), வீதம்);
+    (தவறா(பி)) எனில் { திரும்பு பி; }
+    பிரிவு = மதிப்பு(பி);
+    ப = vaNikam_மாநிலப்_பிரிப்பு(பிரிவு.வரி, உள்_மாநிலம்);
+    திரும்பு சரி({ மொத்தம்: மதிப்பு(த), அடிப்படை: பிரிவு.அடிப்படை, வரி: பிரிவு.வரி,
+                   மத்தி: ப.மத்தி, மாநிலம்: ப.மாநிலம், ஒருங்கு: ப.ஒருங்கு, செலவு: செலவு });
+}
+
+// vaNikam_ஆவணம்_கூட்டு(வரிகள்) — the lines added up, then rounded to the nearest rupee with an explicit round-off
+// __payable = lines rounded half up to a whole rupee; சுற்று_வேறுபாடு = payable - lines (may be negative)__
+செயல் vaNikam_ஆவணம்_கூட்டு(வரிகள்) {
+    மொ = 0; அடி = 0; வ = 0; ம = 0; மா = 0; ஒ = 0; செ = 0;
+    ஒவ்வொரு ஒரு_வரி இல் வரிகள் {
+        மொ = மொ + ஒரு_வரி.மொத்தம்; அடி = அடி + ஒரு_வரி.அடிப்படை; வ = வ + ஒரு_வரி.வரி;
+        ம = ம + ஒரு_வரி.மத்தி; மா = மா + ஒரு_வரி.மாநிலம்; ஒ = ஒ + ஒரு_வரி.ஒருங்கு; செ = செ + ஒரு_வரி.செலவு;
+    }
+    செலுத்த = வட்டமிடு(மொ / 100, 0) * 100;
+    திரும்பு { வரிகள்_மொத்தம்: மொ, அடிப்படை: அடி, வரி: வ, மத்தி: ம, மாநிலம்: மா, ஒருங்கு: ஒ, செலவு: செ,
+               செலுத்த_வேண்டியது: செலுத்த, சுற்று_வேறுபாடு: செலுத்த - மொ };
+}
+
+// vaNikam_இலவச_அளவு(வாங்கியது, எத்தனைக்கு, இலவசம்)
+// __a scheme "buy N get M free": whole schemes only, so 25 bought on "buy 10 get 1" earns 2__
+செயல் vaNikam_இலவச_அளவு(வாங்கியது, எத்தனைக்கு, இலவசம்) {
+    (எத்தனைக்கு <= 0 அல்லது இலவசம் < 0 அல்லது வாங்கியது < 0) எனில் { திரும்பு 0; }
+    திரும்பு தரை(வாங்கியது / எத்தனைக்கு) * இலவசம்;
+}
+
+// vaNikam_இலாபம்(அடிப்படை, செலவு) — விற்பனை அடிப்படைக்கும் செலவுக்கும் வேறுபாடு
+// __margin on the TAX-EXCLUSIVE sale against cost; tax is not profit__
+செயல் vaNikam_இலாபம்(அடிப்படை, செலவு) {
+    திரும்பு அடிப்படை - செலவு;
+}
+
+// vaNikam_கடன்_வரம்பு_சரியா(நிலுவை, புதியது, எல்லைத்_தொகை)
+// __a credit limit check from three numbers, with no connection: outstanding + new <= limit.__
+// __A limit of 0 means no credit at all, not unlimited.__
+செயல் vaNikam_கடன்_வரம்பு_சரியா(நிலுவை, புதியது, எல்லைத்_தொகை) {
+    திரும்பு நிலுவை + புதியது <= எல்லைத்_தொகை;
+}

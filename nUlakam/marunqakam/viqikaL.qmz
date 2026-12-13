@@ -1,0 +1,127 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Isha Maruff and Esan Maruff
+// __nUlakam/marunqakam/viqikaL.qmz — விதிகள்: drug schedules, prescriptions and the sale decision__
+// மருந்துக் கடையின் விதிகள்: அட்டவணை, மருந்துச் சீட்டு, விற்பனை அனுமதி
+//
+// __NO STATUTORY FIGURE IS WRITTEN HERE. Which schedules need a prescription, which need__
+// __a register, how long a prescription stays valid and what the register holds are the__
+// __owner's to supply (open questions Q2-Q4). They arrive as DATA: a schedule table, and a__
+// __policy record. Every function takes both, and an unknown schedule is REFUSED, never__
+// __treated as over-the-counter: that is the one direction a regulatory error must not go.__
+//
+// __A schedule is {அட்டவணைக்_குறி, சீட்டு_வேண்டும், பதிவேடு_வேண்டும், சரிபார்க்கப்பட்டது}.__
+// __A prescription is {மருத்துவர், மருத்துவர்_பதிவு_எண், நோயாளி, நாள், மருந்துகள்}.__
+
+// marunqakam_அட்டவணை_ஆக்கு(அட்டவணைக்_குறி, சீட்டு_வேண்டும், பதிவேடு_வேண்டும், சரிபார்க்கப்பட்டது)
+// __one schedule row; சரிபார்க்கப்பட்டது says whether a person has vouched for it__
+செயல் marunqakam_அட்டவணை_ஆக்கு(அட்டவணைக்_குறி, சீட்டு_வேண்டும், பதிவேடு_வேண்டும், சரிபார்க்கப்பட்டது) {
+    திரும்பு { அட்டவணைக்_குறி: அட்டவணைக்_குறி, சீட்டு_வேண்டும்: சீட்டு_வேண்டும், பதிவேடு_வேண்டும்: பதிவேடு_வேண்டும்,
+               சரிபார்க்கப்பட்டது: சரிபார்க்கப்பட்டது };
+}
+
+// marunqakam_அட்டவணை_தேடு(அட்டவணைகள், அட்டவணைக்_குறி) — சரி(row) அல்லது தவறு; தெரியாதது மறுக்கப்படும்
+// __look a schedule up; an unknown code is a தவறு__
+செயல் marunqakam_அட்டவணை_தேடு(அட்டவணைகள், அட்டவணைக்_குறி) {
+    ஒவ்வொரு ஒரு_வரி_அட்டவணை இல் அட்டவணைகள் {
+        (ஒரு_வரி_அட்டவணை.அட்டவணைக்_குறி == அட்டவணைக்_குறி) எனில் { திரும்பு சரி(ஒரு_வரி_அட்டவணை); }
+    }
+    திரும்பு தவறு("தெரியாத மருந்து அட்டவணை: " & அட்டவணைக்_குறி & "  (unknown drug schedule)");
+}
+
+// marunqakam_சரிபார்க்கப்படாதவை(அட்டவணைகள்) — யாரும் உறுதிசெய்யாத வரிசைகள்
+// __rows nobody has vouched for, so a program can refuse to rely on them__
+செயல் marunqakam_சரிபார்க்கப்படாதவை(அட்டவணைகள்) {
+    பட்டியல் = [];
+    ஒவ்வொரு ஒரு_வரி_அட்டவணை இல் அட்டவணைகள் {
+        (இல்லை ஒரு_வரி_அட்டவணை.சரிபார்க்கப்பட்டது) எனில் { பட்டியல் = இணை(பட்டியல், ஒரு_வரி_அட்டவணை.அட்டவணைக்_குறி); }
+    }
+    திரும்பு பட்டியல்;
+}
+
+// marunqakam_சீட்டு_செல்லுமா(சீட்டு, இன்று, செல்லுபடி_நாட்கள்)
+// __a prescription needs a doctor, a registration number, a patient and a date that is not in the__
+// __future and not older than the validity window. Both limits are arguments.__
+செயல் marunqakam_சீட்டு_செல்லுமா(சீட்டு, இன்று, செல்லுபடி_நாட்கள்) {
+    (சீட்டு.மருத்துவர் == "" அல்லது சீட்டு.மருத்துவர்_பதிவு_எண் == "" அல்லது சீட்டு.நோயாளி == "") எனில் {
+        திரும்பு தவறு("மருத்துவர், பதிவு எண், நோயாளி வேண்டும்  (doctor, registration number and patient are required)");
+    }
+    வயது = நாள்_வேறுபாடு(சீட்டு.நாள், இன்று);
+    (வயது < 0) எனில் { திரும்பு தவறு("சீட்டின் நாள் எதிர்காலத்தில் உள்ளது  (prescription dated in the future)"); }
+    (வயது > செல்லுபடி_நாட்கள்) எனில் { திரும்பு தவறு("சீட்டு காலாவதியானது  (prescription is out of date)"); }
+    திரும்பு சரி(மெய்);
+}
+
+// marunqakam_சீட்டில்_உள்ளதா(சீட்டு, மருந்து_குறி) — சீட்டில் இந்த மருந்து உள்ளதா
+// __is this drug one of those the prescription names__
+செயல் marunqakam_சீட்டில்_உள்ளதா(சீட்டு, மருந்து_குறி) {
+    ஒவ்வொரு ஒரு_மருந்து இல் சீட்டு.மருந்துகள் {
+        (ஒரு_மருந்து == மருந்து_குறி) எனில் { திரும்பு மெய்; }
+    }
+    திரும்பு பொய்;
+}
+
+// marunqakam_விற்பனை_அனுமதி(அட்டவணைகள், அட்டவணைக்_குறி, மருந்து_குறி, சீட்டு, இன்று, செல்லுபடி_நாட்கள்)
+// __THE decision. சரி({சீட்டு_பயன்பாடு, பதிவேடு}) when the sale may go ahead, a தவறு naming why not.__
+// __A code of "" means unscheduled and is allowed without a prescription. Any other code must be in__
+// __the table. A schedule that needs a prescription is refused without one, with an invalid one,__
+// __or with one that does not name the drug.__
+செயல் marunqakam_விற்பனை_அனுமதி(அட்டவணைகள், அட்டவணைக்_குறி, மருந்து_குறி, சீட்டு, இன்று, செல்லுபடி_நாட்கள்) {
+    (அட்டவணைக்_குறி == "") எனில் { திரும்பு சரி({ சீட்டு_பயன்பாடு: பொய், பதிவேடு: பொய் }); }
+    அ = marunqakam_அட்டவணை_தேடு(அட்டவணைகள், அட்டவணைக்_குறி);
+    (தவறா(அ)) எனில் { திரும்பு அ; }
+    வரி_அட்டவணை = மதிப்பு(அ);
+    (இல்லை வரி_அட்டவணை.சீட்டு_வேண்டும்) எனில் {
+        திரும்பு சரி({ சீட்டு_பயன்பாடு: பொய், பதிவேடு: வரி_அட்டவணை.பதிவேடு_வேண்டும் });
+    }
+    (சீட்டு == இன்மை) எனில் {
+        திரும்பு தவறு("இந்த மருந்துக்கு மருந்துச் சீட்டு வேண்டும்  (a prescription is required)");
+    }
+    செ = marunqakam_சீட்டு_செல்லுமா(சீட்டு, இன்று, செல்லுபடி_நாட்கள்);
+    (தவறா(செ)) எனில் { திரும்பு செ; }
+    (இல்லை marunqakam_சீட்டில்_உள்ளதா(சீட்டு, மருந்து_குறி)) எனில் {
+        திரும்பு தவறு("சீட்டில் இந்த மருந்து இல்லை  (the prescription does not name this drug)");
+    }
+    திரும்பு சரி({ சீட்டு_பயன்பாடு: மெய், பதிவேடு: வரி_அட்டவணை.பதிவேடு_வேண்டும் });
+}
+
+// marunqakam_பதிவேட்டு_வரி(சீட்டு, மருந்து_குறி, தொகுதி_லாட், அளவு, நாள்)
+// __a register line built from a sale. The fields are placeholders until the owner supplies the__
+// __real list (Q3); the point is that the line is produced here, once, not in a handler.__
+செயல் marunqakam_பதிவேட்டு_வரி(சீட்டு, மருந்து_குறி, தொகுதி_லாட், அளவு, நாள்) {
+    திரும்பு { நாள்: நாள், நோயாளி: சீட்டு.நோயாளி, மருத்துவர்: சீட்டு.மருத்துவர்,
+               மருத்துவர்_பதிவு_எண்: சீட்டு.மருத்துவர்_பதிவு_எண், மருந்து: மருந்து_குறி,
+               லாட்: தொகுதி_லாட், அளவு: அளவு };
+}
+
+// marunqakam_மாற்று_மருந்துகள்(மருந்துகள், இதே_கலவை, இதே_வீரியம், இதே_வடிவம்)
+// __substitutes: same composition, strength and form, cheapest first, schedule noted so a caller__
+// __can warn when the schedule differs from the original. Each drug is__
+// __{குறி, கலவை, வீரியம், வடிவ, அட்டவணை, விலை}.__
+செயல் marunqakam_மாற்று_மருந்துகள்(மருந்துகள், இதே_கலவை, இதே_வீரியம், இதே_வடிவம்) {
+    பட்டியல் = [];
+    ஒவ்வொரு ஒரு_மருந்து இல் மருந்துகள் {
+        (ஒரு_மருந்து.கலவை == இதே_கலவை மற்றும் ஒரு_மருந்து.வீரியம் == இதே_வீரியம் மற்றும் ஒரு_மருந்து.வடிவ == இதே_வடிவம்) எனில் {
+            புதிது = [];
+            வைத்தாயிற்று = பொய்;
+            ஒவ்வொரு இருப்பது இல் பட்டியல் {
+                (இல்லை வைத்தாயிற்று மற்றும் ஒரு_மருந்து.விலை < இருப்பது.விலை) எனில் {
+                    புதிது = இணை(புதிது, ஒரு_மருந்து);
+                    வைத்தாயிற்று = மெய்;
+                }
+                புதிது = இணை(புதிது, இருப்பது);
+            }
+            (இல்லை வைத்தாயிற்று) எனில் { புதிது = இணை(புதிது, ஒரு_மருந்து); }
+            பட்டியல் = புதிது;
+        }
+    }
+    திரும்பு பட்டியல்;
+}
+
+// marunqakam_உரிமம்_செல்லுமா(உரிம_எண், காலாவதி, இன்று)
+// __a licence number is present and not past its end date. Only presence is checked: the format__
+// __rules are the owner's to supply (Q7).__
+செயல் marunqakam_உரிமம்_செல்லுமா(உரிம_எண், காலாவதி, இன்று) {
+    (உரிம_எண் == "") எனில் { திரும்பு தவறு("உரிம எண் இல்லை  (no licence number)"); }
+    (நாள்_வேறுபாடு(இன்று, காலாவதி) < 0) எனில் { திரும்பு தவறு("உரிமம் காலாவதியானது  (licence expired)"); }
+    திரும்பு சரி(மெய்);
+}

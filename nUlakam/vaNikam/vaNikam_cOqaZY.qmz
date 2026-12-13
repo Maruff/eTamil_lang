@@ -1,0 +1,72 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Isha Maruff and Esan Maruff
+// __vaNikam_சோதனை — pricing, tax carving, schemes and the sale posting__
+// __Rates here (5, 18) are arguments chosen so the arithmetic is checkable by eye. They are not claims about any product's tax.__
+
+இறக்கு "../cOqaZY/cOqaZY.qmz";
+இறக்கு "vilY.qmz";
+இறக்கு "../kaNakkiyal/viRpaZY_paqivu.qmz";
+
+ஓட்டம் = சோதனை_தொடக்கம்("vaNikam — விலை, வரி, பதிவு");
+
+// __--- carving tax out of an inclusive price ------------------------------__
+பி = மதிப்பு(vaNikam_வரியைப்_பிரி(23600, 18));
+ஓட்டம் = சமம்(ஓட்டம், பி.அடிப்படை, 20000, "23600 inclusive of 18 is 20000 base");
+ஓட்டம் = சமம்(ஓட்டம், பி.வரி, 3600, "and 3600 tax");
+ஓட்டம் = சமம்(ஓட்டம், பி.அடிப்படை + பி.வரி, 23600, "the parts add back to the whole");
+பி2 = மதிப்பு(vaNikam_வரியைப்_பிரி(100, 5));
+ஓட்டம் = சமம்(ஓட்டம், பி2.அடிப்படை + பி2.வரி, 100, "an awkward amount still adds back exactly");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(vaNikam_வரியைப்_பிரி(100, -1)), "a negative rate is refused");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(vaNikam_வரியைப்_பிரி(100, 101)), "a rate above 100 is refused");
+ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(vaNikam_வரியைப்_பிரி(100, 0)).வரி, 0, "a rate of 0 is an explicit zero, and valid");
+
+// __--- the state split ---------------------------------------------------__
+உ = vaNikam_மாநிலப்_பிரிப்பு(3600, மெய்);
+ஓட்டம் = சமம்(ஓட்டம், உ.மத்தி, 1800, "inside the state: half CGST");
+ஓட்டம் = சமம்(ஓட்டம், உ.மாநிலம், 1800, "and half SGST");
+ஓட்டம் = சமம்(ஓட்டம், உ.ஒருங்கு, 0, "with no IGST");
+ஒ = vaNikam_மாநிலப்_பிரிப்பு(5, மெய்);
+ஓட்டம் = சமம்(ஓட்டம், ஒ.மத்தி + ஒ.மாநிலம், 5, "an odd paisa is not lost");
+வெ = vaNikam_மாநிலப்_பிரிப்பு(3600, பொய்);
+ஓட்டம் = சமம்(ஓட்டம், வெ.ஒருங்கு, 3600, "across states it is all IGST");
+ஓட்டம் = சமம்(ஓட்டம், வெ.மத்தி + வெ.மாநிலம், 0, "and no CGST or SGST");
+
+// __--- discount from MRP --------------------------------------------------__
+ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(vaNikam_தள்ளுபடி_விலை(11800, 2, 10)), 21240, "10% off two packs at 118.00 is 212.40");
+ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(vaNikam_தள்ளுபடி_விலை(11800, 2, 0)), 23600, "no discount is the full MRP");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(vaNikam_தள்ளுபடி_விலை(11800, 0, 0)), "zero quantity is refused");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(vaNikam_தள்ளுபடி_விலை(11800, 1, 101)), "a discount above 100% is refused");
+
+// __--- schemes and credit -------------------------------------------------__
+ஓட்டம் = சமம்(ஓட்டம், vaNikam_இலவச_அளவு(25, 10, 1), 2, "buy 10 get 1: 25 bought earns 2 free");
+ஓட்டம் = சமம்(ஓட்டம், vaNikam_இலவச_அளவு(9, 10, 1), 0, "9 is short of a whole scheme");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், vaNikam_கடன்_வரம்பு_சரியா(500, 500, 1000), "exactly at the limit is allowed");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை vaNikam_கடன்_வரம்பு_சரியா(500, 501, 1000), "one paisa over is not");
+ஓட்டம் = சமம்(ஓட்டம், vaNikam_இலாபம்(20000, 12000), 8000, "margin is on the tax-exclusive amount");
+
+// __--- a document, with round-off ---------------------------------------__
+வ1 = மதிப்பு(vaNikam_வரி_ஆக்கு(11800, 2, 0, 18, மெய், 12000));
+வ2 = மதிப்பு(vaNikam_வரி_ஆக்கு(50, 1, 0, 0, மெய், 30));
+ஆ = vaNikam_ஆவணம்_கூட்டு([வ1, வ2]);
+ஓட்டம் = சமம்(ஓட்டம், ஆ.வரிகள்_மொத்தம், 23650, "the lines add to 236.50");
+ஓட்டம் = சமம்(ஓட்டம், ஆ.செலுத்த_வேண்டியது, 23700, "payable rounds half up to a rupee: 237.00");
+ஓட்டம் = சமம்(ஓட்டம், ஆ.சுற்று_வேறுபாடு, 50, "with an explicit round-off of 0.50");
+ஓட்டம் = சமம்(ஓட்டம், ஆ.அடிப்படை + ஆ.வரி, ஆ.வரிகள்_மொத்தம், "base plus tax is the line total");
+
+// __--- posting the sale ----------------------------------------------------__
+கணக்குகள் = { வருவாய்: "4000", மத்தி: "2201", மாநிலம்: "2202", ஒருங்கு: "2203", முழுமை_கணக்கு: "4900",
+               செலவு_கணக்கு: "5000", சரக்கு: "1200" };
+ப = மதிப்பு(kaNakkiyal_விற்பனை_பதிவு("S1", "2026-12-13", ஆ, "1000", கணக்குகள்));
+ஓட்டம் = உறுதிசெய்(ஓட்டம், சமநிலையா(ப), "the sale entry balances");
+ஓட்டம் = சமம்(ஓட்டம், மொத்த_பற்று(ப.வரிசைகள்), மொத்த_வரவு(ப.வரிசைகள்), "debits equal credits");
+ஓட்டம் = சமம்(ஓட்டம், மொத்த_பற்று(ப.வரிசைகள்), 23700 + 12030, "the customer's 237.00 plus the cost of goods moved out of stock");
+
+// __A sale with no round-off and across states: no round-off line, IGST only.__
+வ3 = மதிப்பு(vaNikam_வரி_ஆக்கு(11800, 1, 0, 18, பொய், 5000));
+ஆ3 = vaNikam_ஆவணம்_கூட்டு([வ3]);
+ப3 = மதிப்பு(kaNakkiyal_விற்பனை_பதிவு("S2", "2026-12-13", ஆ3, "1000", கணக்குகள்));
+ஓட்டம் = உறுதிசெய்(ஓட்டம், சமநிலையா(ப3), "an inter-state sale balances");
+ஓட்டம் = சமம்(ஓட்டம், ஆ3.சுற்று_வேறுபாடு, 0, "no round-off on a whole-rupee total");
+ஓட்டம் = சமம்(ஓட்டம், நீளம்(ப3.வரிசைகள்), 5, "five lines: payment, revenue, IGST, cost, stock");
+
+சோதனை_முடிவு(ஓட்டம்);

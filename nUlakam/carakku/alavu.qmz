@@ -1,0 +1,54 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Isha Maruff and Esan Maruff
+// __nUlakam/carakku/alavu.qmz — அளவு: stock quantity as whole units of a reference unit__
+// அளவு: சரக்கின் அளவை அடிப்படை அலகின் முழு எண்ணாக வைத்தல்
+//
+// __A strip of ten tablets is not a different kind of quantity from a box of ten__
+// __strips. Both are a count of tablets, and the tablet is the reference unit.__
+// __Stock is stored as that count only (decision 0020), so SUM, ORDER BY and__
+// __comparison are exact in SQL, and a pack is just a factor applied at the edge.__
+//
+// __Nothing here rounds. A quantity that is not a whole number of the reference__
+// __unit is refused with a தவறு, because half a tablet in the ledger is a defect,__
+// __not a fraction.__
+
+// அலகு_ஆக்கு(பெயர், காரணி) — a pack: its name and how many reference units it holds
+// __carakku_alavu_pack(name, factor): factor must be a whole number of at least 1__
+செயல் carakku_அலகு_ஆக்கு(பெயர், காரணி) {
+    (காரணி != தரை(காரணி) அல்லது காரணி < 1) எனில் {
+        திரும்பு தவறு("காரணி முழு எண்ணாக இருக்க வேண்டும்  (factor must be a whole number >= 1)");
+    }
+    திரும்பு சரி({ பெயர்: பெயர், காரணி: காரணி });
+}
+
+// carakku_அளவு_சரியா(அளவு) — முழு எண்ணா, பூஜ்யம் அல்லது அதற்கு மேலா
+// __is this a valid stored quantity: a whole number, not negative__
+செயல் carakku_அளவு_சரியா(அளவு) {
+    திரும்பு அளவு == தரை(அளவு) மற்றும் அளவு >= 0;
+}
+
+// carakku_அடிப்படையாக(எண்ணிக்கை, அலகு) — பொதிகளை அடிப்படை அலகாக மாற்றும்
+// __3 strips of 10 is 30 tablets; a fractional pack count is refused__
+செயல் carakku_அடிப்படையாக(எண்ணிக்கை, அலகு) {
+    மொத்தம் = எண்ணிக்கை * அலகு.காரணி;
+    (மொத்தம் != தரை(மொத்தம்) அல்லது மொத்தம் < 0) எனில் {
+        திரும்பு தவறு("அடிப்படை அலகின் முழு எண் அல்ல  (not a whole number of the reference unit)");
+    }
+    திரும்பு சரி(மொத்தம்);
+}
+
+// carakku_பொதியாகப்_பிரி(அடிப்படை_அளவு, அலகு) — முழுப் பொதிகளும் மீதித் தளர்வும்
+// __45 tablets in strips of 10 is 4 full strips and 5 loose__
+செயல் carakku_பொதியாகப்_பிரி(அடிப்படை_அளவு, அலகு) {
+    (இல்லை carakku_அளவு_சரியா(அடிப்படை_அளவு)) எனில் {
+        திரும்பு தவறு("அளவு செல்லாதது  (invalid quantity)");
+    }
+    முழு = தரை(அடிப்படை_அளவு / அலகு.காரணி);
+    திரும்பு சரி({ முழு: முழு, தளர்வு: அடிப்படை_அளவு - முழு * அலகு.காரணி });
+}
+
+// carakku_முழுப்_பொதியா(அடிப்படை_அளவு, அலகு) — சரியாகப் பொதிகளாகப் பிரியுமா
+// __does the quantity divide into whole packs with nothing loose__
+செயல் carakku_முழுப்_பொதியா(அடிப்படை_அளவு, அலகு) {
+    திரும்பு carakku_அளவு_சரியா(அடிப்படை_அளவு) மற்றும் (அடிப்படை_அளவு - தரை(அடிப்படை_அளவு / அலகு.காரணி) * அலகு.காரணி) == 0;
+}

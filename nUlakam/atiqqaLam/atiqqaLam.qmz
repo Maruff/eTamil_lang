@@ -1,0 +1,139 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Isha Maruff and Esan Maruff
+// __nUlakam/atiqqaLam/atiqqaLam.qmz — அடித்தளம்: the kernel slice nivaqi v1.0 needs__
+// அடித்தளம்: நிவதிக்கு வேண்டிய அடிப்படை — சரிபார்ப்பு, தொடரெண், அனுமதி, பட்டியல் வினா
+//
+// __Four of the eleven kernel modules, kept in one file for v1.0:__
+// __  caripArppu  validation that accumulates every error (decision: return all at once)__
+// __  qotareN     document numbers: PREFIX/FY/000001, per company, per fiscal year__
+// __  aZumaqi     can this user do this verb, in this company__
+// __  vatikattal  a list query that ALWAYS carries the tenant and company predicate__
+// __Nothing here opens a connection. SQL is built with $1, $2, ... placeholders and a parameter list;__
+// __no value is ever spliced into the text.__
+
+இறக்கு "../atippatY/col.qmz";
+
+// --- caripArppu: validation that does not stop at the first failure ---
+
+// atiqqaLam_சரிபார்ப்பு_புதிது() — an empty validation
+செயல் atiqqaLam_சரிபார்ப்பு_புதிது() { திரும்பு { பிழைகள்: [] }; }
+
+// atiqqaLam_பிழை_சேர்(சரிபார்ப்பு, புலம், குறி, செய்தி) — a new validation with one more error
+// __the input is not modified; each error carries a field, a stable code and a bilingual message__
+செயல் atiqqaLam_பிழை_சேர்(சரிபார்ப்பு, புலம், குறி, செய்தி) {
+    திரும்பு { பிழைகள்: இணை(சரிபார்ப்பு.பிழைகள், { புலம்: புலம், குறி: குறி, செய்தி: செய்தி }) };
+}
+
+// atiqqaLam_தேவை(சரிபார்ப்பு, புலம், மதிப்பு_உள்ளது, செய்தி) — adds a "required" error when the value is missing
+செயல் atiqqaLam_தேவை(சரிபார்ப்பு, புலம், மதிப்பு_உள்ளது, செய்தி) {
+    (மதிப்பு_உள்ளது == இன்மை அல்லது மதிப்பு_உள்ளது == "") எனில் {
+        திரும்பு atiqqaLam_பிழை_சேர்(சரிபார்ப்பு, புலம், "required", செய்தி);
+    }
+    திரும்பு சரிபார்ப்பு;
+}
+
+// atiqqaLam_சரியா(சரிபார்ப்பு) — no errors
+செயல் atiqqaLam_சரியா(சரிபார்ப்பு) { திரும்பு நீளம்(சரிபார்ப்பு.பிழைகள்) == 0; }
+
+// --- qotareN: document numbers ---
+
+// atiqqaLam_நிதியாண்டு(நாள், தொடக்க_மாதம்) — "2026-27" for 2026-12-13 with an April start; "2025-26" for 2026-02-01
+செயல் atiqqaLam_நிதியாண்டு(நாள், தொடக்க_மாதம்) {
+    ஆண்டு = மதிப்பு(எண்ணாக்கு(துண்டு(நாள், 0, 4)));
+    மாதம் = மதிப்பு(எண்ணாக்கு(துண்டு(நாள், 5, 2)));
+    (தொடக்க_மாதம் == 1) எனில் { திரும்பு "" & ஆண்டு; }
+    தொடக்கம் = ஆண்டு;
+    (மாதம் < தொடக்க_மாதம்) எனில் { தொடக்கம் = ஆண்டு - 1; }
+    முடிவு = (தொடக்கம் + 1) - தரை((தொடக்கம் + 1) / 100) * 100;
+    திரும்பு "" & தொடக்கம் & "-" & இடமிருந்து_நிரப்பு("" & முடிவு, 2, "0");
+}
+
+// atiqqaLam_ஆவண_எண்(முன்னொட்டு, நிதியாண்டு, தொடர்) — "SI/2026-27/000007"
+// __the next number is the caller's counter plus one, held in the database under a lock, so this only formats__
+செயல் atiqqaLam_ஆவண_எண்(முன்னொட்டு, நிதியாண்டு, தொடர்) {
+    (தொடர் != தரை(தொடர்) அல்லது தொடர் < 1) எனில் { திரும்பு தவறு("தொடர் எண் முழு எண்ணாக இருக்க வேண்டும்  (the counter must be a whole number >= 1)"); }
+    திரும்பு சரி(முன்னொட்டு & "/" & நிதியாண்டு & "/" & இடமிருந்து_நிரப்பு("" & தொடர், 6, "0"));
+}
+
+// --- aZumaqi: who may do what ---
+
+// atiqqaLam_அனுமதி_உண்டா(பாத்திரங்கள்_வரைபடம், பயனர், அனுமதி)
+// __பாத்திரங்கள்_வரைபடம் maps a role name to a list of permissions; "*" grants all. A user with no role can do nothing.__
+செயல் atiqqaLam_அனுமதி_உண்டா(பாத்திரங்கள்_வரைபடம், பயனர், அனுமதி) {
+    ஒவ்வொரு ஒரு_பாத்திரம் இல் பயனர்.பாத்திரங்கள் {
+        (புலம்_உள்ளதா(பாத்திரங்கள்_வரைபடம், ஒரு_பாத்திரம்)) எனில் {
+            ஒவ்வொரு ஓர்_அனுமதி இல் பாத்திரங்கள்_வரைபடம்[ஒரு_பாத்திரம்] {
+                (ஓர்_அனுமதி == "*" அல்லது ஓர்_அனுமதி == அனுமதி) எனில் { திரும்பு மெய்; }
+            }
+        }
+    }
+    திரும்பு பொய்;
+}
+
+// atiqqaLam_பதிவு_உரிமை(பயனர், பதிவு) — the record belongs to the user's tenant and company (the record rule)
+செயல் atiqqaLam_பதிவு_உரிமை(பயனர், பதிவு) {
+    திரும்பு பதிவு.குத்தகை == பயனர்.குத்தகை மற்றும் பதிவு.நிறுவனம் == பயனர்.நிறுவனம்;
+}
+
+// atiqqaLam_கடைசி_மேலாளர்(பயனர்கள், மாற்றப்படும்_பயனர்) — would demoting this person leave NO manager?
+// __the last manager cannot be demoted or archived__
+செயல் atiqqaLam_கடைசி_மேலாளர்(பயனர்கள், மாற்றப்படும்_பயனர்) {
+    மற்றவர்கள் = 0;
+    ஒவ்வொரு ஒரு_பயனர் இல் பயனர்கள் {
+        (ஒரு_பயனர்.குறி != மாற்றப்படும்_பயனர் மற்றும் ஒரு_பயனர்.மேலாளர் மற்றும் ஒரு_பயனர்.செயலில்) எனில் { மற்றவர்கள் = மற்றவர்கள் + 1; }
+    }
+    திரும்பு மற்றவர்கள் == 0;
+}
+
+// --- vatikattal: a list query that cannot forget the tenant ---
+
+// atiqqaLam_வடிகட்டி(புலம், செயல்குறி, மதிப்பு_தரவு) — one filter; the operator is one of eq, ge, le, like
+செயல் atiqqaLam_வடிகட்டி(புலம், செயல்குறி, மதிப்பு_தரவு) {
+    திரும்பு { புலம்: புலம், செயல்குறி: செயல்குறி, மதிப்பு: மதிப்பு_தரவு };
+}
+
+// atiqqaLam_வினா_ஆக்கு(அட்டவணை, அனுமதிக்கப்பட்ட_நெடுவரிசைகள், வடிகட்டிகள், வரிசை_புலம், இறங்கு, பக்கம், பக்க_அளவு, குத்தகை, நிறுவனம்)
+// __builds {வினா, எண்ணிக்கை_வினா, அளவுருக்கள்}. Columns and operators are checked against allow-lists, so a caller__
+// __cannot inject a column name; values only ever travel in the parameter list. The tenant and company predicates are__
+// __added HERE and nowhere else, which is the point of routing every list through this one function.__
+// __It SELECTs the allow-listed columns, never *: the eTamil 2.0.1 PostgreSQL driver cannot read uuid, timestamptz or numeric, so a caller lists only readable columns (or a view that casts them to text/bigint).__
+// __Returns a தவறு for an unknown column or operator, a page below 1, or a page size above 500.__
+செயல் atiqqaLam_வினா_ஆக்கு(அட்டவணை, அனுமதிக்கப்பட்ட_நெடுவரிசைகள், வடிகட்டிகள், வரிசை_புலம், இறங்கு, பக்கம், பக்க_அளவு, குத்தகை, நிறுவனம்) {
+    (பக்கம் < 1 அல்லது பக்க_அளவு < 1 அல்லது பக்க_அளவு > 500) எனில் {
+        திரும்பு தவறு("பக்கம் அல்லது அளவு செல்லாதது  (invalid page or page size)");
+    }
+    (இல்லை atiqqaLam_நெடுவரிசை_உண்டா(அனுமதிக்கப்பட்ட_நெடுவரிசைகள், வரிசை_புலம்)) எனில் {
+        திரும்பு தவறு("வரிசைப்படுத்த முடியாத நெடுவரிசை: " & வரிசை_புலம்  & "  (cannot sort by this column)");
+    }
+    நிபந்தனை = "tenant_id = $1 AND company_id = $2";
+    அளவுருக்கள் = [குத்தகை, நிறுவனம்];
+    ஒவ்வொரு ஒரு_வடிகட்டி இல் வடிகட்டிகள் {
+        (இல்லை atiqqaLam_நெடுவரிசை_உண்டா(அனுமதிக்கப்பட்ட_நெடுவரிசைகள், ஒரு_வடிகட்டி.புலம்)) எனில் {
+            திரும்பு தவறு("வடிகட்ட முடியாத நெடுவரிசை: " & ஒரு_வடிகட்டி.புலம்  & "  (cannot filter by this column)");
+        }
+        குறி = "";
+        (ஒரு_வடிகட்டி.செயல்குறி == "eq") எனில் { குறி = " = @"; }
+        (ஒரு_வடிகட்டி.செயல்குறி == "ge") எனில் { குறி = " >= @"; }
+        (ஒரு_வடிகட்டி.செயல்குறி == "le") எனில் { குறி = " <= @"; }
+        (ஒரு_வடிகட்டி.செயல்குறி == "like") எனில் { குறி = " ILIKE @"; }
+        (குறி == "") எனில் { திரும்பு தவறு("தெரியாத செயல்குறி  (unknown operator)"); }
+        அளவுருக்கள் = இணை(அளவுருக்கள், ஒரு_வடிகட்டி.மதிப்பு);
+        நிபந்தனை = நிபந்தனை & " AND " & ஒரு_வடிகட்டி.புலம் & மாற்று(குறி, "@", "$" & நீளம்(அளவுருக்கள்));
+    }
+    திசை = " ASC";
+    (இறங்கு) எனில் { திசை = " DESC"; }
+    எல்லாம் = அட்டவணை & " WHERE " & நிபந்தனை;
+    நெடுவரிசைப்_பட்டியல் = "";
+    ஒவ்வொரு ஒரு_நெடுவரிசை இல் அனுமதிக்கப்பட்ட_நெடுவரிசைகள் {
+        (நெடுவரிசைப்_பட்டியல் != "") எனில் { நெடுவரிசைப்_பட்டியல் = நெடுவரிசைப்_பட்டியல் & ", "; }
+        நெடுவரிசைப்_பட்டியல் = நெடுவரிசைப்_பட்டியல் & ஒரு_நெடுவரிசை;
+    }
+    வினா = "SELECT " & நெடுவரிசைப்_பட்டியல் & " FROM " & எல்லாம் & " ORDER BY " & வரிசை_புலம் & திசை & " LIMIT " & பக்க_அளவு & " OFFSET " & ((பக்கம் - 1) * பக்க_அளவு);
+    திரும்பு சரி({ வினா: வினா, எண்ணிக்கை_வினா: "SELECT COUNT(*) AS total FROM " & எல்லாம், அளவுருக்கள்: அளவுருக்கள் });
+}
+
+// atiqqaLam_நெடுவரிசை_உண்டா(பட்டியல், பெயர்) — is this column on the allow-list
+செயல் atiqqaLam_நெடுவரிசை_உண்டா(பட்டியல், பெயர்) {
+    ஒவ்வொரு ஒன்று இல் பட்டியல் { (ஒன்று == பெயர்) எனில் { திரும்பு மெய்; } }
+    திரும்பு பொய்;
+}

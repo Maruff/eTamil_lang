@@ -1,0 +1,158 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Isha Maruff and Esan Maruff
+// __nUlakam/carakku/qokuqi.qmz — தொகுதி: batches, expiry and first-expiry-first-out picking__
+// தொகுதி: சரக்குத் தொகுதிகள், காலாவதி, முதலில் காலாவதியாவது முதலில் வெளியே
+//
+// __A batch is {குறி, லாட், காலாவதி, அளவு, எம்ஆர்பி, வாங்கு_விலை}. Dates are ISO__
+// __"YYYY-MM-DD" text; money is whole paise; quantity is whole reference units.__
+// __Every function takes today's date as an argument and none asks the clock, so__
+// __last quarter's stock can be judged on last quarter's date.__
+// __A batch is usable THROUGH its expiry date: it is expired the day after.__
+//
+// __The minimum days to expiry on sale is an ARGUMENT. No number is claimed to be a__
+// __legal limit (open question Q5).__
+
+இறக்கு "alavu.qmz";
+
+// carakku_தொகுதி_ஆக்கு(குறி, லாட், காலாவதி, அளவு, எம்ஆர்பி, வாங்கு_விலை, வந்த_நாள்)
+// __builds a batch or refuses it: a real date, expiry after receipt, a whole positive__
+// __quantity, and an MRP that is not below the purchase rate__
+செயல் carakku_தொகுதி_ஆக்கு(குறி, லாட், காலாவதி, அளவு, எம்ஆர்பி, வாங்கு_விலை, வந்த_நாள்) {
+    (லாட் == "") எனில் { திரும்பு தவறு("லாட் எண் வேண்டும்  (a lot number is required)"); }
+    (இல்லை carakku_அளவு_சரியா(அளவு) அல்லது அளவு == 0) எனில் {
+        திரும்பு தவறு("அளவு முழு எண்ணாகவும் பூஜ்யத்துக்கு மேலும் இருக்க வேண்டும்  (quantity must be a whole number above zero)");
+    }
+    (நாள்_வேறுபாடு(வந்த_நாள், காலாவதி) <= 0) எனில் {
+        திரும்பு தவறு("காலாவதி வந்த நாளுக்குப் பிறகு இருக்க வேண்டும்  (expiry must be after the receipt date)");
+    }
+    (எம்ஆர்பி < வாங்கு_விலை) எனில் {
+        திரும்பு தவறு("எம்ஆர்பி வாங்கு விலையை விடக் குறைவு  (MRP is below the purchase rate)");
+    }
+    திரும்பு சரி({ குறி: குறி, லாட்: லாட், காலாவதி: காலாவதி, அளவு: அளவு,
+                   எம்ஆர்பி: எம்ஆர்பி, வாங்கு_விலை: வாங்கு_விலை });
+}
+
+// carakku_மீதி_நாட்கள்(தொகுதி, இன்று) — காலாவதி வரை நாட்கள்; எதிர்மறை என்றால் ஆகிவிட்டது
+// __days left through expiry; negative once expired__
+செயல் carakku_மீதி_நாட்கள்(தொகுதி, இன்று) {
+    திரும்பு நாள்_வேறுபாடு(இன்று, தொகுதி.காலாவதி);
+}
+
+// carakku_காலாவதி_ஆனதா(தொகுதி, இன்று)
+// __expired from the day after the expiry date__
+செயல் carakku_காலாவதி_ஆனதா(தொகுதி, இன்று) {
+    திரும்பு carakku_மீதி_நாட்கள்(தொகுதி, இன்று) < 0;
+}
+
+// carakku_விற்கத்தக்கதா(தொகுதி, இன்று, குறைந்த_நாட்கள்)
+// __stock on hand, not expired, and with at least the minimum days left__
+செயல் carakku_விற்கத்தக்கதா(தொகுதி, இன்று, குறைந்த_நாட்கள்) {
+    திரும்பு தொகுதி.அளவு > 0 மற்றும் carakku_மீதி_நாட்கள்(தொகுதி, இன்று) >= குறைந்த_நாட்கள்;
+}
+
+// carakku_முந்தியதா(அ, ஆ) — அ முதலில் வர வேண்டுமா: காலாவதி, சமமெனில் லாட்
+// __does batch a come strictly before batch b: earlier expiry, then the lot that sorts first__
+செயல் carakku_முந்தியதா(அ, ஆ) {
+    திரும்பு அ.காலாவதி < ஆ.காலாவதி அல்லது (அ.காலாவதி == ஆ.காலாவதி மற்றும் அ.லாட் < ஆ.லாட்);
+}
+
+// carakku_காலாவதி_வரிசை(தொகுதிகள்) — காலாவதி வரிசையில், நிலையாக
+// __batches ordered earliest expiry first, ties by lot. Stable; the input is not changed.__
+// __Written here because the host sorts records only by a NUMBER field, not by text.__
+செயல் carakku_காலாவதி_வரிசை(தொகுதிகள்) {
+    முடிவு = [];
+    ஒவ்வொரு ஓர்_தொகுதி இல் தொகுதிகள் {
+        புதிது = [];
+        வைத்தாயிற்று = பொய்;
+        ஒவ்வொரு இருப்பது இல் முடிவு {
+            (இல்லை வைத்தாயிற்று மற்றும் carakku_முந்தியதா(ஓர்_தொகுதி, இருப்பது)) எனில் {
+                புதிது = இணை(புதிது, ஓர்_தொகுதி);
+                வைத்தாயிற்று = மெய்;
+            }
+            புதிது = இணை(புதிது, இருப்பது);
+        }
+        (இல்லை வைத்தாயிற்று) எனில் { புதிது = இணை(புதிது, ஓர்_தொகுதி); }
+        முடிவு = புதிது;
+    }
+    திரும்பு முடிவு;
+}
+
+// carakku_கிடைக்கும்_அளவு(தொகுதிகள், இன்று, குறைந்த_நாட்கள்)
+// __total quantity that FEFO could pick today__
+செயல் carakku_கிடைக்கும்_அளவு(தொகுதிகள், இன்று, குறைந்த_நாட்கள்) {
+    மொத்தம் = 0;
+    ஒவ்வொரு ஒரு_தொகுதி இல் தொகுதிகள் {
+        (carakku_விற்கத்தக்கதா(ஒரு_தொகுதி, இன்று, குறைந்த_நாட்கள்)) எனில் {
+            மொத்தம் = மொத்தம் + ஒரு_தொகுதி.அளவு;
+        }
+    }
+    திரும்பு மொத்தம்;
+}
+
+// carakku_முதலில்_காலாவதி_எடு(தொகுதிகள், தேவை, இன்று, குறைந்த_நாட்கள்)
+// __FEFO: take `தேவை` units from the batch expiring soonest, then the next, never from__
+// __an expired batch or one under the minimum days. Ties on expiry go to the lot that__
+// __sorts first, so the answer is deterministic. Returns சரி([{குறி, லாட், அளவு}, ...])__
+// __whose quantities add to exactly `தேவை`, or a தவறு naming the shortfall.__
+செயல் carakku_முதலில்_காலாவதி_எடு(தொகுதிகள், தேவை, இன்று, குறைந்த_நாட்கள்) {
+    (இல்லை carakku_அளவு_சரியா(தேவை) அல்லது தேவை == 0) எனில் {
+        திரும்பு தவறு("தேவை முழு எண்ணாகவும் பூஜ்யத்துக்கு மேலும் இருக்க வேண்டும்  (the request must be a whole number above zero)");
+    }
+    தகுதி = [];
+    ஒவ்வொரு ஒரு_தொகுதி இல் தொகுதிகள் {
+        (carakku_விற்கத்தக்கதா(ஒரு_தொகுதி, இன்று, குறைந்த_நாட்கள்)) எனில் {
+            தகுதி = இணை(தகுதி, ஒரு_தொகுதி);
+        }
+    }
+    தகுதி = carakku_காலாவதி_வரிசை(தகுதி);
+    மீதம் = தேவை;
+    எடுத்தவை = [];
+    ஒவ்வொரு ஒரு_தொகுதி இல் தகுதி {
+        (மீதம் > 0) எனில் {
+            எடு = ஒரு_தொகுதி.அளவு;
+            (எடு > மீதம்) எனில் { எடு = மீதம்; }
+            எடுத்தவை = இணை(எடுத்தவை, { குறி: ஒரு_தொகுதி.குறி, லாட்: ஒரு_தொகுதி.லாட், அளவு: எடு });
+            மீதம் = மீதம் - எடு;
+        }
+    }
+    (மீதம் > 0) எனில் {
+        திரும்பு தவறு("போதிய இருப்பு இல்லை; குறைவு " & மீதம் & "  (insufficient stock, short by " & மீதம் & ")");
+    }
+    திரும்பு சரி(எடுத்தவை);
+}
+
+// carakku_காலாவதிப்_பிரிவு(தொகுதி, இன்று, எல்லைகள்)
+// __"expired", or the smallest boundary (in days) the batch falls within, or "ok".__
+// __The boundaries are an argument, for example [30, 60, 90], sorted ascending.__
+செயல் carakku_காலாவதிப்_பிரிவு(தொகுதி, இன்று, எல்லைகள்) {
+    நாட்கள் = carakku_மீதி_நாட்கள்(தொகுதி, இன்று);
+    (நாட்கள் < 0) எனில் { திரும்பு "expired"; }
+    ஒவ்வொரு ஓர்_எல்லை இல் எல்லைகள் {
+        (நாட்கள் <= ஓர்_எல்லை) எனில் { திரும்பு "" & ஓர்_எல்லை; }
+    }
+    திரும்பு "ok";
+}
+
+// carakku_அருகில்_காலாவதி(தொகுதிகள், இன்று, எல்லை_நாட்கள்)
+// __batches with stock that are expired or will expire within the window, soonest first__
+செயல் carakku_அருகில்_காலாவதி(தொகுதிகள், இன்று, எல்லை_நாட்கள்) {
+    பட்டியல் = [];
+    ஒவ்வொரு ஒரு_தொகுதி இல் தொகுதிகள் {
+        (ஒரு_தொகுதி.அளவு > 0 மற்றும் carakku_மீதி_நாட்கள்(ஒரு_தொகுதி, இன்று) <= எல்லை_நாட்கள்) எனில் {
+            பட்டியல் = இணை(பட்டியல், ஒரு_தொகுதி);
+        }
+    }
+    திரும்பு carakku_காலாவதி_வரிசை(பட்டியல்);
+}
+
+// carakku_மதிப்பு_எடு(அளவு, மொத்த_அளவு, மொத்த_மதிப்பு)
+// __weighted-average cost of `அளவு` units out of a stock of மொத்த_அளவு worth மொத்த_மதிப்பு__
+// __paise, rounded half up to the paisa once. The stock value is carried as a TOTAL, not as__
+// __a unit cost, so repeated receipts never accumulate rounding error.__
+செயல் carakku_மதிப்பு_எடு(அளவு, மொத்த_அளவு, மொத்த_மதிப்பு) {
+    (மொத்த_அளவு <= 0 அல்லது அளவு > மொத்த_அளவு) எனில் {
+        திரும்பு தவறு("இருப்பை விட அதிகம்  (more than the stock held)");
+    }
+    (அளவு == மொத்த_அளவு) எனில் { திரும்பு சரி(மொத்த_மதிப்பு); }
+    திரும்பு சரி(வட்டமிடு(மொத்த_மதிப்பு * அளவு / மொத்த_அளவு, 0));
+}
