@@ -7,15 +7,15 @@
 இறக்கு "../jEcAZ.qmz";
 இறக்கு "../AvaNam.qmz";
 
-pativam = "<w:tr>{{ வரி.peyar }} — {{ வரி.தொகை }}</w:tr>";
+pativam = "<w:tr>{{ vari.peyar }} — {{ vari.qokY }}</w:tr>";
 
 // __The fields are listed rather than discovered, so a record carrying more__
 // __than the template asks for does not leak the rest of itself into the file.__
 // __pulawkaL பட்டியலிடப்படுகின்றன; பதிவேட்டில் உள்ள மற்றவை ஆவணத்துள் கசிவதில்லை__
-அச்சு uRuppY_nirappu(pativam, "வரி", ["peyar", "தொகை"],
+அச்சு uRuppY_nirappu(pativam, "vari", ["peyar", "qokY"],
                        {"peyar": "குமார்", "qokY": "2,500.00", "rakaciyam": "x"});
 
 // __Every value is XML-escaped on the way in.__
 // ஒவ்வொரு மதிப்பும் உள்ளே செல்லும்போது மறைக்கப்படுகிறது
-அச்சு uRuppY_nirappu(pativam, "வரி", ["peyar", "தொகை"],
+அச்சு uRuppY_nirappu(pativam, "vari", ["peyar", "qokY"],
                        {"peyar": "Raja & Sons", "qokY": "100"});

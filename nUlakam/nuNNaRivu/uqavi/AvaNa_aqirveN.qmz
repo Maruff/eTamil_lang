@@ -25,5 +25,5 @@ AvaNawkaL = [AvaNam_Akku("a", ["வரி", "வீதம்"]),
 // __still counts once here, which is what makes it a measure of how common a__
 // __word is across a corpus.__
 // ஆவணங்களே எண்ணப்படுகின்றன; ஒரே ஆவணத்தில் மீண்டும் வருவது ஒன்றே
-அச்சு AvaNa_aqirveN(AvaNawkaL)["vari"];
-அச்சு AvaNa_aqirveN(AvaNawkaL)["pati"];
+அச்சு AvaNa_aqirveN(AvaNawkaL)["வரி"];
+அச்சு AvaNa_aqirveN(AvaNawkaL)["படி"];

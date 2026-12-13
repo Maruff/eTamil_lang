@@ -764,7 +764,7 @@ The standard library and the accounting framework are eTamil source, not Rust. T
 
 ```etamil
 இறக்கு "nUlakam/paNam/paNam.qmz";
-அச்சு ரூபாய்(12345678.5);            // ₹1,23,45,678.50 — Indian grouping
+அச்சு rUpAy(12345678.5);            // ₹1,23,45,678.50 — Indian grouping
 ```
 
 ```etamil

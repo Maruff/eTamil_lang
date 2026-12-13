@@ -21,7 +21,7 @@
 //!
 //! Every value has a size known now. Text holds up to `TEXT_BYTES - 1` bytes of
 //! UTF-8; an array's length is part of its type, taken from its literal or from
-//! `அணி_நிரப்பு`, so a board never allocates after power-on.
+//! `aNi_nirappu`, so a board never allocates after power-on.
 
 use std::cell::RefCell;
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -332,7 +332,7 @@ pub enum Builtin {
     Length,
     /// சொல்லாக்கு — a value as text, formatted as அச்சு prints it.
     ToText,
-    /// அணி_நிரப்பு(value, count) — `nUlakam/atippatY/aNi.qmz` on the VM; here the
+    /// aNi_nirappu(value, count) — `nUlakam/atippatY/aNi.qmz` on the VM; here the
     /// count must be written in the source, because it is the array's length.
     Fill,
     Ok,
@@ -361,7 +361,7 @@ pub fn builtin(name: &str) -> Option<Builtin> {
     match name {
         "நீளம்" | "nILam" | "_length" => Some(Builtin::Length),
         "சொல்லாக்கு" | "collAkku" | "_toString" => Some(Builtin::ToText),
-        "அணி_நிரப்பு" => Some(Builtin::Fill),
+        "aNi_nirappu" => Some(Builtin::Fill),
         "சரி" | "cari" | "_ok" => Some(Builtin::Ok),
         "தவறு" | "qavaRu" | "_err" => Some(Builtin::Err),
         "சரியா" | "cariyA" | "_isOk" => Some(Builtin::IsOk),
@@ -416,14 +416,14 @@ pub fn scaled(n: &Decimal) -> Result<i64, String> {
         .ok_or_else(|| format!("{} is too large for a 64-bit artino number", n.normalize()))
 }
 
-/// The count of an `அணி_நிரப்பு`: a whole number written in the source.
+/// The count of an `aNi_nirappu`: a whole number written in the source.
 pub fn fill_count(expr: &Expr) -> Result<u16, String> {
     match expr {
         Expr::Number(n) if n.fract().is_zero() && !n.is_sign_negative() => match n.to_u16() {
             Some(count) if (1..=MAX_ARRAY).contains(&count) => Ok(count),
-            _ => Err(format!("அணி_நிரப்பு makes 1 to {} items, not {}", MAX_ARRAY, n.normalize())),
+            _ => Err(format!("aNi_nirappu makes 1 to {} items, not {}", MAX_ARRAY, n.normalize())),
         },
-        _ => Err("அணி_நிரப்பு's count must be a whole number written in the source: it is the array's length".to_string()),
+        _ => Err("aNi_nirappu's count must be a whole number written in the source: it is the array's length".to_string()),
     }
 }
 
@@ -1779,7 +1779,7 @@ impl<'a> Scope<'a> {
             Expr::ArrayLiteral(items) => {
                 if items.is_empty() {
                     errors.push(
-                        "[] has no length a board can use — use அணி_நிரப்பு(value, count)"
+                        "[] has no length a board can use — use aNi_nirappu(value, count)"
                             .to_string(),
                     );
                     return None;
@@ -2148,7 +2148,7 @@ impl<'a> Scope<'a> {
                 let ty = self.value(&args[0], errors)?;
                 let Some(elem) = ty.elem() else {
                     errors.push(format!(
-                        "அணி_நிரப்பு of {} — a board's arrays hold numbers, booleans, texts or records",
+                        "aNi_nirappu of {} — a board's arrays hold numbers, booleans, texts or records",
                         ty.name()
                     ));
                     return None;
@@ -2472,14 +2472,14 @@ mod tests {
     fn arrays_take_their_length_from_the_source() {
         let program = analyse(&load(
             "இறக்கு \"nUlakam/atippatY/aNi.qmz\";\n\
-             அ = [1, 2, 3];\nஆ = அணி_நிரப்பு(பொய், 5);\nஇ = அ[0] + நீளம்(ஆ);\n\
+             அ = [1, 2, 3];\nஆ = aNi_nirappu(பொய், 5);\nஇ = அ[0] + நீளம்(ஆ);\n\
              ஒவ்வொரு உ இல் அ { ஊ = உ; }\nஅ[1] = 9;",
         ))
         .expect("builds");
         assert_eq!(program.global("அ"), Some(Ty::Array(Elem::Num, 3)));
         assert_eq!(program.global("ஆ"), Some(Ty::Array(Elem::Bool, 5)));
         assert_eq!(program.global("உ"), Some(Ty::Num));
-        // aNi.qmz's own definitions are not compiled: அணி_நிரப்பு is artino's.
+        // aNi.qmz's own definitions are not compiled: aNi_nirappu is artino's.
         assert!(program.functions.is_empty());
     }
 
@@ -2487,7 +2487,7 @@ mod tests {
     fn array_mistakes_are_reported() {
         let found = errors("அ = [];");
         assert!(
-            found.iter().any(|e| e.contains("அணி_நிரப்பு")),
+            found.iter().any(|e| e.contains("aNi_nirappu")),
             "{:?}",
             found
         );
@@ -2499,7 +2499,7 @@ mod tests {
             "{:?}",
             found
         );
-        let found = errors("இறக்கு \"nUlakam/atippatY/aNi.qmz\";\nந = 3;\nஅ = அணி_நிரப்பு(0, ந);");
+        let found = errors("இறக்கு \"nUlakam/atippatY/aNi.qmz\";\nந = 3;\nஅ = aNi_nirappu(0, ந);");
         assert!(
             found.iter().any(|e| e.contains("written in the source")),
             "{:?}",

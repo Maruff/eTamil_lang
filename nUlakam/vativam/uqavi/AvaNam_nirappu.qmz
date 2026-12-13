@@ -12,16 +12,16 @@
 // __installation or a temporary directory.__
 // __ஆவணக் கோப்பு என்பது குறியீட்டுப் poqi; இது அதனுள்ளிருப்பதின்மீதே வேலை செய்கிறது__
 mUlam = "<w:body><w:tr>தலைப்பு: {{ niRuvaZam }}</w:tr>"
-        & "<w:tr>{%tr for வரி in varikaL %}</w:tr>"
-        & "<w:tr>{{ வரி.peyar }}: {{ வரி.தொகை }}</w:tr>"
+        & "<w:tr>{%tr for vari in varikaL %}</w:tr>"
+        & "<w:tr>{{ vari.peyar }}: {{ vari.qokY }}</w:tr>"
         & "<w:tr>{%tr endfor %}</w:tr></w:body>";
 
 // __The block is named after the loop VARIABLE — வரி, what sits between__
 // __for and in — and not after the collection. That is the name the fields__
 // __inside the loop are written against.__
 // தொகுதிக்குப் பெயர் வளைய மாறியின் பெயரே; தொகுப்பின் பெயர் அல்ல
-qokuqikaL = [{"peyar": "வரி",
-               "pulawkaL": ["peyar", "தொகை"],
+qokuqikaL = [{"peyar": "vari",
+               "pulawkaL": ["peyar", "qokY"],
                "varicYkaL": [{"peyar": "குமார்", "qokY": "2,500.00"},
                              {"peyar": "ராஜா", "qokY": "1,200.00"}]}];
 

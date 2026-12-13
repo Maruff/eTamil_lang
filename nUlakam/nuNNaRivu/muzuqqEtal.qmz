@@ -237,8 +237,8 @@
     (நீளம்(viZavalkaL) == 0) எனில் { திரும்பு சரி([]); }
 
     qaravaricY = "bm25(" & attavaNY & etYp_patti(etYkaL) & ")";
-    kattaLY = "SELECT " & attavaNY & ".*, " & qaravaricY & " AS ஆ FROM " & attavaNY &
-             " WHERE " & attavaNY & " MATCH ? ORDER BY ஆ LIMIT ?";
+    kattaLY = "SELECT " & attavaNY & ".*, " & qaravaricY & " AS A FROM " & attavaNY &
+             " WHERE " & attavaNY & " MATCH ? ORDER BY A LIMIT ?";
 
     ஒவ்வொரு oru_viZaval இல் viZavalkaL {
         தளம்_வினா kattaLY, [oru_viZaval, eNNikkY], varicYkaL;
@@ -260,7 +260,7 @@
     (peyar_cariyA(attavaNY) == பொய்) எனில் {
         திரும்பு தவறு("அட்டவணைப் பெயர் ஏற்புடையதல்ல: " & attavaNY);
     }
-    தளம்_வினா "SELECT COUNT(*) AS எண் FROM " & attavaNY, [], varicYkaL;
+    தளம்_வினா "SELECT COUNT(*) AS eN FROM " & attavaNY, [], varicYkaL;
     ஒவ்வொரு oru_varicY இல் varicYkaL { திரும்பு சரி(oru_varicY["eN"]); }
     திரும்பு சரி(0);
 }

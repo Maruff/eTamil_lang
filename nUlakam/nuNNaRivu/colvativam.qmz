@@ -61,8 +61,8 @@
 // __them are names.__
 // __vERu_vativawkaL(சொல்) — இச்சொல் குறிக்கும் பெயரின் எல்லா வடிவங்களும்__
 செயல் vERu_vativawkaL(oru_vArqqY) {
-    தளம்_வினா "SELECT A.vativam AS va
-                 FROM colvativam a JOIN colvativam A ON a.kuzu = A.kuzu
+    தளம்_வினா "SELECT b.vativam AS va
+                 FROM colvativam a JOIN colvativam b ON a.kuzu = b.kuzu
                 WHERE a.kIz = LOWER(?)", [oru_vArqqY], kitYqqavY;
 
     (நீளம்(kitYqqavY) == 0) எனில் { திரும்பு [oru_vArqqY]; }

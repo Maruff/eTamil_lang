@@ -2540,8 +2540,8 @@ fn run_niluvy(body: &str) -> Result<VM, String> {
 
 #[test]
 fn an_unassigned_invoice_is_outstanding_in_full() {
-    let vm =
-        run_niluvy(r#"mIqam = niluvYq_qokY(pErEtu, oqukkItukaL, "INV001", "1100", "சொத்து");"#).unwrap();
+    let vm = run_niluvy(r#"mIqam = niluvYq_qokY(pErEtu, oqukkItukaL, "INV001", "1100", "சொத்து");"#)
+        .unwrap();
     assert_eq!(num(&vm, "mIqam"), dec(118000)); // 100,000 + 18%
 }
 

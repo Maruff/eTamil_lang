@@ -194,7 +194,7 @@ backend work is done.
 | `செயல்` with parameters and returns | crypto, JWT, bcrypt, JSON |
 | `எனில்` / `இன்றேல்`, `சுற்று`, `ஒவ்வொரு … இல்` | records whose keys are computed (`பொருள்[சாவி]`) |
 | `வடிவம்` shapes, methods, constructors | `இணை` on an array with no fixed capacity |
-| arrays of fixed length, `அணி_நிரப்பு` | lambdas that capture variables |
+| arrays of fixed length, `aNi_nirappu` | lambdas that capture variables |
 | text of fixed capacity, `&` | `உள்ளிடு` — read the serial port instead |
 | `சரி` / `தவறு` and `?` | `இறக்கு` of a module using anything in this column |
 | `அச்சு` (to serial), `இடைவெளி`, `சுழற்சி` | |
@@ -205,7 +205,7 @@ so a board cannot run out of memory an hour into a shift.
 - **Text** capacity is 48 bytes unless the manifest says otherwise. A `&` that would overflow it
   truncates and reports. Literals live in flash. Tamil stays UTF-8 and prints correctly over serial.
 - **Arrays** take their length from their literal, or from a new constructor
-  `அணி_நிரப்பு(மதிப்பு, எண்ணிக்கை)`, added to the VM too so one program runs on both. `இணை` works on
+  `aNi_nirappu(மதிப்பு, எண்ணிக்கை)`, added to the VM too so one program runs on both. `இணை` works on
   such an array up to its length.
 
 ## The hardware module: `nUlakam/vaZporuL/vaZporuL.qmz`
@@ -431,12 +431,12 @@ B3 is built in three slices, each finished and tested before the next:
 
 | Area | B3.1 |
 |---|---|
-| Arrays | of numbers or booleans, up to 255 items. The length comes from a literal (`[180, 182]`) or from `அணி_நிரப்பு(value, count)` with the count written in the source |
+| Arrays | of numbers or booleans, up to 255 items. The length comes from a literal (`[180, 182]`) or from `aNi_nirappu(value, count)` with the count written in the source |
 | Array operations | indexing and assigning an element, both bounds-checked; `ஒவ்வொரு` over a snapshot, as the VM does; `நீளம்`; assigning copies; printed as the VM prints them, `[1, 2, 3]` |
 | Text | values and variables of up to 48 bytes of UTF-8; `&` with text, numbers and booleans; `==` and `!=`; `சொல்லாக்கு`; `சொல்` parameters (copied in) and text returned from a `செயல்` |
 | Reports | an index outside its array reads 0, or the write is skipped. Text that does not fit is cut at a character boundary, so no letter is split into bytes that are not text. Both are reported once per site |
 
-`அணி_நிரப்பு` is also new in `nUlakam/atippatY/aNi.qmz`, so the same program runs on the VM.
+`aNi_nirappu` is also new in `nUlakam/atippatY/aNi.qmz`, so the same program runs on the VM.
 
 Not in B3.1:
 - **`நீளம்` of text.** The VM counts letters as grapheme clusters (`வரி` is 2), which a board cannot do cheaply, so it is refused rather than answered differently.
@@ -748,7 +748,7 @@ alongside it.
 | **B0** | Toolchain spike: hand-written IR for AVR and Cortex-M → object → precompiled library → `arduino-cli` link → upload; a C call in each direction | Blink on an Uno and a Pico, from LLVM-emitted code | 1–2 |
 | B1 | `Static` lowering: numbers, booleans, `நிலை`, functions, control flow, `இடைவெளி`, `சுழற்சி`, target machines, `--artino-gaps` | Blink and analog read from `.qmz` on Uno and Pico | 4–5 |
 | B2 | artino-rt: fixed point with reports, printing, timers; vaZporuL shim | Conformance suite passes for numbers and printing | 2 |
-| B3 | Text, fixed arrays, `அணி_நிரப்பு`, shapes, results, serial read line, DWARF lines | **qIkkAppu node in eTamil** passes procedure stages 3–5 | 3–4 |
+| B3 | Text, fixed arrays, `aNi_nirappu`, shapes, results, serial read line, DWARF lines | **qIkkAppu node in eTamil** passes procedure stages 3–5 | 3–4 |
 | B4 | `artino.toml` and shims | Servo, NeoPixel, DS18B20 examples work | 2 |
 | B5 | Simulated vaZporuL on the VM, size reports, VS Code build/upload commands, editor grammars, docs | **qIkkAppu Mega panel in eTamil** passes all acceptance tests | 3 |
 | A1–A6 | As in Track A | Corpus 111 of 111 under `--llvm`; parity runs on the development machine | 8–11 |

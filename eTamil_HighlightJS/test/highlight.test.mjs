@@ -65,7 +65,7 @@ describe('the language registers and highlights', () => {
 
   test('builtins and library functions are marked as builtins', () => {
     assert.equal(classOf('அச்சு நீளம்("abc");', 'நீளம்'), 'built_in');
-    assert.equal(classOf('அச்சு ரூபாய்(1);', 'ரூபாய்'), 'built_in');
+    assert.equal(classOf('அச்சு rUpAy(1);', 'rUpAy'), 'built_in');
   });
 
   test('domain vocabulary is not syntax', () => {

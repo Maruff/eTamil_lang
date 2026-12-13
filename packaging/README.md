@@ -62,7 +62,7 @@ build tree has `nUlakam/` sitting next to it and will mask a packaging mistake:
 ```bash
 cd /tmp && tar -xzf .../dist/etamil-linux-x64.tar.gz && cd etamil-linux-x64
 ./etamil --version
-printf 'இறக்கு "nUlakam/paNam/paNam.qmz";\nஅச்சு ரூபாய்(12345678.50);\n' > /tmp/t.qmz
+printf 'இறக்கு "nUlakam/paNam/paNam.qmz";\nஅச்சு rUpAy(12345678.50);\n' > /tmp/t.qmz
 ./etamil --vm /tmp/t.qmz          # expect ₹1,23,45,678.50
 ```
 

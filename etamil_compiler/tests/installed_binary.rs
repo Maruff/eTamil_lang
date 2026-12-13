@@ -86,7 +86,8 @@ fn run_isolated(source: &str) -> (bool, String) {
 #[test]
 fn the_standard_library_is_importable_with_nothing_on_disk() {
     // The README's money example, which is the first thing a new user runs.
-    let (ok, output) = run_isolated("இறக்கு \"nUlakam/paNam/paNam.qmz\";\nஅச்சு rUpAy(12345678.5);\n");
+    let (ok, output) =
+        run_isolated("இறக்கு \"nUlakam/paNam/paNam.qmz\";\nஅச்சு rUpAy(12345678.5);\n");
 
     assert!(
         ok,
