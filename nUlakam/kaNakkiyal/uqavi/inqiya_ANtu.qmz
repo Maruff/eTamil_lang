@@ -18,6 +18,6 @@
 // __Named by the year it starts in, which is the convention that matches__
 // __\"FY 2026-27\" being written as 2026.__
 // தொடங்கும் ஆண்டால் பெயரிடப்படுகிறது
-காலம் = இந்திய_ஆண்டு(2026);
-அச்சு காலம்["தொடக்கம்"];
-அச்சு காலம்["முடிவு"];
+kAlam = inqiya_ANtu(2026);
+அச்சு kAlam["qotakkam"];
+அச்சு kAlam["mutivu"];

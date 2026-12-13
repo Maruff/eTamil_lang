@@ -13,13 +13,13 @@
 // __The other treatment: the modification is folded into the original, revenue__
 // __to date is recomputed on the new total, and the whole difference hits this__
 // __period at once.__
-// மாற்றம் மூல ஒப்பந்தத்துள் சேர்ந்து, முழு வேறுபாடும் இக்காலத்திலேயே வரும்
-பிடிப்பு = பிடிப்புத்_தொகை(1200000, 0.5, 400000);
-அச்சு பிடிப்பு["இதுவரை_வருவாய்"];
-அச்சு பிடிப்பு["பிடிப்பு"];
+// __mARRam மூல ஒப்பந்தத்துள் சேர்ந்து, முழு வேறுபாடும் இக்காலத்திலேயே வரும்__
+pitippu = pitippuq_qokY(1200000, 0.5, 400000);
+அச்சு pitippu["iquvarY_varuvAy"];
+அச்சு pitippu["pitippu"];
 
 // __It can be negative, which is the case worth watching: a modification that__
 // __adds work for little money reduces revenue already recognised, and the__
 // __reduction lands in one month.__
 // இது எதிர்மறையாகவும் வரும்; அதுவே கவனிக்க வேண்டிய நிலை
-அச்சு பிடிப்புத்_தொகை(1200000, 0.25, 400000)["பிடிப்பு"];
+அச்சு pitippuq_qokY(1200000, 0.25, 400000)["pitippu"];

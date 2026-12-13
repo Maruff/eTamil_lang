@@ -1,0 +1,127 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Isha Maruff and Esan Maruff
+// __nUlakam/marunqakam/viqikaL.qmz — விதிகள்: drug schedules, prescriptions and the sale decision__
+// மருந்துக் கடையின் விதிகள்: அட்டவணை, மருந்துச் சீட்டு, விற்பனை அனுமதி
+//
+// __NO STATUTORY FIGURE IS WRITTEN HERE. Which schedules need a prescription, which need__
+// __a register, how long a prescription stays valid and what the register holds are the__
+// __owner's to supply (open questions Q2-Q4). They arrive as DATA: a schedule table, and a__
+// __policy record. Every function takes both, and an unknown schedule is REFUSED, never__
+// __treated as over-the-counter: that is the one direction a regulatory error must not go.__
+//
+// __A schedule is {அட்டவணைக்_குறி, சீட்டு_வேண்டும், பதிவேடு_வேண்டும், சரிபார்க்கப்பட்டது}.__
+// __A prescription is {மருத்துவர், மருத்துவர்_பதிவு_எண், நோயாளி, நாள், மருந்துகள்}.__
+
+// __marunqakam_attavaNY_Akku(அட்டவணைக்_குறி, சீட்டு_வேண்டும், பதிவேடு_வேண்டும், சரிபார்க்கப்பட்டது)__
+// __one schedule row; சரிபார்க்கப்பட்டது says whether a person has vouched for it__
+செயல் marunqakam_attavaNY_Akku(attavaNYk_kuRi, cIttu_vENtum, paqivEtu_vENtum, caripArkkappattaqu) {
+    திரும்பு { attavaNYk_kuRi: attavaNYk_kuRi, cIttu_vENtum: cIttu_vENtum, paqivEtu_vENtum: paqivEtu_vENtum,
+               caripArkkappattaqu: caripArkkappattaqu };
+}
+
+// __marunqakam_attavaNY_qEtu(அட்டவணைகள், அட்டவணைக்_குறி) — சரி(row) அல்லது தவறு; தெரியாதது மறுக்கப்படும்__
+// __look a schedule up; an unknown code is a தவறு__
+செயல் marunqakam_attavaNY_qEtu(attavaNYkaL, attavaNYk_kuRi) {
+    ஒவ்வொரு oru_vari_attavaNY இல் attavaNYkaL {
+        (oru_vari_attavaNY.attavaNYk_kuRi == attavaNYk_kuRi) எனில் { திரும்பு சரி(oru_vari_attavaNY); }
+    }
+    திரும்பு தவறு("தெரியாத மருந்து அட்டவணை: " & attavaNYk_kuRi & "  (unknown drug schedule)");
+}
+
+// __marunqakam_caripArkkappatAqavY(அட்டவணைகள்) — யாரும் உறுதிசெய்யாத வரிசைகள்__
+// __rows nobody has vouched for, so a program can refuse to rely on them__
+செயல் marunqakam_caripArkkappatAqavY(attavaNYkaL) {
+    pattiyal = [];
+    ஒவ்வொரு oru_vari_attavaNY இல் attavaNYkaL {
+        (இல்லை oru_vari_attavaNY.caripArkkappattaqu) எனில் { pattiyal = இணை(pattiyal, oru_vari_attavaNY.attavaNYk_kuRi); }
+    }
+    திரும்பு pattiyal;
+}
+
+// __marunqakam_cIttu_cellumA(சீட்டு, இன்று, cellupati_nAtkaL)__
+// __a prescription needs a doctor, a registration number, a patient and a date that is not in the__
+// __future and not older than the validity window. Both limits are arguments.__
+செயல் marunqakam_cIttu_cellumA(cIttu, iZRu, cellupati_nAtkaL) {
+    (cIttu.maruqquvar == "" அல்லது cIttu.maruqquvar_paqivu_eN == "" அல்லது cIttu.nOyALi == "") எனில் {
+        திரும்பு தவறு("மருத்துவர், பதிவு எண், நோயாளி வேண்டும்  (doctor, registration number and patient are required)");
+    }
+    vayaqu = நாள்_வேறுபாடு(cIttu.nAL, iZRu);
+    (vayaqu < 0) எனில் { திரும்பு தவறு("சீட்டின் நாள் எதிர்காலத்தில் உள்ளது  (prescription dated in the future)"); }
+    (vayaqu > cellupati_nAtkaL) எனில் { திரும்பு தவறு("சீட்டு காலாவதியானது  (prescription is out of date)"); }
+    திரும்பு சரி(மெய்);
+}
+
+// __marunqakam_cIttil_uLLaqA(சீட்டு, மருந்து_குறி) — சீட்டில் இந்த மருந்து uLLaqA__
+// __is this drug one of those the prescription names__
+செயல் marunqakam_cIttil_uLLaqA(cIttu, marunqu_kuRi) {
+    ஒவ்வொரு oru_marunqu இல் cIttu.marunqukaL {
+        (oru_marunqu == marunqu_kuRi) எனில் { திரும்பு மெய்; }
+    }
+    திரும்பு பொய்;
+}
+
+// __marunqakam_viRpaZY_aZumaqi(அட்டவணைகள், அட்டவணைக்_குறி, மருந்து_குறி, சீட்டு, இன்று, cellupati_nAtkaL)__
+// __THE decision. சரி({சீட்டு_பயன்பாடு, பதிவேடு}) when the sale may go ahead, a தவறு naming why not.__
+// __A code of "" means unscheduled and is allowed without a prescription. Any other code must be in__
+// __the table. A schedule that needs a prescription is refused without one, with an invalid one,__
+// __or with one that does not name the drug.__
+செயல் marunqakam_viRpaZY_aZumaqi(attavaNYkaL, attavaNYk_kuRi, marunqu_kuRi, cIttu, iZRu, cellupati_nAtkaL) {
+    (attavaNYk_kuRi == "") எனில் { திரும்பு சரி({ cIttu_payaZpAtu: பொய், paqivEtu: பொய் }); }
+    a = marunqakam_attavaNY_qEtu(attavaNYkaL, attavaNYk_kuRi);
+    (தவறா(a)) எனில் { திரும்பு a; }
+    vari_attavaNY = மதிப்பு(a);
+    (இல்லை vari_attavaNY.cIttu_vENtum) எனில் {
+        திரும்பு சரி({ cIttu_payaZpAtu: பொய், paqivEtu: vari_attavaNY.paqivEtu_vENtum });
+    }
+    (cIttu == இன்மை) எனில் {
+        திரும்பு தவறு("இந்த மருந்துக்கு மருந்துச் சீட்டு வேண்டும்  (a prescription is required)");
+    }
+    ce = marunqakam_cIttu_cellumA(cIttu, iZRu, cellupati_nAtkaL);
+    (தவறா(ce)) எனில் { திரும்பு ce; }
+    (இல்லை marunqakam_cIttil_uLLaqA(cIttu, marunqu_kuRi)) எனில் {
+        திரும்பு தவறு("சீட்டில் இந்த மருந்து இல்லை  (the prescription does not name this drug)");
+    }
+    திரும்பு சரி({ cIttu_payaZpAtu: மெய், paqivEtu: vari_attavaNY.paqivEtu_vENtum });
+}
+
+// __marunqakam_paqivEttu_vari(சீட்டு, மருந்து_குறி, தொகுதி_லாட், அளவு, நாள்)__
+// __a register line built from a sale. The fields are placeholders until the owner supplies the__
+// __real list (Q3); the point is that the line is produced here, once, not in a handler.__
+செயல் marunqakam_paqivEttu_vari(cIttu, marunqu_kuRi, qokuqi_lAt, aLavu, nAL) {
+    திரும்பு { nAL: nAL, nOyALi: cIttu.nOyALi, maruqquvar: cIttu.maruqquvar,
+               maruqquvar_paqivu_eN: cIttu.maruqquvar_paqivu_eN, marunqu: marunqu_kuRi,
+               lAt: qokuqi_lAt, aLavu: aLavu };
+}
+
+// __marunqakam_mARRu_marunqukaL(மருந்துகள், இதே_கலவை, இதே_வீரியம், இதே_வடிவம்)__
+// __substitutes: same composition, strength and form, cheapest first, schedule noted so a caller__
+// __can warn when the schedule differs from the original. Each drug is__
+// __{குறி, கலவை, வீரியம், வடிவ, அட்டவணை, விலை}.__
+செயல் marunqakam_mARRu_marunqukaL(marunqukaL, iqE_kalavY, iqE_vIriyam, iqE_vativam) {
+    pattiyal = [];
+    ஒவ்வொரு oru_marunqu இல் marunqukaL {
+        (oru_marunqu.kalavY == iqE_kalavY மற்றும் oru_marunqu.vIriyam == iqE_vIriyam மற்றும் oru_marunqu.vativa == iqE_vativam) எனில் {
+            puqiqu = [];
+            vYqqAyiRRu = பொய்;
+            ஒவ்வொரு iruppaqu இல் pattiyal {
+                (இல்லை vYqqAyiRRu மற்றும் oru_marunqu.vilY < iruppaqu.vilY) எனில் {
+                    puqiqu = இணை(puqiqu, oru_marunqu);
+                    vYqqAyiRRu = மெய்;
+                }
+                puqiqu = இணை(puqiqu, iruppaqu);
+            }
+            (இல்லை vYqqAyiRRu) எனில் { puqiqu = இணை(puqiqu, oru_marunqu); }
+            pattiyal = puqiqu;
+        }
+    }
+    திரும்பு pattiyal;
+}
+
+// __marunqakam_urimam_cellumA(உரிம_எண், காலாவதி, இன்று)__
+// __a licence number is present and not past its end date. Only presence is checked: the format__
+// __rules are the owner's to supply (Q7).__
+செயல் marunqakam_urimam_cellumA(urima_eN, kAlAvaqi, iZRu) {
+    (urima_eN == "") எனில் { திரும்பு தவறு("உரிம எண் இல்லை  (no licence number)"); }
+    (நாள்_வேறுபாடு(iZRu, kAlAvaqi) < 0) எனில் { திரும்பு தவறு("உரிமம் காலாவதியானது  (licence expired)"); }
+    திரும்பு சரி(மெய்);
+}

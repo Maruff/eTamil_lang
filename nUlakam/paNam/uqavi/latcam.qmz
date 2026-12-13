@@ -8,11 +8,11 @@
 
 // __For a summary line, where the exact rupees are noise. One lakh is a hundred__
 // __thousand.__
-// சுருக்க அறிக்கைக்கு; அங்கு சரியான ரூபாய் தேவையில்லை
-அச்சு லட்சம்(2500000);
-அச்சு லட்சம்(150000);
+// __சுருக்க அறிக்கைக்கு; அங்கு சரியான rUpAy தேவையில்லை__
+அச்சு latcam(2500000);
+அச்சு latcam(150000);
 
 // __It rounds, so a figure shown in lakhs will not add up to the total shown__
 // __beside it. Summarise for reading, not for balancing.__
 // இது வட்டமிடுகிறது; லட்சங்களில் காட்டியதைக் கூட்டினால் மொத்தம் பொருந்தாது
-அச்சு லட்சம்(149999);
+அச்சு latcam(149999);

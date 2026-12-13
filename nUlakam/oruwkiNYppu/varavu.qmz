@@ -24,32 +24,32 @@
 இறக்கு "kYrEkY.qmz";
 
 // __வரவு_முடிவு(வரவுத்_திருத்தம், அனுப்பிய_திருத்தம், மாற்றியவர், எங்கள்_அடையாளம், வரவுக்_கைரேகை, பதிந்த_கைரேகை) — apply, or skip and why__
-// வரவு_முடிவு(வரவுத்_திருத்தம், அனுப்பிய_திருத்தம், மாற்றியவர், எங்கள்_அடையாளம், வரவுக்_கைரேகை, பதிந்த_கைரேகை) — ஏற்பதா, தவிர்ப்பதா
+// __varavu_mutivu(வரவுத்_திருத்தம், அனுப்பிய_திருத்தம், மாற்றியவர், எங்கள்_அடையாளம், வரவுக்_கைரேகை, பதிந்த_கைரேகை) — ஏற்பதா, தவிர்ப்பதா__
 //
 // __"ஏற்கலாம்" to apply; "எதிரொலி" for our own change coming back;__
 // __"மாற்றமில்லை" for a change that changes nothing. Pass 0 and "" for what has__
 // __never been pushed or applied.__
-செயல் வரவு_முடிவு(வரவுத்_திருத்தம், அனுப்பிய_திருத்தம், மாற்றியவர், எங்கள்_அடையாளம், வரவுக்_கைரேகை, பதிந்த_கைரேகை) {
-    (அனுப்பிய_திருத்தம் > 0 மற்றும் வரவுத்_திருத்தம் <= அனுப்பிய_திருத்தம்) எனில் { திரும்பு "எதிரொலி"; }
-    (எங்கள்_அடையாளம் != "" மற்றும் மாற்றியவர் == எங்கள்_அடையாளம்) எனில் { திரும்பு "எதிரொலி"; }
-    (பதிந்த_கைரேகை != "" மற்றும் கைரேகை_ஒன்றா(வரவுக்_கைரேகை, பதிந்த_கைரேகை)) எனில் {
+செயல் varavu_mutivu(varavuq_qiruqqam, aZuppiya_qiruqqam, mARRiyavar, ewkaL_atYyALam, varavuk_kYrEkY, paqinqa_kYrEkY) {
+    (aZuppiya_qiruqqam > 0 மற்றும் varavuq_qiruqqam <= aZuppiya_qiruqqam) எனில் { திரும்பு "எதிரொலி"; }
+    (ewkaL_atYyALam != "" மற்றும் mARRiyavar == ewkaL_atYyALam) எனில் { திரும்பு "எதிரொலி"; }
+    (paqinqa_kYrEkY != "" மற்றும் kYrEkY_oZRA(varavuk_kYrEkY, paqinqa_kYrEkY)) எனில் {
         திரும்பு "மாற்றமில்லை";
     }
     திரும்பு "ஏற்கலாம்";
 }
 
 // __கொக்கிச்_சீட்டு_சரியா(வந்த_சீட்டு, பதிந்த_கைரேகை, ரகசிய_விசை) — is this service hook ours?__
-// கொக்கிச்_சீட்டு_சரியா(வந்த_சீட்டு, பதிந்த_கைரேகை, ரகசிய_விசை) — இச்சேவைக் கொக்கி நம்முடையதா
+// __kokkic_cIttu_cariyA(வந்த_சீட்டு, பதிந்த_கைரேகை, ரகசிய_விசை) — இச்சேவைக் கொக்கி நம்முடையதா__
 //
-// __The hook's URL carries a secret token. Store only கைரேகை(token, ரகசிய_விசை), never__
+// __The hook's URL carries a secret token. Store only kYrEkY(token, ரகசிய_விசை), never__
 // __the token, so a leaked database does not let anyone post hooks; compare in__
 // __constant time.__
-செயல் கொக்கிச்_சீட்டு_சரியா(வந்த_சீட்டு, பதிந்த_கைரேகை, ரகசிய_விசை) {
-    திரும்பு கைரேகை_ஒன்றா(கைரேகை(வந்த_சீட்டு, ரகசிய_விசை), பதிந்த_கைரேகை);
+செயல் kokkic_cIttu_cariyA(vanqa_cIttu, paqinqa_kYrEkY, rakaciya_vicY) {
+    திரும்பு kYrEkY_oZRA(kYrEkY(vanqa_cIttu, rakaciya_vicY), paqinqa_kYrEkY);
 }
 
 // __கொக்கி_நிகழ்வைப்_படி(உடலுரை) — which item, and which revision, a service hook is about__
-// கொக்கி_நிகழ்வைப்_படி(உடலுரை) — சேவைக் கொக்கி எந்த உருப்படியைப் பற்றியது
+// __kokki_nikazvYp_pati(உடலுரை) — சேவைக் கொக்கி எந்த உருப்படியைப் பற்றியது__
 //
 // __சரி({நிகழ்வுக்_குறி, நிகழ்வு_வகை, பணியுருப்படி_எண், திருத்தம்}) from the__
 // __hook's JSON body. For workitem.updated Azure DevOps puts the item's id in__
@@ -58,22 +58,22 @@
 // __number 7 to work item 7. A resource naming no item at all is தவறு, not__
 // __item 0. நிகழ்வுக்_குறி is the event's id — store it unique and a hook__
 // __delivered twice is applied once.__
-செயல் கொக்கி_நிகழ்வைப்_படி(உடலுரை) {
-    படித்தது = ஜேசான்_படி(உடலுரை);
-    (தவறா(படித்தது)) எனில் { திரும்பு படித்தது; }
-    நிகழ்வு = மதிப்பு(படித்தது);
-    (இல்லை புலம்_உள்ளதா(நிகழ்வு, "resource")) எனில் {
+செயல் kokki_nikazvYp_pati(utalurY) {
+    patiqqaqu = ஜேசான்_படி(utalurY);
+    (தவறா(patiqqaqu)) எனில் { திரும்பு patiqqaqu; }
+    nikazvu = மதிப்பு(patiqqaqu);
+    (இல்லை புலம்_உள்ளதா(nikazvu, "resource")) எனில் {
         திரும்பு தவறு("கொக்கியில் resource இல்லை  (the hook has no resource)");
     }
-    வளம் = நிகழ்வு["resource"];
-    உருப்படி_எண் = புலம்_அல்லது(வளம், "workItemId", புலம்_அல்லது(வளம், "id", 0));
-    (உருப்படி_எண் == 0 அல்லது உருப்படி_எண் == இன்மை) எனில் {
+    vaLam = nikazvu["resource"];
+    uruppati_eN = புலம்_அல்லது(vaLam, "workItemId", புலம்_அல்லது(vaLam, "id", 0));
+    (uruppati_eN == 0 அல்லது uruppati_eN == இன்மை) எனில் {
         திரும்பு தவறு("கொக்கி எந்தப் பணியுருப்படியையும் குறிக்கவில்லை  (the hook names no work item)");
     }
     திரும்பு சரி({
-        நிகழ்வுக்_குறி: புலம்_அல்லது(நிகழ்வு, "id", ""),
-        நிகழ்வு_வகை: புலம்_அல்லது(நிகழ்வு, "eventType", ""),
-        பணியுருப்படி_எண்: உருப்படி_எண்,
-        திருத்தம்: புலம்_அல்லது(வளம், "rev", 0)
+        nikazvuk_kuRi: புலம்_அல்லது(nikazvu, "id", ""),
+        nikazvu_vakY: புலம்_அல்லது(nikazvu, "eventType", ""),
+        paNiyuruppati_eN: uruppati_eN,
+        qiruqqam: புலம்_அல்லது(vaLam, "rev", 0)
     });
 }

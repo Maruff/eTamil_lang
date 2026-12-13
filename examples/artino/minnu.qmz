@@ -10,15 +10,15 @@
 
 இறக்கு "nUlakam/vaZporuL/vaZporuL.qmz";
 
-நிலை எண் விளக்கு = 13;
+nilY eN viLakku = 13;
 
 // __Once, at power-on__
-முனை_வெளியீடு(விளக்கு);
-எண்ணிக்கை = 0;
+muZY_veLiyItu(viLakku);
+eNNikkY = 0;
 
 // __Every half second, for ever__
 இடைவெளி 0.5 {
-    முனை_மாற்று(விளக்கு);
-    எண்ணிக்கை = எண்ணிக்கை + 1;
-    அச்சு "மின்னல் " & எண்ணிக்கை & "  எரிகிறதா " & முனை_படி(விளக்கு);
+    muZY_mARRu(viLakku);
+    eNNikkY = eNNikkY + 1;
+    அச்சு "மின்னல் " & eNNikkY & "  எரிகிறதா " & muZY_pati(viLakku);
 }

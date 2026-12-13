@@ -1,0 +1,68 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Isha Maruff and Esan Maruff
+// __marunqakam_சோதனை — tests for the pharmacy sale rules__
+// __The schedule rows below are TEST DATA chosen to exercise the logic. They are not a claim__
+// __about what any schedule actually requires.__
+
+இறக்கு "../cOqaZY/cOqaZY.qmz";
+இறக்கு "viqikaL.qmz";
+
+Ottam = cOqaZY_qotakkam("marunqakam — விதிகள்");
+
+attavaNYkaL = [
+    marunqakam_attavaNY_Akku("T1", மெய், பொய், பொய்),
+    marunqakam_attavaNY_Akku("T2", மெய், மெய், மெய்),
+    marunqakam_attavaNY_Akku("T3", பொய், மெய், பொய்)
+];
+iZRu_nAL = "2026-12-13";
+cIttu = { maruqquvar: "Dr A", maruqquvar_paqivu_eN: "R1", nOyALi: "P", nAL: "2026-12-01", marunqukaL: ["d1", "d2"] };
+
+Ottam = uRuqicey(Ottam, சரியா(marunqakam_attavaNY_qEtu(attavaNYkaL, "T2")), "a known schedule is found");
+Ottam = uRuqicey(Ottam, தவறா(marunqakam_attavaNY_qEtu(attavaNYkaL, "ZZ")), "an unknown schedule is refused");
+Ottam = camam(Ottam, marunqakam_caripArkkappatAqavY(attavaNYkaL), ["T1", "T3"], "unverified rows are listed");
+
+// __--- the decision ---------------------------------------------------------__
+o = மதிப்பு(marunqakam_viRpaZY_aZumaqi(attavaNYkaL, "", "d9", இன்மை, iZRu_nAL, 180));
+Ottam = camam(Ottam, o.cIttu_payaZpAtu, பொய், "unscheduled: no prescription used");
+Ottam = camam(Ottam, o.paqivEtu, பொய், "and no register");
+
+Ottam = uRuqicey(Ottam, தவறா(marunqakam_viRpaZY_aZumaqi(attavaNYkaL, "T1", "d1", இன்மை, iZRu_nAL, 180)), "a prescription-only drug without one is refused");
+Ottam = uRuqicey(Ottam, சரியா(marunqakam_viRpaZY_aZumaqi(attavaNYkaL, "T1", "d1", cIttu, iZRu_nAL, 180)), "with a valid prescription it is allowed");
+Ottam = uRuqicey(Ottam, தவறா(marunqakam_viRpaZY_aZumaqi(attavaNYkaL, "T1", "d3", cIttu, iZRu_nAL, 180)), "a drug the prescription does not name is refused");
+Ottam = uRuqicey(Ottam, தவறா(marunqakam_viRpaZY_aZumaqi(attavaNYkaL, "ZZ", "d1", cIttu, iZRu_nAL, 180)), "an unknown schedule is refused, not passed as unscheduled");
+
+A = மதிப்பு(marunqakam_viRpaZY_aZumaqi(attavaNYkaL, "T2", "d2", cIttu, iZRu_nAL, 180));
+Ottam = camam(Ottam, A.paqivEtu, மெய், "a register-required schedule says so");
+i = மதிப்பு(marunqakam_viRpaZY_aZumaqi(attavaNYkaL, "T3", "d9", இன்மை, iZRu_nAL, 180));
+Ottam = camam(Ottam, i.paqivEtu, மெய், "a register can be required without a prescription");
+
+// __--- prescription validity -------------------------------------------------__
+Ottam = uRuqicey(Ottam, சரியா(marunqakam_cIttu_cellumA(cIttu, "2026-12-13", 12)), "12 days old, window 12: valid");
+Ottam = uRuqicey(Ottam, தவறா(marunqakam_cIttu_cellumA(cIttu, "2026-12-13", 11)), "12 days old, window 11: out of date");
+Ottam = uRuqicey(Ottam, தவறா(marunqakam_cIttu_cellumA(cIttu, "2026-11-30", 180)), "dated in the future is refused");
+kuRYnqa = { maruqquvar: "", maruqquvar_paqivu_eN: "R1", nOyALi: "P", nAL: "2026-12-01", marunqukaL: ["d1"] };
+Ottam = uRuqicey(Ottam, தவறா(marunqakam_cIttu_cellumA(kuRYnqa, iZRu_nAL, 180)), "no doctor is refused");
+
+// __--- register line ---------------------------------------------------------__
+va = marunqakam_paqivEttu_vari(cIttu, "d2", "L1", 5, iZRu_nAL);
+Ottam = camam(Ottam, va.nOyALi, "P", "the line carries the patient");
+Ottam = camam(Ottam, va.lAt, "L1", "and the lot sold");
+Ottam = camam(Ottam, va.aLavu, 5, "and the quantity");
+
+// __--- substitutes -------------------------------------------------------------__
+marunqukaL = [
+    { kuRi: "a", kalavY: "X", vIriyam: "500", vativa: "tab", attavaNY: "", vilY: 300 },
+    { kuRi: "b", kalavY: "X", vIriyam: "500", vativa: "tab", attavaNY: "", vilY: 100 },
+    { kuRi: "c", kalavY: "X", vIriyam: "250", vativa: "tab", attavaNY: "", vilY: 50 },
+    { kuRi: "d", kalavY: "Y", vIriyam: "500", vativa: "tab", attavaNY: "", vilY: 10 }
+];
+mA = marunqakam_mARRu_marunqukaL(marunqukaL, "X", "500", "tab");
+Ottam = camam(Ottam, நீளம்(mA), 2, "only same composition, strength and form");
+Ottam = camam(Ottam, mA[0].kuRi, "b", "cheapest first");
+
+// __--- licence -----------------------------------------------------------------__
+Ottam = uRuqicey(Ottam, சரியா(marunqakam_urimam_cellumA("LIC1", "2027-01-01", iZRu_nAL)), "a live licence");
+Ottam = uRuqicey(Ottam, தவறா(marunqakam_urimam_cellumA("LIC1", "2026-12-01", iZRu_nAL)), "an expired licence is refused");
+Ottam = uRuqicey(Ottam, தவறா(marunqakam_urimam_cellumA("", "2027-01-01", iZRu_nAL)), "no number is refused");
+
+cOqaZY_mutivu(Ottam);

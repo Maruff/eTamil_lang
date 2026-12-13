@@ -15,5 +15,5 @@
 // __This one takes the work done on the opening stock out, so it measures what__
 // __this period actually did rather than what was in the factory at the end.__
 // இது இக்காலத்தில் உண்மையில் செய்த வேலையையே அளக்கிறது
-அச்சு fifo_சமமான_அலகுகள்(500, 40, 9000, 400, 50);
-அச்சு சராசரி_சமமான_அலகுகள்(9000, 400, 50);
+அச்சு hpihpO_camamAZa_alakukaL(500, 40, 9000, 400, 50);
+அச்சு carAcari_camamAZa_alakukaL(9000, 400, 50);

@@ -20,4 +20,4 @@
 // __A model running on this machine. The default is local because a library__
 // __that reaches for a paid service by default is a library nobody can run.__
 // இயல்பு உள்ளூரே; பணம் கேட்கும் சேவையை இயல்பாக்கினால் யாரும் இயக்க முடியாது
-அச்சு உள்ளூர்_வழங்குநர்();
+அச்சு uLLUr_vazawkunar();

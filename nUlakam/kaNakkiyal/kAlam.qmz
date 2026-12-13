@@ -11,61 +11,61 @@
 // __period, a balance sheet is as at a date. Reporting one as the other is a__
 // __real error, not a presentation choice.__
 
-// காலம்_ஆக்கு(தொடக்கம், முடிவு)
+// __kAlam_Akku(தொடக்கம், முடிவு)__
 // __காலம்_ஆக்கு(தொடக்கம், முடிவு) — one reporting period, start and end inclusive__
-// காலம்_ஆக்கு(தொடக்கம், முடிவு) — ஓர் அறிக்கைக் காலம்; இரு முனைகளும் உள்ளடக்கம்
+// __kAlam_Akku(தொடக்கம், முடிவு) — ஓர் அறிக்கைக் காலம்; இரு முனைகளும் உள்ளடக்கம்__
 //
 // __தவறு when the end precedes the start, because a backwards period does not report nothing — it reports nothing while looking like a period, and every statement built on it is quietly empty. Both bounds are inclusive: a posting on the last day is in the year.__
-செயல் காலம்_ஆக்கு(தொடக்கம், முடிவு) {
-    (தொடக்கம் > முடிவு) எனில் {
+செயல் kAlam_Akku(qotakkam, mutivu) {
+    (qotakkam > mutivu) எனில் {
         திரும்பு தவறு("காலத் தொடக்கம் முடிவுக்குப் பின் உள்ளது: "
-                      & தொடக்கம் & " > " & முடிவு);
+                      & qotakkam & " > " & mutivu);
     }
-    திரும்பு சரி({தொடக்கம்: தொடக்கம், முடிவு: முடிவு});
+    திரும்பு சரி({qotakkam: qotakkam, mutivu: mutivu});
 }
 
 // __இந்திய_ஆண்டு(ஆண்டு) — the Indian financial year, 1 April to 31 March__
-// இந்திய_ஆண்டு(ஆண்டு) — இந்திய நிதியாண்டு, ஏப்ரல் முதல் மார்ச் வரை
-செயல் இந்திய_ஆண்டு(ஆண்டு) {
-    அடுத்தது = ஆண்டு + 1;
-    திரும்பு மதிப்பு(காலம்_ஆக்கு(
-        சொல்லாக்கு(ஆண்டு) & "-04-01",
-        சொல்லாக்கு(அடுத்தது) & "-03-31"
+// __inqiya_ANtu(ஆண்டு) — இந்திய நிதியாண்டு, ஏப்ரல் முதல் மார்ச் வரை__
+செயல் inqiya_ANtu(ANtu) {
+    atuqqaqu = ANtu + 1;
+    திரும்பு மதிப்பு(kAlam_Akku(
+        சொல்லாக்கு(ANtu) & "-04-01",
+        சொல்லாக்கு(atuqqaqu) & "-03-31"
     ));
 }
 
-// நாட்காட்டி_ஆண்டு(ஆண்டு)
+// __nAtkAtti_ANtu(ஆண்டு)__
 // __நாட்காட்டி_ஆண்டு(ஆண்டு) — the calendar year as a period__
-// நாட்காட்டி_ஆண்டு(ஆண்டு) — நாட்காட்டி ஆண்டு ஒரு காலமாக
+// __nAtkAtti_ANtu(ஆண்டு) — நாட்காட்டி ஆண்டு ஒரு காலமாக__
 //
-// __January to December. A financial year that runs April to March is காலம்_ஆக்கு with those dates; this is named for the calendar year precisely so the two cannot be confused in a report heading.__
-செயல் நாட்காட்டி_ஆண்டு(ஆண்டு) {
-    திரும்பு மதிப்பு(காலம்_ஆக்கு(
-        சொல்லாக்கு(ஆண்டு) & "-01-01",
-        சொல்லாக்கு(ஆண்டு) & "-12-31"
+// __January to December. A financial year that runs April to March is kAlam_Akku with those dates; this is named for the calendar year precisely so the two cannot be confused in a report heading.__
+செயல் nAtkAtti_ANtu(ANtu) {
+    திரும்பு மதிப்பு(kAlam_Akku(
+        சொல்லாக்கு(ANtu) & "-01-01",
+        சொல்லாக்கு(ANtu) & "-12-31"
     ));
 }
 
-// காலத்தில்_உள்ளதா(நாள், காலம்)
+// __kAlaqqil_uLLaqA(நாள், காலம்)__
 // __காலத்தில்_உள்ளதா(நாள், காலம்) — does this date fall in the period?__
-// காலத்தில்_உள்ளதா(நாள், காலம்) — இந்நாள் அக்காலத்துக்குள் வருமா
+// __kAlaqqil_uLLaqA(நாள், காலம்) — இந்நாள் அக்காலத்துக்குள் வருமா__
 //
 // __Two string comparisons and no arithmetic, because ISO-8601 text sorts chronologically. Inclusive at both ends, which is what makes consecutive periods partition the year without a gap or an overlap on the boundary days.__
-செயல் காலத்தில்_உள்ளதா(நாள், காலம்) {
-    திரும்பு நாள் >= காலம்.தொடக்கம் மற்றும் நாள் <= காலம்.முடிவு;
+செயல் kAlaqqil_uLLaqA(nAL, kAlam) {
+    திரும்பு nAL >= kAlam.qotakkam மற்றும் nAL <= kAlam.mutivu;
 }
 
 // __வரையிலா(நாள், வரம்பு_நாள்) — on or before, for as-at reporting__
-// வரையிலா(நாள், வரம்பு_நாள்) — அந்நாளிலோ அதற்கு முன்போ
-செயல் வரையிலா(நாள், வரம்பு_நாள்) {
-    திரும்பு நாள் <= வரம்பு_நாள்;
+// __varYyilA(நாள், வரம்பு_நாள்) — அந்நாளிலோ அதற்கு முன்போ__
+செயல் varYyilA(nAL, varampu_nAL) {
+    திரும்பு nAL <= varampu_nAL;
 }
 
-// காலம்_விவரம்(காலம்)
+// __kAlam_vivaram(காலம்)__
 // __காலம்_விவரம்(காலம்) — the period as a line of report Tamil__
-// காலம்_விவரம்(காலம்) — காலத்தை அறிக்கை வரியாகக் காட்டும்
+// __kAlam_vivaram(காலம்) — காலத்தை அறிக்கை வரியாகக் காட்டும்__
 //
 // __For a statement heading. Both dates in full rather than a month name, so a period that is not a whole month still reads correctly.__
-செயல் காலம்_விவரம்(காலம்) {
-    திரும்பு காலம்.தொடக்கம் & " முதல் " & காலம்.முடிவு & " வரை";
+செயல் kAlam_vivaram(kAlam) {
+    திரும்பு kAlam.qotakkam & " முதல் " & kAlam.mutivu & " வரை";
 }

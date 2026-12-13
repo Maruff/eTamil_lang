@@ -28,155 +28,155 @@
 இறக்கு "../../nUlakam/oruwkiNYppu/ajUr.qmz";
 
 // __களக்_கோப்பு() — the SQLite file__
-// களக்_கோப்பு() — தரவுத்தளக் கோப்பு
-செயல் களக்_கோப்பு() { திரும்பு சூழல்("ALUVALAKAM_DB", "aluvalakam.db"); }
+// __kaLak_kOppu() — தரவுத்தளக் கோப்பு__
+செயல் kaLak_kOppu() { திரும்பு சூழல்("ALUVALAKAM_DB", "aluvalakam.db"); }
 
 // __சேவை_விசை() — the key fingerprints and idempotency keys are made with__
-// சேவை_விசை() — கைரேகைகளுக்கான விசை
-செயல் சேவை_விசை() { திரும்பு சூழல்("ALUVALAKAM_SECRET", "change-me"); }
+// __cEvY_vicY() — கைரேகைகளுக்கான விசை__
+செயல் cEvY_vicY() { திரும்பு சூழல்("ALUVALAKAM_SECRET", "change-me"); }
 
 // __வார்ப்புக்_கோப்பு(பெயர்) — a Word template: ALUVALAKAM_TEMPLATES, or the ones beside this file__
-// வார்ப்புக்_கோப்பு(பெயர்) — ஒரு வேர்டு வார்ப்புரு
-செயல் வார்ப்புக்_கோப்பு(பெயர்) {
-    திரும்பு சூழல்("ALUVALAKAM_TEMPLATES", "examples/aluvalakam/vArppukaL") & "/" & பெயர்;
+// __vArppuk_kOppu(பெயர்) — ஒரு வேர்டு வார்ப்புரு__
+செயல் vArppuk_kOppu(peyar) {
+    திரும்பு சூழல்("ALUVALAKAM_TEMPLATES", "examples/aluvalakam/vArppukaL") & "/" & peyar;
 }
 
 // __ஆவணப்_பெயர்(திட்டக்_குறி, பெயர்) — a filled document's file name__
-// ஆவணப்_பெயர்(திட்டக்_குறி, பெயர்) — நிரப்பிய ஆவணத்தின் கோப்புப் பெயர்
+// __AvaNap_peyar(திட்டக்_குறி, பெயர்) — நிரப்பிய ஆவணத்தின் கோப்புப் பெயர்__
 //
 // __The project code with anything that could climb out of a directory or out of__
 // __a quoted header replaced, since the name is used for both.__
-செயல் ஆவணப்_பெயர்(திட்டக்_குறி, பெயர்) {
-    குறி_ = திட்டக்_குறி;
-    ஒவ்வொரு எழுத்து_ இல் ["/", "\\", ".", "\""] { குறி_ = மாற்று(குறி_, எழுத்து_, "_"); }
-    திரும்பு குறி_ & "_" & பெயர்;
+செயல் AvaNap_peyar(qittak_kuRi, peyar) {
+    kuRi_ = qittak_kuRi;
+    ஒவ்வொரு ezuqqu_ இல் ["/", "\\", ".", "\""] { kuRi_ = மாற்று(kuRi_, ezuqqu_, "_"); }
+    திரும்பு kuRi_ & "_" & peyar;
 }
 
 // __விளைவுக்_கோப்பு(கோப்புப்_பெயர்) — where a filled document is written before it is sent__
-// விளைவுக்_கோப்பு(கோப்புப்_பெயர்) — நிரப்பிய ஆவணம் அனுப்பும் முன் எழுதப்படும் இடம்
-செயல் விளைவுக்_கோப்பு(கோப்புப்_பெயர்) {
-    திரும்பு சூழல்("ALUVALAKAM_OUT", சூழல்("TEMP", சூழல்("TMPDIR", "/tmp"))) & "/aluvalakam_" & கோப்புப்_பெயர்;
+// __viLYvuk_kOppu(கோப்புப்_பெயர்) — நிரப்பிய ஆவணம் அனுப்பும் முன் எழுதப்படும் இடம்__
+செயல் viLYvuk_kOppu(kOppup_peyar) {
+    திரும்பு சூழல்("ALUVALAKAM_OUT", சூழல்("TEMP", சூழல்("TMPDIR", "/tmp"))) & "/aluvalakam_" & kOppup_peyar;
 }
 
 // __ஆவணத்_தலைப்புகள்(பெயர்) — the headers that make a browser save a .docx under this name__
-// ஆவணத்_தலைப்புகள்(பெயர்) — வேர்டு கோப்பைப் பதிவிறக்கும் தலைப்புகள்
-செயல் ஆவணத்_தலைப்புகள்(பெயர்) {
+// __AvaNaq_qalYppukaL(பெயர்) — வேர்டு கோப்பைப் பதிவிறக்கும் தலைப்புகள்__
+செயல் AvaNaq_qalYppukaL(peyar) {
     திரும்பு { "Content-Type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-             "Content-Disposition": "attachment; filename=\"" & பெயர் & "\"" };
+             "Content-Disposition": "attachment; filename=\"" & peyar & "\"" };
 }
 
 // __அஜூர்_இணைப்பா() — the Azure DevOps connection, or தவறு when it is not configured__
-// அஜூர்_இணைப்பா() — அஜூர் இணைப்பு, அல்லது அமைக்கப்படவில்லை எனில் தவறு
-செயல் அஜூர்_இணைப்பா() {
-    நிறுவனம் = சூழல்("AZURE_DEVOPS_ORG", "");
-    (நிறுவனம் == "") எனில் {
-        திரும்பு தவறு({ நிலைக்_குறி: 0, செய்தி: "Azure DevOps is not configured", மீண்டும்_முயல்_நொடிகள்: 0 });
+// __ajUr_iNYppA() — அஜூர் இணைப்பு, அல்லது அமைக்கப்படவில்லை எனில் தவறு__
+செயல் ajUr_iNYppA() {
+    niRuvaZam = சூழல்("AZURE_DEVOPS_ORG", "");
+    (niRuvaZam == "") எனில் {
+        திரும்பு தவறு({ nilYk_kuRi: 0, ceyqi: "Azure DevOps is not configured", mINtum_muyal_notikaL: 0 });
     }
-    திரும்பு சரி(அஜூர்_இணைப்பு_ஆக்கு(நிறுவனம், சூழல்("AZURE_DEVOPS_PROJECT", ""), "PAT",
+    திரும்பு சரி(ajUr_iNYppu_Akku(niRuvaZam, சூழல்("AZURE_DEVOPS_PROJECT", ""), "PAT",
                                     சூழல்("AZURE_DEVOPS_PAT", "")));
 }
 
-// __அஜூர்_அனுப்புவி(பணியுருப்படி_வகை, பணியுருப்படி_எண், பெற்றோர்_எண், ஒட்டுகள்) — the real send__
-// அஜூர்_அனுப்புவி(பணியுருப்படி_வகை, பணியுருப்படி_எண், பெற்றோர்_எண், ஒட்டுகள்) — உண்மையான அனுப்புதல்
-செயல் அஜூர்_அனுப்புவி(பணியுருப்படி_வகை, பணியுருப்படி_எண், பெற்றோர்_எண், ஒட்டுகள்) {
-    இணைப்பு_விடை = அஜூர்_இணைப்பா();
-    (தவறா(இணைப்பு_விடை)) எனில் { திரும்பு இணைப்பு_விடை; }
-    இணைப்பு = மதிப்பு(இணைப்பு_விடை);
-    (பணியுருப்படி_எண் == 0 மற்றும் பெற்றோர்_எண் > 0) எனில் {
-        ஒட்டுகள் = இணை(ஒட்டுகள், பெற்றோர்_ஒட்டு(பணியுருப்படி_உரலி(இணைப்பு, பெற்றோர்_எண்)));
+// __அஜூர்_அனுப்புவி(paNiyuruppati_vakY, பணியுருப்படி_எண், பெற்றோர்_எண், ஒட்டுகள்) — the real send__
+// __ajUr_aZuppuvi(paNiyuruppati_vakY, பணியுருப்படி_எண், பெற்றோர்_எண், ஒட்டுகள்) — உண்மையான அனுப்புதல்__
+செயல் ajUr_aZuppuvi(paNiyuruppati_vakY, paNiyuruppati_eN, peRROr_eN, ottukaL) {
+    iNYppu_vitY = ajUr_iNYppA();
+    (தவறா(iNYppu_vitY)) எனில் { திரும்பு iNYppu_vitY; }
+    iNYppu = மதிப்பு(iNYppu_vitY);
+    (paNiyuruppati_eN == 0 மற்றும் peRROr_eN > 0) எனில் {
+        ottukaL = இணை(ottukaL, peRROr_ottu(paNiyuruppati_urali(iNYppu, peRROr_eN)));
     }
-    விளைவு = இன்மை;
-    (பணியுருப்படி_எண் == 0) எனில் {
-        விளைவு = பணியுருப்படியை_உருவாக்கு(இணைப்பு, பணியுருப்படி_வகை, ஒட்டுகள்);
+    viLYvu = இன்மை;
+    (paNiyuruppati_eN == 0) எனில் {
+        viLYvu = paNiyuruppatiyY_uruvAkku(iNYppu, paNiyuruppati_vakY, ottukaL);
     } இன்றேல் {
-        விளைவு = பணியுருப்படியைத்_திருத்து(இணைப்பு, பணியுருப்படி_எண், ஒட்டுகள்);
+        viLYvu = paNiyuruppatiyYq_qiruqqu(iNYppu, paNiyuruppati_eN, ottukaL);
     }
-    (தவறா(விளைவு)) எனில் { திரும்பு விளைவு; }
-    உள்ளது = மதிப்பு(விளைவு).பதில்_உடல்;
-    திரும்பு சரி({ பணியுருப்படி_எண்: உள்ளது["id"], திருத்தம்: உள்ளது["rev"] });
+    (தவறா(viLYvu)) எனில் { திரும்பு viLYvu; }
+    uLLaqu = மதிப்பு(viLYvu).paqil_utal;
+    திரும்பு சரி({ paNiyuruppati_eN: uLLaqu["id"], qiruqqam: uLLaqu["rev"] });
 }
 
-// __அஜூர்_பெறுவி(பணியுருப்படி_எண்) — the real fetch, in the shape கொக்கி_கையாள் reads__
-// அஜூர்_பெறுவி(பணியுருப்படி_எண்) — உண்மையான பெறுதல்
+// __அஜூர்_பெறுவி(பணியுருப்படி_எண்) — the real fetch, in the shape kokki_kYyAL reads__
+// __ajUr_peRuvi(பணியுருப்படி_எண்) — உண்மையான பெறுதல்__
 //
 // __A work item does not carry its state's category, so it is looked up in the__
 // __same states the outbox maps onto.__
-செயல் அஜூர்_பெறுவி(பணியுருப்படி_எண்) {
-    இணைப்பு_விடை = அஜூர்_இணைப்பா();
-    (தவறா(இணைப்பு_விடை)) எனில் { திரும்பு இணைப்பு_விடை; }
-    விளைவு = பணியுருப்படியைப்_பெறு(மதிப்பு(இணைப்பு_விடை), பணியுருப்படி_எண்);
-    (தவறா(விளைவு)) எனில் { திரும்பு விளைவு; }
-    உள்ளது = மதிப்பு(விளைவு).பதில்_உடல்;
-    புலங்கள்_ = உள்ளது["fields"];
-    நிலைப்_பெயர் = புலம்_அல்லது(புலங்கள்_, "System.State", "");
-    வகைமை = "InProgress";
-    ஒவ்வொரு ஒன்று இல் [["New", "Proposed"], ["Active", "InProgress"], ["Resolved", "Resolved"],
+செயல் ajUr_peRuvi(paNiyuruppati_eN) {
+    iNYppu_vitY = ajUr_iNYppA();
+    (தவறா(iNYppu_vitY)) எனில் { திரும்பு iNYppu_vitY; }
+    viLYvu = paNiyuruppatiyYp_peRu(மதிப்பு(iNYppu_vitY), paNiyuruppati_eN);
+    (தவறா(viLYvu)) எனில் { திரும்பு viLYvu; }
+    uLLaqu = மதிப்பு(viLYvu).paqil_utal;
+    pulawkaL_ = uLLaqu["fields"];
+    nilYp_peyar = புலம்_அல்லது(pulawkaL_, "System.State", "");
+    vakYmY = "InProgress";
+    ஒவ்வொரு oZRu இல் [["New", "Proposed"], ["Active", "InProgress"], ["Resolved", "Resolved"],
                        ["Closed", "Completed"], ["Removed", "Removed"]] {
-        (ஒன்று[0] == நிலைப்_பெயர்) எனில் { வகைமை = ஒன்று[1]; }
+        (oZRu[0] == nilYp_peyar) எனில் { vakYmY = oZRu[1]; }
     }
-    மாற்றியவர் = புலம்_அல்லது(புலங்கள்_, "System.ChangedBy", "");
-    (வகை(மாற்றியவர்) == "a record") எனில் { மாற்றியவர் = புலம்_அல்லது(மாற்றியவர், "uniqueName", ""); }
-    திரும்பு சரி({ திருத்தம்: உள்ளது["rev"], மாற்றியவர்: மாற்றியவர், நிலைப்_பெயர்: நிலைப்_பெயர்,
-                  நிலை_வகைமை: வகைமை,
-                  முடிந்த_மணி: புலம்_அல்லது(புலங்கள்_, "Microsoft.VSTS.Scheduling.CompletedWork", இன்மை),
-                  மீதி_மணி: புலம்_அல்லது(புலங்கள்_, "Microsoft.VSTS.Scheduling.RemainingWork", இன்மை),
-                  "தலைப்பு": புலம்_அல்லது(புலங்கள்_, "System.Title", "") });
+    mARRiyavar = புலம்_அல்லது(pulawkaL_, "System.ChangedBy", "");
+    (வகை(mARRiyavar) == "a record") எனில் { mARRiyavar = புலம்_அல்லது(mARRiyavar, "uniqueName", ""); }
+    திரும்பு சரி({ qiruqqam: uLLaqu["rev"], mARRiyavar: mARRiyavar, nilYp_peyar: nilYp_peyar,
+                  nilY_vakYmY: vakYmY,
+                  mutinqa_maNi: புலம்_அல்லது(pulawkaL_, "Microsoft.VSTS.Scheduling.CompletedWork", இன்மை),
+                  mIqi_maNi: புலம்_அல்லது(pulawkaL_, "Microsoft.VSTS.Scheduling.RemainingWork", இன்மை),
+                  "qalYppu": புலம்_அல்லது(pulawkaL_, "System.Title", "") });
 }
 
 // __On start: the tables.__
-தளம்_இணை சீகுலைட், களக்_கோப்பு();
-களம்_அமை();
+தளம்_இணை சீகுலைட், kaLak_kOppu();
+kaLam_amY();
 
 // __Every route but sign-in and the service hook starts with who is asking. A__
 // __refusal is already a reply, so the route sends it as it is.__
 
 வழி பதி, "/uLnuzYvu" {
-    தளம்_இணை சீகுலைட், களக்_கோப்பு();
-    விடை = உள்நுழைவு_கையாள்(request_body);
-    பதில் விடை.நிலைக்_குறி, ஜேசான்_ஆக்கு(விடை.விடை_உடல்);
+    தளம்_இணை சீகுலைட், kaLak_kOppu();
+    vitY = uLnuzYvu_kYyAL(request_body);
+    பதில் vitY.nilYk_kuRi, ஜேசான்_ஆக்கு(vitY.vitY_utal);
 }
 
 வழி பெறு, "/qittam/:kuRi/attavaNY" {
-    தளம்_இணை சீகுலைட், களக்_கோப்பு();
-    அனுமதி = அனுமதி_பெறு(புலம்_அல்லது(headers, "authorization", ""), படிப்போர்());
-    (தவறா(அனுமதி)) எனில் {
-        பதில் தவறு_மதிப்பு(அனுமதி).நிலைக்_குறி, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(அனுமதி).விடை_உடல்);
+    தளம்_இணை சீகுலைட், kaLak_kOppu();
+    aZumaqi = aZumaqi_peRu(புலம்_அல்லது(headers, "authorization", ""), patippOr());
+    (தவறா(aZumaqi)) எனில் {
+        பதில் தவறு_மதிப்பு(aZumaqi).nilYk_kuRi, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(aZumaqi).vitY_utal);
     } இன்றேல் {
-        விடை = அட்டவணை_கையாள்(param_kuRi, இன்று());
-        பதில் விடை.நிலைக்_குறி, ஜேசான்_ஆக்கு(விடை.விடை_உடல்);
+        vitY = attavaNY_kYyAL(param_kuRi, இன்று());
+        பதில் vitY.nilYk_kuRi, ஜேசான்_ஆக்கு(vitY.vitY_utal);
     }
 }
 
 வழி பெறு, "/qittam/:kuRi/nalam" {
-    தளம்_இணை சீகுலைட், களக்_கோப்பு();
-    அனுமதி = அனுமதி_பெறு(புலம்_அல்லது(headers, "authorization", ""), படிப்போர்());
-    (தவறா(அனுமதி)) எனில் {
-        பதில் தவறு_மதிப்பு(அனுமதி).நிலைக்_குறி, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(அனுமதி).விடை_உடல்);
+    தளம்_இணை சீகுலைட், kaLak_kOppu();
+    aZumaqi = aZumaqi_peRu(புலம்_அல்லது(headers, "authorization", ""), patippOr());
+    (தவறா(aZumaqi)) எனில் {
+        பதில் தவறு_மதிப்பு(aZumaqi).nilYk_kuRi, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(aZumaqi).vitY_utal);
     } இன்றேல் {
-        விடை = நல_கையாள்(param_kuRi, இன்று());
-        பதில் விடை.நிலைக்_குறி, ஜேசான்_ஆக்கு(விடை.விடை_உடல்);
+        vitY = nala_kYyAL(param_kuRi, இன்று());
+        பதில் vitY.nilYk_kuRi, ஜேசான்_ஆக்கு(vitY.vitY_utal);
     }
 }
 
 வழி பெறு, "/qittam/:kuRi/aRikkY" {
-    தளம்_இணை சீகுலைட், களக்_கோப்பு();
-    அனுமதி = அனுமதி_பெறு(புலம்_அல்லது(headers, "authorization", ""), படிப்போர்());
-    (தவறா(அனுமதி)) எனில் {
-        பதில் தவறு_மதிப்பு(அனுமதி).நிலைக்_குறி, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(அனுமதி).விடை_உடல்);
+    தளம்_இணை சீகுலைட், kaLak_kOppu();
+    aZumaqi = aZumaqi_peRu(புலம்_அல்லது(headers, "authorization", ""), patippOr());
+    (தவறா(aZumaqi)) எனில் {
+        பதில் தவறு_மதிப்பு(aZumaqi).nilYk_kuRi, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(aZumaqi).vitY_utal);
     } இன்றேல் {
-        விடை = அறிக்கை_கையாள்(param_kuRi, "", இன்று(), வார்ப்புக்_கோப்பு("aRikkY.docx"));
-        பதில் விடை.நிலைக்_குறி, ஜேசான்_ஆக்கு(விடை.விடை_உடல்);
+        vitY = aRikkY_kYyAL(param_kuRi, "", இன்று(), vArppuk_kOppu("aRikkY.docx"));
+        பதில் vitY.nilYk_kuRi, ஜேசான்_ஆக்கு(vitY.vitY_utal);
     }
 }
 
 வழி பெறு, "/qittam/:kuRi/cAcaZam" {
-    தளம்_இணை சீகுலைட், களக்_கோப்பு();
-    அனுமதி = அனுமதி_பெறு(புலம்_அல்லது(headers, "authorization", ""), படிப்போர்());
-    (தவறா(அனுமதி)) எனில் {
-        பதில் தவறு_மதிப்பு(அனுமதி).நிலைக்_குறி, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(அனுமதி).விடை_உடல்);
+    தளம்_இணை சீகுலைட், kaLak_kOppu();
+    aZumaqi = aZumaqi_peRu(புலம்_அல்லது(headers, "authorization", ""), patippOr());
+    (தவறா(aZumaqi)) எனில் {
+        பதில் தவறு_மதிப்பு(aZumaqi).nilYk_kuRi, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(aZumaqi).vitY_utal);
     } இன்றேல் {
-        விடை = சாசன_கையாள்(param_kuRi, வார்ப்புக்_கோப்பு("cAcaZam.docx"));
-        பதில் விடை.நிலைக்_குறி, ஜேசான்_ஆக்கு(விடை.விடை_உடல்);
+        vitY = cAcaZa_kYyAL(param_kuRi, vArppuk_kOppu("cAcaZam.docx"));
+        பதில் vitY.nilYk_kuRi, ஜேசான்_ஆக்கு(vitY.vitY_utal);
     }
 }
 
@@ -184,230 +184,230 @@
 // __vArppukaL — which are edited in Word, not in this code.__
 
 வழி பெறு, "/qittam/:kuRi/aRikkY/kOppu" {
-    தளம்_இணை சீகுலைட், களக்_கோப்பு();
-    அனுமதி = அனுமதி_பெறு(புலம்_அல்லது(headers, "authorization", ""), படிப்போர்());
-    (தவறா(அனுமதி)) எனில் {
-        பதில் தவறு_மதிப்பு(அனுமதி).நிலைக்_குறி, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(அனுமதி).விடை_உடல்);
+    தளம்_இணை சீகுலைட், kaLak_kOppu();
+    aZumaqi = aZumaqi_peRu(புலம்_அல்லது(headers, "authorization", ""), patippOr());
+    (தவறா(aZumaqi)) எனில் {
+        பதில் தவறு_மதிப்பு(aZumaqi).nilYk_kuRi, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(aZumaqi).vitY_utal);
     } இன்றேல் {
-        பெயர்_ = ஆவணப்_பெயர்(param_kuRi, "aRikkY.docx");
-        விடை = அறிக்கைக்_கோப்பு_கையாள்(param_kuRi, "", இன்று(), வார்ப்புக்_கோப்பு("aRikkY.docx"), விளைவுக்_கோப்பு(பெயர்_));
-        (விடை.நிலைக்_குறி == 200) எனில் {
-            பதில்_கோப்பு(200, விடை.விடை_உடல்.கோப்புப்_பாதை, ஆவணத்_தலைப்புகள்(பெயர்_));
+        peyar_ = AvaNap_peyar(param_kuRi, "aRikkY.docx");
+        vitY = aRikkYk_kOppu_kYyAL(param_kuRi, "", இன்று(), vArppuk_kOppu("aRikkY.docx"), viLYvuk_kOppu(peyar_));
+        (vitY.nilYk_kuRi == 200) எனில் {
+            பதில்_கோப்பு(200, vitY.vitY_utal.kOppup_pAqY, AvaNaq_qalYppukaL(peyar_));
         } இன்றேல் {
-            பதில் விடை.நிலைக்_குறி, ஜேசான்_ஆக்கு(விடை.விடை_உடல்);
+            பதில் vitY.nilYk_kuRi, ஜேசான்_ஆக்கு(vitY.vitY_utal);
         }
     }
 }
 
 வழி பெறு, "/qittam/:kuRi/cAcaZam/kOppu" {
-    தளம்_இணை சீகுலைட், களக்_கோப்பு();
-    அனுமதி = அனுமதி_பெறு(புலம்_அல்லது(headers, "authorization", ""), படிப்போர்());
-    (தவறா(அனுமதி)) எனில் {
-        பதில் தவறு_மதிப்பு(அனுமதி).நிலைக்_குறி, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(அனுமதி).விடை_உடல்);
+    தளம்_இணை சீகுலைட், kaLak_kOppu();
+    aZumaqi = aZumaqi_peRu(புலம்_அல்லது(headers, "authorization", ""), patippOr());
+    (தவறா(aZumaqi)) எனில் {
+        பதில் தவறு_மதிப்பு(aZumaqi).nilYk_kuRi, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(aZumaqi).vitY_utal);
     } இன்றேல் {
-        பெயர்_ = ஆவணப்_பெயர்(param_kuRi, "cAcaZam.docx");
-        விடை = சாசனக்_கோப்பு_கையாள்(param_kuRi, வார்ப்புக்_கோப்பு("cAcaZam.docx"), விளைவுக்_கோப்பு(பெயர்_));
-        (விடை.நிலைக்_குறி == 200) எனில் {
-            பதில்_கோப்பு(200, விடை.விடை_உடல்.கோப்புப்_பாதை, ஆவணத்_தலைப்புகள்(பெயர்_));
+        peyar_ = AvaNap_peyar(param_kuRi, "cAcaZam.docx");
+        vitY = cAcaZak_kOppu_kYyAL(param_kuRi, vArppuk_kOppu("cAcaZam.docx"), viLYvuk_kOppu(peyar_));
+        (vitY.nilYk_kuRi == 200) எனில் {
+            பதில்_கோப்பு(200, vitY.vitY_utal.kOppup_pAqY, AvaNaq_qalYppukaL(peyar_));
         } இன்றேல் {
-            பதில் விடை.நிலைக்_குறி, ஜேசான்_ஆக்கு(விடை.விடை_உடல்);
+            பதில் vitY.nilYk_kuRi, ஜேசான்_ஆக்கு(vitY.vitY_utal);
         }
     }
 }
 
 வழி பதி, "/qittam/:kuRi/paNi/:paNi" {
-    தளம்_இணை சீகுலைட், களக்_கோப்பு();
-    அனுமதி = அனுமதி_பெறு(புலம்_அல்லது(headers, "authorization", ""), பதிவோர்());
-    (தவறா(அனுமதி)) எனில் {
-        பதில் தவறு_மதிப்பு(அனுமதி).நிலைக்_குறி, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(அனுமதி).விடை_உடல்);
+    தளம்_இணை சீகுலைட், kaLak_kOppu();
+    aZumaqi = aZumaqi_peRu(புலம்_அல்லது(headers, "authorization", ""), paqivOr());
+    (தவறா(aZumaqi)) எனில் {
+        பதில் தவறு_மதிப்பு(aZumaqi).nilYk_kuRi, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(aZumaqi).vitY_utal);
     } இன்றேல் {
-        விடை = முன்னேற்ற_கையாள்(param_kuRi, param_paNi, request_body, இன்று(), சேவை_விசை());
-        பதில் விடை.நிலைக்_குறி, ஜேசான்_ஆக்கு(விடை.விடை_உடல்);
+        vitY = muZZERRa_kYyAL(param_kuRi, param_paNi, request_body, இன்று(), cEvY_vicY());
+        பதில் vitY.nilYk_kuRi, ஜேசான்_ஆக்கு(vitY.vitY_utal);
     }
 }
 
 வழி பதி, "/qittam/:kuRi/nOkkam" {
-    தளம்_இணை சீகுலைட், களக்_கோப்பு();
-    அனுமதி = அனுமதி_பெறு(புலம்_அல்லது(headers, "authorization", ""), மேலாளர்கள்());
-    (தவறா(அனுமதி)) எனில் {
-        பதில் தவறு_மதிப்பு(அனுமதி).நிலைக்_குறி, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(அனுமதி).விடை_உடல்);
+    தளம்_இணை சீகுலைட், kaLak_kOppu();
+    aZumaqi = aZumaqi_peRu(புலம்_அல்லது(headers, "authorization", ""), mElALarkaL());
+    (தவறா(aZumaqi)) எனில் {
+        பதில் தவறு_மதிப்பு(aZumaqi).nilYk_kuRi, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(aZumaqi).vitY_utal);
     } இன்றேல் {
-        விடை = நோக்க_கையாள்(param_kuRi, request_body, சேவை_விசை());
-        பதில் விடை.நிலைக்_குறி, ஜேசான்_ஆக்கு(விடை.விடை_உடல்);
+        vitY = nOkka_kYyAL(param_kuRi, request_body, cEvY_vicY());
+        பதில் vitY.nilYk_kuRi, ஜேசான்_ஆக்கு(vitY.vitY_utal);
     }
 }
 
 வழி பதி, "/mARRam/:kuRi" {
-    தளம்_இணை சீகுலைட், களக்_கோப்பு();
-    அனுமதி = அனுமதி_பெறு(புலம்_அல்லது(headers, "authorization", ""), மேலாளர்கள்());
-    (தவறா(அனுமதி)) எனில் {
-        பதில் தவறு_மதிப்பு(அனுமதி).நிலைக்_குறி, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(அனுமதி).விடை_உடல்);
+    தளம்_இணை சீகுலைட், kaLak_kOppu();
+    aZumaqi = aZumaqi_peRu(புலம்_அல்லது(headers, "authorization", ""), mElALarkaL());
+    (தவறா(aZumaqi)) எனில் {
+        பதில் தவறு_மதிப்பு(aZumaqi).nilYk_kuRi, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(aZumaqi).vitY_utal);
     } இன்றேல் {
-        விடை = மாற்ற_நகர்வு_கையாள்(param_kuRi, request_body, இன்று(), சேவை_விசை());
-        பதில் விடை.நிலைக்_குறி, ஜேசான்_ஆக்கு(விடை.விடை_உடல்);
+        vitY = mARRa_nakarvu_kYyAL(param_kuRi, request_body, இன்று(), cEvY_vicY());
+        பதில் vitY.nilYk_kuRi, ஜேசான்_ஆக்கு(vitY.vitY_utal);
     }
 }
 
 வழி பெறு, "/palaqittam" {
-    தளம்_இணை சீகுலைட், களக்_கோப்பு();
-    அனுமதி = அனுமதி_பெறு(புலம்_அல்லது(headers, "authorization", ""), படிப்போர்());
-    (தவறா(அனுமதி)) எனில் {
-        பதில் தவறு_மதிப்பு(அனுமதி).நிலைக்_குறி, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(அனுமதி).விடை_உடல்);
+    தளம்_இணை சீகுலைட், kaLak_kOppu();
+    aZumaqi = aZumaqi_peRu(புலம்_அல்லது(headers, "authorization", ""), patippOr());
+    (தவறா(aZumaqi)) எனில் {
+        பதில் தவறு_மதிப்பு(aZumaqi).nilYk_kuRi, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(aZumaqi).vitY_utal);
     } இன்றேல் {
-        விடை = பல_திட்ட_கையாள்(இன்று());
-        பதில் விடை.நிலைக்_குறி, ஜேசான்_ஆக்கு(விடை.விடை_உடல்);
+        vitY = pala_qitta_kYyAL(இன்று());
+        பதில் vitY.nilYk_kuRi, ஜேசான்_ஆக்கு(vitY.vitY_utal);
     }
 }
 
 வழி பெறு, "/vAkkuRuqi" {
-    தளம்_இணை சீகுலைட், களக்_கோப்பு();
-    அனுமதி = அனுமதி_பெறு(புலம்_அல்லது(headers, "authorization", ""), படிப்போர்());
-    (தவறா(அனுமதி)) எனில் {
-        பதில் தவறு_மதிப்பு(அனுமதி).நிலைக்_குறி, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(அனுமதி).விடை_உடல்);
+    தளம்_இணை சீகுலைட், kaLak_kOppu();
+    aZumaqi = aZumaqi_peRu(புலம்_அல்லது(headers, "authorization", ""), patippOr());
+    (தவறா(aZumaqi)) எனில் {
+        பதில் தவறு_மதிப்பு(aZumaqi).nilYk_kuRi, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(aZumaqi).vitY_utal);
     } இன்றேல் {
-        விடை = வாக்குறுதி_பலகை_கையாள்(இன்று());
-        பதில் விடை.நிலைக்_குறி, ஜேசான்_ஆக்கு(விடை.விடை_உடல்);
+        vitY = vAkkuRuqi_palakY_kYyAL(இன்று());
+        பதில் vitY.nilYk_kuRi, ஜேசான்_ஆக்கு(vitY.vitY_utal);
     }
 }
 
 வழி பதி, "/vAkkuRuqi/:kuRi" {
-    தளம்_இணை சீகுலைட், களக்_கோப்பு();
-    அனுமதி = அனுமதி_பெறு(புலம்_அல்லது(headers, "authorization", ""), மேலாளர்கள்());
-    (தவறா(அனுமதி)) எனில் {
-        பதில் தவறு_மதிப்பு(அனுமதி).நிலைக்_குறி, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(அனுமதி).விடை_உடல்);
+    தளம்_இணை சீகுலைட், kaLak_kOppu();
+    aZumaqi = aZumaqi_peRu(புலம்_அல்லது(headers, "authorization", ""), mElALarkaL());
+    (தவறா(aZumaqi)) எனில் {
+        பதில் தவறு_மதிப்பு(aZumaqi).nilYk_kuRi, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(aZumaqi).vitY_utal);
     } இன்றேல் {
-        விடை = தெரிவிப்பு_கையாள்(param_kuRi, இன்று());
-        பதில் விடை.நிலைக்_குறி, ஜேசான்_ஆக்கு(விடை.விடை_உடல்);
+        vitY = qerivippu_kYyAL(param_kuRi, இன்று());
+        பதில் vitY.nilYk_kuRi, ஜேசான்_ஆக்கு(vitY.vitY_utal);
     }
 }
 
 வழி பெறு, "/varicY" {
-    தளம்_இணை சீகுலைட், களக்_கோப்பு();
-    அனுமதி = அனுமதி_பெறு(புலம்_அல்லது(headers, "authorization", ""), மேலாளர்கள்());
-    (தவறா(அனுமதி)) எனில் {
-        பதில் தவறு_மதிப்பு(அனுமதி).நிலைக்_குறி, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(அனுமதி).விடை_உடல்);
+    தளம்_இணை சீகுலைட், kaLak_kOppu();
+    aZumaqi = aZumaqi_peRu(புலம்_அல்லது(headers, "authorization", ""), mElALarkaL());
+    (தவறா(aZumaqi)) எனில் {
+        பதில் தவறு_மதிப்பு(aZumaqi).nilYk_kuRi, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(aZumaqi).vitY_utal);
     } இன்றேல் {
-        பதில் 200, ஜேசான்_ஆக்கு({ உருப்படிகள்: வரிசை_உருப்படிகள்() });
+        பதில் 200, ஜேசான்_ஆக்கு({ uruppatikaL: varicY_uruppatikaL() });
     }
 }
 
 // __Projects: any role reads one; a manager opens, edits, baselines and closes it.__
 
 வழி பதி, "/qittam" {
-    தளம்_இணை சீகுலைட், களக்_கோப்பு();
-    அனுமதி = அனுமதி_பெறு(புலம்_அல்லது(headers, "authorization", ""), மேலாளர்கள்());
-    (தவறா(அனுமதி)) எனில் {
-        பதில் தவறு_மதிப்பு(அனுமதி).நிலைக்_குறி, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(அனுமதி).விடை_உடல்);
+    தளம்_இணை சீகுலைட், kaLak_kOppu();
+    aZumaqi = aZumaqi_peRu(புலம்_அல்லது(headers, "authorization", ""), mElALarkaL());
+    (தவறா(aZumaqi)) எனில் {
+        பதில் தவறு_மதிப்பு(aZumaqi).nilYk_kuRi, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(aZumaqi).vitY_utal);
     } இன்றேல் {
-        விடை = திட்டம்_சேர்_கையாள்(request_body);
-        பதில் விடை.நிலைக்_குறி, ஜேசான்_ஆக்கு(விடை.விடை_உடல்);
+        vitY = qittam_cEr_kYyAL(request_body);
+        பதில் vitY.nilYk_kuRi, ஜேசான்_ஆக்கு(vitY.vitY_utal);
     }
 }
 
 வழி பெறு, "/qittam/:kuRi" {
-    தளம்_இணை சீகுலைட், களக்_கோப்பு();
-    அனுமதி = அனுமதி_பெறு(புலம்_அல்லது(headers, "authorization", ""), படிப்போர்());
-    (தவறா(அனுமதி)) எனில் {
-        பதில் தவறு_மதிப்பு(அனுமதி).நிலைக்_குறி, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(அனுமதி).விடை_உடல்);
+    தளம்_இணை சீகுலைட், kaLak_kOppu();
+    aZumaqi = aZumaqi_peRu(புலம்_அல்லது(headers, "authorization", ""), patippOr());
+    (தவறா(aZumaqi)) எனில் {
+        பதில் தவறு_மதிப்பு(aZumaqi).nilYk_kuRi, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(aZumaqi).vitY_utal);
     } இன்றேல் {
-        விடை = திட்டப்_பதிவு_கையாள்(param_kuRi);
-        பதில் விடை.நிலைக்_குறி, ஜேசான்_ஆக்கு(விடை.விடை_உடல்);
+        vitY = qittap_paqivu_kYyAL(param_kuRi);
+        பதில் vitY.nilYk_kuRi, ஜேசான்_ஆக்கு(vitY.vitY_utal);
     }
 }
 
 வழி பதி, "/qittam/:kuRi" {
-    தளம்_இணை சீகுலைட், களக்_கோப்பு();
-    அனுமதி = அனுமதி_பெறு(புலம்_அல்லது(headers, "authorization", ""), மேலாளர்கள்());
-    (தவறா(அனுமதி)) எனில் {
-        பதில் தவறு_மதிப்பு(அனுமதி).நிலைக்_குறி, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(அனுமதி).விடை_உடல்);
+    தளம்_இணை சீகுலைட், kaLak_kOppu();
+    aZumaqi = aZumaqi_peRu(புலம்_அல்லது(headers, "authorization", ""), mElALarkaL());
+    (தவறா(aZumaqi)) எனில் {
+        பதில் தவறு_மதிப்பு(aZumaqi).nilYk_kuRi, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(aZumaqi).vitY_utal);
     } இன்றேல் {
-        விடை = திட்டம்_திருத்து_கையாள்(param_kuRi, request_body);
-        பதில் விடை.நிலைக்_குறி, ஜேசான்_ஆக்கு(விடை.விடை_உடல்);
+        vitY = qittam_qiruqqu_kYyAL(param_kuRi, request_body);
+        பதில் vitY.nilYk_kuRi, ஜேசான்_ஆக்கு(vitY.vitY_utal);
     }
 }
 
 வழி பதி, "/qittam/:kuRi/atippatY" {
-    தளம்_இணை சீகுலைட், களக்_கோப்பு();
-    அனுமதி = அனுமதி_பெறு(புலம்_அல்லது(headers, "authorization", ""), மேலாளர்கள்());
-    (தவறா(அனுமதி)) எனில் {
-        பதில் தவறு_மதிப்பு(அனுமதி).நிலைக்_குறி, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(அனுமதி).விடை_உடல்);
+    தளம்_இணை சீகுலைட், kaLak_kOppu();
+    aZumaqi = aZumaqi_peRu(புலம்_அல்லது(headers, "authorization", ""), mElALarkaL());
+    (தவறா(aZumaqi)) எனில் {
+        பதில் தவறு_மதிப்பு(aZumaqi).nilYk_kuRi, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(aZumaqi).vitY_utal);
     } இன்றேல் {
-        விடை = அடிப்படையிடு_கையாள்(param_kuRi);
-        பதில் விடை.நிலைக்_குறி, ஜேசான்_ஆக்கு(விடை.விடை_உடல்);
+        vitY = atippatYyitu_kYyAL(param_kuRi);
+        பதில் vitY.nilYk_kuRi, ஜேசான்_ஆக்கு(vitY.vitY_utal);
     }
 }
 
 வழி பதி, "/qittam/:kuRi/mUtu" {
-    தளம்_இணை சீகுலைட், களக்_கோப்பு();
-    அனுமதி = அனுமதி_பெறு(புலம்_அல்லது(headers, "authorization", ""), மேலாளர்கள்());
-    (தவறா(அனுமதி)) எனில் {
-        பதில் தவறு_மதிப்பு(அனுமதி).நிலைக்_குறி, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(அனுமதி).விடை_உடல்);
+    தளம்_இணை சீகுலைட், kaLak_kOppu();
+    aZumaqi = aZumaqi_peRu(புலம்_அல்லது(headers, "authorization", ""), mElALarkaL());
+    (தவறா(aZumaqi)) எனில் {
+        பதில் தவறு_மதிப்பு(aZumaqi).nilYk_kuRi, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(aZumaqi).vitY_utal);
     } இன்றேல் {
-        விடை = மூடு_கையாள்(param_kuRi, இன்று());
-        பதில் விடை.நிலைக்_குறி, ஜேசான்_ஆக்கு(விடை.விடை_உடல்);
+        vitY = mUtu_kYyAL(param_kuRi, இன்று());
+        பதில் vitY.nilYk_kuRi, ஜேசான்_ஆக்கு(vitY.vitY_utal);
     }
 }
 
 // __Users, managed by a manager.__
 
 வழி பெறு, "/payaZarkaL" {
-    தளம்_இணை சீகுலைட், களக்_கோப்பு();
-    அனுமதி = அனுமதி_பெறு(புலம்_அல்லது(headers, "authorization", ""), மேலாளர்கள்());
-    (தவறா(அனுமதி)) எனில் {
-        பதில் தவறு_மதிப்பு(அனுமதி).நிலைக்_குறி, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(அனுமதி).விடை_உடல்);
+    தளம்_இணை சீகுலைட், kaLak_kOppu();
+    aZumaqi = aZumaqi_peRu(புலம்_அல்லது(headers, "authorization", ""), mElALarkaL());
+    (தவறா(aZumaqi)) எனில் {
+        பதில் தவறு_மதிப்பு(aZumaqi).nilYk_kuRi, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(aZumaqi).vitY_utal);
     } இன்றேல் {
-        விடை = பயனர்_பட்டியல்_கையாள்();
-        பதில் விடை.நிலைக்_குறி, ஜேசான்_ஆக்கு(விடை.விடை_உடல்);
+        vitY = payaZar_pattiyal_kYyAL();
+        பதில் vitY.nilYk_kuRi, ஜேசான்_ஆக்கு(vitY.vitY_utal);
     }
 }
 
 வழி பதி, "/payaZarkaL" {
-    தளம்_இணை சீகுலைட், களக்_கோப்பு();
-    அனுமதி = அனுமதி_பெறு(புலம்_அல்லது(headers, "authorization", ""), மேலாளர்கள்());
-    (தவறா(அனுமதி)) எனில் {
-        பதில் தவறு_மதிப்பு(அனுமதி).நிலைக்_குறி, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(அனுமதி).விடை_உடல்);
+    தளம்_இணை சீகுலைட், kaLak_kOppu();
+    aZumaqi = aZumaqi_peRu(புலம்_அல்லது(headers, "authorization", ""), mElALarkaL());
+    (தவறா(aZumaqi)) எனில் {
+        பதில் தவறு_மதிப்பு(aZumaqi).nilYk_kuRi, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(aZumaqi).vitY_utal);
     } இன்றேல் {
-        விடை = பயனர்_சேர்_கையாள்(request_body);
-        பதில் விடை.நிலைக்_குறி, ஜேசான்_ஆக்கு(விடை.விடை_உடல்);
+        vitY = payaZar_cEr_kYyAL(request_body);
+        பதில் vitY.nilYk_kuRi, ஜேசான்_ஆக்கு(vitY.vitY_utal);
     }
 }
 
 வழி பதி, "/payaZarkaL/:peyar/pawku" {
-    தளம்_இணை சீகுலைட், களக்_கோப்பு();
-    அனுமதி = அனுமதி_பெறு(புலம்_அல்லது(headers, "authorization", ""), மேலாளர்கள்());
-    (தவறா(அனுமதி)) எனில் {
-        பதில் தவறு_மதிப்பு(அனுமதி).நிலைக்_குறி, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(அனுமதி).விடை_உடல்);
+    தளம்_இணை சீகுலைட், kaLak_kOppu();
+    aZumaqi = aZumaqi_peRu(புலம்_அல்லது(headers, "authorization", ""), mElALarkaL());
+    (தவறா(aZumaqi)) எனில் {
+        பதில் தவறு_மதிப்பு(aZumaqi).nilYk_kuRi, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(aZumaqi).vitY_utal);
     } இன்றேல் {
-        விடை = பங்கு_மாற்று_கையாள்(param_peyar, request_body);
-        பதில் விடை.நிலைக்_குறி, ஜேசான்_ஆக்கு(விடை.விடை_உடல்);
+        vitY = pawku_mARRu_kYyAL(param_peyar, request_body);
+        பதில் vitY.nilYk_kuRi, ஜேசான்_ஆக்கு(vitY.vitY_utal);
     }
 }
 
 வழி பதி, "/payaZarkaL/:peyar/katavuccol" {
-    தளம்_இணை சீகுலைட், களக்_கோப்பு();
-    அனுமதி = அனுமதி_பெறு(புலம்_அல்லது(headers, "authorization", ""), மேலாளர்கள்());
-    (தவறா(அனுமதி)) எனில் {
-        பதில் தவறு_மதிப்பு(அனுமதி).நிலைக்_குறி, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(அனுமதி).விடை_உடல்);
+    தளம்_இணை சீகுலைட், kaLak_kOppu();
+    aZumaqi = aZumaqi_peRu(புலம்_அல்லது(headers, "authorization", ""), mElALarkaL());
+    (தவறா(aZumaqi)) எனில் {
+        பதில் தவறு_மதிப்பு(aZumaqi).nilYk_kuRi, ஜேசான்_ஆக்கு(தவறு_மதிப்பு(aZumaqi).vitY_utal);
     } இன்றேல் {
-        விடை = கடவுச்சொல்_மாற்று_கையாள்(param_peyar, request_body);
-        பதில் விடை.நிலைக்_குறி, ஜேசான்_ஆக்கு(விடை.விடை_உடல்);
+        vitY = katavuccol_mARRu_kYyAL(param_peyar, request_body);
+        பதில் vitY.nilYk_kuRi, ஜேசான்_ஆக்கு(vitY.vitY_utal);
     }
 }
 
 // __The service hook signs in with the token in its url, not a user's; see__
 // __கொக்கி_கையாள்.__
 வழி பதி, "/ajUr/kokki/:cIttu" {
-    தளம்_இணை சீகுலைட், களக்_கோப்பு();
-    விடை = கொக்கி_கையாள்(param_cIttu, request_body,
-        கைரேகை(சூழல்("ALUVALAKAM_HOOK_TOKEN", ""), சேவை_விசை()), சேவை_விசை(),
-        சூழல்("AZURE_DEVOPS_SERVICE_USER", ""), அஜூர்_பெறுவி);
-    பதில் விடை.நிலைக்_குறி, ஜேசான்_ஆக்கு(விடை.விடை_உடல்);
+    தளம்_இணை சீகுலைட், kaLak_kOppu();
+    vitY = kokki_kYyAL(param_cIttu, request_body,
+        kYrEkY(சூழல்("ALUVALAKAM_HOOK_TOKEN", ""), cEvY_vicY()), cEvY_vicY(),
+        சூழல்("AZURE_DEVOPS_SERVICE_USER", ""), ajUr_peRuvi);
+    பதில் vitY.nilYk_kuRi, ஜேசான்_ஆக்கு(vitY.vitY_utal);
 }
 
 // __The outbox worker. Time is the wall clock in seconds, so a row's backoff means__
 // __the same after a restart as before it; the jitter is drawn from the process's__
 // __milliseconds, since the language has no random numbers.__
 இடைவெளி 15 {
-    தளம்_இணை சீகுலைட், களக்_கோப்பு();
-    வரிசையை_அனுப்பு(இப்போதைய_நொடி(), 0.7 + மீதி(வன்_மில்லி(), 600) / 1000, அஜூர்_அனுப்புவி);
+    தளம்_இணை சீகுலைட், kaLak_kOppu();
+    varicYyY_aZuppu(இப்போதைய_நொடி(), 0.7 + mIqi(வன்_மில்லி(), 600) / 1000, ajUr_aZuppuvi);
 }

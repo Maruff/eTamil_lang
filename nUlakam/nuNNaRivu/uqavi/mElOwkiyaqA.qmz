@@ -21,12 +21,12 @@
 // __matches means the question was ambiguous, and saying so is more useful__
 // __than picking one.__
 // தெளிவான வெற்றி இல்லையெனில் கேள்வியே தெளிவற்றது
-அச்சு மேலோங்கியதா([{"குறி": "a", "மதிப்பெண்": 9.0},
-                    {"குறி": "b", "மதிப்பெண்": 2.0}], 2);
-அச்சு மேலோங்கியதா([{"குறி": "a", "மதிப்பெண்": 4.2},
-                    {"குறி": "b", "மதிப்பெண்": 4.0}], 2);
+அச்சு mElOwkiyaqA([{"kuRi": "a", "maqippeN": 9.0},
+                    {"kuRi": "b", "maqippeN": 2.0}], 2);
+அச்சு mElOwkiyaqA([{"kuRi": "a", "maqippeN": 4.2},
+                    {"kuRi": "b", "maqippeN": 4.0}], 2);
 
 // __A single result is dominant by definition, and an empty list is not.__
 // ஒரே முடிவு தானாகவே மேலோங்கியது; காலிப் பட்டியல் அல்ல
-அச்சு மேலோங்கியதா([{"குறி": "a", "மதிப்பெண்": 1.0}], 2);
-அச்சு மேலோங்கியதா([], 2);
+அச்சு mElOwkiyaqA([{"kuRi": "a", "maqippeN": 1.0}], 2);
+அச்சு mElOwkiyaqA([], 2);

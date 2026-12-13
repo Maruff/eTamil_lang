@@ -131,7 +131,7 @@ eTamil runs backend programs today: functions, collections, error handling, modu
 | Type checking | ✅ Working | a declared type is enforced, with a position; deliberately narrow — no rule the rest of the language does not follow |
 | Tests in eTamil (`nUlakam/cOqaZY/cOqaZY.qmz`) | ✅ Working | assertions, a summary, and a non-zero exit when anything fails, so a suite gates CI. `kaNakkiyal/vari_cOqaZY.qmz` is fifteen of them about GST arithmetic. `வெளியேறு(நிலை)` is what ends the process with a status |
 | Interactive shell (`--repl`) | ✅ Working | variables persist between lines, a செயல் can be typed across several, `இறக்கு` works, and a bare expression is answered rather than refused — `0.1 + 0.2` prints `0.3`. `:vars` shows what the session holds |
-| VS Code extension | ✅ Working | [`Maruff/eTamil_vsCode`](https://github.com/Maruff/eTamil_vsCode) — highlighting for all 203 keywords in every spelling, completions for 98 builtins and 940 `nUlakam` functions, and errors from `--check` as you type. Carries the compiler, the standard library, the examples and the eTamil font, so installing it is the whole installation. Grammar and completion data are **generated** from `lexer.rs`; CI fails if they drift |
+| VS Code extension | ✅ Working | [`Maruff/eTamil_vsCode`](https://github.com/Maruff/eTamil_vsCode) — highlighting for all 203 keywords in every spelling, completions for 98 builtins and 1003 `nUlakam` functions, and errors from `--check` as you type. Carries the compiler, the standard library, the examples and the eTamil font, so installing it is the whole installation. Grammar and completion data are **generated** from `lexer.rs`; CI fails if they drift |
 | Retail banking libraries (`nUlakam/vawki`, `miZkYyoppam`, `kataZqakaval`) | 🟡 Written, with tests and a worked example for every public function; nothing run against an e-Sign provider's sandbox or a bureau | loans, deposits, UPI AutoPay and NACH mandates, Aadhaar e-Sign, KYC and consent, and a GL mapping. Rates and thresholds are parameters, never written into a library |
 | Language server (`etamil-lsp`) | 🟡 Built and tested; not tried in a live editor | the compiler's own diagnostics in both languages, completion of keywords (with statement templates), builtins and standard-library functions (which add their `இறக்கு`), hover, go to definition. In every release package |
 | JetBrains plugin (`packaging/jetbrains/`) | 🟡 Built; verified against IDEA 2024.2; not tried in a live IDE | highlighting, the language server through LSP4IJ, and a run configuration (run, check only, or serve). No debugger: the compiler has none to attach to |
@@ -764,7 +764,7 @@ The standard library and the accounting framework are eTamil source, not Rust. T
 
 ```etamil
 இறக்கு "nUlakam/paNam/paNam.qmz";
-அச்சு ரூபாய்(12345678.5);            // ₹1,23,45,678.50 — Indian grouping
+அச்சு rUpAy(12345678.5);            // ₹1,23,45,678.50 — Indian grouping
 ```
 
 ```etamil

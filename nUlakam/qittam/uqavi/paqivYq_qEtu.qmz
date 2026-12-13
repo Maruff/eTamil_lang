@@ -13,12 +13,12 @@
 
 // __The working store of a pass: an activity code with a start and a finish.__
 // ஒரு கடப்பின் வேலைப் பதிவு
-பதிவுகள் = [{"செயல்_குறி": "A", "தொடக்கம்": 0, "முடிவு": 3},
-             {"செயல்_குறி": "B", "தொடக்கம்": 3, "முடிவு": 7}];
+paqivukaL = [{"ceyal_kuRi": "A", "qotakkam": 0, "mutivu": 3},
+             {"ceyal_kuRi": "B", "qotakkam": 3, "mutivu": 7}];
 
-அச்சு பதிவைத்_தேடு(பதிவுகள், "B", "தொடக்கம்");
-அச்சு பதிவைத்_தேடு(பதிவுகள், "B", "முடிவு");
+அச்சு paqivYq_qEtu(paqivukaL, "B", "qotakkam");
+அச்சு paqivYq_qEtu(paqivukaL, "B", "mutivu");
 
 // __Anything but \"தொடக்கம்\" reads the finish.__
 // தொடக்கம் அல்லாத எதுவும் முடிவையே படிக்கும்
-அச்சு பதிவைத்_தேடு(பதிவுகள், "A", "எதுவும்");
+அச்சு paqivYq_qEtu(paqivukaL, "A", "எதுவும்");

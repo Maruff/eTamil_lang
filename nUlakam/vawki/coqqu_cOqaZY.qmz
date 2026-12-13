@@ -32,11 +32,11 @@
 // __loader asks for `amal_mutivu IS NULL`, and a row holding "" is a row still__
 // __in force according to nobody. Omitting the column is how a NULL is written__
 // __from here.__
-நிரல்கள் = "(vakY, nAtkaL_muqal, nAtkaL_varY, oqukkItu_vikiqam, amal_qotakkam, mUlam)";
+niralkaL = "(vakY, nAtkaL_muqal, nAtkaL_varY, oqukkItu_vikiqam, amal_qotakkam, mUlam)";
 
-தளம்_செய் "INSERT INTO coqqu_viqimuRY " & நிரல்கள் & " VALUES (?,?,?,?,?,?)",
+தளம்_செய் "INSERT INTO coqqu_viqimuRY " & niralkaL & " VALUES (?,?,?,?,?,?)",
           ["நல்லது", 0, 90, 1, "2020-01-01", "சோதனை"];
-தளம்_செய் "INSERT INTO coqqu_viqimuRY " & நிரல்கள் & " VALUES (?,?,?,?,?,?)",
+தளம்_செய் "INSERT INTO coqqu_viqimuRY " & niralkaL & " VALUES (?,?,?,?,?,?)",
           ["சந்தேகம்", 91, 365, 20, "2020-01-01", "சோதனை"];
 
 // __No upper bound at all: that column is left out too.__
@@ -52,45 +52,45 @@
              VALUES (?,?,?,?,?,?,?)",
           ["பழையது", 0, 90, 5, "2010-01-01", "2020-01-01", "சோதனை"];
 
-ஓட்டம் = சோதனை_தொடக்கம்("சொத்து வகைப்பாடு");
+Ottam = cOqaZY_qotakkam("சொத்து வகைப்பாடு");
 
-விதிகள் = விதிமுறைகளை_ஏற்று("2026-08-22");
-ஓட்டம் = சமம்(ஓட்டம், நீளம்(விதிகள்), 3,
+viqikaL = viqimuRYkaLY_ERRu("2026-08-22");
+Ottam = camam(Ottam, நீளம்(viqikaL), 3,
               "a rule that has been replaced is not in force");
 
 // __--- the boundaries -------------------------------------------------------__
 //
 // __The day a class starts and the day it ends are where a classification is__
 // __got wrong, so each is asserted on both sides.__
-// வகை_பெயர்(விதிகள், நாட்கள்) — தாமத நாட்களுக்கு உரிய வகையின் பெயர்
-செயல் வகை_பெயர்(விதிகள், நாட்கள்) {
-    விடை = வகைப்படுத்து(விதிகள், நாட்கள்);
-    (தவறா(விடை)) எனில் { திரும்பு "—"; }
-    திரும்பு மதிப்பு(விடை)["vakY"];
+// __vakY_peyar(விதிகள், nAtkaL) — தாமத நாட்களுக்கு உரிய வகையின் பெயர்__
+செயல் vakY_peyar(viqikaL, nAtkaL) {
+    vitY = vakYppatuqqu(viqikaL, nAtkaL);
+    (தவறா(vitY)) எனில் { திரும்பு "—"; }
+    திரும்பு மதிப்பு(vitY)["vakY"];
 }
 
-ஓட்டம் = சமம்(ஓட்டம், வகை_பெயர்(விதிகள், 0), "நல்லது", "nothing overdue");
-ஓட்டம் = சமம்(ஓட்டம், வகை_பெயர்(விதிகள், 90), "நல்லது", "the last day of the first class");
-ஓட்டம் = சமம்(ஓட்டம், வகை_பெயர்(விதிகள், 91), "சந்தேகம்", "and the first day of the next");
-ஓட்டம் = சமம்(ஓட்டம், வகை_பெயர்(விதிகள், 365), "சந்தேகம்", "its last day");
-ஓட்டம் = சமம்(ஓட்டம், வகை_பெயர்(விதிகள், 366), "இழப்பு", "and over into the last class");
+Ottam = camam(Ottam, vakY_peyar(viqikaL, 0), "நல்லது", "nothing overdue");
+Ottam = camam(Ottam, vakY_peyar(viqikaL, 90), "நல்லது", "the last day of the first class");
+Ottam = camam(Ottam, vakY_peyar(viqikaL, 91), "சந்தேகம்", "and the first day of the next");
+Ottam = camam(Ottam, vakY_peyar(viqikaL, 365), "சந்தேகம்", "its last day");
+Ottam = camam(Ottam, vakY_peyar(viqikaL, 366), "இழப்பு", "and over into the last class");
 
 // __The open-ended class is the one that broke first: an upper bound written__
 // __NULL arrives as nil, and nil is equal to nothing, so comparing it against a__
 // __number put every very old account outside every rule.__
-ஓட்டம் = சமம்(ஓட்டம், வகை_பெயர்(விதிகள், 5000), "இழப்பு",
+Ottam = camam(Ottam, vakY_peyar(viqikaL, 5000), "இழப்பு",
               "a class with no upper bound catches everything above it");
 
 // __--- what is set aside ----------------------------------------------------__
-கணக்கு = ஒதுக்கீடு(விதிகள், 100, 1000000);
-ஓட்டம் = உறுதிசெய்(ஓட்டம், சரியா(கணக்கு), "a hundred days overdue classifies");
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(கணக்கு)["ஒதுக்கீடு"], 200000,
+kaNakku = oqukkItu(viqikaL, 100, 1000000);
+Ottam = uRuqicey(Ottam, சரியா(kaNakku), "a hundred days overdue classifies");
+Ottam = camam(Ottam, மதிப்பு(kaNakku)["oqukkItu"], 200000,
               "20 per cent of ten lakh is two lakh");
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(கணக்கு)["வகைப்பாடு"], "சந்தேகம்",
+Ottam = camam(Ottam, மதிப்பு(kaNakku)["vakYppAtu"], "சந்தேகம்",
               "and it says which class it used");
 
-நல்லது = ஒதுக்கீடு(விதிகள், 10, 1000000);
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(நல்லது)["ஒதுக்கீடு"], 10000,
+nallaqu = oqukkItu(viqikaL, 10, 1000000);
+Ottam = camam(Ottam, மதிப்பு(nallaqu)["oqukkItu"], 10000,
               "a performing account still provisions something");
 
 // __--- what it refuses to guess ---------------------------------------------__
@@ -98,15 +98,15 @@
 // __An account no rule covers is not quietly called standard. Standard is the__
 // __class that provisions least, so that default would understate the exposure__
 // __— the one direction a provisioning error must never go.__
-காலி = [];
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(வகைப்படுத்து(காலி, 30)),
+kAli = [];
+Ottam = uRuqicey(Ottam, தவறா(vakYppatuqqu(kAli, 30)),
                     "with no rules at all it refuses rather than assuming");
 
 // __--- and what it will not vouch for ---------------------------------------__
-சரிபார்க்காதவை = சரிபார்க்கப்படாதவை(விதிகள்);
-ஓட்டம் = சமம்(ஓட்டம், நீளம்(சரிபார்க்காதவை), 1,
+caripArkkAqavY = caripArkkappatAqavY(viqikaL);
+Ottam = camam(Ottam, நீளம்(caripArkkAqavY), 1,
               "the placeholder row is named");
-ஓட்டம் = சமம்(ஓட்டம், சரிபார்க்காதவை[0], "இழப்பு",
+Ottam = camam(Ottam, caripArkkAqavY[0], "இழப்பு",
               "and it is the one whose source says PLACEHOLDER");
 
-சோதனை_முடிவு(ஓட்டம்);
+cOqaZY_mutivu(Ottam);

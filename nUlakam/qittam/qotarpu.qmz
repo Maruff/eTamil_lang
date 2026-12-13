@@ -37,13 +37,13 @@
 // __It is elapsed time with no activity, no cost and no owner — the commonest__
 // __way a schedule conceals a dependency on somebody outside the project:__
 // __concrete curing, a permit, a supplier's lead time. It appears in no resource__
-// __plan and no budget, and தாமதப்_பங்கு exists to say how much of a project is__
+// __plan and no budget, and qAmaqap_pawku exists to say how much of a project is__
 // __spent waiting.__
 //
 // __And **a lag cannot be crashed**. curukkal.qmz says only critical activities__
 // __are worth shortening; the companion rule is that only the *work* on them__
 // __can be. A critical path that is half lag compresses by half of what its__
-// __duration suggests, and சுருக்கக்கூடிய_காலம் says so before the money is__
+// __duration suggests, and curukkakkUtiya_kAlam says so before the money is__
 // __spent finding out.__
 
 இறக்கு "../atippatY/kaNiqam.qmz";
@@ -52,51 +52,51 @@
 // __How many passes before a network is called circular. A pass propagates at__
 // __least one activity's worth of constraint, so a sound network settles well__
 // __within its own size; anything past that is not converging.__
-// தொடர்பு_சுற்று_எல்லை() — வலையைக் கணக்கிடும்போது எத்தனை சுற்று வரை
-செயல் தொடர்பு_சுற்று_எல்லை() { திரும்பு 200; }
+// __qotarpu_cuRRu_ellY() — வலையைக் கணக்கிடும்போது எத்தனை சுற்று வரை__
+செயல் qotarpu_cuRRu_ellY() { திரும்பு 200; }
 
 // =========================================================================
 // __கட்டமைப்பு — activities and relationships__
 // =========================================================================
 //
-// முனை_ஆக்கு(முனைக்_குறி, விவரம், கால_அளவு)
+// __muZY_Akku(முனைக்_குறி, விவரம், கால_அளவு)__
 //
-// __An activity. Unlike pAqY.qmz's செயல்_ஆக்கு it carries **no predecessors** —__
+// __An activity. Unlike pAqY.qmz's ceyal_Akku it carries **no predecessors** —__
 // __a relationship now has a type and a lag of its own and no longer fits inside__
 // __a list of codes.__
-// முனை_ஆக்கு(முனைக்_குறி, விவரம், கால_அளவு) — வலையில் ஒரு முனையை உருவாக்கும்
-செயல் முனை_ஆக்கு(முனைக்_குறி, விவரம், கால_அளவு) {
-    திரும்பு {"குறி": முனைக்_குறி,
-              "விவரம்": விவரம்,
-              "கால_அளவு": கால_அளவு};
+// __muZY_Akku(முனைக்_குறி, விவரம், கால_அளவு) — வலையில் ஒரு முனையை உருவாக்கும்__
+செயல் muZY_Akku(muZYk_kuRi, vivaram, kAla_aLavu) {
+    திரும்பு {"kuRi": muZYk_kuRi,
+              "vivaram": vivaram,
+              "kAla_aLavu": kAla_aLavu};
 }
 
-// தொடர்பு_ஆக்கு(முன்னோடிக்_குறி, பின்தொடர்க்_குறி, தொடர்பு_வகை, தாமதம்)
+// __qotarpu_Akku(முன்னோடிக்_குறி, பின்தொடர்க்_குறி, தொடர்பு_வகை, தாமதம்)__
 // __தொடர்பு_ஆக்கு(முன்னோடிக்_குறி, பின்தொடர்க்_குறி, தொடர்பு_வகை, தாமதம்) — one dependency edge__
-// தொடர்பு_ஆக்கு(முன்னோடிக்_குறி, பின்தொடர்க்_குறி, தொடர்பு_வகை, தாமதம்) — இரு முனைகளுக்கு இடையே ஒரு சார்பு
+// __qotarpu_Akku(முன்னோடிக்_குறி, பின்தொடர்க்_குறி, தொடர்பு_வகை, தாமதம்) — இரு முனைகளுக்கு இடையே ஒரு சார்பு__
 //
 // __The kind and the lag travel with the edge rather than with either activity, because the same pair can be related more than once: a long task can be both SS+5 and FF+2 against its successor, which is how overlapping work is modelled honestly.__
-செயல் தொடர்பு_ஆக்கு(முன்னோடிக்_குறி, பின்தொடர்க்_குறி, தொடர்பு_வகை, தாமதம்) {
-    திரும்பு {"முன்னோடி": முன்னோடிக்_குறி,
-              "பின்தொடர்": பின்தொடர்க்_குறி,
-              "வகை": தொடர்பு_வகை,
-              "தாமதம்": தாமதம்};
+செயல் qotarpu_Akku(muZZOtik_kuRi, piZqotark_kuRi, qotarpu_vakY, qAmaqam) {
+    திரும்பு {"muZZOti": muZZOtik_kuRi,
+              "piZqotar": piZqotark_kuRi,
+              "vakY": qotarpu_vakY,
+              "qAmaqam": qAmaqam};
 }
 
 // __தொடர்பு_வகை_சரியா(தொடர்பு_வகை) — is this one of the four dependency types?__
-// தொடர்பு_வகை_சரியா(தொடர்பு_வகை) — இது நான்கு வகைகளில் ஒன்றா
+// __qotarpu_vakY_cariyA(தொடர்பு_வகை) — இது நான்கு வகைகளில் ஒன்றா__
 //
 // __A mistyped kind would otherwise fall through every branch of the pass and impose no constraint at all — an edge that is silently ignored, which shows up as a schedule that is impossibly short rather than as an error.__
-செயல் தொடர்பு_வகை_சரியா(தொடர்பு_வகை) {
-    (தொடர்பு_வகை == "முடிவு_தொடக்கம்") எனில் { திரும்பு மெய்; }
-    (தொடர்பு_வகை == "தொடக்கம்_தொடக்கம்") எனில் { திரும்பு மெய்; }
-    (தொடர்பு_வகை == "முடிவு_முடிவு") எனில் { திரும்பு மெய்; }
-    (தொடர்பு_வகை == "தொடக்கம்_முடிவு") எனில் { திரும்பு மெய்; }
+செயல் qotarpu_vakY_cariyA(qotarpu_vakY) {
+    (qotarpu_vakY == "முடிவு_தொடக்கம்") எனில் { திரும்பு மெய்; }
+    (qotarpu_vakY == "தொடக்கம்_தொடக்கம்") எனில் { திரும்பு மெய்; }
+    (qotarpu_vakY == "முடிவு_முடிவு") எனில் { திரும்பு மெய்; }
+    (qotarpu_vakY == "தொடக்கம்_முடிவு") எனில் { திரும்பு மெய்; }
     திரும்பு பொய்;
 }
 
 // __முன்னோட்டமா(ஒரு_தொடர்பு) — a lead rather than a lag__
-// முன்னோட்டமா(ஒரு_தொடர்பு) — இது தாமதமா, முன்னோட்டமா
+// __muZZOttamA(ஒரு_தொடர்பு) — இது தாமதமா, muZZOttamA__
 //
 // __A negative lag asserts the successor may begin before the predecessor ends.__
 // __If that is true the two overlap, and **overlapping work is two activities,__
@@ -106,141 +106,141 @@
 //
 // __The same overlap written as a start-to-start with a positive lag, closed by__
 // __a finish-to-finish, says what is actually true and survives being questioned.__
-// முன்னோட்டமா(ஒரு_தொடர்பு) — இத்தொடர்பு முன்னோட்டமா; எதிர்மறை இடைவெளி வேலைகள் மேற்பொருந்துவதைக் காட்டும், அது ஒன்றல்ல இரு செயல்கள்
-செயல் முன்னோட்டமா(ஒரு_தொடர்பு) {
-    திரும்பு ஒரு_தொடர்பு["தாமதம்"] < 0;
+// __muZZOttamA(ஒரு_தொடர்பு) — இத்தொடர்பு muZZOttamA; எதிர்மறை இடைவெளி வேலைகள் மேற்பொருந்துவதைக் காட்டும், அது ஒன்றல்ல இரு செயல்கள்__
+செயல் muZZOttamA(oru_qotarpu) {
+    திரும்பு oru_qotarpu["qAmaqam"] < 0;
 }
 
 // __--- helpers, named apart from pAqY.qmz's --------------------------------__
 
 // __முனையைப்_பெறு(முனைகள், முனைக்_குறி) — find one activity by its code__
-// முனையைப்_பெறு(முனைகள், முனைக்_குறி) — குறியைக் கொண்டு ஒரு முனையைத் தேடும்
+// __muZYyYp_peRu(முனைகள், முனைக்_குறி) — குறியைக் கொண்டு ஒரு முனையைத் தேடும்__
 //
 // __சரி with the activity, or தவறு naming the code. An edge that points at an activity which is not in the network is a data error worth stopping on: ignoring it would drop a constraint and shorten the critical path.__
-செயல் முனையைப்_பெறு(முனைகள், முனைக்_குறி) {
-    ஒவ்வொரு ஒரு_முனை இல் முனைகள் {
-        (ஒரு_முனை["குறி"] == முனைக்_குறி) எனில் { திரும்பு சரி(ஒரு_முனை); }
+செயல் muZYyYp_peRu(muZYkaL, muZYk_kuRi) {
+    ஒவ்வொரு oru_muZY இல் muZYkaL {
+        (oru_muZY["kuRi"] == muZYk_kuRi) எனில் { திரும்பு சரி(oru_muZY); }
     }
-    திரும்பு தவறு("முனை இல்லை  (no such activity): " & சொல்லாக்கு(முனைக்_குறி));
+    திரும்பு தவறு("முனை இல்லை  (no such activity): " & சொல்லாக்கு(muZYk_kuRi));
 }
 
 // __கால_அளவைப்_பெறு(முனைகள், முனைக்_குறி) — an activity's duration, or zero__
-// கால_அளவைப்_பெறு(முனைகள், முனைக்_குறி) — ஒரு செயலின் கால அளவு; இல்லையெனில் பூஜ்ஜியம்
+// __kAla_aLavYp_peRu(முனைகள், முனைக்_குறி) — ஒரு செயலின் கால அளவு; இல்லையெனில் பூஜ்ஜியம்__
 //
-// __Answers 0 for an unknown code rather than propagating a தவறு, because this is called inside the forward pass where a missing activity contributes no time. முனையைப்_பெறு is the one to use when absence should be reported.__
-செயல் கால_அளவைப்_பெறு(முனைகள், முனைக்_குறி) {
-    விடை = முனையைப்_பெறு(முனைகள், முனைக்_குறி);
-    (தவறா(விடை)) எனில் { திரும்பு 0; }
-    திரும்பு மதிப்பு(விடை)["கால_அளவு"];
+// __Answers 0 for an unknown code rather than propagating a தவறு, because this is called inside the forward pass where a missing activity contributes no time. muZYyYp_peRu is the one to use when absence should be reported.__
+செயல் kAla_aLavYp_peRu(muZYkaL, muZYk_kuRi) {
+    vitY = muZYyYp_peRu(muZYkaL, muZYk_kuRi);
+    (தவறா(vitY)) எனில் { திரும்பு 0; }
+    திரும்பு மதிப்பு(vitY)["kAla_aLavu"];
 }
 
 // __முந்தியைப்_பெறு(முந்திகள், முனைக்_குறி, புலப்_பெயர்) — read one early-pass field__
-// முந்தியைப்_பெறு(முந்திகள், முனைக்_குறி, புலப்_பெயர்) — முன்னோக்கிய கடப்பின் ஒரு புலம்
+// __munqiyYp_peRu(முந்திகள், முனைக்_குறி, புலப்_பெயர்) — முன்னோக்கிய கடப்பின் ஒரு புலம்__
 //
 // __தொடக்கம் or முடிவு for an activity, 0 if it has not been reached. The field is named rather than having two functions, because the four dependency types need different ends of the predecessor and the caller already knows which.__
-செயல் முந்தியைப்_பெறு(முந்திகள், முனைக்_குறி, புலப்_பெயர்) {
-    ஒவ்வொரு ஒரு_நிலை இல் முந்திகள் {
-        (ஒரு_நிலை["குறி"] == முனைக்_குறி) எனில் { திரும்பு ஒரு_நிலை[புலப்_பெயர்]; }
+செயல் munqiyYp_peRu(munqikaL, muZYk_kuRi, pulap_peyar) {
+    ஒவ்வொரு oru_nilY இல் munqikaL {
+        (oru_nilY["kuRi"] == muZYk_kuRi) எனில் { திரும்பு oru_nilY[pulap_peyar]; }
     }
     திரும்பு 0;
 }
 
-// முந்தியை_அமை(முந்திகள், முனைக்_குறி, புது_தொடக்கம், கால_அளவு)
+// __munqiyY_amY(முந்திகள், முனைக்_குறி, புது_தொடக்கம், கால_அளவு)__
 //
 // __Writes the early start and the early finish together, because the second__
 // __follows from the first and letting them drift apart is how a scheduler ends__
 // __up with an activity whose finish is not its start plus its duration.__
-// முந்தியை_அமை(முந்திகள், முனைக்_குறி, புது_தொடக்கம், கால_அளவு) — முன்னோக்கிய கடப்பில் ஒரு பதிவை எழுதும்
-செயல் முந்தியை_அமை(முந்திகள், முனைக்_குறி, புது_தொடக்கம், கால_அளவு) {
-    விடை = [];
-    ஒவ்வொரு ஒரு_நிலை இல் முந்திகள் {
-        (ஒரு_நிலை["குறி"] == முனைக்_குறி) எனில் {
-            விடை = இணை(விடை, {"குறி": முனைக்_குறி,
-                                "தொடக்கம்": புது_தொடக்கம்,
-                                "முடிவு": புது_தொடக்கம் + கால_அளவு});
+// __munqiyY_amY(முந்திகள், முனைக்_குறி, புது_தொடக்கம், கால_அளவு) — முன்னோக்கிய கடப்பில் ஒரு பதிவை எழுதும்__
+செயல் munqiyY_amY(munqikaL, muZYk_kuRi, puqu_qotakkam, kAla_aLavu) {
+    vitY = [];
+    ஒவ்வொரு oru_nilY இல் munqikaL {
+        (oru_nilY["kuRi"] == muZYk_kuRi) எனில் {
+            vitY = இணை(vitY, {"kuRi": muZYk_kuRi,
+                                "qotakkam": puqu_qotakkam,
+                                "mutivu": puqu_qotakkam + kAla_aLavu});
         } இன்றேல் {
-            விடை = இணை(விடை, ஒரு_நிலை);
+            vitY = இணை(vitY, oru_nilY);
         }
     }
-    திரும்பு விடை;
+    திரும்பு vitY;
 }
 
 // __தாழ்த்தியை_அமை(தாழ்த்திகள், முனைக்_குறி, புது_முடிவு, கால_அளவு) — write one late-pass entry__
-// தாழ்த்தியை_அமை(தாழ்த்திகள், முனைக்_குறி, புது_முடிவு, கால_அளவு) — பின்னோக்கிய கடப்பில் ஒரு பதிவை எழுதும்
+// __qAzqqiyY_amY(தாழ்த்திகள், முனைக்_குறி, புது_முடிவு, கால_அளவு) — பின்னோக்கிய கடப்பில் ஒரு பதிவை எழுதும்__
 //
-// __The mirror of முந்தியை_அமை: the backward pass knows the late finish and derives the late start, so both are written together and cannot drift apart. Rebuilds the list rather than mutating it, which keeps each pass a value the tests can compare.__
-செயல் தாழ்த்தியை_அமை(தாழ்த்திகள், முனைக்_குறி, புது_முடிவு, கால_அளவு) {
-    விடை = [];
-    ஒவ்வொரு ஒரு_நிலை இல் தாழ்த்திகள் {
-        (ஒரு_நிலை["குறி"] == முனைக்_குறி) எனில் {
-            விடை = இணை(விடை, {"குறி": முனைக்_குறி,
-                                "தொடக்கம்": புது_முடிவு - கால_அளவு,
-                                "முடிவு": புது_முடிவு});
+// __The mirror of munqiyY_amY: the backward pass knows the late finish and derives the late start, so both are written together and cannot drift apart. Rebuilds the list rather than mutating it, which keeps each pass a value the tests can compare.__
+செயல் qAzqqiyY_amY(qAzqqikaL, muZYk_kuRi, puqu_mutivu, kAla_aLavu) {
+    vitY = [];
+    ஒவ்வொரு oru_nilY இல் qAzqqikaL {
+        (oru_nilY["kuRi"] == muZYk_kuRi) எனில் {
+            vitY = இணை(vitY, {"kuRi": muZYk_kuRi,
+                                "qotakkam": puqu_mutivu - kAla_aLavu,
+                                "mutivu": puqu_mutivu});
         } இன்றேல் {
-            விடை = இணை(விடை, ஒரு_நிலை);
+            vitY = இணை(vitY, oru_nilY);
         }
     }
-    திரும்பு விடை;
+    திரும்பு vitY;
 }
 
 // =========================================================================
 // __கட்டுப்பாடுகள் — one relationship, as a bound__
 // =========================================================================
 //
-// தேவையான_தொடக்கம்(ஒரு_தொடர்பு, முன்னோடி_தொடக்கம், முன்னோடி_முடிவு,
+// __qEvYyAZa_qotakkam(ஒரு_தொடர்பு, முன்னோடி_தொடக்கம், முன்னோடி_முடிவு,__
 //                    பின்தொடர்_கால_அளவு)
 //
 // __The earliest the successor may start, given this one relationship. The four__
 // __types differ only here, which is why the passes below need no cases.__
-// தேவையான_தொடக்கம்(ஒரு_தொடர்பு, முன்னோடி_தொடக்கம், முன்னோடி_முடிவு, தாமதம்) — சார்பு கோரும் மிகச் சீக்கிரத் தொடக்கம்
-செயல் தேவையான_தொடக்கம்(ஒரு_தொடர்பு, முன்னோடி_தொடக்கம், முன்னோடி_முடிவு,
-                        பின்தொடர்_கால_அளவு) {
-    தாமதம் = ஒரு_தொடர்பு["தாமதம்"];
-    வகைப்_பெயர் = ஒரு_தொடர்பு["வகை"];
+// __qEvYyAZa_qotakkam(ஒரு_தொடர்பு, முன்னோடி_தொடக்கம், முன்னோடி_முடிவு, தாமதம்) — சார்பு கோரும் மிகச் சீக்கிரத் தொடக்கம்__
+செயல் qEvYyAZa_qotakkam(oru_qotarpu, muZZOti_qotakkam, muZZOti_mutivu,
+                        piZqotar_kAla_aLavu) {
+    qAmaqam = oru_qotarpu["qAmaqam"];
+    vakYp_peyar = oru_qotarpu["vakY"];
 
-    (வகைப்_பெயர் == "முடிவு_தொடக்கம்") எனில் {
-        திரும்பு முன்னோடி_முடிவு + தாமதம்;
+    (vakYp_peyar == "முடிவு_தொடக்கம்") எனில் {
+        திரும்பு muZZOti_mutivu + qAmaqam;
     }
-    (வகைப்_பெயர் == "தொடக்கம்_தொடக்கம்") எனில் {
-        திரும்பு முன்னோடி_தொடக்கம் + தாமதம்;
+    (vakYp_peyar == "தொடக்கம்_தொடக்கம்") எனில் {
+        திரும்பு muZZOti_qotakkam + qAmaqam;
     }
-    (வகைப்_பெயர் == "முடிவு_முடிவு") எனில் {
-        திரும்பு முன்னோடி_முடிவு + தாமதம் - பின்தொடர்_கால_அளவு;
+    (vakYp_peyar == "முடிவு_முடிவு") எனில் {
+        திரும்பு muZZOti_mutivu + qAmaqam - piZqotar_kAla_aLavu;
     }
     // தொடக்கம்_முடிவு
-    திரும்பு முன்னோடி_தொடக்கம் + தாமதம் - பின்தொடர்_கால_அளவு;
+    திரும்பு muZZOti_qotakkam + qAmaqam - piZqotar_kAla_aLavu;
 }
 
-// அனுமதித்த_முடிவு(ஒரு_தொடர்பு, பின்தொடர்_தொடக்கம், பின்தொடர்_முடிவு,
+// __aZumaqiqqa_mutivu(ஒரு_தொடர்பு, பின்தொடர்_தொடக்கம், பின்தொடர்_முடிவு,__
 //                   முன்னோடி_கால_அளவு)
 //
 // __The latest the predecessor may finish, given this one relationship. The__
 // __mirror of the above, and the reason the backward pass is the same shape as__
 // __the forward one.__
-// அனுமதித்த_முடிவு(ஒரு_தொடர்பு, பின்தொடர்_தொடக்கம், பின்தொடர்_முடிவு, தாமதம்) — சார்பு அனுமதிக்கும் மிகத் தாமதமான முடிவு
-செயல் அனுமதித்த_முடிவு(ஒரு_தொடர்பு, பின்தொடர்_தொடக்கம், பின்தொடர்_முடிவு,
-                        முன்னோடி_கால_அளவு) {
-    தாமதம் = ஒரு_தொடர்பு["தாமதம்"];
-    வகைப்_பெயர் = ஒரு_தொடர்பு["வகை"];
+// __aZumaqiqqa_mutivu(ஒரு_தொடர்பு, பின்தொடர்_தொடக்கம், பின்தொடர்_முடிவு, தாமதம்) — சார்பு அனுமதிக்கும் மிகத் தாமதமான முடிவு__
+செயல் aZumaqiqqa_mutivu(oru_qotarpu, piZqotar_qotakkam, piZqotar_mutivu,
+                        muZZOti_kAla_aLavu) {
+    qAmaqam = oru_qotarpu["qAmaqam"];
+    vakYp_peyar = oru_qotarpu["vakY"];
 
-    (வகைப்_பெயர் == "முடிவு_தொடக்கம்") எனில் {
-        திரும்பு பின்தொடர்_தொடக்கம் - தாமதம்;
+    (vakYp_peyar == "முடிவு_தொடக்கம்") எனில் {
+        திரும்பு piZqotar_qotakkam - qAmaqam;
     }
-    (வகைப்_பெயர் == "தொடக்கம்_தொடக்கம்") எனில் {
-        திரும்பு பின்தொடர்_தொடக்கம் - தாமதம் + முன்னோடி_கால_அளவு;
+    (vakYp_peyar == "தொடக்கம்_தொடக்கம்") எனில் {
+        திரும்பு piZqotar_qotakkam - qAmaqam + muZZOti_kAla_aLavu;
     }
-    (வகைப்_பெயர் == "முடிவு_முடிவு") எனில் {
-        திரும்பு பின்தொடர்_முடிவு - தாமதம்;
+    (vakYp_peyar == "முடிவு_முடிவு") எனில் {
+        திரும்பு piZqotar_mutivu - qAmaqam;
     }
     // தொடக்கம்_முடிவு
-    திரும்பு பின்தொடர்_முடிவு - தாமதம் + முன்னோடி_கால_அளவு;
+    திரும்பு piZqotar_mutivu - qAmaqam + muZZOti_kAla_aLavu;
 }
 
 // =========================================================================
 // __வலையைக் கணக்கிடுதல் — both passes__
 // =========================================================================
 //
-// தொடர்பு_வலையைக்_கணக்கிடு(முனைகள், தொடர்புகள்)
+// __qotarpu_valYyYk_kaNakkitu(முனைகள், தொடர்புகள்)__
 //
 // __Answers one record per activity — early start and finish, late start and__
 // __finish, total float — and the project duration.__
@@ -249,159 +249,159 @@
 // __is a தவறு before any arithmetic happens. A schedule with a typo in a code__
 // __silently loses the constraint otherwise, and a lost constraint makes a__
 // __project look shorter, which is the direction nobody questions.__
-// தொடர்பு_வலையைக்_கணக்கிடு(முனைகள், தொடர்புகள்) — சார்புகளுடன் கூடிய வலையைக் கணக்கிடும்
-செயல் தொடர்பு_வலையைக்_கணக்கிடு(முனைகள், தொடர்புகள்) {
-    (நீளம்(முனைகள்) == 0) எனில் {
+// __qotarpu_valYyYk_kaNakkitu(முனைகள், தொடர்புகள்) — சார்புகளுடன் கூடிய வலையைக் கணக்கிடும்__
+செயல் qotarpu_valYyYk_kaNakkitu(muZYkaL, qotarpukaL) {
+    (நீளம்(muZYkaL) == 0) எனில் {
         திரும்பு தவறு("முனைகள் இல்லை  (the network has no activities)");
     }
 
-    ஒவ்வொரு ஒரு_தொடர்பு இல் தொடர்புகள் {
-        (இல்லை தொடர்பு_வகை_சரியா(ஒரு_தொடர்பு["வகை"])) எனில் {
+    ஒவ்வொரு oru_qotarpu இல் qotarpukaL {
+        (இல்லை qotarpu_vakY_cariyA(oru_qotarpu["vakY"])) எனில் {
             திரும்பு தவறு("அறியப்படாத தொடர்பு வகை  "
                            & "(unknown relationship type): "
-                           & சொல்லாக்கு(ஒரு_தொடர்பு["வகை"]));
+                           & சொல்லாக்கு(oru_qotarpu["vakY"]));
         }
-        (தவறா(முனையைப்_பெறு(முனைகள், ஒரு_தொடர்பு["முன்னோடி"]))) எனில் {
+        (தவறா(muZYyYp_peRu(muZYkaL, oru_qotarpu["muZZOti"]))) எனில் {
             திரும்பு தவறு("தொடர்பு அறியாத முன்னோடியைக் குறிக்கிறது  "
                            & "(a relationship names a predecessor that does "
-                           & "not exist): " & சொல்லாக்கு(ஒரு_தொடர்பு["முன்னோடி"]));
+                           & "not exist): " & சொல்லாக்கு(oru_qotarpu["muZZOti"]));
         }
-        (தவறா(முனையைப்_பெறு(முனைகள், ஒரு_தொடர்பு["பின்தொடர்"]))) எனில் {
+        (தவறா(muZYyYp_peRu(muZYkaL, oru_qotarpu["piZqotar"]))) எனில் {
             திரும்பு தவறு("தொடர்பு அறியாத பின்தொடரைக் குறிக்கிறது  "
                            & "(a relationship names a successor that does not "
-                           & "exist): " & சொல்லாக்கு(ஒரு_தொடர்பு["பின்தொடர்"]));
+                           & "exist): " & சொல்லாக்கு(oru_qotarpu["piZqotar"]));
         }
     }
 
     // __--- forward pass -----------------------------------------------------__
-    முந்திகள் = [];
-    ஒவ்வொரு ஒரு_முனை இல் முனைகள் {
-        முந்திகள் = இணை(முந்திகள், {"குறி": ஒரு_முனை["குறி"],
-                                      "தொடக்கம்": 0,
-                                      "முடிவு": ஒரு_முனை["கால_அளவு"]});
+    munqikaL = [];
+    ஒவ்வொரு oru_muZY இல் muZYkaL {
+        munqikaL = இணை(munqikaL, {"kuRi": oru_muZY["kuRi"],
+                                      "qotakkam": 0,
+                                      "mutivu": oru_muZY["kAla_aLavu"]});
     }
 
-    மாறியதா = மெய்;
-    சுற்றெண் = 0;
-    (மாறியதா மற்றும் சுற்றெண் < தொடர்பு_சுற்று_எல்லை()) சுற்று {
-        மாறியதா = பொய்;
-        ஒவ்வொரு ஒரு_தொடர்பு இல் தொடர்புகள் {
-            முன்_தொடக்கம் = முந்தியைப்_பெறு(முந்திகள், ஒரு_தொடர்பு["முன்னோடி"],
-                                             "தொடக்கம்");
-            முன்_முடிவு = முந்தியைப்_பெறு(முந்திகள், ஒரு_தொடர்பு["முன்னோடி"],
-                                           "முடிவு");
-            பின்_கால_அளவு = கால_அளவைப்_பெறு(முனைகள், ஒரு_தொடர்பு["பின்தொடர்"]);
+    mARiyaqA = மெய்;
+    cuRReN = 0;
+    (mARiyaqA மற்றும் cuRReN < qotarpu_cuRRu_ellY()) சுற்று {
+        mARiyaqA = பொய்;
+        ஒவ்வொரு oru_qotarpu இல் qotarpukaL {
+            muZ_qotakkam = munqiyYp_peRu(munqikaL, oru_qotarpu["muZZOti"],
+                                             "qotakkam");
+            muZ_mutivu = munqiyYp_peRu(munqikaL, oru_qotarpu["muZZOti"],
+                                           "mutivu");
+            piZ_kAla_aLavu = kAla_aLavYp_peRu(muZYkaL, oru_qotarpu["piZqotar"]);
 
-            தேவை = தேவையான_தொடக்கம்(ஒரு_தொடர்பு, முன்_தொடக்கம், முன்_முடிவு,
-                                      பின்_கால_அளவு);
-            இப்போது = முந்தியைப்_பெறு(முந்திகள், ஒரு_தொடர்பு["பின்தொடர்"],
-                                       "தொடக்கம்");
-            (தேவை > இப்போது) எனில் {
-                முந்திகள் = முந்தியை_அமை(முந்திகள், ஒரு_தொடர்பு["பின்தொடர்"],
-                                          தேவை, பின்_கால_அளவு);
-                மாறியதா = மெய்;
+            qEvY = qEvYyAZa_qotakkam(oru_qotarpu, muZ_qotakkam, muZ_mutivu,
+                                      piZ_kAla_aLavu);
+            ippOqu = munqiyYp_peRu(munqikaL, oru_qotarpu["piZqotar"],
+                                       "qotakkam");
+            (qEvY > ippOqu) எனில் {
+                munqikaL = munqiyY_amY(munqikaL, oru_qotarpu["piZqotar"],
+                                          qEvY, piZ_kAla_aLavu);
+                mARiyaqA = மெய்;
             }
         }
-        சுற்றெண் = சுற்றெண் + 1;
+        cuRReN = cuRReN + 1;
     }
 
-    (மாறியதா) எனில் {
+    (mARiyaqA) எனில் {
         திரும்பு தவறு("வலை ஒன்றுசேரவில்லை — சுழற்சி இருக்கலாம்  "
                        & "(the forward pass did not settle; the network "
                        & "probably contains a cycle)");
     }
 
     // __The project ends when the last activity does.__
-    திட்ட_முடிவு = 0;
-    ஒவ்வொரு ஒரு_நிலை இல் முந்திகள் {
-        (ஒரு_நிலை["முடிவு"] > திட்ட_முடிவு) எனில் {
-            திட்ட_முடிவு = ஒரு_நிலை["முடிவு"];
+    qitta_mutivu = 0;
+    ஒவ்வொரு oru_nilY இல் munqikaL {
+        (oru_nilY["mutivu"] > qitta_mutivu) எனில் {
+            qitta_mutivu = oru_nilY["mutivu"];
         }
     }
 
     // __--- backward pass ----------------------------------------------------__
-    தாழ்த்திகள் = [];
-    ஒவ்வொரு ஒரு_முனை இல் முனைகள் {
-        தாழ்த்திகள் = இணை(தாழ்த்திகள்,
-                            {"குறி": ஒரு_முனை["குறி"],
-                             "தொடக்கம்": திட்ட_முடிவு - ஒரு_முனை["கால_அளவு"],
-                             "முடிவு": திட்ட_முடிவு});
+    qAzqqikaL = [];
+    ஒவ்வொரு oru_muZY இல் muZYkaL {
+        qAzqqikaL = இணை(qAzqqikaL,
+                            {"kuRi": oru_muZY["kuRi"],
+                             "qotakkam": qitta_mutivu - oru_muZY["kAla_aLavu"],
+                             "mutivu": qitta_mutivu});
     }
 
-    மாறியதா = மெய்;
-    சுற்றெண் = 0;
-    (மாறியதா மற்றும் சுற்றெண் < தொடர்பு_சுற்று_எல்லை()) சுற்று {
-        மாறியதா = பொய்;
-        ஒவ்வொரு ஒரு_தொடர்பு இல் தொடர்புகள் {
-            பின்_தொடக்கம் = முந்தியைப்_பெறு(தாழ்த்திகள்,
-                                             ஒரு_தொடர்பு["பின்தொடர்"], "தொடக்கம்");
-            பின்_முடிவு = முந்தியைப்_பெறு(தாழ்த்திகள், ஒரு_தொடர்பு["பின்தொடர்"],
-                                           "முடிவு");
-            முன்_கால_அளவு = கால_அளவைப்_பெறு(முனைகள், ஒரு_தொடர்பு["முன்னோடி"]);
+    mARiyaqA = மெய்;
+    cuRReN = 0;
+    (mARiyaqA மற்றும் cuRReN < qotarpu_cuRRu_ellY()) சுற்று {
+        mARiyaqA = பொய்;
+        ஒவ்வொரு oru_qotarpu இல் qotarpukaL {
+            piZ_qotakkam = munqiyYp_peRu(qAzqqikaL,
+                                             oru_qotarpu["piZqotar"], "qotakkam");
+            piZ_mutivu = munqiyYp_peRu(qAzqqikaL, oru_qotarpu["piZqotar"],
+                                           "mutivu");
+            muZ_kAla_aLavu = kAla_aLavYp_peRu(muZYkaL, oru_qotarpu["muZZOti"]);
 
-            அனுமதி = அனுமதித்த_முடிவு(ஒரு_தொடர்பு, பின்_தொடக்கம், பின்_முடிவு,
-                                       முன்_கால_அளவு);
-            இப்போது = முந்தியைப்_பெறு(தாழ்த்திகள், ஒரு_தொடர்பு["முன்னோடி"],
-                                       "முடிவு");
-            (அனுமதி < இப்போது) எனில் {
-                தாழ்த்திகள் = தாழ்த்தியை_அமை(தாழ்த்திகள்,
-                                              ஒரு_தொடர்பு["முன்னோடி"],
-                                              அனுமதி, முன்_கால_அளவு);
-                மாறியதா = மெய்;
+            aZumaqi = aZumaqiqqa_mutivu(oru_qotarpu, piZ_qotakkam, piZ_mutivu,
+                                       muZ_kAla_aLavu);
+            ippOqu = munqiyYp_peRu(qAzqqikaL, oru_qotarpu["muZZOti"],
+                                       "mutivu");
+            (aZumaqi < ippOqu) எனில் {
+                qAzqqikaL = qAzqqiyY_amY(qAzqqikaL,
+                                              oru_qotarpu["muZZOti"],
+                                              aZumaqi, muZ_kAla_aLavu);
+                mARiyaqA = மெய்;
             }
         }
-        சுற்றெண் = சுற்றெண் + 1;
+        cuRReN = cuRReN + 1;
     }
 
-    (மாறியதா) எனில் {
+    (mARiyaqA) எனில் {
         திரும்பு தவறு("பின்னோக்கு ஒன்றுசேரவில்லை — சுழற்சி இருக்கலாம்  "
                        & "(the backward pass did not settle; the network "
                        & "probably contains a cycle)");
     }
 
     // __--- combine ----------------------------------------------------------__
-    விடைகள் = [];
-    ஒவ்வொரு ஒரு_முனை இல் முனைகள் {
-        முன்_தொ = முந்தியைப்_பெறு(முந்திகள், ஒரு_முனை["குறி"], "தொடக்கம்");
-        முன்_மு = முந்தியைப்_பெறு(முந்திகள், ஒரு_முனை["குறி"], "முடிவு");
-        தாழ்_தொ = முந்தியைப்_பெறு(தாழ்த்திகள், ஒரு_முனை["குறி"], "தொடக்கம்");
-        தாழ்_மு = முந்தியைப்_பெறு(தாழ்த்திகள், ஒரு_முனை["குறி"], "முடிவு");
-        விடைகள் = இணை(விடைகள், {"குறி": ஒரு_முனை["குறி"],
-                                  "கால_அளவு": ஒரு_முனை["கால_அளவு"],
-                                  "முந்தி_தொடக்கம்": முன்_தொ,
-                                  "முந்தி_முடிவு": முன்_மு,
-                                  "தாழ்_தொடக்கம்": தாழ்_தொ,
-                                  "தாழ்_முடிவு": தாழ்_மு,
-                                  "மிதவை": தாழ்_தொ - முன்_தொ});
+    vitYkaL = [];
+    ஒவ்வொரு oru_muZY இல் muZYkaL {
+        muZ_qo = munqiyYp_peRu(munqikaL, oru_muZY["kuRi"], "qotakkam");
+        muZ_mu = munqiyYp_peRu(munqikaL, oru_muZY["kuRi"], "mutivu");
+        qAz_qo = munqiyYp_peRu(qAzqqikaL, oru_muZY["kuRi"], "qotakkam");
+        qAz_mu = munqiyYp_peRu(qAzqqikaL, oru_muZY["kuRi"], "mutivu");
+        vitYkaL = இணை(vitYkaL, {"kuRi": oru_muZY["kuRi"],
+                                  "kAla_aLavu": oru_muZY["kAla_aLavu"],
+                                  "munqi_qotakkam": muZ_qo,
+                                  "munqi_mutivu": muZ_mu,
+                                  "qAz_qotakkam": qAz_qo,
+                                  "qAz_mutivu": qAz_mu,
+                                  "miqavY": qAz_qo - muZ_qo});
     }
 
-    திரும்பு சரி({"முனைகள்": விடைகள், "திட்ட_காலம்": திட்ட_முடிவு});
+    திரும்பு சரி({"muZYkaL": vitYkaL, "qitta_kAlam": qitta_mutivu});
 }
 
 // __தொடர்பு_கடுமையானவை(வலை_விடை) — the codes with no float__
-// தொடர்பு_கடுமையானவை(வலை_விடை) — இளைப்பே இல்லாத முனைக் குறிகள்
-செயல் தொடர்பு_கடுமையானவை(வலை_விடை) {
-    விடை = [];
-    ஒவ்வொரு ஒரு_முனை இல் வலை_விடை["முனைகள்"] {
-        (ஒரு_முனை["மிதவை"] <= 0) எனில் {
-            விடை = இணை(விடை, ஒரு_முனை["குறி"]);
+// __qotarpu_katumYyAZavY(வலை_விடை) — இளைப்பே இல்லாத முனைக் குறிகள்__
+செயல் qotarpu_katumYyAZavY(valY_vitY) {
+    vitY = [];
+    ஒவ்வொரு oru_muZY இல் valY_vitY["muZYkaL"] {
+        (oru_muZY["miqavY"] <= 0) எனில் {
+            vitY = இணை(vitY, oru_muZY["kuRi"]);
         }
     }
-    திரும்பு விடை;
+    திரும்பு vitY;
 }
 
 // __தொடர்பு_முனையின்_புலம்(வலை_விடை, முனைக்_குறி, புலப்_பெயர்) — read one field from a solved network__
-// தொடர்பு_முனையின்_புலம்(வலை_விடை, முனைக்_குறி, புலப்_பெயர்) — கணக்கிட்ட வலையிலிருந்து ஒரு புலத்தைப் படிக்கும்
+// __qotarpu_muZYyiZ_pulam(வலை_விடை, முனைக்_குறி, புலப்_பெயர்) — கணக்கிட்ட வலையிலிருந்து ஒரு புலத்தைப் படிக்கும்__
 //
 // __For callers reading the result rather than computing it. Returns தவறு for an unknown activity, unlike the internal readers that answer zero: a report asking for an activity that is not there has made a mistake worth hearing about.__
-செயல் தொடர்பு_முனையின்_புலம்(வலை_விடை, முனைக்_குறி, புலப்_பெயர்) {
-    ஒவ்வொரு ஒரு_முனை இல் வலை_விடை["முனைகள்"] {
-        (ஒரு_முனை["குறி"] == முனைக்_குறி) எனில் {
-            திரும்பு சரி(ஒரு_முனை[புலப்_பெயர்]);
+செயல் qotarpu_muZYyiZ_pulam(valY_vitY, muZYk_kuRi, pulap_peyar) {
+    ஒவ்வொரு oru_muZY இல் valY_vitY["muZYkaL"] {
+        (oru_muZY["kuRi"] == muZYk_kuRi) எனில் {
+            திரும்பு சரி(oru_muZY[pulap_peyar]);
         }
     }
     திரும்பு தவறு("முனை இல்லை  (no such activity in the result): "
-                   & சொல்லாக்கு(முனைக்_குறி));
+                   & சொல்லாக்கு(muZYk_kuRi));
 }
 
 // =========================================================================
@@ -409,36 +409,36 @@
 // =========================================================================
 //
 // __மொத்தத்_தாமதம்(தொடர்புகள்) — every positive lag in the network, added up__
-// மொத்தத்_தாமதம்(தொடர்புகள்) — வலையில் உள்ள நேர்மறைத் தாமதங்கள் அனைத்தும்
+// __moqqaq_qAmaqam(தொடர்புகள்) — வலையில் உள்ள நேர்மறைத் தாமதங்கள் அனைத்தும்__
 //
 // __Leads are excluded deliberately: a negative lag is an overlap, not waiting,__
 // __and adding the two together would net a genuine delay against a claimed__
 // __compression and report neither.__
-செயல் மொத்தத்_தாமதம்(தொடர்புகள்) {
-    கூட்டல் = 0;
-    ஒவ்வொரு ஒரு_தொடர்பு இல் தொடர்புகள் {
-        (ஒரு_தொடர்பு["தாமதம்"] > 0) எனில் {
-            கூட்டல் = கூட்டல் + ஒரு_தொடர்பு["தாமதம்"];
+செயல் moqqaq_qAmaqam(qotarpukaL) {
+    kUttal = 0;
+    ஒவ்வொரு oru_qotarpu இல் qotarpukaL {
+        (oru_qotarpu["qAmaqam"] > 0) எனில் {
+            kUttal = kUttal + oru_qotarpu["qAmaqam"];
         }
     }
-    திரும்பு கூட்டல்;
+    திரும்பு kUttal;
 }
 
 // __முன்னோட்டங்கள்(தொடர்புகள்) — the relationships carrying a lead__
-// முன்னோட்டங்கள்(தொடர்புகள்) — முன்னோட்டம் கொண்ட தொடர்புகள்
+// __muZZOttawkaL(தொடர்புகள்) — முன்னோட்டம் கொண்ட தொடர்புகள்__
 //
 // __Worth listing rather than counting. Each one is a claim that work can__
 // __overlap, and each should be either evidenced or rewritten as the two__
 // __activities it actually describes.__
-செயல் முன்னோட்டங்கள்(தொடர்புகள்) {
-    விடை = [];
-    ஒவ்வொரு ஒரு_தொடர்பு இல் தொடர்புகள் {
-        (முன்னோட்டமா(ஒரு_தொடர்பு)) எனில் { விடை = இணை(விடை, ஒரு_தொடர்பு); }
+செயல் muZZOttawkaL(qotarpukaL) {
+    vitY = [];
+    ஒவ்வொரு oru_qotarpu இல் qotarpukaL {
+        (muZZOttamA(oru_qotarpu)) எனில் { vitY = இணை(vitY, oru_qotarpu); }
     }
-    திரும்பு விடை;
+    திரும்பு vitY;
 }
 
-// தாமதப்_பங்கு(தொடர்புகள், திட்ட_காலம்)
+// __qAmaqap_pawku(தொடர்புகள், திட்ட_காலம்)__
 //
 // __Total lag as a percentage of the project's duration.__
 //
@@ -448,19 +448,19 @@
 // __answer is large is a schedule whose critical path runs mostly through other__
 // __people's organisations, and no amount of managing this project's resources__
 // __will shorten it.__
-// தாமதப்_பங்கு(தொடர்புகள், திட்ட_காலம்) — திட்டக் காலத்தில் தாமதத்தின் பங்கு
-செயல் தாமதப்_பங்கு(தொடர்புகள், திட்ட_காலம்) {
-    (திட்ட_காலம் <= 0) எனில் {
+// __qAmaqap_pawku(தொடர்புகள், திட்ட_காலம்) — திட்டக் காலத்தில் தாமதத்தின் பங்கு__
+செயல் qAmaqap_pawku(qotarpukaL, qitta_kAlam) {
+    (qitta_kAlam <= 0) எனில் {
         திரும்பு தவறு("திட்டக் காலம் இல்லை  (the project has no duration)");
     }
-    திரும்பு சரி(வட்டமிடு(மொத்தத்_தாமதம்(தொடர்புகள்) * 100 / திட்ட_காலம், 2));
+    திரும்பு சரி(வட்டமிடு(moqqaq_qAmaqam(qotarpukaL) * 100 / qitta_kAlam, 2));
 }
 
 // =========================================================================
 // __சுருக்கம் — what can actually be compressed__
 // =========================================================================
 //
-// சுருக்கக்கூடிய_காலம்(முனைகள், தொடர்புகள், பாதைக்_குறிகள்)
+// __curukkakkUtiya_kAlam(முனைகள், தொடர்புகள், பாதைக்_குறிகள்)__
 //
 // __Splits a path into the work on it, the lag between its activities, and —__
 // __the figure that matters — **the work that shortening would actually move**.__
@@ -480,53 +480,53 @@
 //
 // __The last activity on the path always counts: it reaches the project's end__
 // __through its own finish.__
-// சுருக்கக்கூடிய_காலம்(தொடர்புகள்) — தாமதத்தை நீக்கிச் சுருக்கக்கூடிய காலம்
-செயல் சுருக்கக்கூடிய_காலம்(முனைகள், தொடர்புகள், பாதைக்_குறிகள்) {
-    (நீளம்(பாதைக்_குறிகள்) == 0) எனில் {
-        திரும்பு {"வேலை": 0, "தாமதம்": 0, "சுருக்கக்கூடியது": 0};
+// __curukkakkUtiya_kAlam(தொடர்புகள்) — தாமதத்தை நீக்கிச் சுருக்கக்கூடிய காலம்__
+செயல் curukkakkUtiya_kAlam(muZYkaL, qotarpukaL, pAqYk_kuRikaL) {
+    (நீளம்(pAqYk_kuRikaL) == 0) எனில் {
+        திரும்பு {"vElY": 0, "qAmaqam": 0, "curukkakkUtiyaqu": 0};
     }
 
-    வேலை = 0;
-    ஒவ்வொரு ஒரு_குறி இல் பாதைக்_குறிகள் {
-        வேலை = வேலை + கால_அளவைப்_பெறு(முனைகள், ஒரு_குறி);
+    vElY = 0;
+    ஒவ்வொரு oru_kuRi இல் pAqYk_kuRikaL {
+        vElY = vElY + kAla_aLavYp_peRu(muZYkaL, oru_kuRi);
     }
 
-    தாமதம் = 0;
-    சுருக்கக்கூடியது = 0;
-    எண்ணி = 0;
-    கடைசி = நீளம்(பாதைக்_குறிகள்) - 1;
+    qAmaqam = 0;
+    curukkakkUtiyaqu = 0;
+    eNNi = 0;
+    katYci = நீளம்(pAqYk_kuRikaL) - 1;
 
-    (எண்ணி < கடைசி) சுற்று {
-        இருந்து = பாதைக்_குறிகள்[எண்ணி];
-        க்கு = பாதைக்_குறிகள்[எண்ணி + 1];
-        முடிவைச்_சார்ந்ததா = பொய்;
+    (eNNi < katYci) சுற்று {
+        irunqu = pAqYk_kuRikaL[eNNi];
+        kku = pAqYk_kuRikaL[eNNi + 1];
+        mutivYc_cArnqaqA = பொய்;
 
-        ஒவ்வொரு ஒரு_தொடர்பு இல் தொடர்புகள் {
-            (ஒரு_தொடர்பு["முன்னோடி"] == இருந்து
-             மற்றும் ஒரு_தொடர்பு["பின்தொடர்"] == க்கு) எனில் {
-                (ஒரு_தொடர்பு["தாமதம்"] > 0) எனில் {
-                    தாமதம் = தாமதம் + ஒரு_தொடர்பு["தாமதம்"];
+        ஒவ்வொரு oru_qotarpu இல் qotarpukaL {
+            (oru_qotarpu["muZZOti"] == irunqu
+             மற்றும் oru_qotarpu["piZqotar"] == kku) எனில் {
+                (oru_qotarpu["qAmaqam"] > 0) எனில் {
+                    qAmaqam = qAmaqam + oru_qotarpu["qAmaqam"];
                 }
-                (ஒரு_தொடர்பு["வகை"] == "முடிவு_தொடக்கம்"
-                 அல்லது ஒரு_தொடர்பு["வகை"] == "முடிவு_முடிவு") எனில் {
-                    முடிவைச்_சார்ந்ததா = மெய்;
+                (oru_qotarpu["vakY"] == "முடிவு_தொடக்கம்"
+                 அல்லது oru_qotarpu["vakY"] == "முடிவு_முடிவு") எனில் {
+                    mutivYc_cArnqaqA = மெய்;
                 }
             }
         }
 
-        (முடிவைச்_சார்ந்ததா) எனில் {
-            சுருக்கக்கூடியது = சுருக்கக்கூடியது
-                                + கால_அளவைப்_பெறு(முனைகள், இருந்து);
+        (mutivYc_cArnqaqA) எனில் {
+            curukkakkUtiyaqu = curukkakkUtiyaqu
+                                + kAla_aLavYp_peRu(muZYkaL, irunqu);
         }
-        எண்ணி = எண்ணி + 1;
+        eNNi = eNNi + 1;
     }
 
     // __The path's last activity drives the end through its own finish.__
-    சுருக்கக்கூடியது = சுருக்கக்கூடியது
-                        + கால_அளவைப்_பெறு(முனைகள், பாதைக்_குறிகள்[கடைசி]);
+    curukkakkUtiyaqu = curukkakkUtiyaqu
+                        + kAla_aLavYp_peRu(muZYkaL, pAqYk_kuRikaL[katYci]);
 
-    திரும்பு {"வேலை": வேலை,
-              "தாமதம்": தாமதம்,
-              "சுருக்கக்கூடியது": சுருக்கக்கூடியது,
-              "சுருக்க_இயலாதது": வேலை - சுருக்கக்கூடியது};
+    திரும்பு {"vElY": vElY,
+              "qAmaqam": qAmaqam,
+              "curukkakkUtiyaqu": curukkakkUtiyaqu,
+              "curukka_iyalAqaqu": vElY - curukkakkUtiyaqu};
 }

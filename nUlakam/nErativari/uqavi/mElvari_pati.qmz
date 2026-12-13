@@ -10,13 +10,13 @@
 இறக்கு "../muZvari.qmz";
 இறக்கு "../oqqivari.qmz";
 
-மேல்வரிப்_படிகள் = [{"முதல்": 0, "விகிதம்": 0},
-                     {"முதல்": 5000000, "விகிதம்": 10},
-                     {"முதல்": 10000000, "விகிதம்": 15}];
+mElvarip_patikaL = [{"muqal": 0, "vikiqam": 0},
+                     {"muqal": 5000000, "vikiqam": 10},
+                     {"muqal": 10000000, "vikiqam": 15}];
 
 // __The band, not just the rate: the threshold comes back too, because__
 // __marginal relief is computed against it.__
 // வீதம் மட்டுமல்ல, எல்லையும்; விளிம்பு நிவாரணம் அதன்மீதே கணக்கிடப்படுகிறது
-அச்சு மேல்வரி_படி(6000000, மேல்வரிப்_படிகள்)["முதல்"];
-அச்சு மேல்வரி_படி(6000000, மேல்வரிப்_படிகள்)["விகிதம்"];
-அச்சு மேல்வரி_படி(1000000, மேல்வரிப்_படிகள்)["விகிதம்"];
+அச்சு mElvari_pati(6000000, mElvarip_patikaL)["muqal"];
+அச்சு mElvari_pati(6000000, mElvarip_patikaL)["vikiqam"];
+அச்சு mElvari_pati(1000000, mElvarip_patikaL)["vikiqam"];

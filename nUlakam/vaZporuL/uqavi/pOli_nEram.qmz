@@ -9,9 +9,9 @@
 // __Time on the simulated board moves only when told. A test of a two-minute__
 // __timeout takes no time at all, and is not flaky on a loaded machine.__
 // போலி நேரம் சொன்னால்தான் நகரும்
-தொடக்கம் = மில்லி_நொடி();
-போலி_நேரம்(120000);
-அச்சு மில்லி_நொடி() - தொடக்கம்;
+qotakkam = milli_noti();
+pOli_nEram(120000);
+அச்சு milli_noti() - qotakkam;
 
 // __Which is what makes a timeout testable at all: with a real clock, the test__
 // __either waits two minutes or never reaches the branch it is meant to check.__

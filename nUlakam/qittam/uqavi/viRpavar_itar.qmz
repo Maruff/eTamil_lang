@@ -15,11 +15,11 @@
 // __it there. Everything else is somewhere in between, and the whole of__
 // __contract choice is choosing where.__
 // உறுதி விலையில் முழுவதும் விற்பவர்மீது; செலவுக்கூடு நிலைக் கட்டணத்தில் ஒன்றுமில்லை
-அச்சு விற்பவர்_இடர்("உறுதி_நிலை_விலை");
-அச்சு விற்பவர்_இடர்("நிலை_விலை_ஊக்கம்");
-அச்சு விற்பவர்_இடர்("செலவுடன்_ஊக்கம்");
-அச்சு விற்பவர்_இடர்("செலவுடன்_நிலைக்_கட்டணம்");
+அச்சு viRpavar_itar("uRuqi_nilY_vilY");
+அச்சு viRpavar_itar("nilY_vilY_Ukkam");
+அச்சு viRpavar_itar("செலவுடன்_ஊக்கம்");
+அச்சு viRpavar_itar("celavutaZ_nilYk_kattaNam");
 
 // __A type nobody recognises answers with nothing rather than guessing.__
 // தெரியாத வகைக்கு ஊகம் இல்லை
-அச்சு "[" & விற்பவர்_இடர்("ஏதோ") & "]";
+அச்சு "[" & viRpavar_itar("ஏதோ") & "]";

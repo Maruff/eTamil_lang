@@ -10,13 +10,13 @@
 இறக்கு "../muZvari.qmz";
 இறக்கு "../oqqivari.qmz";
 
-தலைப்புகள் = [தலைப்பு_ஆக்கு("சம்பளம்", 1200000),
-               தலைப்பு_ஆக்கு("வீட்டுச்_சொத்து", 0 - 200000),
-               தலைப்பு_ஆக்கு("பிற", 50000)];
-அச்சு மொத்த_வருமானம்(தலைப்புகள்);
+qalYppukaL = [qalYppu_Akku("சம்பளம்", 1200000),
+               qalYppu_Akku("வீட்டுச்_சொத்து", 0 - 200000),
+               qalYppu_Akku("பிற", 50000)];
+அச்சு moqqa_varumAZam(qalYppukaL);
 
 // __It floors at nothing: total income cannot be negative. A year of losses is__
 // __a year of nil income and a carry-forward, not a negative assessment.__
 // மொத்த வருமானம் எதிர்மறையாகாது; அது நிகர இழப்புக் கொண்டு செல்லலே
-அச்சு மொத்த_வருமானம்([தலைப்பு_ஆக்கு("தொழில்", 0 - 500000)]);
-அச்சு மொத்த_வருமானம்([]);
+அச்சு moqqa_varumAZam([qalYppu_Akku("தொழில்", 0 - 500000)]);
+அச்சு moqqa_varumAZam([]);

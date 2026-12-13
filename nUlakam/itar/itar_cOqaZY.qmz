@@ -16,150 +16,150 @@
 இறக்கு "itar.qmz";
 இறக்கு "mUZRuppuLLi.qmz";
 
-ஓட்டம் = சோதனை_தொடக்கம்("இடர் — risk and estimation");
+Ottam = cOqaZY_qotakkam("இடர் — risk and estimation");
 
 // =========================================================================
 // __வர்க்கமூலம் — the root added to kaNiqam.qmz__
 // =========================================================================
 
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(வர்க்கமூலம்(144)), 12, "an exact root is exact");
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(வர்க்கமூலம்(0.25)), 0.5, "and so is a fractional one");
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(வர்க்கமூலம்(0)), 0, "the root of nothing is nothing");
-ஓட்டம் = சமம்(ஓட்டம், வட்டமிடு(மதிப்பு(வர்க்கமூலம்(2)), 6), 1.414214,
+Ottam = camam(Ottam, மதிப்பு(வர்க்கமூலம்(144)), 12, "an exact root is exact");
+Ottam = camam(Ottam, மதிப்பு(வர்க்கமூலம்(0.25)), 0.5, "and so is a fractional one");
+Ottam = camam(Ottam, மதிப்பு(வர்க்கமூலம்(0)), 0, "the root of nothing is nothing");
+Ottam = camam(Ottam, வட்டமிடு(மதிப்பு(வர்க்கமூலம்(2)), 6), 1.414214,
               "√2 to six places");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(வர்க்கமூலம்(0 - 4)),
+Ottam = uRuqicey(Ottam, தவறா(வர்க்கமூலம்(0 - 4)),
                   "a negative input is refused — a negative variance is a "
                   & "sign error upstream, not a rounding problem");
 
-இருமடங்கு = மதிப்பு(வர்க்கமூலம்(7));
-ஓட்டம் = சமம்(ஓட்டம், வட்டமிடு(இருமடங்கு * இருமடங்கு, 8), 7,
+irumatawku = மதிப்பு(வர்க்கமூலம்(7));
+Ottam = camam(Ottam, வட்டமிடு(irumatawku * irumatawku, 8), 7,
               "and the root squared comes back to what went in");
 
 // =========================================================================
 // __ஒரு இடர் — the register__
 // =========================================================================
 
-இடர்கள் = [
-    இடர்_ஆக்கு("R1", "விற்பனையாளர் தாமதம்", 30, 500000, "அச்சுறுத்தல்", "பாலமுரளி"),
-    இடர்_ஆக்கு("R2", "அளவு மாற்றம்", 20, 300000, "அச்சுறுத்தல்", "நிரஞ்சனா"),
-    இடர்_ஆக்கு("R3", "முன்கூட்டிய முடிவு", 25, 200000, "வாய்ப்பு", "ஸ்வேதா")
+itarkaL = [
+    itar_Akku("R1", "விற்பனையாளர் தாமதம்", 30, 500000, "அச்சுறுத்தல்", "பாலமுரளி"),
+    itar_Akku("R2", "அளவு மாற்றம்", 20, 300000, "அச்சுறுத்தல்", "நிரஞ்சனா"),
+    itar_Akku("R3", "முன்கூட்டிய முடிவு", 25, 200000, "வாய்ப்பு", "ஸ்வேதா")
 ];
 
-ஓட்டம் = உறுதிசெய்(ஓட்டம், சரியா(இடர்_செல்லுபடியா(இடர்கள்[0])),
+Ottam = uRuqicey(Ottam, சரியா(itar_cellupatiyA(itarkaL[0])),
                   "a well-formed risk passes");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(இடர்_செல்லுபடியா(
-                      இடர்_ஆக்கு("X", "", 130, 1000, "அச்சுறுத்தல்", ""))),
+Ottam = uRuqicey(Ottam, தவறா(itar_cellupatiyA(
+                      itar_Akku("X", "", 130, 1000, "அச்சுறுத்தல்", ""))),
                   "a probability above 100 is refused");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(இடர்_செல்லுபடியா(
-                      இடர்_ஆக்கு("X", "", 30, 0 - 1000, "அச்சுறுத்தல்", ""))),
+Ottam = uRuqicey(Ottam, தவறா(itar_cellupatiyA(
+                      itar_Akku("X", "", 30, 0 - 1000, "அச்சுறுத்தல்", ""))),
                   "and so is a negative impact — the direction is carried by "
                   & "the kind, and a threat entered negative would be added "
                   & "to the reserve instead of subtracted");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(இடர்_செல்லுபடியா(
-                      இடர்_ஆக்கு("X", "", 30, 1000, "ஏதோ", ""))),
+Ottam = uRuqicey(Ottam, தவறா(itar_cellupatiyA(
+                      itar_Akku("X", "", 30, 1000, "ஏதோ", ""))),
                   "an unknown kind is refused rather than treated as a threat");
 
 // __--- expected monetary value ---------------------------------------------__
 
-ஓட்டம் = சமம்(ஓட்டம், எதிர்பார்ப்பு(இடர்கள்[0]), 0 - 150000,
+Ottam = camam(Ottam, eqirpArppu(itarkaL[0]), 0 - 150000,
               "a threat's expected value is negative: 30% of 5,00,000");
-ஓட்டம் = சமம்(ஓட்டம், எதிர்பார்ப்பு(இடர்கள்[2]), 50000,
+Ottam = camam(Ottam, eqirpArppu(itarkaL[2]), 50000,
               "an opportunity's is positive — an opportunity is a risk, and a "
               & "register of nothing but threats is half filled in");
-ஓட்டம் = சமம்(ஓட்டம், மொத்த_எதிர்பார்ப்பு(இடர்கள்), 0 - 160000,
+Ottam = camam(Ottam, moqqa_eqirpArppu(itarkaL), 0 - 160000,
               "the register nets to −1,60,000");
-ஓட்டம் = சமம்(ஓட்டம், வகையால்_எதிர்பார்ப்பு(இடர்கள், "அச்சுறுத்தல்"), 0 - 210000,
+Ottam = camam(Ottam, vakYyAl_eqirpArppu(itarkaL, "அச்சுறுத்தல்"), 0 - 210000,
               "the threats alone are −2,10,000");
-ஓட்டம் = சமம்(ஓட்டம், வகையால்_எதிர்பார்ப்பு(இடர்கள், "வாய்ப்பு"), 50000,
+Ottam = camam(Ottam, vakYyAl_eqirpArppu(itarkaL, "வாய்ப்பு"), 50000,
               "and the opportunities +50,000");
-ஓட்டம் = சமம்(ஓட்டம், மொத்த_எதிர்பார்ப்பு([]), 0,
+Ottam = camam(Ottam, moqqa_eqirpArppu([]), 0,
               "an empty register has no exposure");
 
 // __A certainty is still a risk: probability 100 makes the expected value the__
 // __whole impact, which is the case where a reserve is not a reserve at all.__
-ஓட்டம் = சமம்(ஓட்டம், எதிர்பார்ப்பு(
-                  இடர்_ஆக்கு("R9", "நிச்சயம்", 100, 400000, "அச்சுறுத்தல்", "")),
+Ottam = camam(Ottam, eqirpArppu(
+                  itar_Akku("R9", "நிச்சயம்", 100, 400000, "அச்சுறுத்தல்", "")),
               0 - 400000, "a certainty carries its whole impact");
 
 // =========================================================================
 // __தரவரிசை — and why the score is not a quantity__
 // =========================================================================
 
-உயர்_நிகழ்வு = இடர்_மதிப்பெண்(5, 1);
-பெரும்_தாக்கம் = இடர்_மதிப்பெண்(1, 5);
-ஓட்டம் = சமம்(ஓட்டம், உயர்_நிகழ்வு["மதிப்பெண்"], 5, "5 × 1 scores 5");
-ஓட்டம் = சமம்(ஓட்டம், பெரும்_தாக்கம்["மதிப்பெண்"], 5, "and so does 1 × 5");
-ஓட்டம் = சமம்(ஓட்டம், உயர்_நிகழ்வு["மதிப்பெண்"], பெரும்_தாக்கம்["மதிப்பெண்"],
+uyar_nikazvu = itar_maqippeN(5, 1);
+perum_qAkkam = itar_maqippeN(1, 5);
+Ottam = camam(Ottam, uyar_nikazvu["maqippeN"], 5, "5 × 1 scores 5");
+Ottam = camam(Ottam, perum_qAkkam["maqippeN"], 5, "and so does 1 × 5");
+Ottam = camam(Ottam, uyar_nikazvu["maqippeN"], perum_qAkkam["maqippeN"],
               "the two are indistinguishable by score — one happens constantly "
               & "and costs nothing, the other would end the project");
-ஓட்டம் = வேறுபடு(ஓட்டம், உயர்_நிகழ்வு["தாக்கத்_தரம்"],
-                 பெரும்_தாக்கம்["தாக்கத்_தரம்"],
+Ottam = vERupatu(Ottam, uyar_nikazvu["qAkkaq_qaram"],
+                 perum_qAkkam["qAkkaq_qaram"],
                  "which is why the components are returned beside the score");
 
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பெண்_நிலைமை(20, 15, 8), "உயர்", "20 bands high");
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பெண்_நிலைமை(10, 15, 8), "நடுத்தரம்", "10 medium");
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பெண்_நிலைமை(4, 15, 8), "தாழ்", "and 4 low");
+Ottam = camam(Ottam, maqippeN_nilYmY(20, 15, 8), "உயர்", "20 bands high");
+Ottam = camam(Ottam, maqippeN_nilYmY(10, 15, 8), "நடுத்தரம்", "10 medium");
+Ottam = camam(Ottam, maqippeN_nilYmY(4, 15, 8), "தாழ்", "and 4 low");
 
 // =========================================================================
 // __பதிலளிப்பு — responses__
 // =========================================================================
 
-ஓட்டம் = உறுதிசெய்(ஓட்டம், பதிலளிப்பு_சரியா("அச்சுறுத்தல்", "தணிப்பு"),
+Ottam = uRuqicey(Ottam, paqilaLippu_cariyA("அச்சுறுத்தல்", "தணிப்பு"),
                   "a threat may be mitigated");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், பதிலளிப்பு_சரியா("அச்சுறுத்தல்", "மாற்றல்"),
+Ottam = uRuqicey(Ottam, paqilaLippu_cariyA("அச்சுறுத்தல்", "மாற்றல்"),
                   "or transferred");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை பதிலளிப்பு_சரியா("வாய்ப்பு", "தணிப்பு"),
+Ottam = uRuqicey(Ottam, இல்லை paqilaLippu_cariyA("வாய்ப்பு", "தணிப்பு"),
                   "but mitigating an opportunity is a contradiction — "
                   & "mitigation reduces it, which is the opposite of what is "
                   & "wanted");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், பதிலளிப்பு_சரியா("வாய்ப்பு", "மேம்படுத்தல்"),
+Ottam = uRuqicey(Ottam, paqilaLippu_cariyA("வாய்ப்பு", "மேம்படுத்தல்"),
                   "an opportunity is enhanced instead");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், பதிலளிப்பு_சரியா("வாய்ப்பு", "பயன்படுத்தல்"),
+Ottam = uRuqicey(Ottam, paqilaLippu_cariyA("வாய்ப்பு", "பயன்படுத்தல்"),
                   "or exploited");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை பதிலளிப்பு_சரியா("அச்சுறுத்தல்", "பயன்படுத்தல்"),
+Ottam = uRuqicey(Ottam, இல்லை paqilaLippu_cariyA("அச்சுறுத்தல்", "பயன்படுத்தல்"),
                   "and exploiting a threat is the same mistake the other way");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், பதிலளிப்பு_சரியா("அச்சுறுத்தல்", "ஏற்பு"),
+Ottam = uRuqicey(Ottam, paqilaLippu_cariyA("அச்சுறுத்தல்", "ஏற்பு"),
                   "acceptance is the one response that fits both");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், பதிலளிப்பு_சரியா("வாய்ப்பு", "ஏற்பு"),
+Ottam = uRuqicey(Ottam, paqilaLippu_cariyA("வாய்ப்பு", "ஏற்பு"),
                   "in both directions");
 
 // __A response that halves the probability, leaving the impact alone.__
-மீதி = எஞ்சிய_இடர்(இடர்கள்[0], 10, 500000);
-ஓட்டம் = சமம்(ஓட்டம், மீதி["முன்பு"], 0 - 150000, "exposure before the response");
-ஓட்டம் = சமம்(ஓட்டம், மீதி["பின்பு"], 0 - 50000, "and after");
-ஓட்டம் = சமம்(ஓட்டம், மீதி["நன்மை"], 100000, "a benefit of 1,00,000");
-ஓட்டம் = சமம்(ஓட்டம், மீதி["எஞ்சிய_இடர்"]["நிகழ்தகவு"], 10,
+mIqi = eWciya_itar(itarkaL[0], 10, 500000);
+Ottam = camam(Ottam, mIqi["muZpu"], 0 - 150000, "exposure before the response");
+Ottam = camam(Ottam, mIqi["piZpu"], 0 - 50000, "and after");
+Ottam = camam(Ottam, mIqi["naZmY"], 100000, "a benefit of 1,00,000");
+Ottam = camam(Ottam, mIqi["eWciya_itar"]["nikazqakavu"], 10,
               "the residual stays on the register as a risk in its own right");
 
-ஓட்டம் = உறுதிசெய்(ஓட்டம், பதிலளிப்பு_பயனுள்ளதா(மீதி["நன்மை"], 50000),
+Ottam = uRuqicey(Ottam, paqilaLippu_payaZuLLaqA(mIqi["naZmY"], 50000),
                   "spending 50,000 to remove 1,00,000 of exposure is worth it");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை பதிலளிப்பு_பயனுள்ளதா(மீதி["நன்மை"], 150000),
+Ottam = uRuqicey(Ottam, இல்லை paqilaLippu_payaZuLLaqA(mIqi["naZmY"], 150000),
                   "spending 1,50,000 to remove 1,00,000 makes the project "
                   & "worse by 50,000 — and is done constantly, because the "
                   & "spending is visible and the exposure is a probability");
-ஓட்டம் = சமம்(ஓட்டம், பதிலளிப்பு_நிகரம்(மீதி["நன்மை"], 150000), 0 - 50000,
+Ottam = camam(Ottam, paqilaLippu_nikaram(mIqi["naZmY"], 150000), 0 - 50000,
               "priced exactly");
 
 // __Avoidance takes the probability to nothing, and the risk leaves the register.__
-முற்றிலும் = எஞ்சிய_இடர்(இடர்கள்[1], 0, 300000);
-ஓட்டம் = சமம்(ஓட்டம், முற்றிலும்["பின்பு"], 0, "avoidance removes the exposure");
-ஓட்டம் = சமம்(ஓட்டம், முற்றிலும்["நன்மை"], 60000, "worth the whole 60,000");
+muRRilum = eWciya_itar(itarkaL[1], 0, 300000);
+Ottam = camam(Ottam, muRRilum["piZpu"], 0, "avoidance removes the exposure");
+Ottam = camam(Ottam, muRRilum["naZmY"], 60000, "worth the whole 60,000");
 
 // =========================================================================
 // __இருப்புகள் — sizing them__
 // =========================================================================
 
-ஓட்டம் = சமம்(ஓட்டம், தற்செயல்_இருப்பைக்_கணக்கிடு(இடர்கள்), 210000,
+Ottam = camam(Ottam, qaRceyal_iruppYk_kaNakkitu(itarkaL), 210000,
               "the contingency reserve is the expected value of the threats");
-ஓட்டம் = வேறுபடு(ஓட்டம், தற்செயல்_இருப்பைக்_கணக்கிடு(இடர்கள்),
-                 முழுமதிப்பு(மொத்த_எதிர்பார்ப்பு(இடர்கள்)),
+Ottam = vERupatu(Ottam, qaRceyal_iruppYk_kaNakkitu(itarkaL),
+                 muzumaqippu(moqqa_eqirpArppu(itarkaL)),
                  "and not the net of the register — netting an opportunity "
                  & "against a threat funds a certain cost with a possible "
                  & "benefit, and the two will not oblige by happening together");
 
-ஓட்டம் = சமம்(ஓட்டம், மேலாண்மை_இருப்பைக்_கணக்கிடு(10000000, 5), 500000,
+Ottam = camam(Ottam, mElANmY_iruppYk_kaNakkitu(10000000, 5), 500000,
               "the management reserve is a policy percentage of the baseline");
-ஓட்டம் = சமம்(ஓட்டம், தற்செயல்_இருப்பைக்_கணக்கிடு([]), 0,
+Ottam = camam(Ottam, qaRceyal_iruppYk_kaNakkitu([]), 0,
               "a register with nothing on it needs no contingency — which is "
               & "exactly why the management reserve cannot be derived from it");
 
@@ -167,70 +167,70 @@
 // __முடிவு மரம் — decision trees__
 // =========================================================================
 
-கிளைகள் = [கிளை_ஆக்கு("வெற்றி", 60, 1000000),
-             கிளை_ஆக்கு("தோல்வி", 40, 0 - 200000)];
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(கிளைகளின்_எதிர்பார்ப்பு(கிளைகள்)), 520000,
+kiLYkaL = [kiLY_Akku("veRRi", 60, 1000000),
+             kiLY_Akku("qOlvi", 40, 0 - 200000)];
+Ottam = camam(Ottam, மதிப்பு(kiLYkaLiZ_eqirpArppu(kiLYkaL)), 520000,
               "60% of 10,00,000 less 40% of 2,00,000");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(கிளைகளின்_எதிர்பார்ப்பு(
-                      [கிளை_ஆக்கு("ஒன்று", 70, 100)])),
+Ottam = uRuqicey(Ottam, தவறா(kiLYkaLiZ_eqirpArppu(
+                      [kiLY_Akku("ஒன்று", 70, 100)])),
                   "probabilities that do not total 100 are refused");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(கிளைகளின்_எதிர்பார்ப்பு([])),
+Ottam = uRuqicey(Ottam, தவறா(kiLYkaLiZ_eqirpArppu([])),
                   "and an empty tree has no value");
 
-தேர்வு = மதிப்பு(சிறந்த_முடிவு([
-    {"பெயர்": "கட்டு", "எதிர்பார்ப்பு": 520000, "செலவு": 300000},
-    {"பெயர்": "வாங்கு", "எதிர்பார்ப்பு": 400000, "செலவு": 100000}
+qErvu = மதிப்பு(ciRanqa_mutivu([
+    {"peyar": "கட்டு", "eqirpArppu": 520000, "celavu": 300000},
+    {"peyar": "வாங்கு", "eqirpArppu": 400000, "celavu": 100000}
 ]));
-ஓட்டம் = சமம்(ஓட்டம், தேர்வு["சிறந்தது"], "வாங்கு",
+Ottam = camam(Ottam, qErvu["ciRanqaqu"], "வாங்கு",
               "the option with the lower expected value wins once the price "
               & "of entry is counted");
-ஓட்டம் = சமம்(ஓட்டம், தேர்வு["நிகரம்"], 300000, "at a net of 3,00,000");
-ஓட்டம் = சமம்(ஓட்டம், நீளம்(தேர்வு["தரவரிசை"]), 2,
+Ottam = camam(Ottam, qErvu["nikaram"], 300000, "at a net of 3,00,000");
+Ottam = camam(Ottam, நீளம்(qErvu["qaravaricY"]), 2,
               "and the whole ranking comes back, so a close call is visible");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(சிறந்த_முடிவு([])),
+Ottam = uRuqicey(Ottam, தவறா(ciRanqa_mutivu([])),
                   "with no options there is no decision");
 
 // =========================================================================
 // __மூன்றுப் புள்ளி — three-point estimation__
 // =========================================================================
 
-அ = மதிப்பு(முப்புள்ளி_ஆக்கு(2, 4, 6));
-ஆ = மதிப்பு(முப்புள்ளி_ஆக்கு(3, 5, 13));
-இ = மதிப்பு(முப்புள்ளி_ஆக்கு(1, 2, 9));
-பாதை = [அ, ஆ, இ];
+a = மதிப்பு(muppuLLi_Akku(2, 4, 6));
+A = மதிப்பு(muppuLLi_Akku(3, 5, 13));
+i = மதிப்பு(muppuLLi_Akku(1, 2, 9));
+pAqY = [a, A, i];
 
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(முப்புள்ளி_ஆக்கு(6, 4, 2)),
+Ottam = uRuqicey(Ottam, தவறா(muppuLLi_Akku(6, 4, 2)),
                   "points out of order are refused — a reversed range gives a "
                   & "negative variance that only fails at the square root, "
                   & "far from the mistake");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், சரியா(முப்புள்ளி_ஆக்கு(4, 4, 4)),
+Ottam = uRuqicey(Ottam, சரியா(muppuLLi_Akku(4, 4, 4)),
                   "but an estimate with no spread is allowed");
 
-ஓட்டம் = சமம்(ஓட்டம், பீட்டா_சராசரி(அ), 4,
+Ottam = camam(Ottam, pIttA_carAcari(a), 4,
               "a symmetric estimate's expected value is its middle");
-ஓட்டம் = சமம்(ஓட்டம், பீட்டா_சராசரி(ஆ), 6,
+Ottam = camam(Ottam, pIttA_carAcari(A), 6,
               "and a skewed one is pulled out by the tail: (3 + 20 + 13) ÷ 6");
-ஓட்டம் = சமம்(ஓட்டம், முக்கோண_சராசரி(ஆ), 7,
+Ottam = camam(Ottam, mukkONa_carAcari(A), 7,
               "the triangular mean gives 7 for the same estimate");
-ஓட்டம் = வேறுபடு(ஓட்டம், பீட்டா_சராசரி(ஆ), முக்கோண_சராசரி(ஆ),
+Ottam = vERupatu(Ottam, pIttA_carAcari(A), mukkONa_carAcari(A),
                  "and where the two disagree the estimate is skewed, which is "
                  & "worth a conversation");
 
-ஓட்டம் = சமம்(ஓட்டம், நியம_விலகல்(ஆ), 1.6667, "the deviation is the range over six");
-ஓட்டம் = சமம்(ஓட்டம், பரவல்(அ), 0.444444, "and the variance its square");
+Ottam = camam(Ottam, niyama_vilakal(A), 1.6667, "the deviation is the range over six");
+Ottam = camam(Ottam, paraval(a), 0.444444, "and the variance its square");
 
 // __--- the rule: variances add, deviations do not ---------------------------__
 
-ஓட்டம் = சமம்(ஓட்டம், பாதை_சராசரி(பாதை), 13, "expected durations add to 13");
-ஓட்டம் = சமம்(ஓட்டம், பாதை_பரவல்(பாதை), 5,
+Ottam = camam(Ottam, pAqY_carAcari(pAqY), 13, "expected durations add to 13");
+Ottam = camam(Ottam, pAqY_paraval(pAqY), 5,
               "and the variances to exactly 5 — (16 + 100 + 64) ÷ 36");
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(பாதை_விலகல்(பாதை)), 2.2361,
+Ottam = camam(Ottam, மதிப்பு(pAqY_vilakal(pAqY)), 2.2361,
               "so the path's deviation is √5");
 
-ஓட்டம் = சமம்(ஓட்டம், தவறாக_விலகல்களைக்_கூட்டினால்(பாதை), 3.6667,
+Ottam = camam(Ottam, qavaRAka_vilakalkaLYk_kUttiZAl(pAqY), 3.6667,
               "adding the deviations instead gives 3.67");
-ஓட்டம் = உறுதிசெய்(ஓட்டம்,
-                  தவறாக_விலகல்களைக்_கூட்டினால்(பாதை) > மதிப்பு(பாதை_விலகல்(பாதை)),
+Ottam = uRuqicey(Ottam,
+                  qavaRAka_vilakalkaLYk_kUttiZAl(pAqY) > மதிப்பு(pAqY_vilakal(pAqY)),
                   "which is larger, as it always is — a schedule made to look "
                   & "less certain than it is, and nobody queries that");
 
@@ -238,47 +238,47 @@
 // __நிகழ்தகவு — the normal curve__
 // =========================================================================
 
-ஓட்டம் = சமம்(ஓட்டம், _நிகழ்தகவு_Z(0), 50, "half the curve lies below the mean");
-ஓட்டம் = சமம்(ஓட்டம், _நிகழ்தகவு_Z(1), 84.13, "one deviation above is 84.13%");
-ஓட்டம் = சமம்(ஓட்டம், _நிகழ்தகவு_Z(0 - 1), 15.87,
+Ottam = camam(Ottam, nikazqakavu_icat(0), 50, "half the curve lies below the mean");
+Ottam = camam(Ottam, nikazqakavu_icat(1), 84.13, "one deviation above is 84.13%");
+Ottam = camam(Ottam, nikazqakavu_icat(0 - 1), 15.87,
               "and one below is its complement, by symmetry");
-ஓட்டம் = சமம்(ஓட்டம், வட்டமிடு(_நிகழ்தகவு_Z(1) + _நிகழ்தகவு_Z(0 - 1), 2), 100,
+Ottam = camam(Ottam, வட்டமிடு(nikazqakavu_icat(1) + nikazqakavu_icat(0 - 1), 2), 100,
               "the two account for the whole curve");
-ஓட்டம் = சமம்(ஓட்டம், _நிகழ்தகவு_Z(4), 99.98,
+Ottam = camam(Ottam, nikazqakavu_icat(4), 99.98,
               "far out in the tail it stops at 99.98 rather than 100 — no "
               & "schedule has ever been certain");
 
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(இலக்கு_நிகழ்தகவு(13, பாதை)), 50,
+Ottam = camam(Ottam, மதிப்பு(ilakku_nikazqakavu(13, pAqY)), 50,
               "**committing to the expected duration is committing to a coin "
               & "toss** — the most useful thing this module says");
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(இலக்கு_நிகழ்தகவு(16, பாதை)), 90.99,
+Ottam = camam(Ottam, மதிப்பு(ilakku_nikazqakavu(16, pAqY)), 90.99,
               "three days more buys 91% confidence");
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(இலக்கு_நிகழ்தகவு(10, பாதை)), 9.01,
+Ottam = camam(Ottam, மதிப்பு(ilakku_nikazqakavu(10, pAqY)), 9.01,
               "and three days less leaves 9% — symmetric about the mean");
 
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(_நம்பிக்கைக்கான_Z(90)), 1.2825,
+Ottam = camam(Ottam, மதிப்பு(nampikkYkkAZa_icat(90)), 1.2825,
               "the z for 90% confidence, from the table read backwards");
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(_நம்பிக்கைக்கான_Z(50)), 0, "and 0 for a half");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், மதிப்பு(_நம்பிக்கைக்கான_Z(10)) < 0,
+Ottam = camam(Ottam, மதிப்பு(nampikkYkkAZa_icat(50)), 0, "and 0 for a half");
+Ottam = uRuqicey(Ottam, மதிப்பு(nampikkYkkAZa_icat(10)) < 0,
                   "a confidence below a half needs a duration below the mean");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(_நம்பிக்கைக்கான_Z(100)),
+Ottam = uRuqicey(Ottam, தவறா(nampikkYkkAZa_icat(100)),
                   "and certainty is not available at any duration");
 
-தொண்ணூறு = மதிப்பு(நம்பிக்கை_காலம்(90, பாதை));
-ஓட்டம் = சமம்(ஓட்டம், தொண்ணூறு["சராசரி"], 13, "the expected duration is 13");
-ஓட்டம் = சமம்(ஓட்டம், தொண்ணூறு["கால_இருப்பு"], 2.8678,
+qoNNURu = மதிப்பு(nampikkY_kAlam(90, pAqY));
+Ottam = camam(Ottam, qoNNURu["carAcari"], 13, "the expected duration is 13");
+Ottam = camam(Ottam, qoNNURu["kAla_iruppu"], 2.8678,
               "and 2.87 more carries it to 90% confidence");
-ஓட்டம் = சமம்(ஓட்டம், தொண்ணூறு["காலம்"], 15.8678,
+Ottam = camam(Ottam, qoNNURu["kAlam"], 15.8678,
               "so 15.87 is the date that can be committed to — the gap is "
               & "schedule contingency, the same idea as a contingency reserve "
               & "applied to time");
 
 // __A path with no spread at all is certain, and the curve degenerates.__
-உறுதியானது = [மதிப்பு(முப்புள்ளி_ஆக்கு(5, 5, 5))];
-ஓட்டம் = சமம்(ஓட்டம், பாதை_பரவல்(உறுதியானது), 0, "no range, no variance");
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(இலக்கு_நிகழ்தகவு(5, உறுதியானது)), 100,
+uRuqiyAZaqu = [மதிப்பு(muppuLLi_Akku(5, 5, 5))];
+Ottam = camam(Ottam, pAqY_paraval(uRuqiyAZaqu), 0, "no range, no variance");
+Ottam = camam(Ottam, மதிப்பு(ilakku_nikazqakavu(5, uRuqiyAZaqu)), 100,
               "meeting a certain duration is certain");
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(இலக்கு_நிகழ்தகவு(4, உறுதியானது)), 0,
+Ottam = camam(Ottam, மதிப்பு(ilakku_nikazqakavu(4, uRuqiyAZaqu)), 0,
               "and beating it is impossible");
 
-சோதனை_முடிவு(ஓட்டம்);
+cOqaZY_mutivu(Ottam);

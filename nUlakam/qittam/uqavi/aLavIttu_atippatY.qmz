@@ -11,10 +11,10 @@
 இறக்கு "../Ittu_maqippu.qmz";
 இறக்கு "../oppanqa_vakY.qmz";
 
-தொகுதி = நிதித்_தொகுதி_ஆக்கு(1000000, 150000, 100000);
+qokuqi = niqiq_qokuqi_Akku(1000000, 150000, 100000);
 
 // __Baseline plus contingency, and not the management reserve. Variances are__
 // __measured against this: a project that spends its contingency is doing what__
 // __the contingency was for.__
 // அடிப்படையும் தற்செயல் இருப்பும்; மேலாண்மை இருப்பு அல்ல
-அச்சு அளவீட்டு_அடிப்படை(தொகுதி);
+அச்சு aLavIttu_atippatY(qokuqi);

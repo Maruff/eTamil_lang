@@ -6,13 +6,13 @@
 இறக்கு "../vilAcam.qmz";
 இறக்கு "../nilYmY.qmz";
 
-அச்சு அறியப்பட்டதா(வெற்றியானது);
-அச்சு அறியப்பட்டதா(நிலுவையில்);
+அச்சு aRiyappattaqA(veRRiyAZaqu);
+அச்சு aRiyappattaqA(niluvYyil);
 
 // __A PSP that invents a state, or a column that arrives misspelt, is caught__
 // __here rather than falling through a comparison and being treated as__
 // __whatever the last branch happened to be.__
 // புதிய நிலைமையோ, எழுத்துப்பிழையோ இங்கேயே பிடிபடும்
-அச்சு அறியப்பட்டதா("SOMETHING_ELSE");
-அச்சு அறியப்பட்டதா("success");
-அச்சு அறியப்பட்டதா("");
+அச்சு aRiyappattaqA("SOMETHING_ELSE");
+அச்சு aRiyappattaqA("success");
+அச்சு aRiyappattaqA("");

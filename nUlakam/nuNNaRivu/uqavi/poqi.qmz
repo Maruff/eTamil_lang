@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Mohammed Maruff (Esan Maruff) <esan@etamil.in>
-// __பொதி(இணையவழி, மாதிரி, உரைகள்) — embed a batch of texts__
+// __பொதி(இணையவழி, mAqiri, உரைகள்) — embed a batch of texts__
 // ஒரு தொகுதி உரைகளை உட்பொதிக்கும்
 
 இறக்கு "../coRpiri.qmz";
@@ -22,4 +22,4 @@
 // __empty vectors — the second of which would build an index that matches__
 // __everything equally.__
 // சேவை இல்லையெனில் தவறே; காலித் திசையன்கள் அல்ல
-அச்சு தவறா(பொதி("http://127.0.0.1:1", "all-minilm", ["முதல்", "இரண்டாம்"]));
+அச்சு தவறா(poqi("http://127.0.0.1:1", "all-minilm", ["muqal", "இரண்டாம்"]));

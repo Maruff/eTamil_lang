@@ -8,19 +8,19 @@
 
 // __Rupees and paise.__
 // ரூபாயும் பைசாவும்
-அச்சு தொகை_சரியா(249.50);
+அச்சு qokY_cariyA(249.50);
 
 // __Nothing is not an amount, and neither is less than nothing.__
 // பூஜ்ஜியம் தொகை அல்ல; எதிர்மறையும் அல்ல
-அச்சு தொகை_சரியா(0);
-அச்சு தொகை_சரியா(0 - 5);
+அச்சு qokY_cariyA(0);
+அச்சு qokY_cariyA(0 - 5);
 
 // __Three decimal places is not money UPI takes. This is where a computed__
 // __share — a third of a bill, a percentage of a total — fails, and it fails__
 // __here rather than at the payer's app.__
 // மூன்று தசம இடங்கள் பணப்பரிமாற்றம் ஏற்கும் பணம் அல்ல
-அச்சு தொகை_சரியா(1.005);
+அச்சு qokY_cariyA(1.005);
 
 // __Rounded to paise first, the same figure is payable.__
 // பைசா வரை வட்டமிட்டபின் அதே தொகை செலுத்தத்தக்கது
-அச்சு தொகை_சரியா(வட்டமிடு(100 / 3, 2));
+அச்சு qokY_cariyA(வட்டமிடு(100 / 3, 2));

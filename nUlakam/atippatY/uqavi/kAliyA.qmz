@@ -8,10 +8,10 @@
 இறக்கு "../poruL.qmz";
 இறக்கு "../kaNiqam.qmz";
 
-அச்சு காலியா([]);
-அச்சு காலியா([0]);
+அச்சு kAliyA([]);
+அச்சு kAliyA([0]);
 
 // __An array holding a zero is not empty. The value is nothing;__
 // __the array is not.__
 // பூஜ்ஜியத்தைக் கொண்ட அணி காலியல்ல; மதிப்பு ஒன்றுமில்லை, அணி அல்ல
-அச்சு காலியா([""]);
+அச்சு kAliyA([""]);

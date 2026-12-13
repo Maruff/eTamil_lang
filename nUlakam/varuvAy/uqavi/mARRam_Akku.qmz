@@ -14,9 +14,9 @@
 // __goods would sell for on their own. Whether they are equal decides__
 // __everything that follows.__
 // இரு விலைகள்; அவை சமமா என்பதே அடுத்ததெல்லாம் தீர்மானிக்கிறது
-தனியானது = மாற்றம்_ஆக்கு("M1", 200000, 200000, மெய், மெய்);
-தள்ளுபடியுடன் = மாற்றம்_ஆக்கு("M2", 150000, 200000, மெய், மெய்);
+qaZiyAZaqu = mARRam_Akku("M1", 200000, 200000, மெய், மெய்);
+qaLLupatiyutaZ = mARRam_Akku("M2", 150000, 200000, மெய், மெய்);
 
-அச்சு தனியானது["கூடுதல்_மதிப்பு"];
-அச்சு தள்ளுபடியுடன்["கூடுதல்_தனி_மதிப்பு"];
-அச்சு தனியானது["ஒப்புதல்_உண்டா"];
+அச்சு qaZiyAZaqu["kUtuqal_maqippu"];
+அச்சு qaLLupatiyutaZ["kUtuqal_qaZi_maqippu"];
+அச்சு qaZiyAZaqu["oppuqal_uNtA"];

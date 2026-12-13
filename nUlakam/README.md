@@ -7,102 +7,102 @@ frameworks built on top of it.
 ```etamil
 இறக்கு "nUlakam/paNam/paNam.qmz";
 
-அச்சு ரூபாய்(12345678.5);        // ₹1,23,45,678.50
+அச்சு rUpAy(12345678.5);        // ₹1,23,45,678.50
 ```
 
 ## Modules
 
 | File | Contents |
 |---|---|
-| `atippatY/col.qmz` | strings — `துண்டு` `தேடு` `ஒழுங்கு` `தொடங்குகிறதா` `முடிகிறதா` `திரும்பச்செய்` `இடமிருந்து_நிரப்பு` |
-| `atippatY/kaNiqam.qmz` | math — `முழுமதிப்பு` `சிறியது` `பெரியது` `கூட்டு` `சராசரி` `சதவீதம்` `வர்க்கமூலம்` |
-| `atippatY/aNi.qmz` | arrays — `உள்ளதா` `இடம்_காண்` `தலைகீழ்` `வெட்டு` `புலம்_எடு` `காலியா` |
-| `atippatY/poruL.qmz` | records — `புலம்_உள்ளதா` `புலம்_அல்லது` `புலங்கள்` `மதிப்பீடுகள்` `காலியா_பதிவேடு` |
-| `cOqaZY/cOqaZY.qmz` | tests — `சோதனை_தொடக்கம்` `உறுதிசெய்` `சமம்` `வேறுபடு` `சேர்_ஓட்டம்` `சோதனை_முடிவு` |
-| `kOppumuRY/kOppumuRY.qmz` | the file system — `பாதை_இணை` `அடிப்பெயர்` `கோப்பக_பெயர்` `நீட்சி` `பெயர்_மட்டும்` `பாதை_இயல்பாக்கு` `கோப்பகமா` `கோப்பக_பட்டியல்` `கோப்பக_நட` `நீட்சியால்_கோப்புகள்` `வினாடியை_நாளாக` |
-| `vaZporuL/vaZporuL.qmz` | hardware, one API for Raspberry Pi, the simulated board and (through artino) Arduino — `பலகை` `முனை_வெளியீடு` `முனை_எழுது` `முனை_படி` `முனை_மாற்று` `ஒப்புமை_படி` `மில்லி_நொடி` `காத்திரு` `தொடர்_திற` `தொடர்_வரி_படி` `தொடர்_வரி_எழுது` `தொடர்_மூடு` `ஒலி_எழுப்பு` `ஒலி_நிறுத்து` `காவல்_தொடங்கு` `காவல்_புதுப்பி`, and `போலி_*` for tests. On the VM: `ETAMIL_BOARD=sim` anywhere, a Raspberry Pi's GPIO, serial ports on Linux and macOS |
-| `vaZporuL/yUnO.qmz` `nAnO.qmz` `mekA.qmz` `pIkO.qmz` `rAspY.qmz` | one board each — Uno, Nano, Mega, Pico and Pico 2, Raspberry Pi: the hardware API plus the board's pin names under the same names everywhere, `விளக்கு_முனை` `ஒப்புமை_0`… `ஒப்புமை_மில்லிவோல்ட்` `USB_துறை` `தொடர்1_துறை`…; the Pi's `தலைப்பு_முனை` maps header pins to BCM. artino refuses a board file that does not match `--board` |
-| `vawki/vatti.qmz` | interest — `எளிய_வட்டி` `நாளாந்த_வட்டி` `கூட்டு_வட்டி` `முதிர்வுத்_தொகை` `அடுக்கு` `நாட்கள்` |
-| `vawki/kataZ.qmz` | loans — `மாதத்_தவணை` `முன்வரித்_தவணைகள்` `மொத்த_வட்டி` `மொத்தத்_திருப்பி` `முன்கூட்டியே_அடைத்தால்` |
-| `vawki/coqqu.qmz` | asset classification — `விதிமுறைகளை_ஏற்று` `வகைப்படுத்து` `ஒதுக்கீடு` `சரிபார்க்கப்படாதவை` |
-| `cawkili/fabric.qmz` | Hyperledger Fabric — `நுழைவு` `மதிப்பிடு` `சமர்ப்பி` `மீண்டும்_சமர்ப்பி` `மோதலா` |
-| `upi/vilAcam.qmz` | UPI addresses and pay links — `முகவரி_சரியா` `தொகை_சரியா` `தொகை_உரை` `பணம்_இணைப்பு` `இணைப்பைப்_படி` |
-| `upi/nilYmY.qmz` | UPI payment states — `பணம்_வந்ததா` `சரிபார்க்கவா` `நகர்வு_சரியா` `நகர்த்து` |
-| `nAtkAtti/nAL.qmz` | dates — `நாள்_செல்லுபடியா` `நாள்_ஆக்கு` `நெட்டாண்டா` `மாத_நாட்கள்` `மாத_இறுதி` `மாதங்களைக்_கூட்டு` `ஆண்டுகளைக்_கூட்டு` `முடிந்த_மாதங்கள்` `பகுதி_மாதங்கள்` `வாரநாள்` `நிதியாண்டின்_தொடக்க_ஆண்டு` `கால்_ஆண்டு_எண்` |
-| `nAtkAtti/vElYnAL.qmz` | working days — `நாட்காட்டி_ஆக்கு` `வேலை_நாளா` `அடுத்த_வேலை_நாள்` `நகர்த்தி_வேலை_நாள்` `வேலை_நாட்களைக்_கூட்டு` `வேலை_நாட்களை_எண்ணு` `முடிவு_நாள்` `பணி_அட்டவணை` `உருட்டு` |
-| `kaNakkiyal/kaNakkukaL.qmz` | chart of accounts — `வகை_சொத்து` `வகை_பொறுப்பு` `கணக்கு_ஆக்கு` `செல்லுபடியா` `பற்று_இயல்பா` `கணக்கு_தேடு` `வகையால்_வடிகட்டு` |
-| `kaNakkiyal/pErEtu.qmz` | journal and ledger — `பற்று_வரிசை` `வரவு_வரிசை` `பரிவர்த்தனை_ஆக்கு` `சமநிலையா` `பதிவிடு` `கணக்கு_இருப்பு` `காலம்_வடிகட்டு` |
-| `kaNakkiyal/vari.qmz` | GST entries — `வரி_தொகை` `அடிப்படையை_பிரி` `மாநில_பிரிப்பு` `விற்பனை_பரிவர்த்தனை` `கொள்முதல்_பரிவர்த்தனை` `வரவு_குறிப்பு` `எதிர்_பதிவு` |
-| `kaNakkiyal/kAlam.qmz` | accounting periods — `காலம்_ஆக்கு` `இந்திய_ஆண்டு` `நாட்காட்டி_ஆண்டு` `காலத்தில்_உள்ளதா` `வரையிலா` |
-| `kaNakkiyal/oqukkItu.qmz` | allocation and ageing — `ஒதுக்கீடு_ஆக்கு` `பயன்படுத்தப்பட்டது` `நிலுவைத்_தொகை` `ஒதுக்கு` `வயது_அட்டவணை` |
-| `kaNakkiyal/aRikkYkaL.qmz` | the statements — `இருப்பாய்வு` `வருமான_அறிக்கை` `இருப்புநிலை` `பணப்புழக்க_அறிக்கை` `கணக்கு_அறிக்கை` |
-| `kaNakkiyal/niRuvaZam.qmz` | entities and currency — `நிறுவனம்_ஆக்கு` `நிறுவன_வடிகட்டு` `மாற்று_விகிதம்_ஆக்கு` `அடிப்படைக்கு_மாற்று` `அன்னிய_வேறுபாடு` |
-| `kaNakkiyal/mutippu.qmz` | period close — `முடிப்பு_பரிவர்த்தனை` `ஆண்டை_முடி` `முடிக்கப்பட்டதா` |
-| `kaNakkiyal/qEymAZam.qmz` | depreciation — `நேர்கோட்டு_ஆண்டு` `குறையும்_ஆண்டு` `பகுதி_ஆண்டு` `நேர்கோட்டு_அட்டவணை` `குறையும்_அட்டவணை` `தொகுதி_தேய்வு` |
-| `kaNakkiyal/Uqiyam.qmz` | payroll — `மொத்தச்_சம்பளம்` `நாட்களுக்கு_ஏற்ப` `வரம்புடன்_பங்களிப்பு` `தகுதிக்குள்_பங்களிப்பு` `படிநிலை_வரி` `பணிக்கொடை` `சம்பளச்_சீட்டு` |
-| `kaNakkiyal/vari_vikiqam.qmz` | tax rates — `விகிதம்_தேடு` `படிகளை_ஏற்று` `படி_வரி_கணக்கிடு` `உள்_மாநிலமா` `மாநிலப்_பெயர்` |
-| `celavu/nilYyam.qmz` | cost centres, objects and elements — `நிலையம்_ஆக்கு` `உற்பத்தி_நிலையமா` `வகையால்_நிலையங்கள்` `செலவுப்_பொருள்_ஆக்கு` `கூறு_ஆக்கு` `மாறும்_பகுதி` `நிலையான_பகுதி` |
-| `celavu/celavu_qAL.qmz` | the cost sheet — `நுகர்ந்த_பொருட்கள்` `முதன்மைச்_செலவு` `தொழிற்சாலைச்_செலவு` `உற்பத்திச்_செலவு` `விற்பனைச்_செலவு` `அலகுக்குச்_செலவு` `செலவுத்_தாள்_ஆக்கு` |
-| `celavu/mElnilY.qmz` | overhead absorption — `உள்வாங்கல்_விகிதம்` `உள்வாங்கியது` `உள்வாங்கல்_வேறுபாடு` `அதிக_உள்வாங்கலா` `நிலையங்களுக்குப்_பகிர்` `சேவையை_மறுபகிர்` |
-| `celavu/niyamam.qmz` | standard costing variances — `பொருள்_வீத_வேறுபாடு` `பொருள்_பயன்பாட்டு_வேறுபாடு` `ஊதிய_வீத_வேறுபாடு` `ஊதிய_திறன்_வேறுபாடு` `விற்பனை_அளவு_வேறுபாடு` `சாதகமா` `வேறுபாட்டு_உரை` |
-| `celavu/pawkaLippu.qmz` | marginal costing and CVP — `அலகு_பங்களிப்பு` `லாபம்` `பங்களிப்பு_விகிதம்` `சமநிலை_அலகுகள்` `பாதுகாப்பு_வரம்பு` `இலக்கு_அலகுகள்` `அலகு_வளத்திற்கு_பங்களிப்பு` |
-| `celavu/mILpakirvu.qmz` | reciprocal service apportionment — `சேவை_நிலையம்_ஆக்கு` `இரு_சேவை_ஒரேசமயம்` `மீண்டும்_பகிர்` `படிநிலைப்_பகிர்வு` `படிநிலை_வரிசை_வேறுபாடு` |
-| `celavu/ceyalmuRY.qmz` | process costing and equivalent units — `இயல்பு_இழப்பு_அலகுகள்` `அலகுக்கான_செலவு` `அசாதாரண_இழப்பின்_மதிப்பு` `செயல்முறையைக்_கணக்கிடு` `சராசரி_சமமான_அலகுகள்` `fifo_சமமான_அலகுகள்` |
-| `celavu/ceyalpAtu.qmz` | activity-based costing — `செயல்பாடு_ஆக்கு` `இயக்கி_விகிதம்` `தயாரிப்பின்_மேல்நிலை` `குறுக்கு_மானியம்` `பயனளிக்குமா` |
-| `qittam/pakuppu.qmz` | the work breakdown structure — `கணு_ஆக்கு` `சேய்கள்` `இலைக்_கணுவா` `வேலைத்_தொகுப்புகள்` `உள்_கூட்டல்` `ஆழம்` `நூறு_விதி_சரியா` `விதியை_சரிபார்` |
-| `qittam/kattuppAtu.qmz` | control accounts, time-phased budget and reserves — `கட்டுப்பாட்டுக்_கணக்கு_ஆக்கு` `கட்டமைப்பை_சரிபார்` `திரட்டிய_நிதி` `அளவீட்டு_அடிப்படை` `அனுமதித்த_நிதி` `இருப்பை_விடுவி` |
-| `qittam/Ittu_maqippu.qmz` | earned value — `முறை_0_100` `முறை_50_50` `முறை_மைல்கற்கள்` `ஈட்டிய_மதிப்பு` `செலவு_வேறுபாடு` `கால_வேறுபாடு` `செலவுச்_செயல்திறன்` `முடிக்கத்_தேவையான_திறன்` `நிலவரம்` |
-| `qittam/pAqY.qmz` | the critical path — `செயல்_ஆக்கு` `வலையைக்_கணக்கிடு` `கடுமையானவை` `பெறு_புலம்` `சுழற்சி_உள்ளதா` `உணர்திறன்_வலையா` |
-| `qittam/curukkal.qmz` | crashing — `செயல்_நேர_செலவு` `செலவுச்_சரிவு` `அதிகபட்ச_சுருக்கம்` `மலிவான_வேட்பாளர்` `கூட்டுச்_சரிவு` `மொத்தச்_செலவு` `தாமதச்_செலவுடன்` |
-| `itar/itar.qmz` | the risk register — `இடர்_ஆக்கு` `எதிர்பார்ப்பு` `மொத்த_எதிர்பார்ப்பு` `இடர்_மதிப்பெண்` `பதிலளிப்பு_சரியா` `எஞ்சிய_இடர்` `பதிலளிப்பு_பயனுள்ளதா` `தற்செயல்_இருப்பைக்_கணக்கிடு` `மேலாண்மை_இருப்பைக்_கணக்கிடு` `கிளைகளின்_எதிர்பார்ப்பு` `சிறந்த_முடிவு` |
-| `itar/mUZRuppuLLi.qmz` | three-point estimation — `முப்புள்ளி_ஆக்கு` `பீட்டா_சராசரி` `முக்கோண_சராசரி` `நியம_விலகல்` `பரவல்` `பாதை_சராசரி` `பாதை_பரவல்` `பாதை_விலகல்` `_நிகழ்தகவு_Z` `இலக்கு_நிகழ்தகவு` `நம்பிக்கை_காலம்` |
-| `vaLam/vaLam.qmz` | resources and effective-dated rates — `வளம்_ஆக்கு` `விகிதப்_பதிவு` `விகிதத்தைத்_தேடு` `மேலதிக_விகிதம்` `காலத்_திறன்` `கிடைக்கும்_மணிகள்` `பயன்பாட்டு_விகிதம்` `கட்டண_விகிதம்` |
-| `vaLam/nEraqqAL.qmz` | timesheets — `நேர_உள்ளீடு` `உள்ளீட்டைச்_சரிபார்` `மிகைப்_பதிவா` `நிலை_மாற்றம்_சரியா` `ஏற்றவை_மட்டும்` `தாளைக்_கணக்கிடு` `பணிக்கு_மொத்தம்` `கட்டண_மணிகள்` |
-| `vaLam/paqivu.qmz` | project cost into the ledger — `நடப்புக்_கணக்குக்_குறி` `உழைப்புப்_பதிவு` `பொருள்_பதிவு` `மேல்நிலைப்_பதிவு` `வருவாய்ப்_பதிவு` `விலைப்பட்டியல்_பதிவு` `ஈட்டிய_செலவு` `காலம்_வரை_செலவு` `செலவை_ஒப்பிடு` |
-| `varuvAy/oppanqam.qmz` | Ind AS 115 steps 1-4 — `ஒப்பந்தம்_உள்ளதா` `கடமை_ஆக்கு` `தனிக்_கடமையா` `மாறும்_எதிர்பார்ப்பு` `மிக_வாய்ப்பான_தொகை` `கட்டுப்பாட்டுடன்` `பரிமாற்ற_மதிப்பு` `கடமைகளுக்கு_ஒதுக்கு` `எஞ்சிய_முறை` `தள்ளுபடியை_ஒதுக்கு` |
-| `varuvAy/muZZERRam.qmz` | step 5, progress and revenue — `காலப்போக்கிலா` `செலவு_முன்னேற்றம்` `வெளியீட்டு_முன்னேற்றம்` `நிறுவாத_பொருளுடன்_வருவாய்` `இதுவரை_வருவாய்` `இந்தக்_காலத்து_வருவாய்` `மீட்பளவு_வருவாய்` `வருவாய்_நிலவரம்` |
-| `varuvAy/mARRam.qmz` | contract modifications — `மாற்றம்_ஆக்கு` `தனி_ஒப்பந்தமா` `மாற்ற_வகை` `எஞ்சிய_மதிப்பு` `எஞ்சிய_அலகு_மதிப்பு` `பிடிப்புத்_தொகை` `மூன்று_வழியும்` `மாற்றத்தைப்_பயன்படுத்து` |
-| `varuvAy/mukavar.qmz` | principal or agent — `குறியீட்டு_எண்ணிக்கை` `முதன்மை_வருவாய்` `முகவர்_வருவாய்` `வருவாயை_அளவிடு` `இரு_வழியும்` |
-| `varuvAy/iruppukaL.qmz` | contract assets and liabilities — `ஒப்பந்த_நிலை` `உரிமை_வகை` `தேக்கத்_தொகை` `விலைப்பட்டியல்_நிகரம்` `ஒப்பந்தங்களைத்_தொகு` `தவறாக_நிகரமிட்டால்` |
-| `varuvAy/oppanqac_celavu.qmz` | contract costs, and onerous contracts under Ind AS 37 — `பெறுதல்_செலவின்_வகை` `நிறைவேற்றல்_செலவின்_வகை` `கழிப்புத்_தொகை` `முதலீட்டுக்_குறைவு` `தவிர்க்க_முடியாத_செலவு` `நட்டம்_தருமா` `நட்டக்_கணக்கு` |
-| `nErativari/varumAZam.qmz` | the five heads and loss set-off — `சம்பள_வருமானம்` `நிகர_ஆண்டு_மதிப்பீடு` `வாடகைச்_சொத்து_வருமானம்` `சொந்த_வீட்டு_வருமானம்` `வீட்டு_இழப்பை_ஈடுசெய்` `குறியீட்டுச்_செலவு` `மூலதன_ஆதாயம்` `ஈடுசெய்ய_முடியுமா` `ஈட்டைச்_செய்` `மொத்த_வருமானம்` |
-| `nErativari/kazivukaL.qmz` | Chapter VI-A deductions — `கழிவு_ஆக்கு` `தனி_வரம்பு` `கூட்டுக்_கழிவுகள்` `மீதமுள்ள_இடம்` `நன்கொடைக்_கழிவு` `அனுமதிக்கத்தக்க_கழிவு` `வருமானத்தை_வட்டமிடு` `மொத்த_வரிக்குரிய_வருமானம்` |
-| `nErativari/varikkaNakku.qmz` | total income to tax payable — `அடிப்படை_வரி` `தள்ளுபடியைக்_கணக்கிடு` `மேல்வரி_தொகை` `விளிம்பு_நிவாரணம்` `கழிவு_வரி` `வரியை_வட்டமிடு` `வரியைக்_கணக்கிடு` `முறைகளை_ஒப்பிடு` |
-| `nErativari/mUlavari.qmz` | tax deducted at source — `பிரிவு_ஆக்கு` `பிடிக்க_வேண்டுமா` `பிடித்த_அடிப்படை` `பயன்படும்_வீதம்` `பிடித்தத்_தொகை` `ஆண்டுப்_பிடித்தம்` `பிடிக்காத_வட்டி` `சம்பள_பிடித்தம்` |
-| `nErativari/muZvari.qmz` | advance tax and interest — `மதிப்பிட்ட_வரி` `மூத்தவர்_விலக்கு` `முன்வரித்_தவணைகள்` `தவணை_அட்டவணையை_ஆக்கு` `வட்டிக்குரிய_அடிப்படை` `தவணை_வட்டி` `குறைபாட்டு_வட்டி` `தாமதத்_தாக்கல்_வட்டி` `செலுத்த_வேண்டியது` |
-| `nErativari/oqqivari.qmz` | deferred tax under Ind AS 12 — `தற்காலிக_வேறுபாடு` `வேறுபாட்டு_வகை` `ஒத்திவரிக்_கணக்கு` `அங்கீகரிக்கத்தக்க_சொத்து` `இழப்பின்_ஒத்திவரி` `ஈடுசெய்யலாமா` `ஒத்திவரி_மாற்றம்` `வீத_ஒப்புரவு` |
-| `qittam/qotarpu.qmz` | the four dependency types and lag — `முனை_ஆக்கு` `தொடர்பு_ஆக்கு` `தொடர்பு_வலையைக்_கணக்கிடு` `தொடர்பு_கடுமையானவை` `மொத்தத்_தாமதம்` `முன்னோட்டங்கள்` `தாமதப்_பங்கு` `சுருக்கக்கூடிய_காலம்` |
-| `qittam/oppanqa_vakY.qmz` | contract types — `விற்பவர்_இடர்` `உறுதி_நிலை_லாபம்` `ஊக்கக்_கட்டணம்` `முழுப்_பொறுப்புப்_புள்ளி` `நிலை_விலை_ஊக்கம்` `செலவுடன்_நிலைக்_கட்டணம்` `செலவுடன்_ஊக்கம்` `நேரமும்_பொருளும்` `மிகைச்_செலவின்_விளைவு` |
-| `qittam/nilYmARRam.qmz` | a lifecycle as data — `நிலை_மாற்றம்_ஆக்கு` `நிலை_வரைவு_ஆக்கு` `அடுத்த_நிலைகள்` `மாற்றம்_அனுமதியா` `இறுதி_நிலையா` `நிலையை_நகர்த்து` |
-| `qittam/paNi.qmz` | tasks — `பணி_ஆக்கு` `பணி_முடிந்ததா` `பணி_நிலுவையா` `முன்னுரிமை_தரம்` `நிலைக்கான_நிறைவு` `பூட்டிய_மாற்றம்_சரியா` `திரட்டிய_நிறைவு` `எடையிட்ட_நிறைவு` `பெற்றோர்_முன்_வரிசை` |
-| `qittam/attavaNY.qmz` | the network on the calendar — `மணியிலிருந்து_நாட்கள்` `மீதி_நாட்கள்` `நாட்காட்டியில்_இடு` |
-| `qittam/nalam.qmz` | project health — `மைல்கல்_ஆக்கு` `மைல்கல்_வேறுபாடு` `கழிந்த_சதவீதம்` `திட்ட_நலம்` |
-| `qittam/mARRak_kOrikkY.qmz` | change control — `மாற்றக்_கோரிக்கை_வரைவு` `புதிய_பணிக்கு_அனுமதியா` |
-| `qittam/nilY_aRikkY.qmz` | the status report — `அறிக்கைக்_காலம்` `அறிக்கை_வேட்பாளர்கள்` |
-| `qittam/maRu_attavaNY.qmz` | rescheduling on actuals — `அட்டவணைக்கு_அமை` `மறு_அட்டவணையிடு` `துணைச்_சாளரங்கள்` |
-| `qittam/nOkkam.qmz` | scope and features — `நோக்க_வரி_ஆக்கு` `அம்ச_விளைவு_ஆக்கு` `நோக்கத்தைப்_பயன்படுத்து` |
-| `qittam/pala_qittam.qmz` | the portfolio — `திட்டச்_சுருக்கம்` `பல_திட்ட_நிலவரம்` `வாடிக்கையாளர்_வாரியாக` |
-| `qittam/kattam.qmz` | lifecycle and readiness — `வாழ்க்கைக்_கட்டங்கள்` `அடுத்த_கட்டம்` `வார்ப்புத்_தயார்நிலை` |
-| `qittam/AvaNac_cUzal.qmz` | document contexts — `ஆவண_மதிப்புகள்` `அடுக்கிய_இயல்புகள்` `நிலை_அறிக்கைச்_சூழல்` `சாசனச்_சூழல்` |
-| `oruwkiNYppu/varYpatam.qmz` | Azure DevOps mapping — `வெளி_நிலை` `உள்_நிலை` `முன்னுரிமை_எண்` `பணியுருப்படி_வகை` `மணியிலிருந்து_நிறைவு` |
-| `oruwkiNYppu/pula_urimY.qmz` | field ownership — `இயல்பு_உரிமைகள்` `உரிமையாளர்` `வரவைப்_பிரி` `அனுப்பவேண்டியவை` |
-| `oruwkiNYppu/mItci.qmz` | retry and backoff — `மீள்_முயலத்தக்கதா` `காத்திருப்பு_நொடிகள்` `கைவிடலாமா` |
-| `oruwkiNYppu/kYrEkY.qmz` | fingerprints — `நிலையான_வடிவம்` `கைரேகை` `ஒருமுறைக்_குறி` `கைரேகை_ஒன்றா` |
-| `oruwkiNYppu/ottu.qmz` | JSON Patch — `புல_ஒட்டு` `திருத்தச்_சோதனை` `பெற்றோர்_ஒட்டு` `குறிச்சொற்களை_இணை` `பணி_ஒட்டுகள்` `ஒட்டுகள்_சரியா` |
-| `oruwkiNYppu/viZA.qmz` | WIQL — `வினா_மேற்கோள்` `தேடல்_தொடக்க_நாள்` `மாறியவை_வினா` |
-| `oruwkiNYppu/varavu.qmz` | inbound — `வரவு_முடிவு` `கொக்கிச்_சீட்டு_சரியா` `கொக்கி_நிகழ்வைப்_படி` |
-| `oruwkiNYppu/aZuppu_varicY.qmz` | the outbox — `அனுப்பு_உருப்படி_ஆக்கு` `வரிசையில்_உள்ளதா` `அனுப்பத்_தயாரானவை` `அனுப்பியதாகப்_பதி` `தோல்வியைப்_பதி` |
-| `oruwkiNYppu/ajUr.qmz` | the REST client — `அஜூர்_இணைப்பு_ஆக்கு` `பணியுருப்படியைப்_பெறு` `பணியுருப்படியை_உருவாக்கு` `பணியுருப்படியைத்_திருத்து` `வினாவை_ஓட்டு` |
-| `qayArippu/paqippu.qmz` | versions and support life — `பதிப்பைப்_படி` `பதிப்புகளை_ஒப்பிடு` `பதிப்பை_உயர்த்து` `அதே_தளமா` `ஆதரவு_நிலை` |
-| `qayArippu/vAkkuRuqi.qmz` | release commitments — `உரிய_நாள்` `வாக்குறுதி_கடந்ததா` `அறிவிப்பு_தேவையா` `அறிவிப்பு_தாமதமா` `தெரிவித்ததாகப்_பதி` `வாக்குறுதி_எண்ணிக்கைகள்` |
-| `kAppItu/kAppItu.qmz` | insurance — `முனைமம்` `ஆயிரத்திற்கு_முனைமம்` `சராசரி_விதி` `கோரல்_தீர்வு` `கோரல்_இல்லா_சலுகை` `நிலுவைக்_கோரல்கள்` |
-| `cuwkam/cuwkam.qmz` | customs and trade — `மதிப்பிடத்தக்க_மதிப்பு` `சுங்கக்_கணக்கு` `தலைப்பு_சரியா` `பொருந்துமா` `செல்லுபடி_நாட்கள்` `வழிச்சீட்டு_சரிபார்` |
-| `qaLam/retis.qmz` | Redis — `சேமி` `காலத்துடன்_சேமி` `எடு` `இருக்கிறதா` `நீக்கு` `ஒன்று_கூட்டு` `முன்_சேர்` `வரிசைப்_பகுதி` `இல்லையெனில்_இயல்பு` |
-| `paNam/paNam.qmz` | money — `ரூபாய்` `காசு_வடிவம்` `காசாக` `லட்சம்` `கோடி` |
-| `paNam/kAcu.qmz` | paise-exact money — `ரூபாயும்_பைசாவும்` `ரூபாயாக` `காசு_உரை` `காசு_கூட்டு` `விழுக்காடு_காசு` `சமமாகப்_பிரி` `விகிதத்தில்_பிரி` |
+| `atippatY/col.qmz` | strings — `quNtu` `qEtu` `ozuwku` `qotawkukiRaqA` `mutikiRaqA` `qirumpaccey` `itamirunqu_nirappu` |
+| `atippatY/kaNiqam.qmz` | math — `muzumaqippu` `ciRiyaqu` `periyaqu` `kUttu` `carAcari` `caqavIqam` `வர்க்கமூலம்` |
+| `atippatY/aNi.qmz` | arrays — `uLLaqA` `itam_kAN` `qalYkIz` `vettu` `pulam_etu` `kAliyA` |
+| `atippatY/poruL.qmz` | records — `புலம்_உள்ளதா` `புலம்_அல்லது` `pulawkaL` `maqippItukaL` `kAliyA_paqivEtu` |
+| `cOqaZY/cOqaZY.qmz` | tests — `cOqaZY_qotakkam` `uRuqicey` `camam` `vERupatu` `cEr_Ottam` `cOqaZY_mutivu` |
+| `kOppumuRY/kOppumuRY.qmz` | the file system — `pAqY_iNY` `atippeyar` `kOppaka_peyar` `nItci` `peyar_mattum` `pAqY_iyalpAkku` `kOppakamA` `kOppaka_pattiyal` `kOppaka_nata` `nItciyAl_kOppukaL` `viZAtiyY_nALAka` |
+| `vaZporuL/vaZporuL.qmz` | hardware, one API for Raspberry Pi, the simulated board and (through artino) Arduino — `palakY` `muZY_veLiyItu` `muZY_ezuqu` `muZY_pati` `muZY_mARRu` `oppumY_pati` `milli_noti` `kAqqiru` `qotar_qiRa` `qotar_vari_pati` `qotar_vari_ezuqu` `qotar_mUtu` `oli_ezuppu` `oli_niRuqqu` `kAval_qotawku` `kAval_puquppi`, and `போலி_*` for tests. On the VM: `ETAMIL_BOARD=sim` anywhere, a Raspberry Pi's GPIO, serial ports on Linux and macOS |
+| `vaZporuL/yUnO.qmz` `nAnO.qmz` `mekA.qmz` `pIkO.qmz` `rAspY.qmz` | one board each — Uno, Nano, Mega, Pico and Pico 2, Raspberry Pi: the hardware API plus the board's pin names under the same names everywhere, `viLakku_muZY` `oppumY_0`… `oppumY_millivOlt` `USB_quRY` `qotar1_quRY`…; the Pi's `qalYppu_muZY` maps header pins to BCM. artino refuses a board file that does not match `--board` |
+| `vawki/vatti.qmz` | interest — `eLiya_vatti` `nALAnqa_vatti` `kUttu_vatti` `muqirvuq_qokY` `அடுக்கு` `nAtkaL` |
+| `vawki/kataZ.qmz` | loans — `mAqaq_qavaNY` `muZvariq_qavaNYkaL` `moqqa_vatti` `moqqaq_qiruppi` `muZkUttiyE_atYqqAl` |
+| `vawki/coqqu.qmz` | asset classification — `viqimuRYkaLY_ERRu` `vakYppatuqqu` `oqukkItu` `caripArkkappatAqavY` |
+| `cawkili/fabric.qmz` | Hyperledger Fabric — `nuzYvu` `maqippitu` `camarppi` `mINtum_camarppi` `mOqalA` |
+| `upi/vilAcam.qmz` | UPI addresses and pay links — `mukavari_cariyA` `qokY_cariyA` `qokY_urY` `paNam_iNYppu` `iNYppYp_pati` |
+| `upi/nilYmY.qmz` | UPI payment states — `paNam_vanqaqA` `caripArkkavA` `nakarvu_cariyA` `nakarqqu` |
+| `nAtkAtti/nAL.qmz` | dates — `nAL_cellupatiyA` `nAL_Akku` `nettANtA` `mAqa_nAtkaL` `mAqa_iRuqi` `mAqawkaLYk_kUttu` `ANtukaLYk_kUttu` `mutinqa_mAqawkaL` `pakuqi_mAqawkaL` `vAranAL` `niqiyANtiZ_qotakka_ANtu` `kAl_ANtu_eN` |
+| `nAtkAtti/vElYnAL.qmz` | working days — `nAtkAtti_Akku` `vElY_nALA` `atuqqa_vElY_nAL` `nakarqqi_vElY_nAL` `vElY_nAtkaLYk_kUttu` `vElY_nAtkaLY_eNNu` `mutivu_nAL` `paNi_attavaNY` `uruttu` |
+| `kaNakkiyal/kaNakkukaL.qmz` | chart of accounts — `vakY_coqqu` `vakY_poRuppu` `kaNakku_Akku` `cellupatiyA` `paRRu_iyalpA` `kaNakku_qEtu` `vakYyAl_vatikattu` |
+| `kaNakkiyal/pErEtu.qmz` | journal and ledger — `paRRu_varicY` `varavu_varicY` `parivarqqaZY_Akku` `camanilYyA` `paqivitu` `kaNakku_iruppu` `kAlam_vatikattu` |
+| `kaNakkiyal/vari.qmz` | GST entries — `vari_qokY` `atippatYyY_piri` `mAnila_pirippu` `viRpaZY_parivarqqaZY` `koLmuqal_parivarqqaZY` `varavu_kuRippu` `eqir_paqivu` |
+| `kaNakkiyal/kAlam.qmz` | accounting periods — `kAlam_Akku` `inqiya_ANtu` `nAtkAtti_ANtu` `kAlaqqil_uLLaqA` `varYyilA` |
+| `kaNakkiyal/oqukkItu.qmz` | allocation and ageing — `oqukkItu_Akku` `payaZpatuqqappattaqu` `niluvYq_qokY` `oqukku` `vayaqu_attavaNY` |
+| `kaNakkiyal/aRikkYkaL.qmz` | the statements — `இருப்பாய்வு` `வருமான_அறிக்கை` `இருப்புநிலை` `paNappuzakka_aRikkY` `kaNakku_aRikkY` |
+| `kaNakkiyal/niRuvaZam.qmz` | entities and currency — `niRuvaZam_Akku` `niRuvaZa_vatikattu` `mARRu_vikiqam_Akku` `atippatYkku_mARRu` `aZZiya_vERupAtu` |
+| `kaNakkiyal/mutippu.qmz` | period close — `mutippu_parivarqqaZY` `ANtY_muti` `mutikkappattaqA` |
+| `kaNakkiyal/qEymAZam.qmz` | depreciation — `nErkOttu_ANtu` `kuRYyum_ANtu` `pakuqi_ANtu` `nErkOttu_attavaNY` `kuRYyum_attavaNY` `qokuqi_qEyvu` |
+| `kaNakkiyal/Uqiyam.qmz` | payroll — `moqqac_campaLam` `nAtkaLukku_ERpa` `varamputaZ_pawkaLippu` `qakuqikkuL_pawkaLippu` `patinilY_vari` `paNikkotY` `campaLac_cIttu` |
+| `kaNakkiyal/vari_vikiqam.qmz` | tax rates — `vikiqam_qEtu` `patikaLY_ERRu` `pati_vari_kaNakkitu` `uL_mAnilamA` `mAnilap_peyar` |
+| `celavu/nilYyam.qmz` | cost centres, objects and elements — `nilYyam_Akku` `uRpaqqi_nilYyamA` `vakYyAl_nilYyawkaL` `celavup_poruL_Akku` `kURu_Akku` `mARum_pakuqi` `nilYyAZa_pakuqi` |
+| `celavu/celavu_qAL.qmz` | the cost sheet — `nukarnqa_porutkaL` `muqaZmYc_celavu` `qoziRcAlYc_celavu` `uRpaqqic_celavu` `viRpaZYc_celavu` `alakukkuc_celavu` `celavuq_qAL_Akku` |
+| `celavu/mElnilY.qmz` | overhead absorption — `uLvAwkal_vikiqam` `uLvAwkiyaqu` `uLvAwkal_vERupAtu` `aqika_uLvAwkalA` `nilYyawkaLukkup_pakir` `cEvYyY_maRupakir` |
+| `celavu/niyamam.qmz` | standard costing variances — `poruL_vIqa_vERupAtu` `poruL_payaZpAttu_vERupAtu` `Uqiya_vIqa_vERupAtu` `Uqiya_qiRaZ_vERupAtu` `viRpaZY_aLavu_vERupAtu` `cAqakamA` `vERupAttu_urY` |
+| `celavu/pawkaLippu.qmz` | marginal costing and CVP — `alaku_pawkaLippu` `lApam` `pawkaLippu_vikiqam` `camanilY_alakukaL` `pAqukAppu_varampu` `ilakku_alakukaL` `alaku_vaLaqqiRku_pawkaLippu` |
+| `celavu/mILpakirvu.qmz` | reciprocal service apportionment — `cEvY_nilYyam_Akku` `iru_cEvY_orEcamayam` `mINtum_pakir` `patinilYp_pakirvu` `patinilY_varicY_vERupAtu` |
+| `celavu/ceyalmuRY.qmz` | process costing and equivalent units — `iyalpu_izappu_alakukaL` `alakukkAZa_celavu` `acAqAraNa_izappiZ_maqippu` `ceyalmuRYyYk_kaNakkitu` `carAcari_camamAZa_alakukaL` `hpihpO_camamAZa_alakukaL` |
+| `celavu/ceyalpAtu.qmz` | activity-based costing — `ceyalpAtu_Akku` `iyakki_vikiqam` `qayArippiZ_mElnilY` `kuRukku_mAZiyam` `payaZaLikkumA` |
+| `qittam/pakuppu.qmz` | the work breakdown structure — `kaNu_Akku` `cEykaL` `ilYk_kaNuvA` `vElYq_qokuppukaL` `uL_kUttal` `Azam` `nURu_viqi_cariyA` `viqiyY_caripAr` |
+| `qittam/kattuppAtu.qmz` | control accounts, time-phased budget and reserves — `kattuppAttuk_kaNakku_Akku` `kattamYppY_caripAr` `qirattiya_niqi` `aLavIttu_atippatY` `aZumaqiqqa_niqi` `iruppY_vituvi` |
+| `qittam/Ittu_maqippu.qmz` | earned value — `muRY_0_100` `muRY_50_50` `muRY_mYlkaRkaL` `Ittiya_maqippu` `celavu_vERupAtu` `kAla_vERupAtu` `celavuc_ceyalqiRaZ` `mutikkaq_qEvYyAZa_qiRaZ` `nilavaram` |
+| `qittam/pAqY.qmz` | the critical path — `ceyal_Akku` `valYyYk_kaNakkitu` `katumYyAZavY` `peRu_pulam` `cuzaRci_uLLaqA` `uNarqiRaZ_valYyA` |
+| `qittam/curukkal.qmz` | crashing — `ceyal_nEra_celavu` `celavuc_carivu` `aqikapatca_curukkam` `malivAZa_vEtpALar` `kUttuc_carivu` `moqqac_celavu` `qAmaqac_celavutaZ` |
+| `itar/itar.qmz` | the risk register — `itar_Akku` `eqirpArppu` `moqqa_eqirpArppu` `itar_maqippeN` `paqilaLippu_cariyA` `eWciya_itar` `paqilaLippu_payaZuLLaqA` `qaRceyal_iruppYk_kaNakkitu` `mElANmY_iruppYk_kaNakkitu` `kiLYkaLiZ_eqirpArppu` `ciRanqa_mutivu` |
+| `itar/mUZRuppuLLi.qmz` | three-point estimation — `muppuLLi_Akku` `pIttA_carAcari` `mukkONa_carAcari` `niyama_vilakal` `paraval` `pAqY_carAcari` `pAqY_paraval` `pAqY_vilakal` `nikazqakavu_icat` `ilakku_nikazqakavu` `nampikkY_kAlam` |
+| `vaLam/vaLam.qmz` | resources and effective-dated rates — `vaLam_Akku` `vikiqap_paqivu` `vikiqaqqYq_qEtu` `mElaqika_vikiqam` `kAlaq_qiRaZ` `kitYkkum_maNikaL` `payaZpAttu_vikiqam` `kattaNa_vikiqam` |
+| `vaLam/nEraqqAL.qmz` | timesheets — `nEra_uLLItu` `uLLIttYc_caripAr` `mikYp_paqivA` `nilY_mARRam_cariyA` `ERRavY_mattum` `qALYk_kaNakkitu` `paNikku_moqqam` `kattaNa_maNikaL` |
+| `vaLam/paqivu.qmz` | project cost into the ledger — `natappuk_kaNakkuk_kuRi` `uzYppup_paqivu` `poruL_paqivu` `mElnilYp_paqivu` `varuvAyp_paqivu` `vilYppattiyal_paqivu` `Ittiya_celavu` `kAlam_varY_celavu` `celavY_oppitu` |
+| `varuvAy/oppanqam.qmz` | Ind AS 115 steps 1-4 — `oppanqam_uLLaqA` `katamY_Akku` `qaZik_katamYyA` `mARum_eqirpArppu` `mika_vAyppAZa_qokY` `kattuppAttutaZ` `parimARRa_maqippu` `katamYkaLukku_oqukku` `eWciya_muRY` `qaLLupatiyY_oqukku` |
+| `varuvAy/muZZERRam.qmz` | step 5, progress and revenue — `kAlappOkkilA` `celavu_muZZERRam` `veLiyIttu_muZZERRam` `niRuvAqa_poruLutaZ_varuvAy` `iquvarY_varuvAy` `inqak_kAlaqqu_varuvAy` `mItpaLavu_varuvAy` `varuvAy_nilavaram` |
+| `varuvAy/mARRam.qmz` | contract modifications — `mARRam_Akku` `qaZi_oppanqamA` `mARRa_vakY` `eWciya_maqippu` `eWciya_alaku_maqippu` `pitippuq_qokY` `mUZRu_vaziyum` `mARRaqqYp_payaZpatuqqu` |
+| `varuvAy/mukavar.qmz` | principal or agent — `kuRiyIttu_eNNikkY` `muqaZmY_varuvAy` `mukavar_varuvAy` `varuvAyY_aLavitu` `iru_vaziyum` |
+| `varuvAy/iruppukaL.qmz` | contract assets and liabilities — `oppanqa_nilY` `urimY_vakY` `qEkkaq_qokY` `vilYppattiyal_nikaram` `oppanqawkaLYq_qoku` `qavaRAka_nikaramittAl` |
+| `varuvAy/oppanqac_celavu.qmz` | contract costs, and onerous contracts under Ind AS 37 — `peRuqal_celaviZ_vakY` `niRYvERRal_celaviZ_vakY` `kazippuq_qokY` `muqalIttuk_kuRYvu` `qavirkka_mutiyAqa_celavu` `nattam_qarumA` `nattak_kaNakku` |
+| `nErativari/varumAZam.qmz` | the five heads and loss set-off — `campaLa_varumAZam` `nikara_ANtu_maqippItu` `vAtakYc_coqqu_varumAZam` `conqa_vIttu_varumAZam` `vIttu_izappY_Itucey` `kuRiyIttuc_celavu` `mUlaqaZa_AqAyam` `Ituceyya_mutiyumA` `IttYc_cey` `moqqa_varumAZam` |
+| `nErativari/kazivukaL.qmz` | Chapter VI-A deductions — `kazivu_Akku` `qaZi_varampu` `kUttuk_kazivukaL` `mIqamuLLa_itam` `naZkotYk_kazivu` `aZumaqikkaqqakka_kazivu` `varumAZaqqY_vattamitu` `moqqa_varikkuriya_varumAZam` |
+| `nErativari/varikkaNakku.qmz` | total income to tax payable — `atippatY_vari` `qaLLupatiyYk_kaNakkitu` `mElvari_qokY` `viLimpu_nivAraNam` `kazivu_vari` `variyY_vattamitu` `variyYk_kaNakkitu` `muRYkaLY_oppitu` |
+| `nErativari/mUlavari.qmz` | tax deducted at source — `pirivu_Akku` `pitikka_vENtumA` `pitiqqa_atippatY` `payaZpatum_vIqam` `pitiqqaq_qokY` `ANtup_pitiqqam` `pitikkAqa_vatti` `campaLa_pitiqqam` |
+| `nErativari/muZvari.qmz` | advance tax and interest — `maqippitta_vari` `mUqqavar_vilakku` `muZvariq_qavaNYkaL` `qavaNY_attavaNYyY_Akku` `vattikkuriya_atippatY` `qavaNY_vatti` `kuRYpAttu_vatti` `qAmaqaq_qAkkal_vatti` `celuqqa_vENtiyaqu` |
+| `nErativari/oqqivari.qmz` | deferred tax under Ind AS 12 — `qaRkAlika_vERupAtu` `vERupAttu_vakY` `oqqivarik_kaNakku` `awkIkarikkaqqakka_coqqu` `izappiZ_oqqivari` `ItuceyyalAmA` `oqqivari_mARRam` `vIqa_oppuravu` |
+| `qittam/qotarpu.qmz` | the four dependency types and lag — `muZY_Akku` `qotarpu_Akku` `qotarpu_valYyYk_kaNakkitu` `qotarpu_katumYyAZavY` `moqqaq_qAmaqam` `muZZOttawkaL` `qAmaqap_pawku` `curukkakkUtiya_kAlam` |
+| `qittam/oppanqa_vakY.qmz` | contract types — `viRpavar_itar` `uRuqi_nilY_lApam` `Ukkak_kattaNam` `muzup_poRuppup_puLLi` `nilY_vilY_Ukkam` `celavutaZ_nilYk_kattaNam` `celavutaZ_Ukkam` `nEramum_poruLum` `mikYc_celaviZ_viLYvu` |
+| `qittam/nilYmARRam.qmz` | a lifecycle as data — `nilY_mARRam_Akku` `nilY_varYvu_Akku` `atuqqa_nilYkaL` `mARRam_aZumaqiyA` `iRuqi_nilYyA` `nilYyY_nakarqqu` |
+| `qittam/paNi.qmz` | tasks — `paNi_Akku` `paNi_mutinqaqA` `paNi_niluvYyA` `muZZurimY_qaram` `nilYkkAZa_niRYvu` `pUttiya_mARRam_cariyA` `qirattiya_niRYvu` `etYyitta_niRYvu` `peRROr_muZ_varicY` |
+| `qittam/attavaNY.qmz` | the network on the calendar — `maNiyilirunqu_nAtkaL` `mIqi_nAtkaL` `nAtkAttiyil_itu` |
+| `qittam/nalam.qmz` | project health — `mYlkal_Akku` `mYlkal_vERupAtu` `kazinqa_caqavIqam` `qitta_nalam` |
+| `qittam/mARRak_kOrikkY.qmz` | change control — `mARRak_kOrikkY_varYvu` `puqiya_paNikku_aZumaqiyA` |
+| `qittam/nilY_aRikkY.qmz` | the status report — `aRikkYk_kAlam` `aRikkY_vEtpALarkaL` |
+| `qittam/maRu_attavaNY.qmz` | rescheduling on actuals — `attavaNYkku_amY` `maRu_attavaNYyitu` `quNYc_cALarawkaL` |
+| `qittam/nOkkam.qmz` | scope and features — `nOkka_vari_Akku` `amca_viLYvu_Akku` `nOkkaqqYp_payaZpatuqqu` |
+| `qittam/pala_qittam.qmz` | the portfolio — `qittac_curukkam` `pala_qitta_nilavaram` `vAtikkYyALar_vAriyAka` |
+| `qittam/kattam.qmz` | lifecycle and readiness — `vAzkkYk_kattawkaL` `atuqqa_kattam` `vArppuq_qayArnilY` |
+| `qittam/AvaNac_cUzal.qmz` | document contexts — `AvaNa_maqippukaL` `atukkiya_iyalpukaL` `nilY_aRikkYc_cUzal` `cAcaZac_cUzal` |
+| `oruwkiNYppu/varYpatam.qmz` | Azure DevOps mapping — `veLi_nilY` `uL_nilY` `muZZurimY_eN` `paNiyuruppati_vakY` `maNiyilirunqu_niRYvu` |
+| `oruwkiNYppu/pula_urimY.qmz` | field ownership — `iyalpu_urimYkaL` `urimYyALar` `varavYp_piri` `aZuppavENtiyavY` |
+| `oruwkiNYppu/mItci.qmz` | retry and backoff — `mIL_muyalaqqakkaqA` `kAqqiruppu_notikaL` `kYvitalAmA` |
+| `oruwkiNYppu/kYrEkY.qmz` | fingerprints — `nilYyAZa_vativam` `kYrEkY` `orumuRYk_kuRi` `kYrEkY_oZRA` |
+| `oruwkiNYppu/ottu.qmz` | JSON Patch — `pula_ottu` `qiruqqac_cOqaZY` `peRROr_ottu` `kuRiccoRkaLY_iNY` `paNi_ottukaL` `ottukaL_cariyA` |
+| `oruwkiNYppu/viZA.qmz` | WIQL — `viZA_mERkOL` `qEtal_qotakka_nAL` `mARiyavY_viZA` |
+| `oruwkiNYppu/varavu.qmz` | inbound — `varavu_mutivu` `kokkic_cIttu_cariyA` `kokki_nikazvYp_pati` |
+| `oruwkiNYppu/aZuppu_varicY.qmz` | the outbox — `aZuppu_uruppati_Akku` `varicYyil_uLLaqA` `aZuppaq_qayArAZavY` `aZuppiyaqAkap_paqi` `qOlviyYp_paqi` |
+| `oruwkiNYppu/ajUr.qmz` | the REST client — `ajUr_iNYppu_Akku` `paNiyuruppatiyYp_peRu` `paNiyuruppatiyY_uruvAkku` `paNiyuruppatiyYq_qiruqqu` `viZAvY_Ottu` |
+| `qayArippu/paqippu.qmz` | versions and support life — `paqippYp_pati` `paqippukaLY_oppitu` `paqippY_uyarqqu` `aqE_qaLamA` `Aqaravu_nilY` |
+| `qayArippu/vAkkuRuqi.qmz` | release commitments — `uriya_nAL` `vAkkuRuqi_katanqaqA` `aRivippu_qEvYyA` `aRivippu_qAmaqamA` `qeriviqqaqAkap_paqi` `vAkkuRuqi_eNNikkYkaL` |
+| `kAppItu/kAppItu.qmz` | insurance — `muZYmam` `AyiraqqiRku_muZYmam` `carAcari_viqi` `kOral_qIrvu` `kOral_illA_calukY` `niluvYk_kOralkaL` |
+| `cuwkam/cuwkam.qmz` | customs and trade — `maqippitaqqakka_maqippu` `cuwkak_kaNakku` `qalYppu_cariyA` `porunqumA` `cellupati_nAtkaL` `vaziccIttu_caripAr` |
+| `qaLam/retis.qmz` | Redis — `cEmi` `kAlaqqutaZ_cEmi` `etu` `irukkiRaqA` `nIkku` `oZRu_kUttu` `muZ_cEr` `varicYp_pakuqi` `illYyeZil_iyalpu` |
+| `paNam/paNam.qmz` | money — `rUpAy` `kAcu_vativam` `kAcAka` `latcam` `kOti` |
+| `paNam/kAcu.qmz` | paise-exact money — `rUpAyum_pYcAvum` `rUpAyAka` `kAcu_urY` `kAcu_kUttu` `vizukkAtu_kAcu` `camamAkap_piri` `vikiqaqqil_piri` |
 | `vativam/jEcAZ.qmz` | JSON — `ஜேசான்_ஆக்கு` `ஜேசான்_படி` |
-| `vativam/kuRiyAkkam.qmz` | encoding — `அறுபத்துநான்கு_ஆக்கு` `அறுபத்துநான்கு_படி` `பதினாறு_ஆக்கு` `பதினாறு_படி` |
-| `vativam/AvaNam.qmz` | documents — `ஆவணம்_நிரப்பு` `பொதியை_நிரப்பு` `_pdf_ஆக்கு`, and the `_ODT_வடிவம்` / `_ODS_வடிவம்` / `_DOCX_வடிவம்` / `_XLSX_வடிவம்` shapes |
+| `vativam/kuRiyAkkam.qmz` | encoding — `aRupaqqunAZku_Akku` `aRupaqqunAZku_pati` `paqiZARu_Akku` `paqiZARu_pati` |
+| `vativam/AvaNam.qmz` | documents — `AvaNam_nirappu` `poqiyY_nirappu` `pitiehp_Akku`, and the `Otiti_vativam` / `Oties_vativam` / `tAks_vativam` / `ekseleseks_vativam` shapes |
 
 ## JSON is written here, not in the host
 
@@ -185,7 +185,7 @@ by what they are about, not by the application that first needed them:
 | `oruwkiNYppu/` | Azure DevOps — state and priority mapping, field ownership, the outbox, retries, fingerprints, JSON Patch, WIQL, service hooks and the REST client |
 | `qayArippu/` | the product — versions and their support life, and release commitments to customers |
 
-The three meet in two places only. A task's status is held in `நடப்பு_நிலை`,
+The three meet in two places only. A task's status is held in `natappu_nilY`,
 the field `qittam/nilYmARRam.qmz` moves, so the same state machine runs a task,
 a change request or an outbox row. And the integration speaks the five task
 statuses of `qittam/paNi.qmz`, so a PMO built on `qittam` can sync without a
@@ -221,7 +221,7 @@ costs about a second and the examples gate is on the critical path.
 to the compiler binary. To use the library from anywhere:
 
 ```bash
-export ETAMIL_PATH=/path/to/etamil_compiler
+export ETAMIL_PATH=/path/varY/etamil_compiler
 etamil --vm my_program.qmz
 ```
 
@@ -256,10 +256,10 @@ value, which rows repeat, what has to be escaped.
 
 மதிப்புகள் = [{"குறி": "project.name", "மதிப்பு": "Beak PMO"}];
 தொகுதிகள் = [{"பெயர்": "o",
-              "புலங்கள்": ["no", "objective"],
+              "pulawkaL": ["no", "objective"],
               "வரிசைகள்": [{"no": "1", "objective": "One source of truth"}]}];
 
-பொதியை_நிரப்பு("charter.odt", "out.odt", _ODT_வடிவம், மதிப்புகள், தொகுதிகள்);
+poqiyY_nirappu("charter.odt", "out.odt", Otiti_vativam, மதிப்புகள், தொகுதிகள்);
 ```
 
 A `வடிவம்` is the whole of the difference between the formats: which entry
@@ -269,7 +269,7 @@ which is the convention the templates already used.
 
 An `.xlsx` keeps its text in a shared table and its rows in the sheet, so a
 repeating row there would have to renumber shared-string indexes. Scalars
-work; row groups do not, and `_XLSX_வடிவம்` says so rather than half-doing it.
+work; row groups do not, and `ekseleseks_vativam` says so rather than half-doing it.
 
 ## Tests are written here too
 
@@ -309,7 +309,7 @@ percentages are set by circular and amended. They live in
 `vawki/coqqu_viqimuRY.sql`, effective-dated, so that a review run against last
 year's rules still produces last year's answer — and so that an amendment is a
 new row rather than an edit. **The figures shipped there are placeholders and
-are marked as such.** `சரிபார்க்கப்படாதவை` lists any still marked that way, so
+are marked as such.** `caripArkkappatAqavY` lists any still marked that way, so
 a program can refuse to report a number nobody has vouched for.
 
 An account no rule covers is refused rather than called standard. Standard
@@ -325,14 +325,14 @@ of HTTP/2 and protobuf to reach the same ledger.
 
 Gateways disagree about their paths, so paths are configuration rather than
 something baked in. Two operations, and the difference between them is the
-whole of Fabric: `மதிப்பிடு` asks a peer and changes nothing, `சமர்ப்பி`
+whole of Fabric: `maqippitu` asks a peer and changes nothing, `camarppi`
 proposes, endorses, orders and commits.
 
-`மோதலா` is the part worth having. Two transactions that read the same key and
+`mOqalA` is the part worth having. Two transactions that read the same key and
 both write it cannot both commit: the second is rejected at validation with
 `MVCC_READ_CONFLICT`, *after* endorsement and ordering have already succeeded.
 It means "someone got there first", not "this was wrong", and it is the one
-Fabric error worth retrying. `மீண்டும்_சமர்ப்பி` retries that and nothing
+Fabric error worth retrying. `mINtum_camarppi` retries that and nothing
 else — retrying a chaincode refusal turns one rejection into several.
 
 `gateway.py` beside the module is a mock that answers the way a gateway does,
@@ -363,9 +363,9 @@ that as failure is how a merchant refunds a payment that then lands, or charges
 a customer twice. It is the most common way a UPI integration loses money,
 because the wrong behaviour is the one that feels safe.
 
-So two questions are asked separately. `பணம்_வந்ததா` — may I ship? Only a
-settled success says yes. `சரிபார்க்கவா` — must I ask again? Anything unsettled
-says yes, *including a state nobody recognises*. And `நகர்வு_சரியா` refuses to
+So two questions are asked separately. `paNam_vanqaqA` — may I ship? Only a
+settled success says yes. `caripArkkavA` — must I ask again? Anything unsettled
+says yes, *including a state nobody recognises*. And `nakarvu_cariyA` refuses to
 let a late or duplicated callback rewrite a settled payment: a success does not
 become a failure because a later poll was confused.
 
@@ -392,7 +392,7 @@ contributes on wages *up to* a ceiling. Employees' state insurance contributes
 nothing at all above its limit — not a share of the limit. Treating one like
 the other takes a deduction from someone who owes none, and the test says so.
 
-**Slabs are marginal.** `படிநிலை_வரி` applies each band's rate only to the part
+**Slabs are marginal.** `patinilY_vari` applies each band's rate only to the part
 of the amount inside it. Applying the top rate to the whole amount is what "I
 moved up a bracket and took home less" describes, and it is simply wrong. One
 engine serves income tax, professional tax and anything else stated in bands —
@@ -470,7 +470,7 @@ loss, *then* the excess, then co-payment, then any sub-limit, and the sum
 insured as a ceiling throughout. Taking the excess off before averaging pays
 more than the policy promises, and a test asserts the two differ.
 
-`கோரல்_தீர்வு` answers a record rather than a number, so a settlement letter can
+`kOral_qIrvu` answers a record rather than a number, so a settlement letter can
 show how it got there — which is the first thing a policyholder disputing it
 will ask.
 
@@ -496,10 +496,10 @@ alone underpays on every consignment that had to be shipped.
 
 E-way bill validity **rounds up**. A single kilometre past a distance band earns
 the extra day, because rounding down expires a bill while the lorry is still
-moving. And `வழிச்சீட்டு_சரிபார்` answers the list of what is missing rather
+moving. And `vaziccIttu_caripAr` answers the list of what is missing rather
 than a yes or no: the useful answer to "is this valid" is "no, and here is what
 to fix", especially with a lorry waiting.
 
-`ஜிஎஸ்டி_எண்_சரியா` checks the **shape** of a GSTIN and says so. The check digit
+`jiesti_eN_cariyA` checks the **shape** of a GSTIN and says so. The check digit
 is a published algorithm and worth adding; claiming to validate a GSTIN without
 it would be the more dangerous half-measure.

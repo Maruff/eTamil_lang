@@ -11,59 +11,59 @@
 // __row is called there. Three are given below — an .odt, an .ods, and a .docx.__
 // __Nothing after them names a format.__
 
-_ODT_வடிவம் = {
-    "உறுப்பு":      "content.xml",
-    "வரிசை":        "<table:table-row",
-    "வரிசை_முடிவு": "</table:table-row>"
+Otiti_vativam = {
+    "uRuppu":      "content.xml",
+    "varicY":        "<table:table-row",
+    "varicY_mutivu": "</table:table-row>"
 };
 
-_ODS_வடிவம் = {
-    "உறுப்பு":      "content.xml",
-    "வரிசை":        "<table:table-row",
-    "வரிசை_முடிவு": "</table:table-row>"
+Oties_vativam = {
+    "uRuppu":      "content.xml",
+    "varicY":        "<table:table-row",
+    "varicY_mutivu": "</table:table-row>"
 };
 
-_DOCX_வடிவம் = {
-    "உறுப்பு":      "word/document.xml",
-    "வரிசை":        "<w:tr",
-    "வரிசை_முடிவு": "</w:tr>"
+tAks_vativam = {
+    "uRuppu":      "word/document.xml",
+    "varicY":        "<w:tr",
+    "varicY_mutivu": "</w:tr>"
 };
 
 // __An .xlsx keeps its text in a shared table and its rows in the sheet, so a__
 // __repeating row would have to renumber shared-string indexes. Scalars work;__
 // __தொகுதிகள் must be empty. Say so rather than half-do it.__
-_XLSX_வடிவம் = {
-    "உறுப்பு":      "xl/sharedStrings.xml",
-    "வரிசை":        "<si>",
-    "வரிசை_முடிவு": "</si>"
+ekseleseks_vativam = {
+    "uRuppu":      "xl/sharedStrings.xml",
+    "varicY":        "<si>",
+    "varicY_mutivu": "</si>"
 };
 
 // __Containment through பிரி, so it costs one pass rather than one scan per__
-// __letter. col.qmz's கொண்டுள்ளதா reads letter by letter, which is fine on a__
+// __letter. col.qmz's koNtuLLaqA reads letter by letter, which is fine on a__
 // __table cell and far too slow on a section of a document.__
 // __ஆவணத்தில்_உள்ளதா(பாடம், தேடல்) — does the document text contain this?__
-// ஆவணத்தில்_உள்ளதா(பாடம், தேடல்) — ஆவணப் பாடத்தில் இது இருக்கிறதா; ஒரே கடப்பில் பார்க்கும்
-செயல் ஆவணத்தில்_உள்ளதா(பாடம், தேடல்) {
-    திரும்பு நீளம்(பிரி(பாடம், தேடல்)) > 1;
+// __AvaNaqqil_uLLaqA(பாடம், தேடல்) — ஆவணப் பாடத்தில் இது irukkiRaqA; ஒரே கடப்பில் பார்க்கும்__
+செயல் AvaNaqqil_uLLaqA(pAtam, qEtal) {
+    திரும்பு நீளம்(பிரி(pAtam, qEtal)) > 1;
 }
 
 // __XML escaping. & goes first, or it would escape the escapes.__
 // உரையை எக்ஸ்எம்எல் இல் பாதுகாப்பாக வைக்கும் வகையில் விடுவிக்கும்
-செயல் _xml_ஆக்கு(உள்ளீடு) {
-    வெளியே = மாற்று(உள்ளீடு, "&", "&amp;");
-    வெளியே = மாற்று(வெளியே, "<", "&lt;");
-    வெளியே = மாற்று(வெளியே, ">", "&gt;");
-    திரும்பு வெளியே;
+செயல் eksemel_Akku(uLLItu) {
+    veLiyE = மாற்று(uLLItu, "&", "&amp;");
+    veLiyE = மாற்று(veLiyE, "<", "&lt;");
+    veLiyE = மாற்று(veLiyE, ">", "&gt;");
+    திரும்பு veLiyE;
 }
 
 // __A piece by position, or "" past the end. This predates மற்றும்__
 // __short-circuiting, when a loop guard could not both test the bound and index__
 // __in one expression; it stays because the loop below reads better for it.__
 // __பகுதியை_எடு(பட்டியல், எங்கே) — the piece at a position, or "" past the end__
-// பகுதியை_எடு(பட்டியல், எங்கே) — அவ்விடத்தில் உள்ள பகுதி; எல்லையைத் தாண்டினால் வெற்றுச் சரம்
-செயல் பகுதியை_எடு(பட்டியல், எங்கே) {
-    (எங்கே >= நீளம்(பட்டியல்)) எனில் { திரும்பு ""; }
-    திரும்பு பட்டியல்[எங்கே];
+// __pakuqiyY_etu(பட்டியல், எங்கே) — அவ்விடத்தில் உள்ள பகுதி; எல்லையைத் தாண்டினால் வெற்றுச் சரம்__
+செயல் pakuqiyY_etu(pattiyal, ewkE) {
+    (ewkE >= நீளம்(pattiyal)) எனில் { திரும்பு ""; }
+    திரும்பு pattiyal[ewkE];
 }
 
 // __Splitting on the row marker gives a piece that is one row PLUS whatever__
@@ -71,115 +71,115 @@ _XLSX_வடிவம் = {
 // __table's closing tag and the next section. Dropping a row therefore means__
 // __dropping the row and keeping the tail, not dropping the piece.__
 // __வரிசைக்குப்_பின்(பகுதி) — what follows a table row, up to the next one__
-// வரிசைக்குப்_பின்(பகுதி) — ஒரு வரிசைக்குப் பின் தொடரும் பகுதியைத் தரும்
-செயல் வரிசைக்குப்_பின்(பகுதி, முடிவுக்_குறி) {
-    கூறுகள் = பிரி(பகுதி, முடிவுக்_குறி);
-    (நீளம்(கூறுகள்) < 2) எனில் { திரும்பு ""; }
-    மீதம் = [];
-    எண்ணி = 1;
-    (எண்ணி < நீளம்(கூறுகள்)) சுற்று {
-        மீதம் = இணை(மீதம், கூறுகள்[எண்ணி]);
-        எண்ணி = எண்ணி + 1;
+// __varicYkkup_piZ(பகுதி) — ஒரு வரிசைக்குப் பின் தொடரும் பகுதியைத் தரும்__
+செயல் varicYkkup_piZ(pakuqi, mutivuk_kuRi) {
+    kURukaL = பிரி(pakuqi, mutivuk_kuRi);
+    (நீளம்(kURukaL) < 2) எனில் { திரும்பு ""; }
+    mIqam = [];
+    eNNi = 1;
+    (eNNi < நீளம்(kURukaL)) சுற்று {
+        mIqam = இணை(mIqam, kURukaL[eNNi]);
+        eNNi = eNNi + 1;
     }
-    திரும்பு ஒன்றிணை(மீதம், முடிவுக்_குறி);
+    திரும்பு ஒன்றிணை(mIqam, mutivuk_kuRi);
 }
 
 // __The loop variable named in `{%tr for o in charter.objectives %}`.__
 // __மாறிப்_பெயர்(முன்னொட்டு, பெயர்) — a template variable's full dotted name__
-// மாறிப்_பெயர்(முன்னொட்டு, பெயர்) — வார்ப்புருவில் ஒரு மாறியின் முழுப் பெயரை அமைக்கும்
-செயல் மாறிப்_பெயர்(பகுதி) {
-    கூறுகள் = பிரி(பகுதி, "{%tr for ");
-    (நீளம்(கூறுகள்) < 2) எனில் { திரும்பு ""; }
-    பின்பு = பிரி(கூறுகள்[1], " in ");
-    திரும்பு பின்பு[0];
+// __mARip_peyar(முன்னொட்டு, பெயர்) — வார்ப்புருவில் ஒரு மாறியின் முழுப் பெயரை அமைக்கும்__
+செயல் mARip_peyar(pakuqi) {
+    kURukaL = பிரி(pakuqi, "{%tr for ");
+    (நீளம்(kURukaL) < 2) எனில் { திரும்பு ""; }
+    piZpu = பிரி(kURukaL[1], " in ");
+    திரும்பு piZpu[0];
 }
 
 // __One item's worth of a repeating row group.__
 // __உறுப்பை_நிரப்பு(பாடம், முன்னொட்டு, பதிவேடு) — substitute one record's fields__
-// உறுப்பை_நிரப்பு(பாடம், முன்னொட்டு, பதிவேடு) — பதிவேட்டின் புலங்களை வார்ப்புருவில் நிரப்பும்
-செயல் உறுப்பை_நிரப்பு(படிவம், மாற்றுப்_பெயர், புலங்கள், உறுப்பு) {
-    வெளியே = படிவம்;
-    ஒவ்வொரு புலம் இல் புலங்கள் {
-        குறி = "{{ " & மாற்றுப்_பெயர் & "." & புலம் & " }}";
-        வெளியே = மாற்று(வெளியே, குறி, _xml_ஆக்கு(உறுப்பு[புலம்]));
+// __uRuppY_nirappu(பாடம், முன்னொட்டு, பதிவேடு) — பதிவேட்டின் புலங்களை வார்ப்புருவில் நிரப்பும்__
+செயல் uRuppY_nirappu(pativam, mARRup_peyar, pulawkaL, uRuppu) {
+    veLiyE = pativam;
+    ஒவ்வொரு pulam இல் pulawkaL {
+        kuRi = "{{ " & mARRup_peyar & "." & pulam & " }}";
+        veLiyE = மாற்று(veLiyE, kuRi, eksemel_Akku(uRuppu[pulam]));
     }
-    திரும்பு வெளியே;
+    திரும்பு veLiyE;
 }
 
 // __Which declared group owns this loop variable.__
 // __தொகுதியைத்_தேடு(பாடம், வடிவம்) — find the repeating row group__
-// தொகுதியைத்_தேடு(பாடம், வடிவம்) — திரும்பத் திரும்ப வரும் வரிசைத் தொகுதியைக் கண்டறியும்
-செயல் தொகுதியைத்_தேடு(தொகுதிகள், தேடல்) {
-    ஒவ்வொரு தொகுதி இல் தொகுதிகள் {
-        (தொகுதி["பெயர்"] == தேடல்) எனில் { திரும்பு தொகுதி; }
+// __qokuqiyYq_qEtu(பாடம், வடிவம்) — திரும்பத் திரும்ப வரும் வரிசைத் தொகுதியைக் கண்டறியும்__
+செயல் qokuqiyYq_qEtu(qokuqikaL, qEtal) {
+    ஒவ்வொரு qokuqi இல் qokuqikaL {
+        (qokuqi["peyar"] == qEtal) எனில் { திரும்பு qokuqi; }
     }
     திரும்பு 0;
 }
 
 // __The whole of it: XML in, XML out.__
 // __ஆவணம்_நிரப்பு(பாடம், வடிவம், மதிப்புகள், தொகுதிகள்) — render a whole document body__
-// ஆவணம்_நிரப்பு(பாடம், வடிவம், மதிப்புகள், தொகுதிகள்) — ஆவணப் பாடம் முழுவதையும் நிரப்பும்
-செயல் ஆவணம்_நிரப்பு(மூலம், வடிவம், மதிப்புகள், தொகுதிகள்) {
-    வரிசைக்_குறி = வடிவம்["வரிசை"];
-    முடிவுக்_குறி = வடிவம்["வரிசை_முடிவு"];
+// __AvaNam_nirappu(பாடம், வடிவம், மதிப்புகள், தொகுதிகள்) — ஆவணப் பாடம் முழுவதையும் நிரப்பும்__
+செயல் AvaNam_nirappu(mUlam, vativam, maqippukaL, qokuqikaL) {
+    varicYk_kuRi = vativam["varicY"];
+    mutivuk_kuRi = vativam["varicY_mutivu"];
 
-    துண்டுகள் = பிரி(மூலம், வரிசைக்_குறி);
-    மொத்தம் = நீளம்(துண்டுகள்);
+    quNtukaL = பிரி(mUlam, varicYk_kuRi);
+    moqqam = நீளம்(quNtukaL);
 
     // __Everything before the first row is preamble and passes through. Each__
     // __later piece carries its own row marker back, so the pieces are__
     // __concatenated at the end rather than joined on a separator.__
-    வெளியீடு = [துண்டுகள்[0]];
-    எண்ணி = 1;
-    (எண்ணி < மொத்தம்) சுற்று {
-        பகுதி = துண்டுகள்[எண்ணி];
-        (ஆவணத்தில்_உள்ளதா(பகுதி, "{%tr for ")) எனில் {
-            பெயர் = மாறிப்_பெயர்(பகுதி);
-            தொகுதி = தொகுதியைத்_தேடு(தொகுதிகள், பெயர்);
+    veLiyItu = [quNtukaL[0]];
+    eNNi = 1;
+    (eNNi < moqqam) சுற்று {
+        pakuqi = quNtukaL[eNNi];
+        (AvaNaqqil_uLLaqA(pakuqi, "{%tr for ")) எனில் {
+            peyar = mARip_peyar(pakuqi);
+            qokuqi = qokuqiyYq_qEtu(qokuqikaL, peyar);
             // __The `for` row goes; what trailed it stays.__
-            வெளியீடு = இணை(வெளியீடு, வரிசைக்குப்_பின்(பகுதி, முடிவுக்_குறி));
-            எண்ணி = எண்ணி + 1;
+            veLiyItu = இணை(veLiyItu, varicYkkup_piZ(pakuqi, mutivuk_kuRi));
+            eNNi = eNNi + 1;
 
             // __The body is every row between `for` and `endfor`.__
-            படிவங்கள் = [];
-            நிற்க = பொய்;
-            (நிற்க == பொய்) சுற்று {
-                அடுத்து = பகுதியை_எடு(துண்டுகள், எண்ணி);
-                (அடுத்து == "" அல்லது ஆவணத்தில்_உள்ளதா(அடுத்து, "{%tr endfor %}")) எனில் {
-                    நிற்க = மெய்;
+            pativawkaL = [];
+            niRka = பொய்;
+            (niRka == பொய்) சுற்று {
+                atuqqu = pakuqiyY_etu(quNtukaL, eNNi);
+                (atuqqu == "" அல்லது AvaNaqqil_uLLaqA(atuqqu, "{%tr endfor %}")) எனில் {
+                    niRka = மெய்;
                 }
                 இன்றேல் {
-                    படிவங்கள் = இணை(படிவங்கள், அடுத்து);
-                    எண்ணி = எண்ணி + 1;
+                    pativawkaL = இணை(pativawkaL, atuqqu);
+                    eNNi = eNNi + 1;
                 }
             }
 
-            ஒவ்வொரு உறுப்பு இல் தொகுதி["வரிசைகள்"] {
-                ஒவ்வொரு படிவம் இல் படிவங்கள் {
-                    வெளியீடு = இணை(வெளியீடு, வரிசைக்_குறி &
-                        உறுப்பை_நிரப்பு(படிவம், பெயர், தொகுதி["புலங்கள்"], உறுப்பு));
+            ஒவ்வொரு uRuppu இல் qokuqi["varicYkaL"] {
+                ஒவ்வொரு pativam இல் pativawkaL {
+                    veLiyItu = இணை(veLiyItu, varicYk_kuRi &
+                        uRuppY_nirappu(pativam, peyar, qokuqi["pulawkaL"], uRuppu));
                 }
             }
 
             // __எண்ணி sits on the endfor row: that row goes, its tail stays.__
-            முடிவுப்_பகுதி = பகுதியை_எடு(துண்டுகள், எண்ணி);
-            (முடிவுப்_பகுதி == "") எனில் { } இன்றேல் {
-                வெளியீடு = இணை(வெளியீடு, வரிசைக்குப்_பின்(முடிவுப்_பகுதி, முடிவுக்_குறி));
+            mutivup_pakuqi = pakuqiyY_etu(quNtukaL, eNNi);
+            (mutivup_pakuqi == "") எனில் { } இன்றேல் {
+                veLiyItu = இணை(veLiyItu, varicYkkup_piZ(mutivup_pakuqi, mutivuk_kuRi));
             }
-            எண்ணி = எண்ணி + 1;
+            eNNi = eNNi + 1;
         }
         இன்றேல் {
-            வெளியீடு = இணை(வெளியீடு, வரிசைக்_குறி & பகுதி);
-            எண்ணி = எண்ணி + 1;
+            veLiyItu = இணை(veLiyItu, varicYk_kuRi & pakuqi);
+            eNNi = eNNi + 1;
         }
     }
 
-    ஆவணம் = ஒன்றிணை(வெளியீடு, "");
-    ஒவ்வொரு மதிப்புக்_குறிப்பு இல் மதிப்புகள் {
-        ஆவணம் = மாற்று(ஆவணம், "{{ " & மதிப்புக்_குறிப்பு["குறி"] & " }}",
-                        _xml_ஆக்கு(மதிப்புக்_குறிப்பு["மதிப்பு"]));
+    AvaNam = ஒன்றிணை(veLiyItu, "");
+    ஒவ்வொரு maqippuk_kuRippu இல் maqippukaL {
+        AvaNam = மாற்று(AvaNam, "{{ " & maqippuk_kuRippu["kuRi"] & " }}",
+                        eksemel_Akku(maqippuk_kuRippu["maqippu"]));
     }
-    திரும்பு ஆவணம்;
+    திரும்பு AvaNam;
 }
 
 // __A word processor stores a paragraph's text in runs and splits them wherever__
@@ -193,105 +193,105 @@ _XLSX_வடிவம் = {
 // __one. It never reaches past the end of a paragraph, so a stray brace cannot__
 // __swallow the rest of the document.__
 // __பிளந்த_குறிகளை_இணை(ஆவணம்) — rejoin the placeholders a word processor has split across runs__
-// பிளந்த_குறிகளை_இணை(ஆவணம்) — பல ஓட்டங்களாகப் பிளந்த குறிகளை மீண்டும் இணைக்கும்
-செயல் பிளந்த_குறிகளை_இணை(ஆவணம்) {
+// __piLanqa_kuRikaLY_iNY(ஆவணம்) — பல ஓட்டங்களாகப் பிளந்த குறிகளை மீண்டும் இணைக்கும்__
+செயல் piLanqa_kuRikaLY_iNY(AvaNam) {
     // __Split on "<": each piece after the first is a tag, ">", and the text that__
     // __follows it up to the next tag.__
-    துண்டுகள் = பிரி(ஆவணம், "<");
-    (நீளம்(துண்டுகள்) < 3) எனில் { திரும்பு ஆவணம்; }
-    குறிகள் = [];
-    உரைகள் = [];
-    எண்ணி = 1;
-    (எண்ணி < நீளம்(துண்டுகள்)) சுற்று {
-        கூறுகள் = பிரி(துண்டுகள்[எண்ணி], ">");
-        குறிகள் = இணை(குறிகள், கூறுகள்[0]);
-        மீதம் = [];
-        அடுத்த_கூறு = 1;
-        (அடுத்த_கூறு < நீளம்(கூறுகள்)) சுற்று { மீதம் = இணை(மீதம், கூறுகள்[அடுத்த_கூறு]); அடுத்த_கூறு = அடுத்த_கூறு + 1; }
-        உரைகள் = இணை(உரைகள், ஒன்றிணை(மீதம், ">"));
-        எண்ணி = எண்ணி + 1;
+    quNtukaL = பிரி(AvaNam, "<");
+    (நீளம்(quNtukaL) < 3) எனில் { திரும்பு AvaNam; }
+    kuRikaL = [];
+    urYkaL = [];
+    eNNi = 1;
+    (eNNi < நீளம்(quNtukaL)) சுற்று {
+        kURukaL = பிரி(quNtukaL[eNNi], ">");
+        kuRikaL = இணை(kuRikaL, kURukaL[0]);
+        mIqam = [];
+        atuqqa_kURu = 1;
+        (atuqqa_kURu < நீளம்(kURukaL)) சுற்று { mIqam = இணை(mIqam, kURukaL[atuqqa_kURu]); atuqqa_kURu = atuqqa_kURu + 1; }
+        urYkaL = இணை(urYkaL, ஒன்றிணை(mIqam, ">"));
+        eNNi = eNNi + 1;
     }
 
-    சேர்க்குமிடம் = 0 - 1;
-    ஆழம் = 0;
-    எண்ணி = 0;
-    (எண்ணி < நீளம்(உரைகள்)) சுற்று {
-        குறி_ = குறிகள்[எண்ணி];
-        (குறி_ == "/w:p" அல்லது தொடங்குகிறதா(குறி_, "/text:p") அல்லது தொடங்குகிறதா(குறி_, "/text:h")) எனில் {
-            சேர்க்குமிடம் = 0 - 1;
+    cErkkumitam = 0 - 1;
+    Azam = 0;
+    eNNi = 0;
+    (eNNi < நீளம்(urYkaL)) சுற்று {
+        kuRi_ = kuRikaL[eNNi];
+        (kuRi_ == "/w:p" அல்லது qotawkukiRaqA(kuRi_, "/text:p") அல்லது qotawkukiRaqA(kuRi_, "/text:h")) எனில் {
+            cErkkumitam = 0 - 1;
         }
-        உரை_ = உரைகள்[எண்ணி];
-        (சேர்க்குமிடம் >= 0 மற்றும் உரை_ != "") எனில் {
+        urY_ = urYkaL[eNNi];
+        (cErkkumitam >= 0 மற்றும் urY_ != "") எனில் {
             // __Take characters up to the brace that closes the placeholder.__
-            வெட்டு = 0 - 1;
-            இடம்_ = 0;
-            (இடம்_ < நீளம்(உரை_) மற்றும் வெட்டு < 0) சுற்று {
-                எழுத்து_ = துண்டு(உரை_, இடம்_, 1);
-                (எழுத்து_ == "{") எனில் { ஆழம் = ஆழம் + 1; }
-                (எழுத்து_ == "}") எனில் { ஆழம் = ஆழம் - 1; }
-                (ஆழம் == 0) எனில் { வெட்டு = இடம்_ + 1; }
-                இடம்_ = இடம்_ + 1;
+            vettu = 0 - 1;
+            itam_ = 0;
+            (itam_ < நீளம்(urY_) மற்றும் vettu < 0) சுற்று {
+                ezuqqu_ = quNtu(urY_, itam_, 1);
+                (ezuqqu_ == "{") எனில் { Azam = Azam + 1; }
+                (ezuqqu_ == "}") எனில் { Azam = Azam - 1; }
+                (Azam == 0) எனில் { vettu = itam_ + 1; }
+                itam_ = itam_ + 1;
             }
-            (வெட்டு < 0) எனில் {
-                உரைகள்[சேர்க்குமிடம்] = உரைகள்[சேர்க்குமிடம்] & உரை_;
-                உரைகள்[எண்ணி] = "";
+            (vettu < 0) எனில் {
+                urYkaL[cErkkumitam] = urYkaL[cErkkumitam] & urY_;
+                urYkaL[eNNi] = "";
             } இன்றேல் {
-                உரைகள்[சேர்க்குமிடம்] = உரைகள்[சேர்க்குமிடம்] & துண்டு(உரை_, 0, வெட்டு);
-                உரைகள்[எண்ணி] = துண்டு(உரை_, வெட்டு, நீளம்(உரை_) - வெட்டு);
-                சேர்க்குமிடம் = 0 - 1;
+                urYkaL[cErkkumitam] = urYkaL[cErkkumitam] & quNtu(urY_, 0, vettu);
+                urYkaL[eNNi] = quNtu(urY_, vettu, நீளம்(urY_) - vettu);
+                cErkkumitam = 0 - 1;
             }
-            (குறி_ == "w:t") எனில் { குறிகள்[எண்ணி] = "w:t xml:space=\"preserve\""; }
+            (kuRi_ == "w:t") எனில் { kuRikaL[eNNi] = "w:t xml:space=\"preserve\""; }
         }
         // __A run that leaves a brace open starts gathering — including one whose__
         // __remainder, just above, opens the next placeholder.__
-        (சேர்க்குமிடம் < 0) எனில் {
-            மீதி_உரை = உரைகள்[எண்ணி];
-            திறப்பு = நீளம்(பிரி(மீதி_உரை, "{")) - நீளம்(பிரி(மீதி_உரை, "}"));
-            (திறப்பு > 0) எனில் {
-                சேர்க்குமிடம் = எண்ணி;
-                ஆழம் = திறப்பு;
+        (cErkkumitam < 0) எனில் {
+            mIqi_urY = urYkaL[eNNi];
+            qiRappu = நீளம்(பிரி(mIqi_urY, "{")) - நீளம்(பிரி(mIqi_urY, "}"));
+            (qiRappu > 0) எனில் {
+                cErkkumitam = eNNi;
+                Azam = qiRappu;
                 // __Gathered text may start or end with a space, which Word drops__
                 // __unless the run says to keep it.__
-                (குறி_ == "w:t") எனில் { குறிகள்[எண்ணி] = "w:t xml:space=\"preserve\""; }
+                (kuRi_ == "w:t") எனில் { kuRikaL[eNNi] = "w:t xml:space=\"preserve\""; }
             }
         }
-        எண்ணி = எண்ணி + 1;
+        eNNi = eNNi + 1;
     }
 
-    வெளியீடு = [துண்டுகள்[0]];
-    எண்ணி = 0;
-    (எண்ணி < நீளம்(உரைகள்)) சுற்று {
-        வெளியீடு = இணை(வெளியீடு, குறிகள்[எண்ணி] & ">" & உரைகள்[எண்ணி]);
-        எண்ணி = எண்ணி + 1;
+    veLiyItu = [quNtukaL[0]];
+    eNNi = 0;
+    (eNNi < நீளம்(urYkaL)) சுற்று {
+        veLiyItu = இணை(veLiyItu, kuRikaL[eNNi] & ">" & urYkaL[eNNi]);
+        eNNi = eNNi + 1;
     }
-    திரும்பு ஒன்றிணை(வெளியீடு, "<");
+    திரும்பு ஒன்றிணை(veLiyItu, "<");
 }
 
 // __A template package rendered into a new package of the same kind. Only the__
 // __text entry changes; pictures, styles and the mimetype travel across__
 // __untouched, which is why they are copied rather than rebuilt.__
 // __பொதியை_நிரப்பு(மூலப்_பொதி, விடைப்_பொதி, வடிவம், மதிப்புகள், தொகுதிகள்) — render the document inside a package__
-// பொதியை_நிரப்பு(மூலப்_பொதி, விடைப்_பொதி, வடிவம், மதிப்புகள், தொகுதிகள்) — பொதிக் கோப்பினுள் இருக்கும் ஆவணத்தை நிரப்பும்
-செயல் பொதியை_நிரப்பு(மூலப்_பொதி, விளைவுப்_பொதி, வடிவம், மதிப்புகள், தொகுதிகள்) {
-    உறுப்பு = வடிவம்["உறுப்பு"];
-    படித்தது = பொதி_படி(மூலப்_பொதி, உறுப்பு);
-    (தவறா(படித்தது)) எனில் { திரும்பு படித்தது; }
+// __poqiyY_nirappu(மூலப்_பொதி, விடைப்_பொதி, வடிவம், மதிப்புகள், தொகுதிகள்) — பொதிக் கோப்பினுள் இருக்கும் ஆவணத்தை நிரப்பும்__
+செயல் poqiyY_nirappu(mUlap_poqi, viLYvup_poqi, vativam, maqippukaL, qokuqikaL) {
+    uRuppu = vativam["uRuppu"];
+    patiqqaqu = பொதி_படி(mUlap_poqi, uRuppu);
+    (தவறா(patiqqaqu)) எனில் { திரும்பு patiqqaqu; }
 
-    ஆவணம் = ஆவணம்_நிரப்பு(பிளந்த_குறிகளை_இணை(மதிப்பு(படித்தது)), வடிவம், மதிப்புகள், தொகுதிகள்);
+    AvaNam = AvaNam_nirappu(piLanqa_kuRikaLY_iNY(மதிப்பு(patiqqaqu)), vativam, maqippukaL, qokuqikaL);
 
-    மாற்றங்கள் = {};
-    மாற்றங்கள்[உறுப்பு] = ஆவணம்;
-    திரும்பு பொதி_மாற்று(மூலப்_பொதி, விளைவுப்_பொதி, மாற்றங்கள்);
+    mARRawkaL = {};
+    mARRawkaL[uRuppu] = AvaNam;
+    திரும்பு பொதி_மாற்று(mUlap_poqi, viLYvup_poqi, mARRawkaL);
 }
 
 // __The PDF of a rendered package. LibreOffice does the conversion, so__
 // __ETAMIL_EXEC_ALLOW has to name it.__
 // வெளிக் கட்டளையை ஓட்டி ஆவணத்தைப் பிடிஎஃப் ஆக மாற்றும்
-செயல் _pdf_ஆக்கு(நிரல், ஆவணக்_கோப்பு, சேமிப்பிடம்) {
-    திரும்பு கட்டளை_ஓட்டு(நிரல், [
+செயல் pitiehp_Akku(niral, AvaNak_kOppu, cEmippitam) {
+    திரும்பு கட்டளை_ஓட்டு(niral, [
         "--headless",
         "--convert-to", "pdf",
-        "--outdir", சேமிப்பிடம்,
-        ஆவணக்_கோப்பு
+        "--outdir", cEmippitam,
+        AvaNak_kOppu
     ], 120);
 }

@@ -14,10 +14,10 @@
 // __past period's error permanent; recomputing to date and taking the__
 // __difference corrects them all.__
 // எப்போதும் இதுவரைத் தொகையே; காலத்துக்குக் காலம் நேரடியாகக் கணக்கிடுவதில்லை
-அச்சு இதுவரை_வருவாய்(1000000, 0.25);
-அச்சு இதுவரை_வருவாய்(1000000, 0.60);
+அச்சு iquvarY_varuvAy(1000000, 0.25);
+அச்சு iquvarY_varuvAy(1000000, 0.60);
 
 // __Progress outside zero and one is clamped on the way in, so a cost overrun__
 // __cannot recognise more than the contract.__
 // வரம்புக்கு வெளியே உள்ள முன்னேற்றம் உள்ளேயே நிறுத்தப்படுகிறது
-அச்சு இதுவரை_வருவாய்(1000000, 1.4);
+அச்சு iquvarY_varuvAy(1000000, 1.4);

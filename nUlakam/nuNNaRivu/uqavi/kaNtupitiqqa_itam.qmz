@@ -17,15 +17,15 @@
 இறக்கு "../urYyAkkam.qmz";
 இறக்கு "../utpoqippu.qmz";
 
-தரவரிசை = [{"குறி": "paNam.md", "மதிப்பெண்": 9.0},
-             {"குறி": "vari.md", "மதிப்பெண்": 4.0}];
+qaravaricY = [{"kuRi": "paNam.md", "maqippeN": 9.0},
+             {"kuRi": "vari.md", "maqippeN": 4.0}];
 
 // __Second place, which is a pass for a prompt built from three passages and a__
 // __failure for one that quotes only the top result.__
 // இரண்டாம் இடம்; மூன்று மேற்கோள்கள் எடுத்தால் இது வெற்றி
-அச்சு கண்டுபிடித்த_இடம்(தரவரிசை, "vari.md");
-அச்சு கண்டுபிடித்த_இடம்(தரவரிசை, "paNam.md");
+அச்சு kaNtupitiqqa_itam(qaravaricY, "vari.md");
+அச்சு kaNtupitiqqa_itam(qaravaricY, "paNam.md");
 
 // __Not found at all is -1, and that is different from being ranked last.__
 // முற்றிலும் கிடைக்கவில்லையெனில் -1; கடைசி இடம் அல்ல
-அச்சு கண்டுபிடித்த_இடம்(தரவரிசை, "vatti.md");
+அச்சு kaNtupitiqqa_itam(qaravaricY, "vatti.md");

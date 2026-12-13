@@ -14,7 +14,7 @@
 // __when. The money is not in it, because the money is the answer to the five__
 // __steps rather than an input to them.__
 // யார், எப்போதிருந்து; பணம் இதில் இல்லை — பணம் ஐந்து படிகளின் விடை
-ஒப்பந்தம் = ஒப்பந்தம்_ஆக்கு("C-1", "தமிழ்நாடு மின்வாரியம்", "2026-04-01");
-அச்சு ஒப்பந்தம்["குறி"];
-அச்சு ஒப்பந்தம்["வாடிக்கையாளர்"];
-அச்சு ஒப்பந்தம்["தொடக்க_நாள்"];
+oppanqam = oppanqam_Akku("C-1", "தமிழ்நாடு மின்வாரியம்", "2026-04-01");
+அச்சு oppanqam["kuRi"];
+அச்சு oppanqam["vAtikkYyALar"];
+அச்சு oppanqam["qotakka_nAL"];

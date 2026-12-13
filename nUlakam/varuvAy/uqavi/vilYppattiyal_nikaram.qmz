@@ -13,8 +13,8 @@
 // __What the customer will pay now, as against what was certified. The whole__
 // __amount is revenue; only part of it is cash.__
 // இப்போது செலுத்தப்படுவது; முழுத் தொகையும் வருவாயே, ஆனால் பணமல்ல
-அச்சு விலைப்பட்டியல்_நிகரம்(1000000, 5);
-அச்சு விலைப்பட்டியல்_நிகரம்(1000000, 0);
+அச்சு vilYppattiyal_nikaram(1000000, 5);
+அச்சு vilYppattiyal_nikaram(1000000, 0);
 
 // __Which is the number a cash forecast needs and the invoice total is not.__
 // பணவரவு மதிப்பீட்டுக்குத் தேவைப்படுவது இதுவே

@@ -12,10 +12,10 @@
 இறக்கு "../ceyalmuRY.qmz";
 இறக்கு "../niyamam.qmz";
 
-அச்சு மதிப்பு(சமநிலை_அலகுகள்(150000, 500, 300));
+அச்சு மதிப்பு(camanilY_alakukaL(150000, 500, 300));
 
 // __A product whose price does not cover its variable cost never breaks even,__
 // __however many are sold — which is a தவறு rather than a very large number.__
 // மாறும் செலவையே ஈடுசெய்யாத விலை, எத்தனை விற்றாலும் சமநிலையை எட்டாது
-அச்சு தவறா(சமநிலை_அலகுகள்(150000, 300, 300));
-அச்சு தவறா(சமநிலை_அலகுகள்(150000, 250, 300));
+அச்சு தவறா(camanilY_alakukaL(150000, 300, 300));
+அச்சு தவறா(camanilY_alakukaL(150000, 250, 300));

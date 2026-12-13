@@ -18,48 +18,48 @@
 
 // __The webhook secret the payment gateway signs with. Read from the__
 // __environment in anything real; written here so the example runs.__
-செயல் வலைக்கொக்கி_இரகசியம்() { திரும்பு "wh_test_secret"; }
+செயல் valYkkokki_irakaciyam() { திரும்பு "wh_test_secret"; }
 
 // __பிழை_பதில்(செய்தி) — an error as a JSON body__
 //
 // __One shape for every failure, so a client can parse a refusal the same way it parses a result. Built through ஜேசான்_ஆக்கு rather than by concatenation, so a message containing a quote cannot produce a body that will not parse.__
-செயல் பிழை_பதில்(செய்தி) {
-    திரும்பு ஜேசான்_ஆக்கு({பிழை: செய்தி});
+செயல் pizY_paqil(ceyqi) {
+    திரும்பு ஜேசான்_ஆக்கு({pizY: ceyqi});
 }
 
 // __GET /carakku — the catalogue__
 வழி பெறு, "/carakku" {
     தளம்_இணை சீகுலைட், "katY.db";
     தளம்_வினா "SELECT kuRi, peyar, vilY, vari_viqam, iruppu FROM carakkukaL
-               WHERE iruppu > 0 ORDER BY kuRi", [], பட்டியல்;
+               WHERE iruppu > 0 ORDER BY kuRi", [], pattiyal;
 
-    விடை = [];
-    ஒவ்வொரு ஒரு_சரக்கு இல் பட்டியல் {
-        விடை = இணை(விடை, {
-            குறி: ஒரு_சரக்கு.kuRi,
-            பெயர்: ஒரு_சரக்கு.peyar,
-            விலை: ஒரு_சரக்கு.vilY,
-            வரி_விகிதம்: ஒரு_சரக்கு.vari_viqam,
-            இருப்பு: ஒரு_சரக்கு.iruppu
+    vitY = [];
+    ஒவ்வொரு oru_carakku இல் pattiyal {
+        vitY = இணை(vitY, {
+            kuRi: oru_carakku.kuRi,
+            peyar: oru_carakku.peyar,
+            vilY: oru_carakku.vilY,
+            vari_vikiqam: oru_carakku.vari_viqam,
+            iruppu: oru_carakku.iruppu
         });
     }
-    பதில் 200, ஜேசான்_ஆக்கு({சரக்குகள்: விடை});
+    பதில் 200, ஜேசான்_ஆக்கு({carakkukaL: vitY});
 }
 
 // __GET /carakku/:kuRi — one product__
 வழி பெறு, "/carakku/:kuRi" {
     தளம்_இணை சீகுலைட், "katY.db";
     தளம்_வினா "SELECT kuRi, peyar, vilY, vari_viqam, iruppu FROM carakkukaL WHERE kuRi = ?",
-              [param_kuRi], கிடைப்பு;
+              [param_kuRi], kitYppu;
 
-    (நீளம்(கிடைப்பு) == 0) எனில் {
-        பதில் 404, பிழை_பதில்("சரக்கு காணவில்லை: " & param_kuRi);
+    (நீளம்(kitYppu) == 0) எனில் {
+        பதில் 404, pizY_paqil("சரக்கு காணவில்லை: " & param_kuRi);
     }
     இன்றேல் {
-        ஒன்று = கிடைப்பு[0];
+        oZRu = kitYppu[0];
         பதில் 200, ஜேசான்_ஆக்கு({
-            குறி: ஒன்று.kuRi, பெயர்: ஒன்று.peyar, விலை: ஒன்று.vilY,
-            வரி_விகிதம்: ஒன்று.vari_viqam, இருப்பு: ஒன்று.iruppu
+            kuRi: oZRu.kuRi, peyar: oZRu.peyar, vilY: oZRu.vilY,
+            vari_vikiqam: oZRu.vari_viqam, iruppu: oZRu.iruppu
         });
     }
 }
@@ -72,36 +72,36 @@
 // __Prices come from the database, never from the request: a client that could__
 // __send its own price could set it to zero.__
 வழி பதி, "/vaNti/kaNakku" {
-    படித்தது = ஜேசான்_படி(request_body);
-    (தவறா(படித்தது)) எனில் {
-        பதில் 400, பிழை_பதில்("செல்லாத ஜேசான்");
+    patiqqaqu = ஜேசான்_படி(request_body);
+    (தவறா(patiqqaqu)) எனில் {
+        பதில் 400, pizY_paqil("செல்லாத ஜேசான்");
     }
     இன்றேல் {
-        வேண்டுகோள் = மதிப்பு(படித்தது);
+        vENtukOL = மதிப்பு(patiqqaqu);
         தளம்_இணை சீகுலைட், "katY.db";
 
-        வண்டி = [];
-        தவறானது = "";
-        ஒவ்வொரு கேட்டது இல் வேண்டுகோள்["varicYkaL"] {
+        vaNti = [];
+        qavaRAZaqu = "";
+        ஒவ்வொரு kEttaqu இல் vENtukOL["varicYkaL"] {
             தளம்_வினா "SELECT kuRi, peyar, vilY, vari_viqam FROM carakkukaL WHERE kuRi = ?",
-                      [கேட்டது["kuRi"]], கிடைப்பு;
-            (நீளம்(கிடைப்பு) == 0) எனில் {
-                தவறானது = கேட்டது["kuRi"];
+                      [kEttaqu["kuRi"]], kitYppu;
+            (நீளம்(kitYppu) == 0) எனில் {
+                qavaRAZaqu = kEttaqu["kuRi"];
             }
             இன்றேல் {
-                ஒன்று = கிடைப்பு[0];
-                வண்டி = இணை(வண்டி, வண்டி_ஒரு_வரிசை(ஒன்று.kuRi, ஒன்று.peyar,
-                                                     ஒன்று.vilY, கேட்டது["aLavu"],
-                                                     ஒன்று.vari_viqam));
+                oZRu = kitYppu[0];
+                vaNti = இணை(vaNti, vaNti_oru_varicY(oZRu.kuRi, oZRu.peyar,
+                                                     oZRu.vilY, kEttaqu["aLavu"],
+                                                     oZRu.vari_viqam));
             }
         }
 
-        (நீளம்(தவறானது) > 0) எனில் {
-            பதில் 404, பிழை_பதில்("அறியப்படாத சரக்கு: " & தவறானது);
+        (நீளம்(qavaRAZaqu) > 0) எனில் {
+            பதில் 404, pizY_paqil("அறியப்படாத சரக்கு: " & qavaRAZaqu);
         }
         இன்றேல் {
-            கணக்கு = வண்டி_கணக்கு(வண்டி, வேண்டுகோள்["uL_mAnilam"]);
-            பதில் 200, ஜேசான்_ஆக்கு(கணக்கு);
+            kaNakku = vaNti_kaNakku(vaNti, vENtukOL["uL_mAnilam"]);
+            பதில் 200, ஜேசான்_ஆக்கு(kaNakku);
         }
     }
 }
@@ -113,24 +113,24 @@
 // __can have the shop's stock for nothing. கையொப்பம்_சரியா compares in constant__
 // __time, which is why it is a primitive rather than == in eTamil.__
 வழி பதி, "/paNam/vaLYkkokki" {
-    வந்த_கையொப்பம் = headers["x-etamil-signature"];
+    vanqa_kYyoppam = headers["x-etamil-signature"];
 
-    (இல்லை கையொப்பம்_சரியா(வலைக்கொக்கி_இரகசியம்(), request_body, வந்த_கையொப்பம்)) எனில் {
+    (இல்லை கையொப்பம்_சரியா(valYkkokki_irakaciyam(), request_body, vanqa_kYyoppam)) எனில் {
         // __No detail in the reply: telling a caller *why* it failed helps them__
         // __work out what a valid signature looks like.__
-        பதில் 401, பிழை_பதில்("கையொப்பம் சரியில்லை");
+        பதில் 401, pizY_paqil("கையொப்பம் சரியில்லை");
     }
     இன்றேல் {
-        படித்தது = ஜேசான்_படி(request_body);
-        (தவறா(படித்தது)) எனில் {
-            பதில் 400, பிழை_பதில்("செல்லாத ஜேசான்");
+        patiqqaqu = ஜேசான்_படி(request_body);
+        (தவறா(patiqqaqu)) எனில் {
+            பதில் 400, pizY_paqil("செல்லாத ஜேசான்");
         }
         இன்றேல் {
-            செய்தி = மதிப்பு(படித்தது);
+            ceyqi = மதிப்பு(patiqqaqu);
             தளம்_இணை சீகுலைட், "katY.db";
             தளம்_செய் "UPDATE ANYkaL SET nilY = ? WHERE kuRi = ?",
-                      ["செலுத்தப்பட்டது", செய்தி["ANY_kuRi"]];
-            பதில் 200, ஜேசான்_ஆக்கு({நிலை: "ஏற்கப்பட்டது", ஆணை: செய்தி["ANY_kuRi"]});
+                      ["செலுத்தப்பட்டது", ceyqi["ANY_kuRi"]];
+            பதில் 200, ஜேசான்_ஆக்கு({nilY: "ஏற்கப்பட்டது", ANY: ceyqi["ANY_kuRi"]});
         }
     }
 }
@@ -139,25 +139,25 @@
 வழி பெறு, "/ANY/:kuRi" {
     தளம்_இணை சீகுலைட், "katY.db";
     தளம்_வினா "SELECT kuRi, vAtikkYyALar, nAL, qokY, nilY FROM ANYkaL WHERE kuRi = ?",
-              [param_kuRi], கிடைப்பு;
+              [param_kuRi], kitYppu;
 
-    (நீளம்(கிடைப்பு) == 0) எனில் {
-        பதில் 404, பிழை_பதில்("ஆணை காணவில்லை: " & param_kuRi);
+    (நீளம்(kitYppu) == 0) எனில் {
+        பதில் 404, pizY_paqil("ஆணை காணவில்லை: " & param_kuRi);
     }
     இன்றேல் {
-        ஆணை = கிடைப்பு[0];
+        ANY = kitYppu[0];
         தளம்_வினா "SELECT carakku_kuRi, aLavu, alaku_vilY, vari_viqam
-                   FROM ANY_varicYkaL WHERE ANY_kuRi = ?", [param_kuRi], வரிசைகள்;
-        விடை = [];
-        ஒவ்வொரு ஒரு_வரிசை இல் வரிசைகள் {
-            விடை = இணை(விடை, {
-                சரக்கு: ஒரு_வரிசை.carakku_kuRi, அளவு: ஒரு_வரிசை.aLavu,
-                விலை: ஒரு_வரிசை.alaku_vilY, வரி_விகிதம்: ஒரு_வரிசை.vari_viqam
+                   FROM ANY_varicYkaL WHERE ANY_kuRi = ?", [param_kuRi], varicYkaL;
+        vitY = [];
+        ஒவ்வொரு oru_varicY இல் varicYkaL {
+            vitY = இணை(vitY, {
+                carakku: oru_varicY.carakku_kuRi, aLavu: oru_varicY.aLavu,
+                vilY: oru_varicY.alaku_vilY, vari_vikiqam: oru_varicY.vari_viqam
             });
         }
         பதில் 200, ஜேசான்_ஆக்கு({
-            குறி: ஆணை.kuRi, வாடிக்கையாளர்: ஆணை.vAtikkYyALar, நாள்: ஆணை.nAL,
-            தொகை: ஆணை.qokY, நிலை: ஆணை.nilY, வரிசைகள்: விடை
+            kuRi: ANY.kuRi, vAtikkYyALar: ANY.vAtikkYyALar, nAL: ANY.nAL,
+            qokY: ANY.qokY, nilY: ANY.nilY, varicYkaL: vitY
         });
     }
 }
@@ -177,18 +177,18 @@
     தளம்_இணை சீகுலைட், "katY.db";
 
     தளம்_வினா "SELECT COUNT(*) AS eNNikkY, COALESCE(SUM(qokY), 0) AS moqqam
-               FROM ANYkaL WHERE nilY = ?", ["இடப்பட்டது"], நிலுவை;
+               FROM ANYkaL WHERE nilY = ?", ["இடப்பட்டது"], niluvY;
 
     அச்சு "--- நிலுவை ஆய்வு ---";
-    அச்சு "  செலுத்தப்படாத ஆணைகள்: " & நிலுவை[0].eNNikkY
-          & "   மொத்தம் " & ரூபாய்(நிலுவை[0].moqqam);
+    அச்சு "  செலுத்தப்படாத ஆணைகள்: " & niluvY[0].eNNikkY
+          & "   மொத்தம் " & rUpAy(niluvY[0].moqqam);
 
     // __Anything still unpaid after a week is worth a human looking at.__
     தளம்_வினா "SELECT kuRi, nAL, qokY FROM ANYkaL
                WHERE nilY = ? AND nAL < ?", ["இடப்பட்டது", நாள்_கூட்டு(இன்று(), 0 - 7)],
-              பழையவை;
-    ஒவ்வொரு ஒரு_ஆணை இல் பழையவை {
-        அச்சு "  ⚠ " & ஒரு_ஆணை.kuRi & " (" & ஒரு_ஆணை.nAL & ") "
-              & ரூபாய்(ஒரு_ஆணை.qokY) & " — ஒரு வாரத்திற்கும் மேல்";
+              pazYyavY;
+    ஒவ்வொரு oru_ANY இல் pazYyavY {
+        அச்சு "  ⚠ " & oru_ANY.kuRi & " (" & oru_ANY.nAL & ") "
+              & rUpAy(oru_ANY.qokY) & " — ஒரு வாரத்திற்கும் மேல்";
     }
 }

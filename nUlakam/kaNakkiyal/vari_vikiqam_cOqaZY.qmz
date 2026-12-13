@@ -52,75 +52,75 @@
              (vari_vakY, kuRi, mAnilam, vikiqam, varampu_muqal, amal_qotakkam, mUlam)
              VALUES ('ITR','band3','',10,700000,'2020-01-01','PLACEHOLDER — invented')", [];
 
-தளம்_செய் "INSERT INTO mAnilawkaL VALUES ('33','Tamil Nadu','மாநிலம்','சோதனை')", [];
-தளம்_செய் "INSERT INTO mAnilawkaL VALUES ('27','Maharashtra','மாநிலம்','சோதனை')", [];
+தளம்_செய் "INSERT INTO mAnilawkaL VALUES ('33','Tamil Nadu','mAnilam','சோதனை')", [];
+தளம்_செய் "INSERT INTO mAnilawkaL VALUES ('27','Maharashtra','mAnilam','சோதனை')", [];
 
-ஓட்டம் = சோதனை_தொடக்கம்("வரி விகிதம்");
+Ottam = cOqaZY_qotakkam("வரி விகிதம்");
 
 // __--- the rate that applied on the day -------------------------------------__
 //
 // __The reason every function takes a date. A return for 2022 is computed on the__
 // __2022 rate, and looking the rate up "as of now" rewrites what was filed.__
-பழையது = விகிதம்_தேடு("GST", "9999", "", "2022-06-01");
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(பழையது)["vikiqam"], 12,
+pazYyaqu = vikiqam_qEtu("GST", "9999", "", "2022-06-01");
+Ottam = camam(Ottam, மதிப்பு(pazYyaqu)["vikiqam"], 12,
               "a supply in 2022 is taxed at the 2022 rate");
 
-புதியது = விகிதம்_தேடு("GST", "9999", "", "2026-06-01");
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(புதியது)["vikiqam"], 18,
+puqiyaqu = vikiqam_qEtu("GST", "9999", "", "2026-06-01");
+Ottam = camam(Ottam, மதிப்பு(puqiyaqu)["vikiqam"], 18,
               "and one today at today's");
 
-முன்னதாக = விகிதம்_தேடு("GST", "9999", "", "2015-01-01");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(முன்னதாக),
+muZZaqAka = vikiqam_qEtu("GST", "9999", "", "2015-01-01");
+Ottam = uRuqicey(Ottam, தவறா(muZZaqAka),
                     "before any rule existed there is no rate — not zero");
 
 // __--- a state rule beats an all-India one ----------------------------------__
-நாட்டளவு = விகிதம்_தேடு("VAT", "petrol", "27", "2026-01-01");
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(நாட்டளவு)["vikiqam"], 20,
+nAttaLavu = vikiqam_qEtu("VAT", "petrol", "27", "2026-01-01");
+Ottam = camam(Ottam, மதிப்பு(nAttaLavu)["vikiqam"], 20,
               "a state with no rule of its own takes the all-India one");
 
-மாநிலம் = விகிதம்_தேடு("VAT", "petrol", "33", "2026-01-01");
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(மாநிலம்)["vikiqam"], 25,
+mAnilam = vikiqam_qEtu("VAT", "petrol", "33", "2026-01-01");
+Ottam = camam(Ottam, மதிப்பு(mAnilam)["vikiqam"], 25,
               "and a state that has one takes that instead");
 
 // __--- nothing found is not nothing due -------------------------------------__
-கிடைக்கவில்லை = விகிதம்_தேடு("GST", "does-not-exist", "", "2026-01-01");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(கிடைக்கவில்லை),
+kitYkkavillY = vikiqam_qEtu("GST", "does-not-exist", "", "2026-01-01");
+Ottam = uRuqicey(Ottam, தவறா(kitYkkavillY),
                     "a missing rate is a தவறு, because zero would understate a liability");
 
 // __--- slabs, loaded and applied --------------------------------------------__
-படிகள் = படிகளை_ஏற்று("ITR", "", "2026-01-01");
-ஓட்டம் = சமம்(ஓட்டம், நீளம்(படிகள்), 3, "three bands load");
-ஓட்டம் = சமம்(ஓட்டம், படிகள்[0]["முதல்"], 0, "ordered from the bottom");
-ஓட்டம் = சமம்(ஓட்டம், படிகள்[2]["முதல்"], 700000, "up to the top");
+patikaL = patikaLY_ERRu("ITR", "", "2026-01-01");
+Ottam = camam(Ottam, நீளம்(patikaL), 3, "three bands load");
+Ottam = camam(Ottam, patikaL[0]["muqal"], 0, "ordered from the bottom");
+Ottam = camam(Ottam, patikaL[2]["muqal"], 700000, "up to the top");
 
-கணக்கு = படி_வரி_கணக்கிடு("ITR", "", "2026-01-01", 800000);
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(கணக்கு), 30000,
+kaNakku = pati_vari_kaNakkitu("ITR", "", "2026-01-01", 800000);
+Ottam = camam(Ottam, மதிப்பு(kaNakku), 30000,
               "and the tax is marginal: the top rate only on the top part");
 
-எதுவுமில்லை = படி_வரி_கணக்கிடு("PT", "", "2026-01-01", 50000);
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(எதுவுமில்லை),
+equvumillY = pati_vari_kaNakkitu("PT", "", "2026-01-01", 50000);
+Ottam = uRuqicey(Ottam, தவறா(equvumillY),
                     "a tax with no bands loaded is refused rather than charged as nil");
 
 // __--- where the supply happened --------------------------------------------__
-ஓட்டம் = உறுதிசெய்(ஓட்டம், உள்_மாநிலமா("33", "33"), "the same state is within a state");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், உள்_மாநிலமா("33", "27") == பொய், "two states are not");
+Ottam = uRuqicey(Ottam, uL_mAnilamA("33", "33"), "the same state is within a state");
+Ottam = uRuqicey(Ottam, uL_mAnilamA("33", "27") == பொய், "two states are not");
 
 // __Which is the question vari.qmz's splitting asks.__
-உள்ளே = மாநில_பிரிப்பு(180, உள்_மாநிலமா("33", "33"));
-ஓட்டம் = சமம்(ஓட்டம், உள்ளே.cgst, 90, "within a state it splits in two");
-வெளியே = மாநில_பிரிப்பு(180, உள்_மாநிலமா("33", "27"));
-ஓட்டம் = சமம்(ஓட்டம், வெளியே.igst, 180, "across states it does not");
+uLLE = mAnila_pirippu(180, uL_mAnilamA("33", "33"));
+Ottam = camam(Ottam, uLLE.cijiesti, 90, "within a state it splits in two");
+veLiyE = mAnila_pirippu(180, uL_mAnilamA("33", "27"));
+Ottam = camam(Ottam, veLiyE.Yjiesti, 180, "across states it does not");
 
 // __--- the states -----------------------------------------------------------__
-ஓட்டம் = சமம்(ஓட்டம், மாநிலப்_பெயர்("33"), "Tamil Nadu", "a code names a state");
-ஓட்டம் = சமம்(ஓட்டம், மாநிலப்_பெயர்("99"), "", "and one that names none answers nothing");
-ஓட்டம் = சமம்(ஓட்டம், நீளம்(மாநிலங்கள்()), 2, "the states on record can be listed");
+Ottam = camam(Ottam, mAnilap_peyar("33"), "Tamil Nadu", "a code names a state");
+Ottam = camam(Ottam, mAnilap_peyar("99"), "", "and one that names none answers nothing");
+Ottam = camam(Ottam, நீளம்(mAnilawkaL()), 2, "the states on record can be listed");
 
 // __--- and what it will not vouch for ---------------------------------------__
-சரிபார்க்காதவை = சரிபார்க்கப்படாத_விகிதங்கள்("2026-01-01");
-ஓட்டம் = சமம்(ஓட்டம், நீளம்(சரிபார்க்காதவை), 1,
+caripArkkAqavY = caripArkkappatAqa_vikiqawkaL("2026-01-01");
+Ottam = camam(Ottam, நீளம்(caripArkkAqavY), 1,
               "the row marked PLACEHOLDER is named");
-ஓட்டம் = சமம்(ஓட்டம், சரிபார்க்காதவை[0]["kuRi"], "band3",
+Ottam = camam(Ottam, caripArkkAqavY[0]["kuRi"], "band3",
               "and it is the right one");
 
-சோதனை_முடிவு(ஓட்டம்);
+cOqaZY_mutivu(Ottam);

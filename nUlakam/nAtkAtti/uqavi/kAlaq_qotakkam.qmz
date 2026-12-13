@@ -10,10 +10,10 @@
 // __Named rather than written out at each call site, so the one place it could__
 // __be got wrong is here.__
 // ஒவ்வொரு இடத்திலும் எழுதாமல், ஒரே இடத்தில் பெயரிடப்பட்டுள்ளது
-அச்சு காலத்_தொடக்கம்();
+அச்சு kAlaq_qotakkam();
 
 // __Which makes it a date like any other: it can be compared, differenced and__
 // __checked with everything else here.__
 // இதுவும் ஒரு நாளே; மற்ற எல்லாவற்றுடனும் ஒப்பிடலாம்
-அச்சு நாள்_செல்லுபடியா(காலத்_தொடக்கம்());
-அச்சு ஆண்டைப்_பெறு(காலத்_தொடக்கம்());
+அச்சு nAL_cellupatiyA(kAlaq_qotakkam());
+அச்சு ANtYp_peRu(kAlaq_qotakkam());

@@ -5,25 +5,25 @@
 
 இறக்கு "../varavu.qmz";
 
-ரகசியம் = "fake-secret-for-samples";
+rakaciyam = "fake-secret-for-samples";
 
 // __When the hook is set up, a token goes into its URL and only the token's__
 // __fingerprint is stored. A leaked database then holds nothing to post with.__
-// கொக்கி அமைக்கும்போது சீட்டின் கைரேகை மட்டுமே பதியப்படுகிறது
-கொக்கிச்_சீட்டு = "fake-hook-token-7f3a";
-பதிந்த_ரேகை = கைரேகை(கொக்கிச்_சீட்டு, ரகசியம்);
-அச்சு பதிந்த_ரேகை == கொக்கிச்_சீட்டு;
+// __கொக்கி அமைக்கும்போது சீட்டின் kYrEkY மட்டுமே பதியப்படுகிறது__
+kokkic_cIttu = "fake-hook-token-7f3a";
+paqinqa_rEkY = kYrEkY(kokkic_cIttu, rakaciyam);
+அச்சு paqinqa_rEkY == kokkic_cIttu;
 
 // __A hook arriving with the token is ours.__
 // சீட்டுடன் வரும் கொக்கி நம்முடையது
-அச்சு கொக்கிச்_சீட்டு_சரியா("fake-hook-token-7f3a", பதிந்த_ரேகை, ரகசியம்);
+அச்சு kokkic_cIttu_cariyA("fake-hook-token-7f3a", paqinqa_rEkY, rakaciyam);
 
 // __Anything else is refused: a guessed token, and a missing one.__
 // ஊகித்த சீட்டும் இல்லாத சீட்டும் மறுக்கப்படும்
-அச்சு கொக்கிச்_சீட்டு_சரியா("fake-hook-token-7f3b", பதிந்த_ரேகை, ரகசியம்);
-அச்சு கொக்கிச்_சீட்டு_சரியா("", பதிந்த_ரேகை, ரகசியம்);
+அச்சு kokkic_cIttu_cariyA("fake-hook-token-7f3b", paqinqa_rEkY, rakaciyam);
+அச்சு kokkic_cIttu_cariyA("", paqinqa_rEkY, rakaciyam);
 
 // __Posting the stored fingerprint itself does not work either, which is the__
 // __point of storing it instead of the token.__
 // பதிந்த கைரேகையையே அனுப்பினாலும் பயனில்லை
-அச்சு கொக்கிச்_சீட்டு_சரியா(பதிந்த_ரேகை, பதிந்த_ரேகை, ரகசியம்);
+அச்சு kokkic_cIttu_cariyA(paqinqa_rEkY, paqinqa_rEkY, rakaciyam);

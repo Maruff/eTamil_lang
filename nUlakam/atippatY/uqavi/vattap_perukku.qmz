@@ -8,8 +8,8 @@
 இறக்கு "../poruL.qmz";
 இறக்கு "../kaNiqam.qmz";
 
-அச்சு வட்டப்_பெருக்கு(12.5, 8);
+அச்சு vattap_perukku(12.5, 8);
 
 // __An hourly rate times hours worked lands on the paisa.__
 // மணி விகிதத்தை மணிகளால் பெருக்கினால் பைசாவில் முடியும்
-அச்சு வட்டப்_பெருக்கு(333.333, 3);
+அச்சு vattap_perukku(333.333, 3);

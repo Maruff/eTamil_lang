@@ -20,64 +20,64 @@
 இறக்கு "../atippatY/col.qmz";
 
 // __ஒட்டுச்_செயல்(செயல்பாடு, பாதை, மதிப்பு_தரவு) — one patch operation__
-// ஒட்டுச்_செயல்(செயல்பாடு, பாதை, மதிப்பு_தரவு) — ஒரு ஒட்டுச் செயல்பாடு
+// __ottuc_ceyal(செயல்பாடு, பாதை, மதிப்பு_தரவு) — ஒரு ஒட்டுச் செயல்பாடு__
 //
 // __Builds what it is given and checks nothing, so that a patch can be put__
-// __together a piece at a time. ஒட்டுகள்_சரியா checks the finished list, and__
+// __together a piece at a time. ottukaL_cariyA checks the finished list, and__
 // __ajUr.qmz runs it before anything is sent.__
-செயல் ஒட்டுச்_செயல்(செயல்பாடு, பாதை, மதிப்பு_தரவு) {
-    திரும்பு { "op": செயல்பாடு, "path": பாதை, "value": மதிப்பு_தரவு };
+செயல் ottuc_ceyal(ceyalpAtu, pAqY, maqippu_qaravu) {
+    திரும்பு { "op": ceyalpAtu, "path": pAqY, "value": maqippu_qaravu };
 }
 
 // __புல_ஒட்டு(புலக்_குறிப்பு, மதிப்பு_தரவு) — set one field__
-// புல_ஒட்டு(புலக்_குறிப்பு, மதிப்பு_தரவு) — ஒரு புலத்தை அமைக்கும்
+// __pula_ottu(புலக்_குறிப்பு, மதிப்பு_தரவு) — ஒரு புலத்தை அமைக்கும்__
 //
 // __புலக்_குறிப்பு is the reference name, System.Title, not the display name —__
-// __"Remaining Work" is refused by ஒட்டுகள்_சரியா before it reaches the service.__
+// __"Remaining Work" is refused by ottukaL_cariyA before it reaches the service.__
 // __"add" rather than "replace", because add creates or overwrites and replace__
 // __fails on a field the item does not have yet.__
-செயல் புல_ஒட்டு(புலக்_குறிப்பு, மதிப்பு_தரவு) {
-    திரும்பு ஒட்டுச்_செயல்("add", "/fields/" & புலக்_குறிப்பு, மதிப்பு_தரவு);
+செயல் pula_ottu(pulak_kuRippu, maqippu_qaravu) {
+    திரும்பு ottuc_ceyal("add", "/fields/" & pulak_kuRippu, maqippu_qaravu);
 }
 
 // __திருத்தச்_சோதனை(திருத்த_எண்) — refuse the update if the item has moved on__
-// திருத்தச்_சோதனை(திருத்த_எண்) — உருப்படி மாறியிருந்தால் திருத்தத்தை மறுக்கும்
-செயல் திருத்தச்_சோதனை(திருத்த_எண்) {
-    திரும்பு ஒட்டுச்_செயல்("test", "/rev", திருத்த_எண்);
+// __qiruqqac_cOqaZY(திருத்த_எண்) — உருப்படி மாறியிருந்தால் திருத்தத்தை மறுக்கும்__
+செயல் qiruqqac_cOqaZY(qiruqqa_eN) {
+    திரும்பு ottuc_ceyal("test", "/rev", qiruqqa_eN);
 }
 
 // __பெற்றோர்_ஒட்டு(பெற்றோர்_உரலி) — link a work item under its parent__
-// பெற்றோர்_ஒட்டு(பெற்றோர்_உரலி) — பணியுருப்படியை அதன் பெற்றோருடன் இணைக்கும்
+// __peRROr_ottu(பெற்றோர்_உரலி) — பணியுருப்படியை அதன் பெற்றோருடன் இணைக்கும்__
 //
-// __பெற்றோர்_உரலி is the parent's API url, as பணியுருப்படி_உரலி gives it.__
-செயல் பெற்றோர்_ஒட்டு(பெற்றோர்_உரலி) {
-    திரும்பு ஒட்டுச்_செயல்("add", "/relations/-",
-        { "rel": "System.LinkTypes.Hierarchy-Reverse", "url": பெற்றோர்_உரலி });
+// __பெற்றோர்_உரலி is the parent's API url, as paNiyuruppati_urali gives it.__
+செயல் peRROr_ottu(peRROr_urali) {
+    திரும்பு ottuc_ceyal("add", "/relations/-",
+        { "rel": "System.LinkTypes.Hierarchy-Reverse", "url": peRROr_urali });
 }
 
 // __குறிச்சொற்களை_இணை(இருக்கும்_குறிகள், எங்கள்_குறிகள், எங்கள்_முன்னொட்டுகள்) — merge tags without deleting the team's__
-// குறிச்சொற்களை_இணை(இருக்கும்_குறிகள், எங்கள்_குறிகள், எங்கள்_முன்னொட்டுகள்) — அணியின் குறிச்சொற்களை அழிக்காமல் இணைக்கும்
+// __kuRiccoRkaLY_iNY(இருக்கும்_குறிகள், எங்கள்_குறிகள், எங்கள்_முன்னொட்டுகள்) — அணியின் குறிச்சொற்களை அழிக்காமல் இணைக்கும்__
 //
 // __இருக்கும்_குறிகள் is System.Tags as it is now ("a; b"). Every existing tag__
 // __that starts with one of எங்கள்_முன்னொட்டுகள் is ours and is dropped; the__
 // __rest are the team's and stay; எங்கள்_குறிகள் are appended. The result is__
 // __the new System.Tags string.__
-செயல் குறிச்சொற்களை_இணை(இருக்கும்_குறிகள், எங்கள்_குறிகள், எங்கள்_முன்னொட்டுகள்) {
-    விடை = [];
-    ஒவ்வொரு மூலக்_குறி இல் பிரி(இருக்கும்_குறிகள், ";") {
-        குறிச்சொல் = ஒழுங்கு(மூலக்_குறி);
-        எங்களுடையதா = பொய்;
-        ஒவ்வொரு முன்னொட்டு இல் எங்கள்_முன்னொட்டுகள் {
-            (தொடங்குகிறதா(குறிச்சொல், முன்னொட்டு)) எனில் { எங்களுடையதா = மெய்; }
+செயல் kuRiccoRkaLY_iNY(irukkum_kuRikaL, ewkaL_kuRikaL, ewkaL_muZZottukaL) {
+    vitY = [];
+    ஒவ்வொரு mUlak_kuRi இல் பிரி(irukkum_kuRikaL, ";") {
+        kuRiccol = ozuwku(mUlak_kuRi);
+        ewkaLutYyaqA = பொய்;
+        ஒவ்வொரு muZZottu இல் ewkaL_muZZottukaL {
+            (qotawkukiRaqA(kuRiccol, muZZottu)) எனில் { ewkaLutYyaqA = மெய்; }
         }
-        (குறிச்சொல் != "" மற்றும் இல்லை எங்களுடையதா) எனில் { விடை = இணை(விடை, குறிச்சொல்); }
+        (kuRiccol != "" மற்றும் இல்லை ewkaLutYyaqA) எனில் { vitY = இணை(vitY, kuRiccol); }
     }
-    ஒவ்வொரு குறிச்சொல் இல் எங்கள்_குறிகள் { விடை = இணை(விடை, குறிச்சொல்); }
-    திரும்பு ஒன்றிணை(விடை, "; ");
+    ஒவ்வொரு kuRiccol இல் ewkaL_kuRikaL { vitY = இணை(vitY, kuRiccol); }
+    திரும்பு ஒன்றிணை(vitY, "; ");
 }
 
 // __பணி_ஒட்டுகள்(ஒரு_பதிவு, புல_வரைபடம், திருத்த_எண்) — the whole patch for one record__
-// பணி_ஒட்டுகள்(ஒரு_பதிவு, புல_வரைபடம், திருத்த_எண்) — ஒரு பதிவுக்கான முழு ஒட்டு
+// __paNi_ottukaL(ஒரு_பதிவு, புல_வரைபடம், திருத்த_எண்) — ஒரு பதிவுக்கான முழு ஒட்டு__
 //
 // __புல_வரைபடம் maps a PMO field to a reference name —__
 // __{"தலைப்பு": "System.Title", "மதிப்பீட்டு_மணி": "Microsoft.VSTS.Scheduling.OriginalEstimate"}.__
@@ -86,23 +86,23 @@
 // __blank விவரம், which is sent as the தலைப்பு, because an item with no__
 // __description is unreadable on the board. திருத்த_எண் above 0 puts the /rev__
 // __test first; pass 0 when creating.__
-செயல் பணி_ஒட்டுகள்(ஒரு_பதிவு, புல_வரைபடம், திருத்த_எண்) {
-    ஒட்டுகள் = [];
-    (திருத்த_எண் > 0) எனில் { ஒட்டுகள் = இணை(ஒட்டுகள், திருத்தச்_சோதனை(திருத்த_எண்)); }
-    ஒவ்வொரு புலப்_பெயர் இல் புல_வரைபடம் {
-        மதிப்பு_தரவு = புலம்_அல்லது(ஒரு_பதிவு, புலப்_பெயர், "");
-        (புலப்_பெயர் == "விவரம்" மற்றும் (மதிப்பு_தரவு == "" அல்லது மதிப்பு_தரவு == இன்மை)) எனில் {
-            மதிப்பு_தரவு = புலம்_அல்லது(ஒரு_பதிவு, "தலைப்பு", "");
+செயல் paNi_ottukaL(oru_paqivu, pula_varYpatam, qiruqqa_eN) {
+    ottukaL = [];
+    (qiruqqa_eN > 0) எனில் { ottukaL = இணை(ottukaL, qiruqqac_cOqaZY(qiruqqa_eN)); }
+    ஒவ்வொரு pulap_peyar இல் pula_varYpatam {
+        maqippu_qaravu = புலம்_அல்லது(oru_paqivu, pulap_peyar, "");
+        (pulap_peyar == "vivaram" மற்றும் (maqippu_qaravu == "" அல்லது maqippu_qaravu == இன்மை)) எனில் {
+            maqippu_qaravu = புலம்_அல்லது(oru_paqivu, "qalYppu", "");
         }
-        (மதிப்பு_தரவு != "" மற்றும் மதிப்பு_தரவு != இன்மை) எனில் {
-            ஒட்டுகள் = இணை(ஒட்டுகள், புல_ஒட்டு(புல_வரைபடம்[புலப்_பெயர்], மதிப்பு_தரவு));
+        (maqippu_qaravu != "" மற்றும் maqippu_qaravu != இன்மை) எனில் {
+            ottukaL = இணை(ottukaL, pula_ottu(pula_varYpatam[pulap_peyar], maqippu_qaravu));
         }
     }
-    திரும்பு ஒட்டுகள்;
+    திரும்பு ottukaL;
 }
 
 // __ஒட்டுகள்_சரியா(ஒட்டுகள்) — is this a patch Azure DevOps will accept?__
-// ஒட்டுகள்_சரியா(ஒட்டுகள்) — இவ்வொட்டை அஜூர் ஏற்குமா
+// __ottukaL_cariyA(ஒட்டுகள்) — இவ்வொட்டை அஜூர் ஏற்குமா__
 //
 // __சரி(ஒட்டுகள்), or தவறு naming the first operation that is wrong. Three__
 // __mistakes are caught before they cost a round trip: an op that is not one of__
@@ -113,25 +113,25 @@
 // __operation nor the field. A reference name is known by its shape — a dot and__
 // __no space — not looked up, so a well-formed name for a field the process does__
 // __not have still passes here and is refused by the service.__
-செயல் ஒட்டுகள்_சரியா(ஒட்டுகள்) {
-    ஒவ்வொரு ஒரு_ஒட்டு இல் ஒட்டுகள் {
-        செயல்பாடு = புலம்_அல்லது(ஒரு_ஒட்டு, "op", "");
-        ஒட்டுப்_பாதை = சொல்லாக்கு(புலம்_அல்லது(ஒரு_ஒட்டு, "path", ""));
-        (இல்லை உள்ளதா(["add", "remove", "replace", "move", "copy", "test"], செயல்பாடு)) எனில் {
-            திரும்பு தவறு("'" & சொல்லாக்கு(செயல்பாடு) & "' ஒட்டுச் செயல்பாடு அல்ல  ('"
-                           & சொல்லாக்கு(செயல்பாடு) & "' is not a JSON Patch op)");
+செயல் ottukaL_cariyA(ottukaL) {
+    ஒவ்வொரு oru_ottu இல் ottukaL {
+        ceyalpAtu = புலம்_அல்லது(oru_ottu, "op", "");
+        ottup_pAqY = சொல்லாக்கு(புலம்_அல்லது(oru_ottu, "path", ""));
+        (இல்லை uLLaqA(["add", "remove", "replace", "move", "copy", "test"], ceyalpAtu)) எனில் {
+            திரும்பு தவறு("'" & சொல்லாக்கு(ceyalpAtu) & "' ஒட்டுச் செயல்பாடு அல்ல  ('"
+                           & சொல்லாக்கு(ceyalpAtu) & "' is not a JSON Patch op)");
         }
-        (இல்லை தொடங்குகிறதா(ஒட்டுப்_பாதை, "/")) எனில் {
-            திரும்பு தவறு("'" & ஒட்டுப்_பாதை & "' / கொண்டு தொடங்க வேண்டும்  ('"
-                           & ஒட்டுப்_பாதை & "' must begin with /)");
+        (இல்லை qotawkukiRaqA(ottup_pAqY, "/")) எனில் {
+            திரும்பு தவறு("'" & ottup_pAqY & "' / கொண்டு தொடங்க வேண்டும்  ('"
+                           & ottup_pAqY & "' must begin with /)");
         }
-        (தொடங்குகிறதா(ஒட்டுப்_பாதை, "/fields/")) எனில் {
-            புலக்_குறிப்பு = துண்டு(ஒட்டுப்_பாதை, 8, நீளம்(ஒட்டுப்_பாதை) - 8);
-            ((இல்லை கொண்டுள்ளதா(புலக்_குறிப்பு, ".")) அல்லது கொண்டுள்ளதா(புலக்_குறிப்பு, " ")) எனில் {
-                திரும்பு தவறு("'" & புலக்_குறிப்பு & "' புலக் குறிப்புப் பெயர் அல்ல  ('" & புலக்_குறிப்பு
+        (qotawkukiRaqA(ottup_pAqY, "/fields/")) எனில் {
+            pulak_kuRippu = quNtu(ottup_pAqY, 8, நீளம்(ottup_pAqY) - 8);
+            ((இல்லை koNtuLLaqA(pulak_kuRippu, ".")) அல்லது koNtuLLaqA(pulak_kuRippu, " ")) எனில் {
+                திரும்பு தவறு("'" & pulak_kuRippu & "' புலக் குறிப்புப் பெயர் அல்ல  ('" & pulak_kuRippu
                                & "' is not a field reference name, such as System.Title)");
             }
         }
     }
-    திரும்பு சரி(ஒட்டுகள்);
+    திரும்பு சரி(ottukaL);
 }

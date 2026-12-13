@@ -7,16 +7,16 @@
 இறக்கு "../nEraqqAL.qmz";
 இறக்கு "../paqivu.qmz";
 
-உள்ளீடு = நேர_உள்ளீடு("E1", "2026-03-02", "S2a", 8, மெய்);
+uLLItu = nEra_uLLItu("E1", "2026-03-02", "S2a", 8, மெய்);
 
-சமர்ப்பித்தது = மதிப்பு(நிலையை_மாற்று(உள்ளீடு, "சமர்ப்பித்தது"));
-ஏற்றது = மதிப்பு(நிலையை_மாற்று(சமர்ப்பித்தது, "ஏற்றது"));
-அச்சு ஏற்றது["நிலைமை"];
+camarppiqqaqu = மதிப்பு(nilYyY_mARRu(uLLItu, "சமர்ப்பித்தது"));
+ERRaqu = மதிப்பு(nilYyY_mARRu(camarppiqqaqu, "ERRaqu"));
+அச்சு ERRaqu["nilYmY"];
 
 // __The hours survive the move: approving a sheet must not change what it says.__
 // மணிகள் மாற்றத்தைத் தாண்டி அப்படியே இருக்கும்
-அச்சு ஏற்றது["மணிகள்"];
+அச்சு ERRaqu["maNikaL"];
 
 // __An illegal transition is refused rather than silently allowed.__
-// முறையற்ற மாற்றம் மறுக்கப்படும்
-அச்சு தவறா(நிலையை_மாற்று(ஏற்றது, "வரைவு"));
+// __முறையற்ற mARRam மறுக்கப்படும்__
+அச்சு தவறா(nilYyY_mARRu(ERRaqu, "வரைவு"));

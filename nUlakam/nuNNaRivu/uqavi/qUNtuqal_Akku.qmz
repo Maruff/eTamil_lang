@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Mohammed Maruff (Esan Maruff) <esan@etamil.in>
 // __தூண்டுதல்_ஆக்கு(கேள்வி_உரை, மேற்கோள்கள்) — instruction, then material, then the question__
-// அறிவுறுத்தல், மேற்கோள், கேள்வி என்ற வரிசையில்
+// __aRivuRuqqal, மேற்கோள், கேள்வி என்ற வரிசையில்__
 
 இறக்கு "../coRpiri.qmz";
 இறக்கு "../eNNikkY.qmz";
@@ -17,9 +17,9 @@
 இறக்கு "../urYyAkkam.qmz";
 இறக்கு "../utpoqippu.qmz";
 
-மேற்கோள்கள் = [மேற்கோள்_ஆக்கு("paNam — காசு", "பைசாவாகவே வைக்கப்படுகிறது.")];
+mERkOLkaL = [mERkOL_Akku("paNam — காசு", "பைசாவாகவே வைக்கப்படுகிறது.")];
 
 // __The question last, because a small model attends most to the end of what__
 // __it is given — and the material is fenced, so where it stops is visible.__
-// கேள்வி கடைசியில்; சிறிய மாதிரி இறுதியையே அதிகம் கவனிக்கிறது
-அச்சு தூண்டுதல்_ஆக்கு("பணம் எப்படிச் சேமிக்கப்படுகிறது?", மேற்கோள்கள்);
+// __கேள்வி கடைசியில்; சிறிய mAqiri இறுதியையே அதிகம் கவனிக்கிறது__
+அச்சு qUNtuqal_Akku("பணம் எப்படிச் சேமிக்கப்படுகிறது?", mERkOLkaL);

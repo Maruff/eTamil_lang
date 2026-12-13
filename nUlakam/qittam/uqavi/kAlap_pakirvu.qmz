@@ -14,9 +14,9 @@
 // __A budget spread over time rather than a single number, because a project__
 // __that is on budget overall and out of cash in March is still stopped.__
 // நிதி காலவாரியாகப் பரவுகிறது; மொத்தம் சரியாக இருந்தும் பணம் தீரலாம்
-பகிர்வுகள் = [காலப்_பகிர்வு(1, 100000),
-              காலப்_பகிர்வு(2, 250000),
-              காலப்_பகிர்வு(3, 400000)];
+pakirvukaL = [kAlap_pakirvu(1, 100000),
+              kAlap_pakirvu(2, 250000),
+              kAlap_pakirvu(3, 400000)];
 
-அச்சு பகிர்வுகள்[1]["காலம்_எண்"];
-அச்சு பகிர்வுகள்[1]["காலத்_தொகை"];
+அச்சு pakirvukaL[1]["kAlam_eN"];
+அச்சு pakirvukaL[1]["kAlaq_qokY"];

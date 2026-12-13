@@ -8,17 +8,17 @@
 கோப்பு_மூடு "data.txt";
 
 // __Read it back__
-எண் வருவாய்;
-கோப்பு_படி "data.txt", வருவாய்;
-அச்சு "கோப்பிலிருந்து வருவாய்: " & வருவாய்;
+எண் varuvAy;
+கோப்பு_படி "data.txt", varuvAy;
+அச்சு "கோப்பிலிருந்து வருவாய்: " & varuvAy;
 
 // __Text read from a file is coerced when used as a number__
-வரி = வருவாய் * 10%;
-அச்சு "வரி (10%): " & வரி;
+vari = varuvAy * 10%;
+அச்சு "வரி (10%): " & vari;
 
 // __Write a result out__
 கோப்பு_திற "output.txt", "write";
-கோப்பு_எழுது "output.txt", "வரி = " & வரி;
+கோப்பு_எழுது "output.txt", "வரி = " & vari;
 கோப்பு_மூடு "output.txt";
 
 அச்சு "output.txt எழுதப்பட்டது";

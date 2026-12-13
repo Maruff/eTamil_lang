@@ -12,9 +12,9 @@
 இறக்கு "../ceyalmuRY.qmz";
 இறக்கு "../niyamam.qmz";
 
-தொகுதி = ஊதிய_வேறுபாட்டுத்_தொகுதி(2000, 120, 2100, 125);
+qokuqi = Uqiya_vERupAttuq_qokuqi(2000, 120, 2100, 125);
 
-அச்சு தொகுதி["வீத_வேறுபாடு"];
-அச்சு தொகுதி["திறன்_வேறுபாடு"];
-அச்சு தொகுதி["மொத்த_வேறுபாடு"];
-அச்சு தொகுதி["வீத_வேறுபாடு"] + தொகுதி["திறன்_வேறுபாடு"];
+அச்சு qokuqi["vIqa_vERupAtu"];
+அச்சு qokuqi["qiRaZ_vERupAtu"];
+அச்சு qokuqi["moqqa_vERupAtu"];
+அச்சு qokuqi["vIqa_vERupAtu"] + qokuqi["qiRaZ_vERupAtu"];

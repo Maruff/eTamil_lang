@@ -13,7 +13,7 @@
 // __All three conditions. Resident, of age, and with no business income — a__
 // __retired person with a small consultancy loses the exemption entirely.__
 // மூன்று நிபந்தனைகளும் வேண்டும்
-அச்சு மூத்தவர்_விலக்கு(65, 60, பொய், மெய்);
-அச்சு மூத்தவர்_விலக்கு(65, 60, மெய், மெய்);
-அச்சு மூத்தவர்_விலக்கு(65, 60, பொய், பொய்);
-அச்சு மூத்தவர்_விலக்கு(55, 60, பொய், மெய்);
+அச்சு mUqqavar_vilakku(65, 60, பொய், மெய்);
+அச்சு mUqqavar_vilakku(65, 60, மெய், மெய்);
+அச்சு mUqqavar_vilakku(65, 60, பொய், பொய்);
+அச்சு mUqqavar_vilakku(55, 60, பொய், மெய்);

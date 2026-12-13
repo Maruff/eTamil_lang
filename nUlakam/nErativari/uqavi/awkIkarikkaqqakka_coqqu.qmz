@@ -12,15 +12,15 @@
 
 // __A deferred tax asset is only worth anything if there will be taxable profit__
 // __to use it against. It is capped at the tax on the profit expected.__
-// எதிர்கால வரி லாபம் இருந்தால்தான் இதற்கு மதிப்பு
-போதுமானது = அங்கீகரிக்கத்தக்க_சொத்து(125000, 800000, 25);
-அச்சு போதுமானது["அங்கீகரித்தது"];
-அச்சு போதுமானது["அங்கீகரிக்காதது"];
+// __எதிர்கால வரி lApam இருந்தால்தான் இதற்கு மதிப்பு__
+pOqumAZaqu = awkIkarikkaqqakka_coqqu(125000, 800000, 25);
+அச்சு pOqumAZaqu["awkIkariqqaqu"];
+அச்சு pOqumAZaqu["awkIkarikkAqaqu"];
 
 // __With no profit expected, none of it is recognised — and the unrecognised__
 // __part is reported rather than dropped, because it comes back if the outlook__
 // __improves.__
 // லாபமே எதிர்பார்க்கப்படவில்லையெனில் ஒன்றும் அங்கீகரிக்கப்படாது
-எதுவும்_இல்லை = அங்கீகரிக்கத்தக்க_சொத்து(125000, 0, 25);
-அச்சு எதுவும்_இல்லை["அங்கீகரித்தது"];
-அச்சு எதுவும்_இல்லை["அங்கீகரிக்காதது"];
+equvum_illY = awkIkarikkaqqakka_coqqu(125000, 0, 25);
+அச்சு equvum_illY["awkIkariqqaqu"];
+அச்சு equvum_illY["awkIkarikkAqaqu"];

@@ -17,9 +17,9 @@
 
 // __The whole of the central-versus-integrated question, in one comparison.__
 // மத்திய-ஒருங்கிணைந்த வினாவின் முழு விடையும் இந்த ஒப்பீட்டிலேயே
-அச்சு உள்_மாநிலமா("33", "33");
-அச்சு உள்_மாநிலமா("33", "27");
+அச்சு uL_mAnilamA("33", "33");
+அச்சு uL_mAnilamA("33", "27");
 
-// __And it is what மாநில_பிரிப்பு is given.__
+// __And it is what mAnila_pirippu is given.__
 // மாநில_பிரிப்புக்குக் கொடுக்கப்படுவது இதுவே
-அச்சு மாநில_பிரிப்பு(1800, உள்_மாநிலமா("33", "27")).igst;
+அச்சு mAnila_pirippu(1800, uL_mAnilamA("33", "27")).Yjiesti;

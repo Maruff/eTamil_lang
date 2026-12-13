@@ -14,22 +14,22 @@
 இறக்கு "../atippatY/aNi.qmz";
 
 // __மதிப்பெண்_பெறு(உருப்படி) — the score, or zero if the item has none__
-// மதிப்பெண்_பெறு(உருப்படி) — மதிப்பெண்; இல்லையெனில் பூஜ்ஜியம்
+// __maqippeN_peRu(உருப்படி) — மதிப்பெண்; இல்லையெனில் பூஜ்ஜியம்__
 //
 // __Anything without a score sorts to the bottom rather than crashing the__
 // __ranking. A retriever that returns one malformed row should cost that row,__
 // __not the whole answer.__
-செயல் மதிப்பெண்_பெறு(உருப்படி) {
-    ஒவ்வொரு புலப்_பெயர் இல் உருப்படி {
-        (புலப்_பெயர் == "மதிப்பெண்") எனில் {
-            திரும்பு உருப்படி["மதிப்பெண்"];
+செயல் maqippeN_peRu(uruppati) {
+    ஒவ்வொரு pulap_peyar இல் uruppati {
+        (pulap_peyar == "maqippeN") எனில் {
+            திரும்பு uruppati["maqippeN"];
         }
     }
     திரும்பு 0;
 }
 
 // __வரிசைப்படுத்து(பட்டியல்) — sort scored items, highest score first__
-// வரிசைப்படுத்து(பட்டியல்) — மதிப்பெண்படி வரிசைப்படுத்தும், பெரியது முதலில்
+// __varicYppatuqqu(பட்டியல்) — மதிப்பெண்படி வரிசைப்படுத்தும், periyaqu முதலில்__
 //
 // __One call to the host now. This was an insertion sort written out here,__
 // __which was defensible for tens of results and wrong for anything larger,__
@@ -38,36 +38,36 @@
 // __புலத்தால்_வரிசையாக்கு reads the score field directly and is stable, so two__
 // __chunks on an identical score still keep the order the retriever gave them__
 // __rather than swapping about between runs for no visible reason. An item__
-// __with no score sorts as zero there, which is what மதிப்பெண்_பெறு did here.__
-// வரிசைப்படுத்து(பட்டியல்) — பட்டியலை வரிசைப்படுத்தும்
-செயல் வரிசைப்படுத்து(பட்டியல்) {
-    திரும்பு புலத்தால்_வரிசையாக்கு(பட்டியல், "மதிப்பெண்", மெய்);
+// __with no score sorts as zero there, which is what maqippeN_peRu did here.__
+// __varicYppatuqqu(பட்டியல்) — பட்டியலை வரிசைப்படுத்தும்__
+செயல் varicYppatuqqu(pattiyal) {
+    திரும்பு புலத்தால்_வரிசையாக்கு(pattiyal, "maqippeN", மெய்);
 }
 
 // __முதல்_சில(பட்டியல், எண்ணிக்கை) — the top n, already sorted__
-// முதல்_சில(பட்டியல், எண்ணிக்கை) — வரிசைப்படுத்திய பின் முதல் சில
-செயல் முதல்_சில(பட்டியல், எண்ணிக்கை) {
-    தரப்பட்டியல் = வரிசைப்படுத்து(பட்டியல்);
-    திரும்பு வெட்டு(தரப்பட்டியல், 0, எண்ணிக்கை);
+// __muqal_cila(பட்டியல், எண்ணிக்கை) — வரிசைப்படுத்திய பின் முதல் சில__
+செயல் muqal_cila(pattiyal, eNNikkY) {
+    qarappattiyal = varicYppatuqqu(pattiyal);
+    திரும்பு vettu(qarappattiyal, 0, eNNikkY);
 }
 
 // __வரம்புக்கு_மேல்(பட்டியல், குறைந்தபட்சம்) — keep only scores at or above a floor__
-// வரம்புக்கு_மேல்(பட்டியல், குறைந்தபட்சம்) — சொன்ன மதிப்பெண்ணுக்கு மேல் உள்ளவை மட்டும்
+// __varampukku_mEl(பட்டியல், குறைந்தபட்சம்) — சொன்ன மதிப்பெண்ணுக்கு மேல் உள்ளவை மட்டும்__
 //
 // __Useful where showing nothing is better than showing the least bad thing:__
 // __a completion suggestion nobody asked for costs more than an empty list.__
-செயல் வரம்புக்கு_மேல்(பட்டியல், குறைந்தபட்சம்) {
-    விடை = [];
-    ஒவ்வொரு உருப்படி இல் பட்டியல் {
-        (மதிப்பெண்_பெறு(உருப்படி) >= குறைந்தபட்சம்) எனில் {
-            விடை = இணை(விடை, உருப்படி);
+செயல் varampukku_mEl(pattiyal, kuRYnqapatcam) {
+    vitY = [];
+    ஒவ்வொரு uruppati இல் pattiyal {
+        (maqippeN_peRu(uruppati) >= kuRYnqapatcam) எனில் {
+            vitY = இணை(vitY, uruppati);
         }
     }
-    திரும்பு விடை;
+    திரும்பு vitY;
 }
 
 // __மேலோங்கியதா(பட்டியல், மடங்கு) — does the top result dominate the runner-up?__
-// மேலோங்கியதா(பட்டியல், மடங்கு) — முதல் முடிவு இரண்டாவதை இவ்வளவு மடங்கு மிஞ்சுகிறதா
+// __mElOwkiyaqA(பட்டியல், மடங்கு) — முதல் முடிவு இரண்டாவதை இவ்வளவு மடங்கு மிஞ்சுகிறதா__
 //
 // __Asks whether the best hit is ahead by at least the given multiple. This is__
 // __the question to ask before treating the top hit as *the* answer rather than__
@@ -77,48 +77,48 @@
 // __A ratio and not an absolute floor. Scores from different retrievers live on__
 // __different scales, and a threshold calibrated against one of them silently__
 // __stops meaning anything when the scoring changes.__
-// மேலோங்கியதா(பட்டியல், மடங்கு) — முதல் விடை அடுத்ததைவிட இத்தனை மடங்கு முன்னிலையில் உள்ளதா; குறைந்த இடைவெளி ஊகத்தைக் காட்டும்
-செயல் மேலோங்கியதா(பட்டியல், மடங்கு) {
-    (நீளம்(பட்டியல்) == 0) எனில் { திரும்பு பொய்; }
-    தரப்பட்டியல் = வரிசைப்படுத்து(பட்டியல்);
-    (நீளம்(தரப்பட்டியல்) == 1) எனில் { திரும்பு மெய்; }
-    முதல் = மதிப்பெண்_பெறு(தரப்பட்டியல்[0]);
-    இரண்டாம் = மதிப்பெண்_பெறு(தரப்பட்டியல்[1]);
-    (இரண்டாம் <= 0) எனில் { திரும்பு முதல் > 0; }
-    திரும்பு முதல் >= இரண்டாம் * மடங்கு;
+// __mElOwkiyaqA(பட்டியல், மடங்கு) — முதல் விடை அடுத்ததைவிட இத்தனை மடங்கு முன்னிலையில் uLLaqA; குறைந்த இடைவெளி ஊகத்தைக் காட்டும்__
+செயல் mElOwkiyaqA(pattiyal, matawku) {
+    (நீளம்(pattiyal) == 0) எனில் { திரும்பு பொய்; }
+    qarappattiyal = varicYppatuqqu(pattiyal);
+    (நீளம்(qarappattiyal) == 1) எனில் { திரும்பு மெய்; }
+    muqal = maqippeN_peRu(qarappattiyal[0]);
+    iraNtAm = maqippeN_peRu(qarappattiyal[1]);
+    (iraNtAm <= 0) எனில் { திரும்பு muqal > 0; }
+    திரும்பு muqal >= iraNtAm * matawku;
 }
 
 // __இடம்_குறி(பட்டியல், அடையாளப்_புலம், தேடல்) — 1-based rank of an item, or -1__
-// இடம்_குறி(பட்டியல், அடையாளப்_புலம், தேடல்) — ஒரு உருப்படியின் இடம்; இல்லையெனில் ஒன்று குறை
+// __itam_kuRi(பட்டியல், அடையாளப்_புலம், தேடல்) — ஒரு உருப்படியின் இடம்; இல்லையெனில் ஒன்று குறை__
 //
 // __Written for measurement rather than for serving: given the ranked list and__
 // __the answer that was wanted, where did it actually land. அளவீடு is built__
 // __entirely out of this.__
-செயல் இடம்_குறி(பட்டியல், அடையாளப்_புலம், தேடல்) {
-    எண்ணி = 0;
-    மொத்தம் = நீளம்(பட்டியல்);
-    (எண்ணி < மொத்தம்) சுற்று {
-        உருப்படி = பட்டியல்[எண்ணி];
-        (உருப்படி[அடையாளப்_புலம்] == தேடல்) எனில் {
-            திரும்பு எண்ணி + 1;
+செயல் itam_kuRi(pattiyal, atYyALap_pulam, qEtal) {
+    eNNi = 0;
+    moqqam = நீளம்(pattiyal);
+    (eNNi < moqqam) சுற்று {
+        uruppati = pattiyal[eNNi];
+        (uruppati[atYyALap_pulam] == qEtal) எனில் {
+            திரும்பு eNNi + 1;
         }
-        எண்ணி = எண்ணி + 1;
+        eNNi = eNNi + 1;
     }
     திரும்பு 0 - 1;
 }
 
 // __மதிப்பெண்_சேர்(உருப்படி, புதிய_மதிப்பெண்) — the same item with a new score__
-// மதிப்பெண்_சேர்(உருப்படி, புதிய_மதிப்பெண்) — அதே உருப்படி, புதிய மதிப்பெண்ணுடன்
+// __maqippeN_cEr(உருப்படி, புதிய_மதிப்பெண்) — அதே உருப்படி, புதிய மதிப்பெண்ணுடன்__
 //
 // __Copies rather than mutates, so a re-ranking never damages the list it was__
 // __derived from and the two can be compared afterwards.__
-செயல் மதிப்பெண்_சேர்(உருப்படி, புதிய_மதிப்பெண்) {
-    விடை = {};
-    ஒவ்வொரு புலப்_பெயர் இல் உருப்படி {
-        (புலப்_பெயர் != "மதிப்பெண்") எனில் {
-            விடை[புலப்_பெயர்] = உருப்படி[புலப்_பெயர்];
+செயல் maqippeN_cEr(uruppati, puqiya_maqippeN) {
+    vitY = {};
+    ஒவ்வொரு pulap_peyar இல் uruppati {
+        (pulap_peyar != "maqippeN") எனில் {
+            vitY[pulap_peyar] = uruppati[pulap_peyar];
         }
     }
-    விடை["மதிப்பெண்"] = புதிய_மதிப்பெண்;
-    திரும்பு விடை;
+    vitY["maqippeN"] = puqiya_maqippeN;
+    திரும்பு vitY;
 }

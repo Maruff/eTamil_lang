@@ -17,13 +17,13 @@
 இறக்கு "../urYyAkkam.qmz";
 இறக்கு "../utpoqippu.qmz";
 
-ஆவணங்கள் = [பொதிந்த_ஆவணம்("vari.md", [1, 0, 0]),
-              பொதிந்த_ஆவணம்("paNam.md", [0, 1, 0]),
-              பொதிந்த_ஆவணம்("vatti.md", [0.9, 0.1, 0])];
+AvaNawkaL = [poqinqa_AvaNam("vari.md", [1, 0, 0]),
+              poqinqa_AvaNam("paNam.md", [0, 1, 0]),
+              poqinqa_AvaNam("vatti.md", [0.9, 0.1, 0])];
 
 // __A count answers \"the best three\" even when only one is any good. A__
 // __threshold answers \"whatever is actually close\", which is the question a__
 // __prompt builder is asking.__
 // எண்ணிக்கை அல்ல, உண்மையில் அண்மையானவையே
-அச்சு நீளம்(வரம்புக்குள்_அண்மையவை(ஆவணங்கள், [1, 0, 0], 0.8));
-அச்சு நீளம்(வரம்புக்குள்_அண்மையவை(ஆவணங்கள், [1, 0, 0], 0.99));
+அச்சு நீளம்(varampukkuL_aNmYyavY(AvaNawkaL, [1, 0, 0], 0.8));
+அச்சு நீளம்(varampukkuL_aNmYyavY(AvaNawkaL, [1, 0, 0], 0.99));

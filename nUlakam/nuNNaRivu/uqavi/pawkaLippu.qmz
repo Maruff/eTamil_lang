@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Mohammed Maruff (Esan Maruff) <esan@etamil.in>
 // __பங்களிப்பு(இடநிலை, எடை) — what one retriever contributes at one rank__
-// ஒரு தேடி ஒரு இடத்தில் தரும் பங்களிப்பு
+// __ஒரு தேடி ஒரு இடத்தில் தரும் pawkaLippu__
 
 இறக்கு "../coRpiri.qmz";
 இறக்கு "../eNNikkY.qmz";
@@ -21,10 +21,10 @@
 // __retrievers are not comparable — one is a word-overlap number and the other__
 // __a cosine — and rank is the only thing they share.__
 // இடத்தை மட்டுமே சார்ந்தது; மதிப்பெண்களை ஒப்பிட முடியாது
-அச்சு வட்டமிடு(பங்களிப்பு(1, 1), 6);
-அச்சு வட்டமிடு(பங்களிப்பு(2, 1), 6);
-அச்சு வட்டமிடு(பங்களிப்பு(10, 1), 6);
+அச்சு வட்டமிடு(pawkaLippu(1, 1), 6);
+அச்சு வட்டமிடு(pawkaLippu(2, 1), 6);
+அச்சு வட்டமிடு(pawkaLippu(10, 1), 6);
 
 // __A weight scales it, so one retriever can be trusted more than another.__
 // எடை ஒரு தேடியை மற்றொன்றைவிட நம்பத்தக்கதாக்கும்
-அச்சு வட்டமிடு(பங்களிப்பு(1, 2), 6);
+அச்சு வட்டமிடு(pawkaLippu(1, 2), 6);

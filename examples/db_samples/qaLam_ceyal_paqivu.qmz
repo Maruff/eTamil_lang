@@ -28,21 +28,21 @@ _exact = தளம்_செயல்_பதிவு("moqqam_vari", moqqam_vari
 _numeric = தளம்_செயல்_பதிவு("moqqam_vari_eN", moqqam_vari, 2, "numeric");
 
 தளம்_வினா "SELECT ilakkam, moqqam_vari(qokY, 18) AS moqqam FROM paRRuccIttu ORDER BY ilakkam",
-          [], வரிசைகள்;
+          [], varicYkaL;
 
 அச்சு "வரியுடன் மொத்தம் (18%)";
 அச்சு "---------------------------------";
-ஒவ்வொரு பதிவு இல் வரிசைகள் {
-    அச்சு "  " & பதிவு.ilakkam & " — " & ரூபாய்(பதிவு.moqqam);
+ஒவ்வொரு paqivu இல் varicYkaL {
+    அச்சு "  " & paqivu.ilakkam & " — " & rUpAy(paqivu.moqqam);
 }
 
 // __The trap, shown: every row passes the exact version of > 500 ...__
-தளம்_வினா "SELECT ilakkam FROM paRRuccIttu WHERE moqqam_vari(qokY, 18) > 500", [], தவறான;
+தளம்_வினா "SELECT ilakkam FROM paRRuccIttu WHERE moqqam_vari(qokY, 18) > 500", [], qavaRAZa;
 // __... and only the invoice that is really over 500 passes the numeric one.__
-தளம்_வினா "SELECT ilakkam FROM paRRuccIttu WHERE moqqam_vari_eN(qokY, 18) > 500", [], சரியான;
+தளம்_வினா "SELECT ilakkam FROM paRRuccIttu WHERE moqqam_vari_eN(qokY, 18) > 500", [], cariyAZa;
 
 அச்சு "";
-அச்சு "500 ஐ விட அதிகம் — exact text : " & நீளம்(தவறான) & " வரிசைகள் (தவறு)";
-அச்சு "500 ஐ விட அதிகம் — numeric    : " & நீளம்(சரியான) & " வரிசை";
+அச்சு "500 ஐ விட அதிகம் — exact text : " & நீளம்(qavaRAZa) & " வரிசைகள் (தவறு)";
+அச்சு "500 ஐ விட அதிகம் — numeric    : " & நீளம்(cariyAZa) & " வரிசை";
 
 தளம்_பிரி சீகுலைட்;

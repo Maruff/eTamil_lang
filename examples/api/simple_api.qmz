@@ -28,7 +28,7 @@
 }
 
 // __Start server__
-வழங்கி_தொடங்கு "localhost", 8080;
+vazawki_qotawku "localhost", 8080;
 
 அச்சு "\n=== Server started successfully ===";
 அச்சு "API endpoints available:";
@@ -38,4 +38,4 @@
 அச்சு "  DELETE /api/users/1";
 
 // __Stop server (for testing purposes)__
-வழங்கி_நிறுத்து;
+vazawki_niRuqqu;

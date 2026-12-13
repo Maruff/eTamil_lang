@@ -15,8 +15,8 @@
 // __The shares can point at another service centre, which is what makes the__
 // __problem circular and interesting.__
 // பங்குகள் மற்றொரு சேவை நிலையத்தையும் சுட்டலாம்; அதுவே சுழற்சியை உருவாக்குகிறது
-நிலையம் = சேவை_நிலையம்_ஆக்கு("S1", 100000,
-    [பகிர்வு_ஆக்கு("P1", 40), பகிர்வு_ஆக்கு("P2", 40), பகிர்வு_ஆக்கு("S2", 20)]);
+nilYyam = cEvY_nilYyam_Akku("S1", 100000,
+    [pakirvu_Akku("P1", 40), pakirvu_Akku("P2", 40), pakirvu_Akku("S2", 20)]);
 
-அச்சு நிலையம்["நேரடிச்_செலவு"];
-அச்சு நீளம்(நிலையம்["பகிர்வுகள்"]);
+அச்சு nilYyam["nEratic_celavu"];
+அச்சு நீளம்(nilYyam["pakirvukaL"]);

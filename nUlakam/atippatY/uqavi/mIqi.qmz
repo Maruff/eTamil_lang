@@ -8,9 +8,9 @@
 இறக்கு "../poruL.qmz";
 இறக்கு "../kaNiqam.qmz";
 
-அச்சு மீதி(17, 5);
-அச்சு மீதி(20, 5);
+அச்சு mIqi(17, 5);
+அச்சு mIqi(20, 5);
 
 // __Dividing by zero answers zero rather than stopping the program.__
 // பூஜ்ஜியத்தால் வகுத்தால் நிரலை நிறுத்தாமல் பூஜ்ஜியம் தரும்
-அச்சு மீதி(7, 0);
+அச்சு mIqi(7, 0);

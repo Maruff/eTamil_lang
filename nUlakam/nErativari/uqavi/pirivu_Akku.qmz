@@ -13,10 +13,10 @@
 // __Two thresholds, and either one is enough to bring a payment into charge:__
 // __one large payment, or several small ones that add up.__
 // இரு எல்லைகள்; ஏதேனும் ஒன்று தாண்டினால் போதும்
-ஒப்பந்தம் = பிரிவு_ஆக்கு("194C", "ஒப்பந்தக்காரர்", 1, 30000, 100000);
-வாடகை = பிரிவு_ஆக்கு("194I", "வாடகை", 10, 0, 240000);
+oppanqam = pirivu_Akku("194C", "ஒப்பந்தக்காரர்", 1, 30000, 100000);
+vAtakY = pirivu_Akku("194I", "வாடகை", 10, 0, 240000);
 
-அச்சு ஒப்பந்தம்["வீதம்"];
-அச்சு ஒப்பந்தம்["ஒரு_முறை_எல்லை"];
-அச்சு வாடகை["ஒரு_முறை_எல்லை"];
-அச்சு வாடகை["ஆண்டு_எல்லை"];
+அச்சு oppanqam["vIqam"];
+அச்சு oppanqam["oru_muRY_ellY"];
+அச்சு vAtakY["oru_muRY_ellY"];
+அச்சு vAtakY["ANtu_ellY"];

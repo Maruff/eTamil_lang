@@ -141,8 +141,8 @@ pub fn board(name: &str) -> Option<&'static Board> {
 }
 
 /// What a `nUlakam/vaZporuL/` board file binds to the boards it describes:
-/// `நிலை சொல் பலகைக்_கோப்பு = "pico,pico2";`.
-pub const BOARD_FILE_MARK: &str = "பலகைக்_கோப்பு";
+/// `nilY col palakYk_kOppu = "pico,pico2";`.
+pub const BOARD_FILE_MARK: &str = "palakYk_kOppu";
 
 /// A board file imported for another board, named. yUnO.qmz built for a Pico
 /// would drive the Uno's pin numbers, so it is refused rather than built. The

@@ -9,5 +9,5 @@
 // __shape every chaincode sees, whatever it does. Built through ஜேசான்_ஆக்கு,__
 // __so quoting is handled in one place rather than at each call site.__
 // ஒவ்வொரு நிரல்பொருளும் காணும் வடிவம் இதுவே; மேற்கோள் ஒரே இடத்தில் கையாளப்படுகிறது
-அச்சு உடலைக்_கட்டு("ReadAsset", ["asset1"]);
-அச்சு உடலைக்_கட்டு("CreateAsset", ["asset2", "குமார்", "700"]);
+அச்சு utalYk_kattu("ReadAsset", ["asset1"]);
+அச்சு utalYk_kattu("CreateAsset", ["asset2", "குமார்", "700"]);

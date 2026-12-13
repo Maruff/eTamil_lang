@@ -8,7 +8,7 @@
 //
 // __A term occurring more often in a document means the document is more about__
 // __it — but not proportionally. The tenth occurrence adds far less than the__
-// __second, so the count is passed through a curve that saturates; கே1 sets how__
+// __second, so the count is passed through a curve that saturates; kE1 sets how__
 // __quickly. Without it a page repeating one word wins every search.__
 //
 // __A term occurring in every document distinguishes nothing. Weighting by the__
@@ -16,7 +16,7 @@
 // __a common one, and it is why "array" beats "the" without any stop list.__
 //
 // __A long document contains more of everything. Dividing by length relative to__
-// __the collection average removes that advantage; பி sets how completely.__
+// __the collection average removes that advantage; pi sets how completely.__
 //
 // __What it cannot do is match meaning. "How do I connect to postgres" shares__
 // __no word with a function named qaLam_iNY, and no amount of tuning here will__
@@ -33,78 +33,78 @@
 // __1.2 is the long-standing default and is not tuned here. Raising it makes__
 // __repeated terms count for more, lowering it flattens them towards presence__
 // __or absence. Worth changing only against a measured set of questions.__
-// கே1() — ஒரே பதம் திரும்பத் திரும்ப வருவது எவ்வளவு விரைவில் உதவாமல் போகிறது
-செயல் கே1() { திரும்பு 1.2; }
+// __kE1() — ஒரே பதம் திரும்பத் திரும்ப வருவது எவ்வளவு விரைவில் உதவாமல் போகிறது__
+செயல் kE1() { திரும்பு 1.2; }
 
 // __பி — how strongly length is normalised, from 0 (not at all) to 1 (fully)__
-// பி() — ஆவண நீளம் எவ்வளவு வலுவாகச் சமன்படுத்தப்படுகிறது
-செயல் பி() { திரும்பு 0.75; }
+// __pi() — ஆவண நீளம் எவ்வளவு வலுவாகச் சமன்படுத்தப்படுகிறது__
+செயல் pi() { திரும்பு 0.75; }
 
-// __தலைகீழ்_அதிர்வெண்(மொத்த_ஆவணங்கள், ஆவண_எண்ணிக்கை) — the rarity weight (IDF)__
-// தலைகீழ்_அதிர்வெண்(மொத்த_ஆவணங்கள், ஆவண_எண்ணிக்கை) — அரிதான பதத்துக்கு அதிக எடை தரும் அளவை
+// __தலைகீழ்_அதிர்வெண்(மொத்த_ஆவணங்கள், AvaNa_eNNikkY) — the rarity weight (IDF)__
+// __qalYkIz_aqirveN(மொத்த_ஆவணங்கள், AvaNa_eNNikkY) — அரிதான பதத்துக்கு அதிக எடை தரும் அளவை__
 //
 // __ln((N − n + 0.5) / (n + 0.5) + 1). The halves keep it defined when a term__
 // __is in every document or in none, and the +1 keeps it positive: without it a__
 // __term appearing in more than half the collection scores negatively, so a__
 // __document could be pushed *down* for containing a query word, which reads as__
 // __a bug however defensible the algebra.__
-செயல் தலைகீழ்_அதிர்வெண்(மொத்த_ஆவணங்கள், ஆவண_எண்ணிக்கை) {
-    மேற்பகுதி = மொத்த_ஆவணங்கள் - ஆவண_எண்ணிக்கை + 0.5;
-    கீழ்ப்பகுதி = ஆவண_எண்ணிக்கை + 0.5;
-    திரும்பு இயல்பு(இயற்கை_மடக்கை(மேற்பகுதி / கீழ்ப்பகுதி + 1), 0);
+செயல் qalYkIz_aqirveN(moqqa_AvaNawkaL, AvaNa_eNNikkY) {
+    mERpakuqi = moqqa_AvaNawkaL - AvaNa_eNNikkY + 0.5;
+    kIzppakuqi = AvaNa_eNNikkY + 0.5;
+    திரும்பு இயல்பு(இயற்கை_மடக்கை(mERpakuqi / kIzppakuqi + 1), 0);
 }
 
 // __ஆவண_மதிப்பெண்(குறியீட்டு, ஆவணம், கேள்விப்_பதங்கள்) — one document's score__
-// ஆவண_மதிப்பெண்(குறியீட்டு, ஆவணம், கேள்விப்_பதங்கள்) — ஓர் ஆவணத்தின் பொருத்த மதிப்பெண்
+// __AvaNa_maqippeN(குறியீட்டு, ஆவணம், கேள்விப்_பதங்கள்) — ஓர் ஆவணத்தின் பொருத்த மதிப்பெண்__
 //
 // __The sum over query terms of rarity × saturated, length-normalised count.__
 // __A term the document does not contain contributes nothing rather than__
 // __penalising it, which is what makes partial matches rank sensibly.__
-செயல் ஆவண_மதிப்பெண்(குறியீட்டு, ஆவணம், கேள்விப்_பதங்கள்) {
-    அதிர்வெண் = பத_அதிர்வெண்(ஆவணம்.பதங்கள்);
-    ஆவண_நீளம் = நீளம்(ஆவணம்.பதங்கள்);
-    சராசரி = குறியீட்டு.சராசரி_நீளம்;
-    (சராசரி == 0) எனில் { திரும்பு 0; }
+செயல் AvaNa_maqippeN(kuRiyIttu, AvaNam, kELvip_paqawkaL) {
+    aqirveN = paqa_aqirveN(AvaNam.paqawkaL);
+    AvaNa_nILam = நீளம்(AvaNam.paqawkaL);
+    carAcari = kuRiyIttu.carAcari_nILam;
+    (carAcari == 0) எனில் { திரும்பு 0; }
 
-    மொத்த_மதிப்பெண் = 0;
-    ஒவ்வொரு பதம் இல் கேள்விப்_பதங்கள் {
-        எத்தனை = எத்தனை_முறை(அதிர்வெண், பதம்);
-        (எத்தனை > 0) எனில் {
-            எங்கெங்கு = புலம்_அல்லது(குறியீட்டு.ஆவண_அதிர்வெண், பதம், 0);
-            அரிதாகுதல் = தலைகீழ்_அதிர்வெண்(குறியீட்டு.மொத்த_ஆவணங்கள், எங்கெங்கு);
-            நீளச்_சரிப்பு = 1 - பி() + பி() * ஆவண_நீளம் / சராசரி;
-            மேல் = எத்தனை * (கே1() + 1);
-            கீழ் = எத்தனை + கே1() * நீளச்_சரிப்பு;
-            மொத்த_மதிப்பெண் = மொத்த_மதிப்பெண் + அரிதாகுதல் * மேல் / கீழ்;
+    moqqa_maqippeN = 0;
+    ஒவ்வொரு paqam இல் kELvip_paqawkaL {
+        eqqaZY = eqqaZY_muRY(aqirveN, paqam);
+        (eqqaZY > 0) எனில் {
+            ewkewku = புலம்_அல்லது(kuRiyIttu.AvaNa_aqirveN, paqam, 0);
+            ariqAkuqal = qalYkIz_aqirveN(kuRiyIttu.moqqa_AvaNawkaL, ewkewku);
+            nILac_carippu = 1 - pi() + pi() * AvaNa_nILam / carAcari;
+            mEl = eqqaZY * (kE1() + 1);
+            kIz = eqqaZY + kE1() * nILac_carippu;
+            moqqa_maqippeN = moqqa_maqippeN + ariqAkuqal * mEl / kIz;
         }
     }
-    திரும்பு மொத்த_மதிப்பெண்;
+    திரும்பு moqqa_maqippeN;
 }
 
 // __பொருத்தங்கள்(குறியீட்டு, கேள்விப்_பதங்கள்) — every document scored, best first__
-// பொருத்தங்கள்(குறியீட்டு, கேள்விப்_பதங்கள்) — மதிப்பெண் இட்ட ஆவணங்கள், சிறந்தது முதலில்
+// __poruqqawkaL(குறியீட்டு, கேள்விப்_பதங்கள்) — மதிப்பெண் இட்ட ஆவணங்கள், சிறந்தது முதலில்__
 //
-// __Not named தேடு: col.qmz already exports a தேடு that finds a substring__
+// __Not named qEtu: col.qmz already exports a qEtu that finds a substring__
 // __and returns a position. A program importing both got whichever loaded__
 // __last, and the failure was a number where an array was expected, three__
 // __calls away from the name that caused it.__
 //
 // __Documents scoring zero are dropped. They share no query term at all, and__
 // __carrying them makes the caller filter a list that is mostly the collection.__
-// பொருத்தங்கள்(குறியீட்டு, கேள்விப்_பதங்கள்) — கேள்விப் பதங்களுக்குப் பொருந்தும் பதிவுகள்; தேடு என்னும் பெயர் ஏற்கெனவே சொல்லில் இருப்பதால் இப்பெயர்
-செயல் பொருத்தங்கள்(குறியீட்டு, கேள்விப்_பதங்கள்) {
-    விடை = [];
-    ஒவ்வொரு ஆவணம் இல் குறியீட்டு.ஆவணங்கள் {
-        மதிப்பெண் = ஆவண_மதிப்பெண்(குறியீட்டு, ஆவணம், கேள்விப்_பதங்கள்);
-        (மதிப்பெண் > 0) எனில் {
-            விடை = இணை(விடை, { குறி: ஆவணம்.குறி, மதிப்பெண்: மதிப்பெண் });
+// __poruqqawkaL(குறியீட்டு, கேள்விப்_பதங்கள்) — கேள்விப் பதங்களுக்குப் பொருந்தும் பதிவுகள்; qEtu என்னும் பெயர் ஏற்கெனவே சொல்லில் இருப்பதால் இப்பெயர்__
+செயல் poruqqawkaL(kuRiyIttu, kELvip_paqawkaL) {
+    vitY = [];
+    ஒவ்வொரு AvaNam இல் kuRiyIttu.AvaNawkaL {
+        maqippeN = AvaNa_maqippeN(kuRiyIttu, AvaNam, kELvip_paqawkaL);
+        (maqippeN > 0) எனில் {
+            vitY = இணை(vitY, { kuRi: AvaNam.kuRi, maqippeN: maqippeN });
         }
     }
-    திரும்பு வரிசைப்படுத்து(விடை);
+    திரும்பு varicYppatuqqu(vitY);
 }
 
 // __சிறந்தவை(குறியீட்டு, கேள்விப்_பதங்கள், எண்ணிக்கை) — the top n matches__
-// சிறந்தவை(குறியீட்டு, கேள்விப்_பதங்கள், எண்ணிக்கை) — சிறந்த சில பொருத்தங்கள்
-செயல் சிறந்தவை(குறியீட்டு, கேள்விப்_பதங்கள், எண்ணிக்கை) {
-    திரும்பு முதல்_சில(பொருத்தங்கள்(குறியீட்டு, கேள்விப்_பதங்கள்), எண்ணிக்கை);
+// __ciRanqavY(குறியீட்டு, கேள்விப்_பதங்கள், எண்ணிக்கை) — சிறந்த சில poruqqawkaL__
+செயல் ciRanqavY(kuRiyIttu, kELvip_paqawkaL, eNNikkY) {
+    திரும்பு muqal_cila(poruqqawkaL(kuRiyIttu, kELvip_paqawkaL), eNNikkY);
 }

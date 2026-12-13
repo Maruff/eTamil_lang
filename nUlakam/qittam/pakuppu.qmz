@@ -20,112 +20,112 @@
 // __Field names are compound because அளவு, நிலை, மதிப்பு and பொருள் are keywords__
 // __in this language; see celavu/README.md for why that matters for records.__
 
-// கணு_ஆக்கு(கணு_குறி, பெற்றோர்_குறி, கணு_பெயர், கணு_நிதி)
+// __kaNu_Akku(கணு_குறி, பெற்றோர்_குறி, கணு_பெயர், கணு_நிதி)__
 //
 // __கணு_நிதி is the budget *entered at this node*. For a parent it is the figure__
 // __the planner wrote down; for a leaf it is the work package estimate. The two__
-// __are reconciled by நூறு_விதி_சரியா, not by construction — a WBS that cannot__
+// __are reconciled by nURu_viqi_cariyA, not by construction — a WBS that cannot__
 // __be built in a violating state cannot be checked, and the check is the point.__
-// கணு_ஆக்கு(கணு_குறி, பெற்றோர்_குறி, கணு_பெயர், கணு_நிதி) — பகுப்புக் கட்டமைப்பில் ஒரு கணுவை உருவாக்கும்
-செயல் கணு_ஆக்கு(கணு_குறி, பெற்றோர்_குறி, கணு_பெயர், கணு_நிதி) {
+// __kaNu_Akku(கணு_குறி, பெற்றோர்_குறி, கணு_பெயர், கணு_நிதி) — பகுப்புக் கட்டமைப்பில் ஒரு கணுவை உருவாக்கும்__
+செயல் kaNu_Akku(kaNu_kuRi, peRROr_kuRi, kaNu_peyar, kaNu_niqi) {
     திரும்பு {
-        கணு_குறி: கணு_குறி,
-        பெற்றோர்_குறி: பெற்றோர்_குறி,
-        கணு_பெயர்: கணு_பெயர்,
-        கணு_நிதி: கணு_நிதி
+        kaNu_kuRi: kaNu_kuRi,
+        peRROr_kuRi: peRROr_kuRi,
+        kaNu_peyar: kaNu_peyar,
+        kaNu_niqi: kaNu_niqi
     };
 }
 
 // __கணு_தேடு(கணுக்கள், கணு_குறி) — find one WBS node by its code__
-// கணு_தேடு(கணுக்கள், கணு_குறி) — குறியைக் கொண்டு ஒரு கணுவைத் தேடும்
+// __kaNu_qEtu(கணுக்கள், கணு_குறி) — குறியைக் கொண்டு ஒரு கணுவைத் தேடும்__
 //
 // __சரி with the node, or தவறு naming the code. The WBS is what the schedule, the budget and the responsibility matrix all key on, so a code that resolves to nothing is a break between two of them and not a lookup miss to shrug at.__
-செயல் கணு_தேடு(கணுக்கள், கணு_குறி) {
-    ஒவ்வொரு ஒரு_கணு இல் கணுக்கள் {
-        (ஒரு_கணு.கணு_குறி == கணு_குறி) எனில் { திரும்பு சரி(ஒரு_கணு); }
+செயல் kaNu_qEtu(kaNukkaL, kaNu_kuRi) {
+    ஒவ்வொரு oru_kaNu இல் kaNukkaL {
+        (oru_kaNu.kaNu_kuRi == kaNu_kuRi) எனில் { திரும்பு சரி(oru_kaNu); }
     }
-    திரும்பு தவறு("கணு காணவில்லை: " & கணு_குறி);
+    திரும்பு தவறு("கணு காணவில்லை: " & kaNu_kuRi);
 }
 
 // __சேய்கள்(கணுக்கள், பெற்றோர்_குறி) — the immediate children of one node__
-// சேய்கள்(கணுக்கள், பெற்றோர்_குறி) — ஒரு கணுவின் நேரடிச் சேய்கள்
+// __cEykaL(கணுக்கள், பெற்றோர்_குறி) — ஒரு கணுவின் நேரடிச் cEykaL__
 //
 // __One level, not the whole subtree. Rolling a cost up the WBS means summing children whose own totals are already rolled up, and a function that returned every descendant would double-count at every level above the leaves.__
-செயல் சேய்கள்(கணுக்கள், பெற்றோர்_குறி) {
-    விடை_பட்டி = [];
-    ஒவ்வொரு ஒரு_கணு இல் கணுக்கள் {
-        (ஒரு_கணு.பெற்றோர்_குறி == பெற்றோர்_குறி) எனில் {
-            விடை_பட்டி = இணை(விடை_பட்டி, ஒரு_கணு);
+செயல் cEykaL(kaNukkaL, peRROr_kuRi) {
+    vitY_patti = [];
+    ஒவ்வொரு oru_kaNu இல் kaNukkaL {
+        (oru_kaNu.peRROr_kuRi == peRROr_kuRi) எனில் {
+            vitY_patti = இணை(vitY_patti, oru_kaNu);
         }
     }
-    திரும்பு விடை_பட்டி;
+    திரும்பு vitY_patti;
 }
 
 // __மூலங்கள்(கணுக்கள்) — the top-level nodes__
-// மூலங்கள்(கணுக்கள்) — மேல்மட்டக் கணுக்கள்
+// __mUlawkaL(கணுக்கள்) — மேல்மட்டக் கணுக்கள்__
 //
 // __The children of the empty parent, which is how a root is recorded: a node with no parent rather than a parent that is absent. That keeps the tree in one flat list with no special case for the top.__
-செயல் மூலங்கள்(கணுக்கள்) { திரும்பு சேய்கள்(கணுக்கள், ""); }
+செயல் mUlawkaL(kaNukkaL) { திரும்பு cEykaL(kaNukkaL, ""); }
 
 // __இலைக்_கணுவா(கணுக்கள், கணு_குறி) — a leaf is a work package__
-// இலைக்_கணுவா(கணுக்கள், கணு_குறி) — இலைக் கணுவே வேலைத் தொகுப்பு
+// __ilYk_kaNuvA(கணுக்கள், கணு_குறி) — இலைக் கணுவே வேலைத் தொகுப்பு__
 //
 // __The WBS decomposes deliverables, and it stops at the level where a single__
 // __owner can be held to a cost and a duration. That level is defined by having__
 // __no children, not by depth: one branch may reach it at level three and__
 // __another at level five.__
-செயல் இலைக்_கணுவா(கணுக்கள், கணு_குறி) {
-    திரும்பு நீளம்(சேய்கள்(கணுக்கள், கணு_குறி)) == 0;
+செயல் ilYk_kaNuvA(kaNukkaL, kaNu_kuRi) {
+    திரும்பு நீளம்(cEykaL(kaNukkaL, kaNu_kuRi)) == 0;
 }
 
 // __வேலைத்_தொகுப்புகள்(கணுக்கள்) — the work packages, the leaves of the tree__
-// வேலைத்_தொகுப்புகள்(கணுக்கள்) — மரத்தின் இலைகளான வேலைத் தொகுப்புகள்
+// __vElYq_qokuppukaL(கணுக்கள்) — மரத்தின் இலைகளான வேலைத் தொகுப்புகள்__
 //
 // __The only nodes that carry estimates, get scheduled and are assigned to someone. Everything above them is a summary, and a budget entered against a summary node is the classic way a WBS stops adding up.__
-செயல் வேலைத்_தொகுப்புகள்(கணுக்கள்) {
-    விடை_பட்டி = [];
-    ஒவ்வொரு ஒரு_கணு இல் கணுக்கள் {
-        (இலைக்_கணுவா(கணுக்கள், ஒரு_கணு.கணு_குறி)) எனில் {
-            விடை_பட்டி = இணை(விடை_பட்டி, ஒரு_கணு);
+செயல் vElYq_qokuppukaL(kaNukkaL) {
+    vitY_patti = [];
+    ஒவ்வொரு oru_kaNu இல் kaNukkaL {
+        (ilYk_kaNuvA(kaNukkaL, oru_kaNu.kaNu_kuRi)) எனில் {
+            vitY_patti = இணை(vitY_patti, oru_kaNu);
         }
     }
-    திரும்பு விடை_பட்டி;
+    திரும்பு vitY_patti;
 }
 
 // __--- Rolling up ---------------------------------------------------------__
 
 // __உள்_கூட்டல்(கணுக்கள், கணு_குறி) — the subtree's budget, from its leaves__
-// உள்_கூட்டல்(கணுக்கள், கணு_குறி) — உட்கிளையின் நிதி, அதன் இலைகளிலிருந்து
+// __uL_kUttal(கணுக்கள், கணு_குறி) — உட்கிளையின் நிதி, அதன் இலைகளிலிருந்து__
 //
 // __Deliberately sums *leaves* rather than the node's own figure, so that it__
 // __answers what the work actually adds up to. Comparing it with the entered__
 // __figure is how a 100% rule violation is found.__
-செயல் உள்_கூட்டல்(கணுக்கள், கணு_குறி) {
-    (இலைக்_கணுவா(கணுக்கள், கணு_குறி)) எனில் {
-        விடை = கணு_தேடு(கணுக்கள், கணு_குறி);
-        (தவறா(விடை)) எனில் { திரும்பு 0; }
-        திரும்பு மதிப்பு(விடை).கணு_நிதி;
+செயல் uL_kUttal(kaNukkaL, kaNu_kuRi) {
+    (ilYk_kaNuvA(kaNukkaL, kaNu_kuRi)) எனில் {
+        vitY = kaNu_qEtu(kaNukkaL, kaNu_kuRi);
+        (தவறா(vitY)) எனில் { திரும்பு 0; }
+        திரும்பு மதிப்பு(vitY).kaNu_niqi;
     }
-    ஓடும்_கூட்டல் = 0;
-    ஒவ்வொரு ஒரு_சேய் இல் சேய்கள்(கணுக்கள், கணு_குறி) {
-        ஓடும்_கூட்டல் = ஓடும்_கூட்டல் + உள்_கூட்டல்(கணுக்கள், ஒரு_சேய்.கணு_குறி);
+    Otum_kUttal = 0;
+    ஒவ்வொரு oru_cEy இல் cEykaL(kaNukkaL, kaNu_kuRi) {
+        Otum_kUttal = Otum_kUttal + uL_kUttal(kaNukkaL, oru_cEy.kaNu_kuRi);
     }
-    திரும்பு ஓடும்_கூட்டல்;
+    திரும்பு Otum_kUttal;
 }
 
 // __ஆழம்(கணுக்கள், கணு_குறி) — a root is at depth 0__
-// ஆழம்(கணுக்கள், கணு_குறி) — கணுவின் ஆழம்; மூலம் பூஜ்ஜியம்
-செயல் ஆழம்(கணுக்கள், கணு_குறி) {
-    விடை = கணு_தேடு(கணுக்கள், கணு_குறி);
-    (தவறா(விடை)) எனில் { திரும்பு 0; }
-    பெற்றோர் = மதிப்பு(விடை).பெற்றோர்_குறி;
-    (பெற்றோர் == "") எனில் { திரும்பு 0; }
-    திரும்பு 1 + ஆழம்(கணுக்கள், பெற்றோர்);
+// __Azam(கணுக்கள், கணு_குறி) — கணுவின் Azam; மூலம் பூஜ்ஜியம்__
+செயல் Azam(kaNukkaL, kaNu_kuRi) {
+    vitY = kaNu_qEtu(kaNukkaL, kaNu_kuRi);
+    (தவறா(vitY)) எனில் { திரும்பு 0; }
+    peRROr = மதிப்பு(vitY).peRROr_kuRi;
+    (peRROr == "") எனில் { திரும்பு 0; }
+    திரும்பு 1 + Azam(kaNukkaL, peRROr);
 }
 
 // __--- The 100% rule ------------------------------------------------------__
 
-// நூறு_விதி_சரியா(கணுக்கள், கணு_குறி)
+// __nURu_viqi_cariyA(கணுக்கள், கணு_குறி)__
 //
 // __The rule: the work at any level of decomposition is 100% of the work of its__
 // __parent — no more and no less. A parent whose entered budget exceeds its__
@@ -134,33 +134,33 @@
 // __by this comparison.__
 //
 // __A leaf satisfies it trivially, having nothing below it to disagree with.__
-// நூறு_விதி_சரியா(கணுக்கள், கணு_குறி) — சேய்களின் நிதி பெற்றோரின் நிதிக்குச் சமமா
-செயல் நூறு_விதி_சரியா(கணுக்கள், கணு_குறி) {
-    (இலைக்_கணுவா(கணுக்கள், கணு_குறி)) எனில் { திரும்பு மெய்; }
-    விடை = கணு_தேடு(கணுக்கள், கணு_குறி);
-    (தவறா(விடை)) எனில் { திரும்பு பொய்; }
-    சேய்_கூட்டல் = 0;
-    ஒவ்வொரு ஒரு_சேய் இல் சேய்கள்(கணுக்கள், கணு_குறி) {
-        சேய்_கூட்டல் = சேய்_கூட்டல் + ஒரு_சேய்.கணு_நிதி;
+// __nURu_viqi_cariyA(கணுக்கள், கணு_குறி) — சேய்களின் நிதி பெற்றோரின் நிதிக்குச் சமமா__
+செயல் nURu_viqi_cariyA(kaNukkaL, kaNu_kuRi) {
+    (ilYk_kaNuvA(kaNukkaL, kaNu_kuRi)) எனில் { திரும்பு மெய்; }
+    vitY = kaNu_qEtu(kaNukkaL, kaNu_kuRi);
+    (தவறா(vitY)) எனில் { திரும்பு பொய்; }
+    cEy_kUttal = 0;
+    ஒவ்வொரு oru_cEy இல் cEykaL(kaNukkaL, kaNu_kuRi) {
+        cEy_kUttal = cEy_kUttal + oru_cEy.kaNu_niqi;
     }
-    திரும்பு மதிப்பு(விடை).கணு_நிதி == சேய்_கூட்டல்;
+    திரும்பு மதிப்பு(vitY).kaNu_niqi == cEy_kUttal;
 }
 
 // __விதியை_சரிபார்(கணுக்கள்) — the first violation, or சரி__
-// விதியை_சரிபார்(கணுக்கள்) — முதல் மீறல்; இல்லையெனில் சரி
+// __viqiyY_caripAr(கணுக்கள்) — முதல் மீறல்; இல்லையெனில் சரி__
 //
 // __Returns the offending node rather than a boolean, because "the WBS does not__
 // __balance" is not actionable and "ப2 is entered at 400 but its children total__
 // __350" is.__
-செயல் விதியை_சரிபார்(கணுக்கள்) {
-    ஒவ்வொரு ஒரு_கணு இல் கணுக்கள் {
-        (இல்லை நூறு_விதி_சரியா(கணுக்கள், ஒரு_கணு.கணு_குறி)) எனில் {
-            சேய்_கூட்டல் = 0;
-            ஒவ்வொரு ஒரு_சேய் இல் சேய்கள்(கணுக்கள், ஒரு_கணு.கணு_குறி) {
-                சேய்_கூட்டல் = சேய்_கூட்டல் + ஒரு_சேய்.கணு_நிதி;
+செயல் viqiyY_caripAr(kaNukkaL) {
+    ஒவ்வொரு oru_kaNu இல் kaNukkaL {
+        (இல்லை nURu_viqi_cariyA(kaNukkaL, oru_kaNu.kaNu_kuRi)) எனில் {
+            cEy_kUttal = 0;
+            ஒவ்வொரு oru_cEy இல் cEykaL(kaNukkaL, oru_kaNu.kaNu_kuRi) {
+                cEy_kUttal = cEy_kUttal + oru_cEy.kaNu_niqi;
             }
-            திரும்பு தவறு(ஒரு_கணு.கணு_குறி & ": உள்ளிட்டது "
-                          & ஒரு_கணு.கணு_நிதி & ", சேய்கள் " & சேய்_கூட்டல்);
+            திரும்பு தவறு(oru_kaNu.kaNu_kuRi & ": உள்ளிட்டது "
+                          & oru_kaNu.kaNu_niqi & ", சேய்கள் " & cEy_kUttal);
         }
     }
     திரும்பு சரி(மெய்);

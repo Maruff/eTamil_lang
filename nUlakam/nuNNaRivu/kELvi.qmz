@@ -22,62 +22,62 @@
 இறக்கு "../atippatY/aNi.qmz";
 
 // __அதிகபட்ச_மேற்கோள்கள்() — how many retrieved pieces to show the model__
-// அதிகபட்ச_மேற்கோள்கள்() — மாதிரிக்கு எத்தனை மேற்கோள்களைக் காட்டுவது
+// __aqikapatca_mERkOLkaL() — மாதிரிக்கு எத்தனை மேற்கோள்களைக் காட்டுவது__
 //
 // __Few. Each one lengthens the prompt, and on a small machine the prompt is__
 // __read before a single word is produced. Beyond the first two or three the__
 // __additions are usually worse matches anyway, and they dilute the good ones.__
-செயல் அதிகபட்ச_மேற்கோள்கள்() { திரும்பு 3; }
+செயல் aqikapatca_mERkOLkaL() { திரும்பு 3; }
 
 // __ஒரு_மேற்கோளின்_நீளம்() — how much of each piece to show__
-// ஒரு_மேற்கோளின்_நீளம்() — ஒவ்வொரு மேற்கோளிலும் எவ்வளவு காட்டுவது
-செயல் ஒரு_மேற்கோளின்_நீளம்() { திரும்பு 500; }
+// __oru_mERkOLiZ_nILam() — ஒவ்வொரு மேற்கோளிலும் எவ்வளவு காட்டுவது__
+செயல் oru_mERkOLiZ_nILam() { திரும்பு 500; }
 
 // __மேற்கோள்_ஆக்கு(தலைப்புரை, உடல்பகுதி) — one retrieved piece, ready to quote__
-// மேற்கோள்_ஆக்கு(தலைப்புரை, உடல்பகுதி) — மேற்கோள் காட்டத் தயாரான ஒரு துண்டு
-செயல் மேற்கோள்_ஆக்கு(தலைப்புரை, உடல்பகுதி) {
-    திரும்பு { தலைப்புரை: தலைப்புரை, உடல்பகுதி: உடல்பகுதி };
+// __mERkOL_Akku(தலைப்புரை, உடல்பகுதி) — மேற்கோள் காட்டத் தயாரான ஒரு quNtu__
+செயல் mERkOL_Akku(qalYppurY, utalpakuqi) {
+    திரும்பு { qalYppurY: qalYppurY, utalpakuqi: utalpakuqi };
 }
 
 // __சுருக்கு(சரம், எல்லை) — cut to length, marking that something was dropped__
-// சுருக்கு(சரம், எல்லை) — நீளத்துக்கு வெட்டி, ஏதோ விடப்பட்டதைக் குறிக்கும்
+// __curukku(சரம், எல்லை) — நீளத்துக்கு வெட்டி, ஏதோ விடப்பட்டதைக் குறிக்கும்__
 //
 // __The marker matters. Text that simply stops looks like text that ended, and__
 // __a model shown half a function signature will confidently complete it.__
-செயல் சுருக்கு(சரம், எல்லை) {
-    (நீளம்(சரம்) <= எல்லை) எனில் { திரும்பு சரம்; }
-    திரும்பு துண்டு(சரம், 0, எல்லை) & " …";
+செயல் curukku(caram, ellY) {
+    (நீளம்(caram) <= ellY) எனில் { திரும்பு caram; }
+    திரும்பு quNtu(caram, 0, ellY) & " …";
 }
 
 // __பின்புலம்_ஆக்கு(மேற்கோள்கள்) — the retrieved material, as one block__
-// பின்புலம்_ஆக்கு(மேற்கோள்கள்) — கிடைத்த மேற்கோள்களை ஒரே தொகுதியாக்கும்
+// __piZpulam_Akku(மேற்கோள்கள்) — கிடைத்த மேற்கோள்களை ஒரே தொகுதியாக்கும்__
 //
 // __Numbered and separated, so the model can refer to a specific piece and so__
 // __that where one ends and the next begins is unambiguous. Running them__
 // __together produces answers that attribute one function's behaviour to__
 // __another's name.__
-செயல் பின்புலம்_ஆக்கு(மேற்கோள்கள்) {
-    விடை = "";
-    எண்ணி = 0;
-    மொத்தம் = நீளம்(மேற்கோள்கள்);
-    (எண்ணி < மொத்தம் மற்றும் எண்ணி < அதிகபட்ச_மேற்கோள்கள்()) சுற்று {
-        ஒன்று = மேற்கோள்கள்[எண்ணி];
-        (எண்ணி > 0) எனில் { விடை = விடை & "\n\n"; }
-        விடை = விடை & "[" & சொல்லாக்கு(எண்ணி + 1) & "] " & ஒன்று.தலைப்புரை & "\n"
-                     & சுருக்கு(ஒன்று.உடல்பகுதி, ஒரு_மேற்கோளின்_நீளம்());
-        எண்ணி = எண்ணி + 1;
+செயல் piZpulam_Akku(mERkOLkaL) {
+    vitY = "";
+    eNNi = 0;
+    moqqam = நீளம்(mERkOLkaL);
+    (eNNi < moqqam மற்றும் eNNi < aqikapatca_mERkOLkaL()) சுற்று {
+        oZRu = mERkOLkaL[eNNi];
+        (eNNi > 0) எனில் { vitY = vitY & "\n\n"; }
+        vitY = vitY & "[" & சொல்லாக்கு(eNNi + 1) & "] " & oZRu.qalYppurY & "\n"
+                     & curukku(oZRu.utalpakuqi, oru_mERkOLiZ_nILam());
+        eNNi = eNNi + 1;
     }
-    திரும்பு விடை;
+    திரும்பு vitY;
 }
 
 // __அறிவுறுத்தல்() — what the model is being asked to do__
-// அறிவுறுத்தல்() — மாதிரி என்ன செய்ய வேண்டும் என்ற அறிவுறுத்தல்
+// __aRivuRuqqal() — mAqiri என்ன செய்ய வேண்டும் என்ற aRivuRuqqal__
 //
 // __Written out here rather than assembled at the call site, so that there is__
 // __one place to read in order to know what the model was told. Two rules do__
 // __most of the work: answer only from what is shown, and say so when what is__
 // __shown does not contain the answer.__
-செயல் அறிவுறுத்தல்() {
+செயல் aRivuRuqqal() {
     திரும்பு "You are helping a developer use the eTamil language and its "
              & "nUlakam standard library.\n\n"
              & "Answer using ONLY the reference material below. Do not invent "
@@ -90,37 +90,37 @@
 }
 
 // __தூண்டுதல்_ஆக்கு(கேள்வி_உரை, மேற்கோள்கள்) — instruction, material, question__
-// தூண்டுதல்_ஆக்கு(கேள்வி_உரை, மேற்கோள்கள்) — அறிவுறுத்தல், மேற்கோள், கேள்வி என்ற வரிசையில்
+// __qUNtuqal_Akku(கேள்வி_உரை, மேற்கோள்கள்) — aRivuRuqqal, மேற்கோள், கேள்வி என்ற வரிசையில்__
 //
 // __That order. The instruction first so it frames everything after it, the__
 // __material next, the question last so it is the most recent thing the model__
 // __read — the part of a long prompt that is attended to most reliably.__
-செயல் தூண்டுதல்_ஆக்கு(கேள்வி_உரை, மேற்கோள்கள்) {
-    திரும்பு அறிவுறுத்தல்()
+செயல் qUNtuqal_Akku(kELvi_urY, mERkOLkaL) {
+    திரும்பு aRivuRuqqal()
              & "\n\n--- reference material ---\n"
-             & பின்புலம்_ஆக்கு(மேற்கோள்கள்)
+             & piZpulam_Akku(mERkOLkaL)
              & "\n--- end of reference material ---\n\n"
-             & "Question: " & கேள்வி_உரை;
+             & "Question: " & kELvi_urY;
 }
 
 // __மேற்கோள்_இல்லாத_பதில்(மேற்கோள்கள்) — the answer to give with no model__
-// மேற்கோள்_இல்லாத_பதில்(மேற்கோள்கள்) — மாதிரி இல்லாதபோது தரும் பதில்
+// __mERkOL_illAqa_paqil(மேற்கோள்கள்) — mAqiri இல்லாதபோது தரும் பதில்__
 //
 // __The fallback, and it has to be a real answer rather than an apology. What__
 // __retrieval found, shown plainly, is what a reader would have got from__
 // __searching the documentation themselves — which is worth having.__
-செயல் மேற்கோள்_இல்லாத_பதில்(மேற்கோள்கள்) {
-    (நீளம்(மேற்கோள்கள்) == 0) எனில் {
+செயல் mERkOL_illAqa_paqil(mERkOLkaL) {
+    (நீளம்(mERkOLkaL) == 0) எனில் {
         திரும்பு "No matching documentation was found.";
     }
-    விடை = "From the documentation:\n";
-    எண்ணி = 0;
-    மொத்தம் = நீளம்(மேற்கோள்கள்);
-    (எண்ணி < மொத்தம் மற்றும் எண்ணி < அதிகபட்ச_மேற்கோள்கள்()) சுற்று {
-        ஒன்று = மேற்கோள்கள்[எண்ணி];
-        விடை = விடை & "\n" & ஒன்று.தலைப்புரை & "\n"
-                     & சுருக்கு(ஒன்று.உடல்பகுதி, ஒரு_மேற்கோளின்_நீளம்()) & "\n";
-        எண்ணி = எண்ணி + 1;
+    vitY = "From the documentation:\n";
+    eNNi = 0;
+    moqqam = நீளம்(mERkOLkaL);
+    (eNNi < moqqam மற்றும் eNNi < aqikapatca_mERkOLkaL()) சுற்று {
+        oZRu = mERkOLkaL[eNNi];
+        vitY = vitY & "\n" & oZRu.qalYppurY & "\n"
+                     & curukku(oZRu.utalpakuqi, oru_mERkOLiZ_nILam()) & "\n";
+        eNNi = eNNi + 1;
     }
-    திரும்பு விடை;
+    திரும்பு vitY;
 }

@@ -21,7 +21,7 @@
 //!
 //! Every value has a size known now. Text holds up to `TEXT_BYTES - 1` bytes of
 //! UTF-8; an array's length is part of its type, taken from its literal or from
-//! `அணி_நிரப்பு`, so a board never allocates after power-on.
+//! `aNi_nirappu`, so a board never allocates after power-on.
 
 use std::cell::RefCell;
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -224,73 +224,73 @@ pub struct Intrinsic {
 
 pub const INTRINSICS: &[Intrinsic] = &[
     Intrinsic {
-        name: "முனை_வெளியீடு",
+        name: "muZY_veLiyItu",
         shim: "artino_pin_output",
         args: &[Arg::Int],
         ret: Ret::Void,
     },
     Intrinsic {
-        name: "முனை_உள்ளீடு",
+        name: "muZY_uLLItu",
         shim: "artino_pin_input",
         args: &[Arg::Int],
         ret: Ret::Void,
     },
     Intrinsic {
-        name: "முனை_மேலிழு_உள்ளீடு",
+        name: "muZY_mElizu_uLLItu",
         shim: "artino_pin_input_pullup",
         args: &[Arg::Int],
         ret: Ret::Void,
     },
     Intrinsic {
-        name: "முனை_எழுது",
+        name: "muZY_ezuqu",
         shim: "artino_pin_write",
         args: &[Arg::Int, Arg::Flag],
         ret: Ret::Void,
     },
     Intrinsic {
-        name: "முனை_படி",
+        name: "muZY_pati",
         shim: "artino_pin_read",
         args: &[Arg::Int],
         ret: Ret::Flag,
     },
     Intrinsic {
-        name: "முனை_மாற்று",
+        name: "muZY_mARRu",
         shim: "artino_pin_toggle",
         args: &[Arg::Int],
         ret: Ret::Void,
     },
     Intrinsic {
-        name: "ஒப்புமை_படி",
+        name: "oppumY_pati",
         shim: "artino_analog_read",
         args: &[Arg::Int],
         ret: Ret::Int,
     },
     Intrinsic {
-        name: "மில்லி_நொடி",
+        name: "milli_noti",
         shim: "artino_millis",
         args: &[],
         ret: Ret::Millis,
     },
     Intrinsic {
-        name: "ஒலி_எழுப்பு",
+        name: "oli_ezuppu",
         shim: "artino_tone",
         args: &[Arg::Int, Arg::Int],
         ret: Ret::Void,
     },
     Intrinsic {
-        name: "ஒலி_நிறுத்து",
+        name: "oli_niRuqqu",
         shim: "artino_no_tone",
         args: &[Arg::Int],
         ret: Ret::Void,
     },
     Intrinsic {
-        name: "காவல்_தொடங்கு",
+        name: "kAval_qotawku",
         shim: "artino_watchdog_begin",
         args: &[Arg::Int],
         ret: Ret::Void,
     },
     Intrinsic {
-        name: "காவல்_புதுப்பி",
+        name: "kAval_puquppi",
         shim: "artino_watchdog_feed",
         args: &[],
         ret: Ret::Void,
@@ -300,27 +300,27 @@ pub const INTRINSICS: &[Intrinsic] = &[
 /// vaZporuL functions artino recognises and does not build, with why.
 const NOT_ON_A_BOARD: &[(&str, &str)] = &[
     (
-        "காத்திரு",
-        "a blocking pause (காத்திரு) — a paused board misses input; use இடைவெளி",
+        "kAqqiru",
+        "a blocking pause (kAqqiru) — a paused board misses input; use இடைவெளி",
     ),
     (
-        "போலி_முனை",
+        "pOli_muZY",
         "the simulated board (போலி_*) — it exists only under ETAMIL_BOARD=sim",
     ),
     (
-        "போலி_ஒப்புமை",
+        "pOli_oppumY",
         "the simulated board (போலி_*) — it exists only under ETAMIL_BOARD=sim",
     ),
     (
-        "போலி_நேரம்",
+        "pOli_nEram",
         "the simulated board (போலி_*) — it exists only under ETAMIL_BOARD=sim",
     ),
     (
-        "போலி_தொடர்_ஊட்டு",
+        "pOli_qotar_Uttu",
         "the simulated board (போலி_*) — it exists only under ETAMIL_BOARD=sim",
     ),
     (
-        "போலி_தொடர்_வெளியீடு",
+        "pOli_qotar_veLiyItu",
         "the simulated board (போலி_*) — it exists only under ETAMIL_BOARD=sim",
     ),
 ];
@@ -332,7 +332,7 @@ pub enum Builtin {
     Length,
     /// சொல்லாக்கு — a value as text, formatted as அச்சு prints it.
     ToText,
-    /// அணி_நிரப்பு(value, count) — `nUlakam/atippatY/aNi.qmz` on the VM; here the
+    /// aNi_nirappu(value, count) — `nUlakam/atippatY/aNi.qmz` on the VM; here the
     /// count must be written in the source, because it is the array's length.
     Fill,
     Ok,
@@ -348,7 +348,7 @@ pub enum Builtin {
     Ceil,
     /// வட்டமிடு(n, places) — half away from zero; places written in the source.
     Round,
-    /// பலகை() — the board's name, known when compiling.
+    /// palakY() — the board's name, known when compiling.
     Board,
     SerialOpen,
     SerialReadLine,
@@ -361,7 +361,7 @@ pub fn builtin(name: &str) -> Option<Builtin> {
     match name {
         "நீளம்" | "nILam" | "_length" => Some(Builtin::Length),
         "சொல்லாக்கு" | "collAkku" | "_toString" => Some(Builtin::ToText),
-        "அணி_நிரப்பு" => Some(Builtin::Fill),
+        "aNi_nirappu" => Some(Builtin::Fill),
         "சரி" | "cari" | "_ok" => Some(Builtin::Ok),
         "தவறு" | "qavaRu" | "_err" => Some(Builtin::Err),
         "சரியா" | "cariyA" | "_isOk" => Some(Builtin::IsOk),
@@ -376,12 +376,12 @@ pub fn builtin(name: &str) -> Option<Builtin> {
         "மேல்" | "mEl" | "_ceil" => Some(Builtin::Ceil),
         "வட்டமிடு" | "vattamitu" | "_round" => Some(Builtin::Round),
         // nUlakam/vaZporuL/vaZporuL.qmz, whose VM bodies are not compiled for a board.
-        "பலகை" => Some(Builtin::Board),
-        "தொடர்_திற" => Some(Builtin::SerialOpen),
-        "தொடர்_வரி_படி" => Some(Builtin::SerialReadLine),
-        "தொடர்_எழுது" => Some(Builtin::SerialWrite),
-        "தொடர்_வரி_எழுது" => Some(Builtin::SerialWriteLine),
-        "தொடர்_மூடு" => Some(Builtin::SerialClose),
+        "palakY" => Some(Builtin::Board),
+        "qotar_qiRa" => Some(Builtin::SerialOpen),
+        "qotar_vari_pati" => Some(Builtin::SerialReadLine),
+        "qotar_ezuqu" => Some(Builtin::SerialWrite),
+        "qotar_vari_ezuqu" => Some(Builtin::SerialWriteLine),
+        "qotar_mUtu" => Some(Builtin::SerialClose),
         _ => None,
     }
 }
@@ -416,14 +416,14 @@ pub fn scaled(n: &Decimal) -> Result<i64, String> {
         .ok_or_else(|| format!("{} is too large for a 64-bit artino number", n.normalize()))
 }
 
-/// The count of an `அணி_நிரப்பு`: a whole number written in the source.
+/// The count of an `aNi_nirappu`: a whole number written in the source.
 pub fn fill_count(expr: &Expr) -> Result<u16, String> {
     match expr {
         Expr::Number(n) if n.fract().is_zero() && !n.is_sign_negative() => match n.to_u16() {
             Some(count) if (1..=MAX_ARRAY).contains(&count) => Ok(count),
-            _ => Err(format!("அணி_நிரப்பு makes 1 to {} items, not {}", MAX_ARRAY, n.normalize())),
+            _ => Err(format!("aNi_nirappu makes 1 to {} items, not {}", MAX_ARRAY, n.normalize())),
         },
-        _ => Err("அணி_நிரப்பு's count must be a whole number written in the source: it is the array's length".to_string()),
+        _ => Err("aNi_nirappu's count must be a whole number written in the source: it is the array's length".to_string()),
     }
 }
 
@@ -1779,7 +1779,7 @@ impl<'a> Scope<'a> {
             Expr::ArrayLiteral(items) => {
                 if items.is_empty() {
                     errors.push(
-                        "[] has no length a board can use — use அணி_நிரப்பு(value, count)"
+                        "[] has no length a board can use — use aNi_nirappu(value, count)"
                             .to_string(),
                     );
                     return None;
@@ -2148,7 +2148,7 @@ impl<'a> Scope<'a> {
                 let ty = self.value(&args[0], errors)?;
                 let Some(elem) = ty.elem() else {
                     errors.push(format!(
-                        "அணி_நிரப்பு of {} — a board's arrays hold numbers, booleans, texts or records",
+                        "aNi_nirappu of {} — a board's arrays hold numbers, booleans, texts or records",
                         ty.name()
                     ));
                     return None;
@@ -2291,8 +2291,8 @@ mod tests {
         let program = analyse(&load(
             "இறக்கு \"nUlakam/vaZporuL/vaZporuL.qmz\";\n\
              நிலை எண் விளக்கு = 13;\n\
-             முனை_வெளியீடு(விளக்கு);\n\
-             இடைவெளி 0.5 { முனை_மாற்று(விளக்கு); }",
+             muZY_veLiyItu(விளக்கு);\n\
+             இடைவெளி 0.5 { muZY_mARRu(விளக்கு); }",
         ))
         .expect("builds");
         assert_eq!(program.schedules.len(), 1);
@@ -2408,9 +2408,9 @@ mod tests {
     #[test]
     fn a_board_never_pauses() {
         let found = refusals(&load(
-            "இறக்கு \"nUlakam/vaZporuL/vaZporuL.qmz\";\nகாத்திரு(100);",
+            "இறக்கு \"nUlakam/vaZporuL/vaZporuL.qmz\";\nkAqqiru(100);",
         ));
-        assert!(found.iter().any(|f| f.contains("காத்திரு")), "{:?}", found);
+        assert!(found.iter().any(|f| f.contains("kAqqiru")), "{:?}", found);
     }
 
     #[test]
@@ -2446,7 +2446,7 @@ mod tests {
             "{:?}",
             found
         );
-        let found = errors("இறக்கு \"nUlakam/vaZporuL/vaZporuL.qmz\";\nமுனை_எழுது(13, 1);");
+        let found = errors("இறக்கு \"nUlakam/vaZporuL/vaZporuL.qmz\";\nmuZY_ezuqu(13, 1);");
         assert!(
             found.iter().any(|e| e.contains("wants true or false")),
             "{:?}",
@@ -2472,14 +2472,14 @@ mod tests {
     fn arrays_take_their_length_from_the_source() {
         let program = analyse(&load(
             "இறக்கு \"nUlakam/atippatY/aNi.qmz\";\n\
-             அ = [1, 2, 3];\nஆ = அணி_நிரப்பு(பொய், 5);\nஇ = அ[0] + நீளம்(ஆ);\n\
+             அ = [1, 2, 3];\nஆ = aNi_nirappu(பொய், 5);\nஇ = அ[0] + நீளம்(ஆ);\n\
              ஒவ்வொரு உ இல் அ { ஊ = உ; }\nஅ[1] = 9;",
         ))
         .expect("builds");
         assert_eq!(program.global("அ"), Some(Ty::Array(Elem::Num, 3)));
         assert_eq!(program.global("ஆ"), Some(Ty::Array(Elem::Bool, 5)));
         assert_eq!(program.global("உ"), Some(Ty::Num));
-        // aNi.qmz's own definitions are not compiled: அணி_நிரப்பு is artino's.
+        // aNi.qmz's own definitions are not compiled: aNi_nirappu is artino's.
         assert!(program.functions.is_empty());
     }
 
@@ -2487,7 +2487,7 @@ mod tests {
     fn array_mistakes_are_reported() {
         let found = errors("அ = [];");
         assert!(
-            found.iter().any(|e| e.contains("அணி_நிரப்பு")),
+            found.iter().any(|e| e.contains("aNi_nirappu")),
             "{:?}",
             found
         );
@@ -2499,7 +2499,7 @@ mod tests {
             "{:?}",
             found
         );
-        let found = errors("இறக்கு \"nUlakam/atippatY/aNi.qmz\";\nந = 3;\nஅ = அணி_நிரப்பு(0, ந);");
+        let found = errors("இறக்கு \"nUlakam/atippatY/aNi.qmz\";\nந = 3;\nஅ = aNi_nirappu(0, ந);");
         assert!(
             found.iter().any(|e| e.contains("written in the source")),
             "{:?}",

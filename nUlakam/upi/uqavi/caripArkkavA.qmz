@@ -8,15 +8,15 @@
 
 // __A pending or initiated payment has not settled, so it must be polled.__
 // நிலுவையிலோ தொடங்கியதோ இன்னும் முடியவில்லை; மீண்டும் கேட்க வேண்டும்
-அச்சு சரிபார்க்கவா(நிலுவையில்);
-அச்சு சரிபார்க்கவா(தொடங்கியது);
+அச்சு caripArkkavA(niluvYyil);
+அச்சு caripArkkavA(qotawkiyaqu);
 
 // __A settled one need not be.__
 // முடிந்ததை மீண்டும் கேட்கத் தேவையில்லை
-அச்சு சரிபார்க்கவா(வெற்றியானது);
-அச்சு சரிபார்க்கவா(தோல்வியானது);
+அச்சு caripArkkavA(veRRiyAZaqu);
+அச்சு caripArkkavA(qOlviyAZaqu);
 
 // __And a state nobody recognises is reconciled rather than assumed. The__
 // __safe direction for an unknown state is more work, not less.__
 // தெரியாத நிலைமையை ஊகிக்காமல் சரிபார்ப்பதே பாதுகாப்பான திசை
-அச்சு சரிபார்க்கவா("SOMETHING_ELSE");
+அச்சு caripArkkavA("SOMETHING_ELSE");

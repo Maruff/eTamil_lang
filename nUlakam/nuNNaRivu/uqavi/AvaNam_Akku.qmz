@@ -20,6 +20,6 @@
 // __The words are held tokenised rather than as text, so the tokenising happens__
 // __once when a document is added rather than on every search.__
 // பதங்களாகவே வைக்கப்படுகிறது; ஒவ்வொரு தேடலிலும் மீண்டும் பிரிக்கப்படுவதில்லை
-ஆவணம் = ஆவணம்_ஆக்கு("vari.md", தேடல்_பதங்கள்("income tax slab rates"));
-அச்சு ஆவணம்["குறி"];
-அச்சு நீளம்(ஆவணம்["பதங்கள்"]);
+AvaNam = AvaNam_Akku("vari.md", qEtal_paqawkaL("income tax slab rates"));
+அச்சு AvaNam["kuRi"];
+அச்சு நீளம்(AvaNam["paqawkaL"]);

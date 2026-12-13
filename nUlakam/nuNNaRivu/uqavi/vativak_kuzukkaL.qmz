@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Mohammed Maruff (Esan Maruff) <esan@etamil.in>
 // __vativak_kuzukkaL — every name that has more than one spelling__
-// வடிவக்_குழுக்கள் — ஒன்றுக்கு மேற்பட்ட வடிவம் உள்ள பெயர்கள்
+// __vativak_kuzukkaL — ஒன்றுக்கு மேற்பட்ட வடிவம் உள்ள பெயர்கள்__
 
 இறக்கு "../colvativam_qaravu.qmz";
 
@@ -10,9 +10,9 @@
 // __library is Tamil-only and is left out, because a group of one expands to__
 // __nothing.__
 // தொகுப்பானின் அட்டவணையிலிருந்தே உருவாக்கப்படுவதால், மொழி ஏற்பதோடு முரண்பட முடியாது
-குழுக்கள் = வடிவக்_குழுக்கள்();
-அச்சு நீளம்(குழுக்கள்);
+kuzukkaL = vativak_kuzukkaL();
+அச்சு நீளம்(kuzukkaL);
 
 // __Each group is one name. Most have two spellings, some three.__
 // ஒவ்வொரு குழுவும் ஒரு பெயர்
-ஒவ்வொரு ஒன்று இல் குழுக்கள்[0] { அச்சு ஒன்று; }
+ஒவ்வொரு oZRu இல் kuzukkaL[0] { அச்சு oZRu; }

@@ -11,10 +11,10 @@
 // __steps is how a rate ends up a hundred times too large in one branch of the__
 // __code and right in another.__
 // 1200-ஆல் வகுத்தல்: பன்னிரண்டு மாதமும் நூறும், ஒரே படியில்
-அச்சு மாத_விகிதம்(12);
-அச்சு மாத_விகிதம்(9);
+அச்சு mAqa_vikiqam(12);
+அச்சு mAqa_vikiqam(9);
 
 // __An interest-free loan has a monthly rate of nothing, and the instalment__
 // __functions have a separate path for exactly that.__
 // வட்டியில்லாக் கடனின் மாத விகிதம் பூஜ்ஜியம்
-அச்சு மாத_விகிதம்(0);
+அச்சு mAqa_vikiqam(0);

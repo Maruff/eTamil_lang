@@ -30,7 +30,7 @@
 // __பெறுதல் செலவு — costs of obtaining a contract__
 // =========================================================================
 //
-// பெறுதல்_செலவின்_வகை(கூடுதலானதா, மீட்கக்கூடியதா, கழிப்பு_மாதங்கள்,
+// __peRuqal_celaviZ_vakY(கூடுதலானதா, மீட்கக்கூடியதா, கழிப்பு_மாதங்கள்,__
 //                      எளிய_வழி_மாதங்கள்)
 //
 // __Only the **incremental** costs of obtaining a contract may be capitalised —__
@@ -50,26 +50,26 @@
 //
 // __Answers the decision and the reason, because "not capitalised" without a__
 // __reason is an answer nobody can check.__
-// பெறுதல்_செலவின்_வகை(கூடுதலானதா, மீட்கக்கூடியதா) — ஒப்பந்தம் பெறச் செய்த செலவை முதலீடாக்கலாமா
-செயல் பெறுதல்_செலவின்_வகை(கூடுதலானதா, மீட்கக்கூடியதா, கழிப்பு_மாதங்கள்,
-                            எளிய_வழி_மாதங்கள்) {
-    (இல்லை கூடுதலானதா) எனில் {
-        திரும்பு {"முதலீடா": பொய்,
-                  "காரணம்": "கூடுதலானதல்ல  (not incremental: it would have "
+// __peRuqal_celaviZ_vakY(கூடுதலானதா, மீட்கக்கூடியதா) — ஒப்பந்தம் பெறச் செய்த செலவை முதலீடாக்கலாமா__
+செயல் peRuqal_celaviZ_vakY(kUtuqalAZaqA, mItkakkUtiyaqA, kazippu_mAqawkaL,
+                            eLiya_vazi_mAqawkaL) {
+    (இல்லை kUtuqalAZaqA) எனில் {
+        திரும்பு {"muqalItA": பொய்,
+                  "kAraNam": "கூடுதலானதல்ல  (not incremental: it would have "
                             & "been incurred whether or not the contract was won)"};
     }
-    (இல்லை மீட்கக்கூடியதா) எனில் {
-        திரும்பு {"முதலீடா": பொய்,
-                  "காரணம்": "மீட்க முடியாது  (not expected to be recovered)"};
+    (இல்லை mItkakkUtiyaqA) எனில் {
+        திரும்பு {"muqalItA": பொய்,
+                  "kAraNam": "மீட்க முடியாது  (not expected to be recovered)"};
     }
-    (கழிப்பு_மாதங்கள் <= எளிய_வழி_மாதங்கள்) எனில் {
-        திரும்பு {"முதலீடா": பொய்,
-                  "காரணம்": "எளிய வழி  (practical expedient: the amortisation "
-                            & "period is " & சொல்லாக்கு(கழிப்பு_மாதங்கள்)
+    (kazippu_mAqawkaL <= eLiya_vazi_mAqawkaL) எனில் {
+        திரும்பு {"muqalItA": பொய்,
+                  "kAraNam": "எளிய வழி  (practical expedient: the amortisation "
+                            & "period is " & சொல்லாக்கு(kazippu_mAqawkaL)
                             & " months or less)"};
     }
-    திரும்பு {"முதலீடா": மெய்,
-              "காரணம்": "கூடுதலானது, மீட்கக்கூடியது  (incremental and "
+    திரும்பு {"muqalItA": மெய்,
+              "kAraNam": "கூடுதலானது, மீட்கக்கூடியது  (incremental and "
                         & "recoverable)"};
 }
 
@@ -77,7 +77,7 @@
 // __நிறைவேற்றல் செலவு — costs of fulfilling a contract__
 // =========================================================================
 //
-// நிறைவேற்றல்_செலவின்_வகை(நேரடியானதா, வளத்தை_உருவாக்குமா, மீட்கக்கூடியதா,
+// __niRYvERRal_celaviZ_vakY(நேரடியானதா, வளத்தை_உருவாக்குமா, மீட்கக்கூடியதா,__
 //                          கடந்த_செயலுக்கானதா, வீணானதா)
 //
 // __Three conditions to capitalise, all of them, and two disqualifiers.__
@@ -96,35 +96,35 @@
 //
 // __General and administrative costs fail the first condition unless the__
 // __contract explicitly makes them chargeable.__
-// நிறைவேற்றல்_செலவின்_வகை(நேரடியானதா, வளம்_உருவாக்குமா, மீட்கக்கூடியதா) — நிறைவேற்றல் செலவை முதலீடாக்கலாமா
-செயல் நிறைவேற்றல்_செலவின்_வகை(நேரடியானதா, வளத்தை_உருவாக்குமா, மீட்கக்கூடியதா,
-                                கடந்த_செயலுக்கானதா, வீணானதா) {
-    (வீணானதா) எனில் {
-        திரும்பு {"முதலீடா": பொய்,
-                  "காரணம்": "வீணானது  (wasted material or labour not "
+// __niRYvERRal_celaviZ_vakY(நேரடியானதா, வளம்_உருவாக்குமா, மீட்கக்கூடியதா) — நிறைவேற்றல் செலவை முதலீடாக்கலாமா__
+செயல் niRYvERRal_celaviZ_vakY(nEratiyAZaqA, vaLaqqY_uruvAkkumA, mItkakkUtiyaqA,
+                                katanqa_ceyalukkAZaqA, vINAZaqA) {
+    (vINAZaqA) எனில் {
+        திரும்பு {"muqalItA": பொய்,
+                  "kAraNam": "வீணானது  (wasted material or labour not "
                             & "reflected in the price is an expense)"};
     }
-    (கடந்த_செயலுக்கானதா) எனில் {
-        திரும்பு {"முதலீடா": பொய்,
-                  "காரணம்": "கடந்த செயலுக்கானது  (relates to performance "
+    (katanqa_ceyalukkAZaqA) எனில் {
+        திரும்பு {"muqalItA": பொய்,
+                  "kAraNam": "கடந்த செயலுக்கானது  (relates to performance "
                             & "already satisfied, so it creates nothing future)"};
     }
-    (இல்லை நேரடியானதா) எனில் {
-        திரும்பு {"முதலீடா": பொய்,
-                  "காரணம்": "நேரடியானதல்ல  (does not relate directly to a "
+    (இல்லை nEratiyAZaqA) எனில் {
+        திரும்பு {"muqalItA": பொய்,
+                  "kAraNam": "நேரடியானதல்ல  (does not relate directly to a "
                             & "contract)"};
     }
-    (இல்லை வளத்தை_உருவாக்குமா) எனில் {
-        திரும்பு {"முதலீடா": பொய்,
-                  "காரணம்": "வளத்தை உருவாக்காது  (generates or enhances no "
+    (இல்லை vaLaqqY_uruvAkkumA) எனில் {
+        திரும்பு {"muqalItA": பொய்,
+                  "kAraNam": "வளத்தை உருவாக்காது  (generates or enhances no "
                             & "resource for future performance)"};
     }
-    (இல்லை மீட்கக்கூடியதா) எனில் {
-        திரும்பு {"முதலீடா": பொய்,
-                  "காரணம்": "மீட்க முடியாது  (not expected to be recovered)"};
+    (இல்லை mItkakkUtiyaqA) எனில் {
+        திரும்பு {"muqalItA": பொய்,
+                  "kAraNam": "மீட்க முடியாது  (not expected to be recovered)"};
     }
-    திரும்பு {"முதலீடா": மெய்,
-              "காரணம்": "மூன்று நிபந்தனைகளும் நிறைவேறின  (directly related, "
+    திரும்பு {"muqalItA": மெய்,
+              "kAraNam": "மூன்று நிபந்தனைகளும் நிறைவேறின  (directly related, "
                         & "creates a future resource, and recoverable)"};
 }
 
@@ -132,7 +132,7 @@
 // __கழிப்பு — amortising a capitalised contract cost__
 // =========================================================================
 //
-// கழிப்புத்_தொகை(முதலீட்டுத்_தொகை, முன்னேற்றம், முன்பு_கழித்தது)
+// __kazippuq_qokY(முதலீட்டுத்_தொகை, முன்னேற்றம், முன்பு_கழித்தது)__
 //
 // __Amortised on the **same basis as the revenue** it relates to, so it uses the__
 // __progress measure from muZZERRam.qmz rather than a life in months. A cost__
@@ -140,22 +140,22 @@
 // __divorced from the thing that justified capitalising it.__
 //
 // __முன்னேற்றம் is a fraction, 0 to 1, as it is throughout this directory.__
-// கழிப்புத்_தொகை(முதலீட்டுத்_தொகை, முன்னேற்றம், முன்பு_கழித்தது) — இக்காலத்தில் கழிக்க வேண்டிய தொகை
-செயல் கழிப்புத்_தொகை(முதலீட்டுத்_தொகை, முன்னேற்றம், முன்பு_கழித்தது) {
-    (முன்னேற்றம் <= 0) எனில் { திரும்பு 0; }
-    பயன்படும்_முன்னேற்றம் = முன்னேற்றம்;
-    (பயன்படும்_முன்னேற்றம் > 1) எனில் { பயன்படும்_முன்னேற்றம் = 1; }
+// __kazippuq_qokY(முதலீட்டுத்_தொகை, முன்னேற்றம், முன்பு_கழித்தது) — இக்காலத்தில் கழிக்க வேண்டிய தொகை__
+செயல் kazippuq_qokY(muqalIttuq_qokY, muZZERRam, muZpu_kaziqqaqu) {
+    (muZZERRam <= 0) எனில் { திரும்பு 0; }
+    payaZpatum_muZZERRam = muZZERRam;
+    (payaZpatum_muZZERRam > 1) எனில் { payaZpatum_muZZERRam = 1; }
 
-    இதுவரை = வட்டமிடு(முதலீட்டுத்_தொகை * பயன்படும்_முன்னேற்றம், 2);
-    இந்தக்_காலம் = வட்டமிடு(இதுவரை - முன்பு_கழித்தது, 2);
-    (இந்தக்_காலம் < 0) எனில் { இந்தக்_காலம் = 0; }
+    iquvarY = வட்டமிடு(muqalIttuq_qokY * payaZpatum_muZZERRam, 2);
+    inqak_kAlam = வட்டமிடு(iquvarY - muZpu_kaziqqaqu, 2);
+    (inqak_kAlam < 0) எனில் { inqak_kAlam = 0; }
 
-    திரும்பு {"இதுவரை_கழித்தது": இதுவரை,
-              "இந்தக்_காலம்": இந்தக்_காலம்,
-              "புத்தக_மதிப்பு": வட்டமிடு(முதலீட்டுத்_தொகை - இதுவரை, 2)};
+    திரும்பு {"iquvarY_kaziqqaqu": iquvarY,
+              "inqak_kAlam": inqak_kAlam,
+              "puqqaka_maqippu": வட்டமிடு(muqalIttuq_qokY - iquvarY, 2)};
 }
 
-// முதலீட்டுக்_குறைவு(புத்தக_மதிப்பு, எஞ்சிய_வருவாய், எஞ்சிய_செலவு)
+// __muqalIttuk_kuRYvu(புத்தக_மதிப்பு, எஞ்சிய_வருவாய், எஞ்சிய_செலவு)__
 //
 // __Impairment of a capitalised contract cost: the carrying amount may not__
 // __exceed the consideration still expected, less the costs still to be__
@@ -165,22 +165,22 @@
 // __Note that the comparison uses **remaining** figures on both sides. Comparing__
 // __the carrying amount against the whole contract value ignores the cost of__
 // __finishing it, which is the only reason a contract cost ever fails this test.__
-// முதலீட்டுக்_குறைவு(புத்தக_மதிப்பு, எஞ்சிய_வருவாய், எஞ்சிய_செலவு) — முதலீட்டு மதிப்பு மீட்க முடியாமல் குறைந்ததா
-செயல் முதலீட்டுக்_குறைவு(புத்தக_மதிப்பு, எஞ்சிய_வருவாய், எஞ்சிய_செலவு) {
-    மீட்கக்கூடியது = எஞ்சிய_வருவாய் - எஞ்சிய_செலவு;
-    (மீட்கக்கூடியது < 0) எனில் { மீட்கக்கூடியது = 0; }
-    (புத்தக_மதிப்பு <= மீட்கக்கூடியது) எனில் {
-        திரும்பு {"குறைவு": 0, "மீட்கக்கூடியது": வட்டமிடு(மீட்கக்கூடியது, 2)};
+// __muqalIttuk_kuRYvu(புத்தக_மதிப்பு, எஞ்சிய_வருவாய், எஞ்சிய_செலவு) — முதலீட்டு மதிப்பு மீட்க முடியாமல் குறைந்ததா__
+செயல் muqalIttuk_kuRYvu(puqqaka_maqippu, eWciya_varuvAy, eWciya_celavu) {
+    mItkakkUtiyaqu = eWciya_varuvAy - eWciya_celavu;
+    (mItkakkUtiyaqu < 0) எனில் { mItkakkUtiyaqu = 0; }
+    (puqqaka_maqippu <= mItkakkUtiyaqu) எனில் {
+        திரும்பு {"kuRYvu": 0, "mItkakkUtiyaqu": வட்டமிடு(mItkakkUtiyaqu, 2)};
     }
-    திரும்பு {"குறைவு": வட்டமிடு(புத்தக_மதிப்பு - மீட்கக்கூடியது, 2),
-              "மீட்கக்கூடியது": வட்டமிடு(மீட்கக்கூடியது, 2)};
+    திரும்பு {"kuRYvu": வட்டமிடு(puqqaka_maqippu - mItkakkUtiyaqu, 2),
+              "mItkakkUtiyaqu": வட்டமிடு(mItkakkUtiyaqu, 2)};
 }
 
 // =========================================================================
 // __நட்டம் தரும் ஒப்பந்தம் — onerous contracts, under Ind AS 37__
 // =========================================================================
 //
-// தவிர்க்க_முடியாத_செலவு(நிறைவேற்றும்_செலவு, வெளியேறும்_அபராதம்)
+// __qavirkka_mutiyAqa_celavu(நிறைவேற்றும்_செலவு, வெளியேறும்_அபராதம்)__
 //
 // __The unavoidable cost of a contract is the **lower** of the cost of__
 // __fulfilling it and any compensation payable for failing to fulfil it. An__
@@ -192,24 +192,24 @@
 // __as depreciation of equipment used on it. The 2022 amendment to Ind AS 37__
 // __settled this: the narrower "incremental only" reading made fewer contracts__
 // __onerous and was the more common practice before it.__
-// தவிர்க்க_முடியாத_செலவு(நிறைவேற்றும்_செலவு, வெளியேறும்_அபராதம்) — நிறைவேற்றுவதும் வெளியேறுவதும், எது குறைவோ அது
-செயல் தவிர்க்க_முடியாத_செலவு(நிறைவேற்றும்_செலவு, வெளியேறும்_அபராதம்) {
-    திரும்பு வட்டமிடு(சிறியது(நிறைவேற்றும்_செலவு, வெளியேறும்_அபராதம்), 2);
+// __qavirkka_mutiyAqa_celavu(நிறைவேற்றும்_செலவு, வெளியேறும்_அபராதம்) — நிறைவேற்றுவதும் வெளியேறுவதும், எது குறைவோ அது__
+செயல் qavirkka_mutiyAqa_celavu(niRYvERRum_celavu, veLiyERum_aparAqam) {
+    திரும்பு வட்டமிடு(ciRiyaqu(niRYvERRum_celavu, veLiyERum_aparAqam), 2);
 }
 
-// நட்டம்_தருமா(எஞ்சிய_வருவாய், தவிர்க்க_முடியாத_செலவு)
+// __nattam_qarumA(எஞ்சிய_வருவாய், qavirkka_mutiyAqa_celavu)__
 //
 // __A contract is onerous when the unavoidable costs of meeting it exceed the__
 // __economic benefits expected from it. Both sides are **remaining** amounts: a__
 // __contract that has lost money to date but will earn more than it costs from__
 // __here is not onerous, and one that has been profitable so far but faces a__
 // __ruinous final phase is.__
-// நட்டம்_தருமா(எஞ்சிய_வருவாய், தவிர்க்க_முடியாத_செலவு) — இவ்வொப்பந்தம் நட்டம் தருமா
-செயல் நட்டம்_தருமா(எஞ்சிய_வருவாய், தவிர்க்க_முடியாத_செலவு) {
-    திரும்பு தவிர்க்க_முடியாத_செலவு > எஞ்சிய_வருவாய்;
+// __nattam_qarumA(எஞ்சிய_வருவாய், qavirkka_mutiyAqa_celavu) — இவ்வொப்பந்தம் நட்டம் தருமா__
+செயல் nattam_qarumA(eWciya_varuvAy, qavirkka_mutiyAqa_celavu) {
+    திரும்பு qavirkka_mutiyAqa_celavu > eWciya_varuvAy;
 }
 
-// நட்டக்_கணக்கு(எஞ்சிய_வருவாய், தவிர்க்க_முடியாத_செலவு,
+// __nattak_kaNakku(எஞ்சிய_வருவாய், qavirkka_mutiyAqa_celavu,__
 //                ஒப்பந்தச்_சொத்தின்_மதிப்பு)
 //
 // __The whole treatment, in the order Ind AS 37 requires:__
@@ -226,25 +226,25 @@
 // __percentage-of-completion pattern part company: revenue and cost are__
 // __recognised as the work is done, and the loss is recognised as soon as it is__
 // __foreseen.__
-// நட்டக்_கணக்கு(எஞ்சிய_வருவாய், தவிர்க்க_முடியாத_செலவு) — நட்டம் தரும் ஒப்பந்தத்துக்கான ஒதுக்கீடு
-செயல் நட்டக்_கணக்கு(எஞ்சிய_வருவாய், தவிர்க்க_முடியாத_செலவு,
-                     ஒப்பந்தச்_சொத்தின்_மதிப்பு) {
-    (இல்லை நட்டம்_தருமா(எஞ்சிய_வருவாய், தவிர்க்க_முடியாத_செலவு)) எனில் {
-        திரும்பு {"நட்டமா": பொய், "குறைவு": 0, "ஒதுக்கீடு": 0,
-                  "மொத்த_நட்டம்": 0};
+// __nattak_kaNakku(எஞ்சிய_வருவாய், qavirkka_mutiyAqa_celavu) — நட்டம் தரும் ஒப்பந்தத்துக்கான oqukkItu__
+செயல் nattak_kaNakku(eWciya_varuvAy, qavirkka_mutiyAqa_celavu,
+                     oppanqac_coqqiZ_maqippu) {
+    (இல்லை nattam_qarumA(eWciya_varuvAy, qavirkka_mutiyAqa_celavu)) எனில் {
+        திரும்பு {"nattamA": பொய், "kuRYvu": 0, "oqukkItu": 0,
+                  "moqqa_nattam": 0};
     }
 
-    மொத்த_நட்டம் = வட்டமிடு(தவிர்க்க_முடியாத_செலவு - எஞ்சிய_வருவாய், 2);
+    moqqa_nattam = வட்டமிடு(qavirkka_mutiyAqa_celavu - eWciya_varuvAy, 2);
 
     // __Step 1: the dedicated asset absorbs the loss first.__
-    குறைவு = மொத்த_நட்டம்;
-    (குறைவு > ஒப்பந்தச்_சொத்தின்_மதிப்பு) எனில் {
-        குறைவு = ஒப்பந்தச்_சொத்தின்_மதிப்பு;
+    kuRYvu = moqqa_nattam;
+    (kuRYvu > oppanqac_coqqiZ_maqippu) எனில் {
+        kuRYvu = oppanqac_coqqiZ_maqippu;
     }
 
     // __Step 2: whatever the asset could not absorb becomes a provision.__
-    திரும்பு {"நட்டமா": மெய்,
-              "குறைவு": வட்டமிடு(குறைவு, 2),
-              "ஒதுக்கீடு": வட்டமிடு(மொத்த_நட்டம் - குறைவு, 2),
-              "மொத்த_நட்டம்": மொத்த_நட்டம்};
+    திரும்பு {"nattamA": மெய்,
+              "kuRYvu": வட்டமிடு(kuRYvu, 2),
+              "oqukkItu": வட்டமிடு(moqqa_nattam - kuRYvu, 2),
+              "moqqa_nattam": moqqa_nattam};
 }

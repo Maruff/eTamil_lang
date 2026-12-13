@@ -10,7 +10,7 @@
 //
 //     __இன்று()                      today, in UTC__
 //     __நாள்_வேறுபாடு(அ, ஆ)          whole days from அ to ஆ, negative if earlier__
-//     __நாள்_கூட்டு(நாள், நாட்கள்)    a date shifted by whole days__
+//     __நாள்_கூட்டு(நாள், nAtkaL)    a date shifted by whole days__
 //
 // __Everything here is built from those three. A month is not a fixed number of__
 // __days and a year is not 365, so anything stated in months or years — an__
@@ -21,7 +21,7 @@
 // __**The host does not reject an impossible date.** நாள்_கூட்டு("2026-02-31", 0)__
 // __answers "2026-03-03": the parser checks only that the month is 1-12 and the__
 // __day 1-31, then rolls the overflow forward. So a date that came from outside__
-// __the program has to go through நாள்_செல்லுபடியா before it is trusted, and__
+// __the program has to go through nAL_cellupatiyA before it is trusted, and__
 // __that function deliberately does its own shape and range checks *before*__
 // __handing anything to the host — because a month of 13 is not a தவறு there, it__
 // __is a runtime error that stops the program.__

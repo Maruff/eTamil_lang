@@ -23,8 +23,8 @@
 இறக்கு "AvaNac_cUzal.qmz";
 இறக்கு "../vativam/AvaNam.qmz";
 
-ஓட்டம் = சோதனை_தொடக்கம்("திட்டம் — the project office");
-நாட்காட்டி = நாட்காட்டி_ஆக்கு([0, 6], []);
+Ottam = cOqaZY_qotakkam("திட்டம் — the project office");
+nAtkAtti = nAtkAtti_Akku([0, 6], []);
 
 // =========================================================================
 // __மறு அட்டவணை — rescheduling a project under way__
@@ -38,173 +38,173 @@
 //   __X  cancelled; Y after it is free → 7 Oct__
 //   __E  1 day, not before 20 Oct → the project finish, and critical__
 
-அ = அட்டவணைக்கு_அமை(பணி_ஆக்கு("A", "", "மூடியது", 100, 32, ""), 4, []);
-அ["உண்மைத்_தொடக்கம்"] = "2026-09-28";
-அ["முடிந்த_நாள்"] = "2026-10-01";
-ஆ = அட்டவணைக்கு_அமை(பணி_ஆக்கு("B", "", "நடப்பில்", 40, 40, ""), 5, ["A"]);
-ஆ["உண்மைத்_தொடக்கம்"] = "2026-10-02";
-ஏ = அட்டவணைக்கு_அமை(பணி_ஆக்கு("E", "", "செய்யவேண்டியது", 0, 8, ""), 1, []);
-ஏ["முந்தாத_நாள்"] = "2026-10-20";
-அட்டவணை = மதிப்பு(மறு_அட்டவணையிடு([அ, ஆ,
-    அட்டவணைக்கு_அமை(பணி_ஆக்கு("C", "", "செய்யவேண்டியது", 0, 16, ""), 2, ["A"]),
-    அட்டவணைக்கு_அமை(பணி_ஆக்கு("D", "", "செய்யவேண்டியது", 0, 24, ""), 3, ["B", "C"]),
-    அட்டவணைக்கு_அமை(பணி_ஆக்கு("M", "", "செய்யவேண்டியது", 0, 0, ""), 0, ["D"]),
-    அட்டவணைக்கு_அமை(பணி_ஆக்கு("X", "", "கைவிட்டது", 10, 8, ""), 2, ["A"]),
-    அட்டவணைக்கு_அமை(பணி_ஆக்கு("Y", "", "செய்யவேண்டியது", 0, 8, ""), 1, ["X"]),
-    ஏ], "2026-09-28", "2026-10-07", நாட்காட்டி));
-ப = அட்டவணை.பணிகள்;
-ஓட்டம் = சமம்(ஓட்டம், ப[0].முடிவு_நாள், "2026-10-01", "done work stays on its actual finish");
-ஓட்டம் = சமம்(ஓட்டம், ப[0].நங்கூரம், "உண்மை", "and says it is anchored on actuals");
-ஓட்டம் = சமம்(ஓட்டம், ப[1].தொடக்க_நாள், "2026-10-02", "in-progress work keeps its actual start");
-ஓட்டம் = சமம்(ஓட்டம், ப[1].முடிவு_நாள், "2026-10-09", "and lays out only the three days left, from today");
-ஓட்டம் = சமம்(ஓட்டம், ப[2].தொடக்க_நாள், "2026-10-07", "unstarted work is not placed in the past");
-ஓட்டம் = சமம்(ஓட்டம், ப[3].தொடக்க_நாள், "2026-10-12", "a successor starts the working day after its last predecessor");
-ஓட்டம் = சமம்(ஓட்டம், ப[4].தொடக்க_நாள், "2026-10-14", "a milestone falls on its predecessor's finish");
-ஓட்டம் = சமம்(ஓட்டம், ப[5].நங்கூரம், "கைவிட்டது", "cancelled work is left out");
-ஓட்டம் = சமம்(ஓட்டம், ப[6].தொடக்க_நாள், "2026-10-07", "and constrains nothing after it");
-ஓட்டம் = சமம்(ஓட்டம், ப[7].தொடக்க_நாள், "2026-10-20", "a not-before date holds work back");
-ஓட்டம் = சமம்(ஓட்டம், அட்டவணை.திட்ட_முடிவு_நாள், "2026-10-20", "the project finishes with the latest task");
-ஓட்டம் = சமம்(ஓட்டம், ப[1].மிதப்பு, 4, "B has four working days of float");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், ப[7].கடும்_பாதையா, "E, with none, is critical");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை ப[0].கடும்_பாதையா, "done work is never critical");
+a = attavaNYkku_amY(paNi_Akku("A", "", "mUtiyaqu", 100, 32, ""), 4, []);
+a["uNmYq_qotakkam"] = "2026-09-28";
+a["mutinqa_nAL"] = "2026-10-01";
+A = attavaNYkku_amY(paNi_Akku("B", "", "நடப்பில்", 40, 40, ""), 5, ["A"]);
+A["uNmYq_qotakkam"] = "2026-10-02";
+E = attavaNYkku_amY(paNi_Akku("E", "", "செய்யவேண்டியது", 0, 8, ""), 1, []);
+E["munqAqa_nAL"] = "2026-10-20";
+attavaNY = மதிப்பு(maRu_attavaNYyitu([a, A,
+    attavaNYkku_amY(paNi_Akku("C", "", "செய்யவேண்டியது", 0, 16, ""), 2, ["A"]),
+    attavaNYkku_amY(paNi_Akku("D", "", "செய்யவேண்டியது", 0, 24, ""), 3, ["B", "C"]),
+    attavaNYkku_amY(paNi_Akku("M", "", "செய்யவேண்டியது", 0, 0, ""), 0, ["D"]),
+    attavaNYkku_amY(paNi_Akku("X", "", "கைவிட்டது", 10, 8, ""), 2, ["A"]),
+    attavaNYkku_amY(paNi_Akku("Y", "", "செய்யவேண்டியது", 0, 8, ""), 1, ["X"]),
+    E], "2026-09-28", "2026-10-07", nAtkAtti));
+pa = attavaNY.paNikaL;
+Ottam = camam(Ottam, pa[0].mutivu_nAL, "2026-10-01", "done work stays on its actual finish");
+Ottam = camam(Ottam, pa[0].nawkUram, "உண்மை", "and says it is anchored on actuals");
+Ottam = camam(Ottam, pa[1].qotakka_nAL, "2026-10-02", "in-progress work keeps its actual start");
+Ottam = camam(Ottam, pa[1].mutivu_nAL, "2026-10-09", "and lays out only the three days left, from today");
+Ottam = camam(Ottam, pa[2].qotakka_nAL, "2026-10-07", "unstarted work is not placed in the past");
+Ottam = camam(Ottam, pa[3].qotakka_nAL, "2026-10-12", "a successor starts the working day after its last predecessor");
+Ottam = camam(Ottam, pa[4].qotakka_nAL, "2026-10-14", "a milestone falls on its predecessor's finish");
+Ottam = camam(Ottam, pa[5].nawkUram, "கைவிட்டது", "cancelled work is left out");
+Ottam = camam(Ottam, pa[6].qotakka_nAL, "2026-10-07", "and constrains nothing after it");
+Ottam = camam(Ottam, pa[7].qotakka_nAL, "2026-10-20", "a not-before date holds work back");
+Ottam = camam(Ottam, attavaNY.qitta_mutivu_nAL, "2026-10-20", "the project finishes with the latest task");
+Ottam = camam(Ottam, pa[1].miqappu, 4, "B has four working days of float");
+Ottam = uRuqicey(Ottam, pa[7].katum_pAqYyA, "E, with none, is critical");
+Ottam = uRuqicey(Ottam, இல்லை pa[0].katum_pAqYyA, "done work is never critical");
 
 // __B is 80% through and finishes today, but its predecessor A has not even__
 // __started: B's late start leaves A until 6 October, and A cannot finish before__
 // __the 13th. Negative float is the schedule saying A is already late.__
-பின்னது = அட்டவணைக்கு_அமை(பணி_ஆக்கு("B", "", "நடப்பில்", 80, 40, ""), 5, ["A"]);
-பின்னது["உண்மைத்_தொடக்கம்"] = "2026-09-30";
-முரண் = மதிப்பு(மறு_அட்டவணையிடு([அட்டவணைக்கு_அமை(பணி_ஆக்கு("A", "", "செய்யவேண்டியது", 0, 40, ""), 5, []),
-                                  பின்னது], "2026-09-28", "2026-10-07", நாட்காட்டி));
-ஓட்டம் = சமம்(ஓட்டம், முரண்.பணிகள்[0].மிதப்பு, 0 - 5, "an actual date the plan cannot meet gives negative float");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், முரண்.பணிகள்[0].கடும்_பாதையா, "and negative float is critical");
+piZZaqu = attavaNYkku_amY(paNi_Akku("B", "", "நடப்பில்", 80, 40, ""), 5, ["A"]);
+piZZaqu["uNmYq_qotakkam"] = "2026-09-30";
+muraN = மதிப்பு(maRu_attavaNYyitu([attavaNYkku_amY(paNi_Akku("A", "", "செய்யவேண்டியது", 0, 40, ""), 5, []),
+                                  piZZaqu], "2026-09-28", "2026-10-07", nAtkAtti));
+Ottam = camam(Ottam, muraN.paNikaL[0].miqappu, 0 - 5, "an actual date the plan cannot meet gives negative float");
+Ottam = uRuqicey(Ottam, muraN.paNikaL[0].katum_pAqYyA, "and negative float is critical");
 
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(மறு_அட்டவணையிடு(
-    [அட்டவணைக்கு_அமை(பணி_ஆக்கு("P", "", "செய்யவேண்டியது", 0, 1, ""), 1, ["Q"])],
-    "2026-09-28", "2026-10-07", நாட்காட்டி)), "a predecessor that is not in the list is refused");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(மறு_அட்டவணையிடு(
-    [அட்டவணைக்கு_அமை(பணி_ஆக்கு("P", "", "செய்யவேண்டியது", 0, 1, ""), 1, ["Q"]),
-     அட்டவணைக்கு_அமை(பணி_ஆக்கு("Q", "", "செய்யவேண்டியது", 0, 1, ""), 1, ["P"])],
-    "2026-09-28", "2026-10-07", நாட்காட்டி)), "and so is a cycle");
+Ottam = uRuqicey(Ottam, தவறா(maRu_attavaNYyitu(
+    [attavaNYkku_amY(paNi_Akku("P", "", "செய்யவேண்டியது", 0, 1, ""), 1, ["Q"])],
+    "2026-09-28", "2026-10-07", nAtkAtti)), "a predecessor that is not in the list is refused");
+Ottam = uRuqicey(Ottam, தவறா(maRu_attavaNYyitu(
+    [attavaNYkku_amY(paNi_Akku("P", "", "செய்யவேண்டியது", 0, 1, ""), 1, ["Q"]),
+     attavaNYkku_amY(paNi_Akku("Q", "", "செய்யவேண்டியது", 0, 1, ""), 1, ["P"])],
+    "2026-09-28", "2026-10-07", nAtkAtti)), "and so is a cycle");
 
-சாளரங்கள் = மதிப்பு(துணைச்_சாளரங்கள்("2026-10-05", "2026-10-16", 3, நாட்காட்டி));
-ஓட்டம் = சமம்(ஓட்டம், சாளரங்கள்[0].முடிவு, "2026-10-07", "ten working days split three ways: 3 …");
-ஓட்டம் = சமம்(ஓட்டம், சாளரங்கள்[2].தொடக்கம், "2026-10-13", "… 3 and the remaining 4");
-ஓட்டம் = சமம்(ஓட்டம், சாளரங்கள்[2].முடிவு, "2026-10-16", "and the last ends when the parent does");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(துணைச்_சாளரங்கள்("2026-10-05", "2026-10-16", 0, நாட்காட்டி)),
+cALarawkaL = மதிப்பு(quNYc_cALarawkaL("2026-10-05", "2026-10-16", 3, nAtkAtti));
+Ottam = camam(Ottam, cALarawkaL[0].mutivu, "2026-10-07", "ten working days split three ways: 3 …");
+Ottam = camam(Ottam, cALarawkaL[2].qotakkam, "2026-10-13", "… 3 and the remaining 4");
+Ottam = camam(Ottam, cALarawkaL[2].mutivu, "2026-10-16", "and the last ends when the parent does");
+Ottam = uRuqicey(Ottam, தவறா(quNYc_cALarawkaL("2026-10-05", "2026-10-16", 0, nAtkAtti)),
                   "no sub-tasks is refused");
 
 // =========================================================================
 // __மாற்றக் கோரிக்கை → பணிகள்__
 // =========================================================================
 
-உருப்படிகள் = [மாற்ற_உருப்படி_ஆக்கு("R2.1", "R2", "Export API", 8),
-               மாற்ற_உருப்படி_ஆக்கு("R2", "", "Reporting", 0)];
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(மாற்றத்தைப்_பணிகளாக்கு(
-    {மாற்றக்_குறி: "CR-9", நடப்பு_நிலை: "மதிப்பாய்ந்தது"}, உருப்படிகள்)), "an unapproved request makes no tasks");
-கோரிய_பணிகள் = மதிப்பு(மாற்றத்தைப்_பணிகளாக்கு({மாற்றக்_குறி: "CR-9", நடப்பு_நிலை: "ஏற்றது"}, உருப்படிகள்));
-ஓட்டம் = சமம்(ஓட்டம், கோரிய_பணிகள்[0].பணி_குறி, "R2", "the parent comes before its child");
-ஓட்டம் = சமம்(ஓட்டம், கோரிய_பணிகள்[1].மாற்றக்_குறி, "CR-9", "each task names the change that added it");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், சரியா(புதிய_பணிக்கு_அனுமதியா(மெய், "", கோரிய_பணிகள்[0].மாற்றக்_குறி)),
+uruppatikaL = [mARRa_uruppati_Akku("R2.1", "R2", "Export API", 8),
+               mARRa_uruppati_Akku("R2", "", "Reporting", 0)];
+Ottam = uRuqicey(Ottam, தவறா(mARRaqqYp_paNikaLAkku(
+    {mARRak_kuRi: "CR-9", natappu_nilY: "maqippAynqaqu"}, uruppatikaL)), "an unapproved request makes no tasks");
+kOriya_paNikaL = மதிப்பு(mARRaqqYp_paNikaLAkku({mARRak_kuRi: "CR-9", natappu_nilY: "ERRaqu"}, uruppatikaL));
+Ottam = camam(Ottam, kOriya_paNikaL[0].paNi_kuRi, "R2", "the parent comes before its child");
+Ottam = camam(Ottam, kOriya_paNikaL[1].mARRak_kuRi, "CR-9", "each task names the change that added it");
+Ottam = uRuqicey(Ottam, சரியா(puqiya_paNikku_aZumaqiyA(மெய், "", kOriya_paNikaL[0].mARRak_kuRi)),
                   "which is what lets it past the signed scope");
 
 // =========================================================================
 // __நோக்கம் — scope and features__
 // =========================================================================
 
-வரிகள் = [நோக்க_வரி_ஆக்கு("1.1", "Requirements", 40, "உள்ளே"),
-          நோக்க_வரி_ஆக்கு("1.2", "Build", 120, "உள்ளே"),
-          நோக்க_வரி_ஆக்கு("1.3", "Data migration", 60, "விலக்கு"),
-          நோக்க_வரி_ஆக்கு("1.4", "Mainframe bridge", 80, "நீக்கு")];
-விளைவுகள் = [அம்ச_விளைவு_ஆக்கு("SSO", "மணி_கூட்டு", "1.2", 16, ""),
-             அம்ச_விளைவு_ஆக்கு("SSO", "பணி_சேர்", "1.5", 8, "Entra setup"),
-             அம்ச_விளைவு_ஆக்கு("PDF", "மணி_கூட்டு", "1.2", 12, "")];
-நோக்கம் = மதிப்பு(நோக்கத்தைப்_பயன்படுத்து(வரிகள், ["SSO"], விளைவுகள்));
-ஓட்டம் = சமம்(ஓட்டம், நீளம்(நோக்கம்.பணிகள்), 3, "two rows in scope and one feature task");
-ஓட்டம் = சமம்(ஓட்டம், நோக்கம்.பணிகள்[1].மதிப்பீட்டு_மணி, 136, "a chosen feature's hours land on its row; an unchosen one's do not");
-ஓட்டம் = சமம்(ஓட்டம், நோக்கம்.பணிகள்[2].அம்சக்_குறி, "SSO", "a feature's own task names the feature");
-ஓட்டம் = சமம்(ஓட்டம், நோக்கம்.விலக்குகள்[0].பகுப்புக்_குறி, "1.3", "excluded work is listed as an exclusion");
-ஓட்டம் = சமம்(ஓட்டம், ஜேசான்_ஆக்கு(மதிப்பு(நோக்கத்தைப்_பயன்படுத்து(வரிகள், ["SSO"], விளைவுகள்))),
-              ஜேசான்_ஆக்கு(நோக்கம்), "applying the same scope twice gives the same plan");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(நோக்கத்தைப்_பயன்படுத்து(வரிகள், ["SSO"],
-    [அம்ச_விளைவு_ஆக்கு("SSO", "மணி_கூட்டு", "1.3", 4, "")])), "hours on excluded work are refused");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(நோக்கத்தைப்_பயன்படுத்து([நோக்க_வரி_ஆக்கு("1.9", "Training", 16, "உள்ளது")],
+varikaL = [nOkka_vari_Akku("1.1", "Requirements", 40, "உள்ளே"),
+          nOkka_vari_Akku("1.2", "Build", 120, "உள்ளே"),
+          nOkka_vari_Akku("1.3", "Data migration", 60, "விலக்கு"),
+          nOkka_vari_Akku("1.4", "Mainframe bridge", 80, "நீக்கு")];
+viLYvukaL = [amca_viLYvu_Akku("SSO", "மணி_கூட்டு", "1.2", 16, ""),
+             amca_viLYvu_Akku("SSO", "பணி_சேர்", "1.5", 8, "Entra setup"),
+             amca_viLYvu_Akku("PDF", "மணி_கூட்டு", "1.2", 12, "")];
+nOkkam = மதிப்பு(nOkkaqqYp_payaZpatuqqu(varikaL, ["SSO"], viLYvukaL));
+Ottam = camam(Ottam, நீளம்(nOkkam.paNikaL), 3, "two rows in scope and one feature task");
+Ottam = camam(Ottam, nOkkam.paNikaL[1].maqippIttu_maNi, 136, "a chosen feature's hours land on its row; an unchosen one's do not");
+Ottam = camam(Ottam, nOkkam.paNikaL[2].amcak_kuRi, "SSO", "a feature's own task names the feature");
+Ottam = camam(Ottam, nOkkam.vilakkukaL[0].pakuppuk_kuRi, "1.3", "excluded work is listed as an exclusion");
+Ottam = camam(Ottam, ஜேசான்_ஆக்கு(மதிப்பு(nOkkaqqYp_payaZpatuqqu(varikaL, ["SSO"], viLYvukaL))),
+              ஜேசான்_ஆக்கு(nOkkam), "applying the same scope twice gives the same plan");
+Ottam = uRuqicey(Ottam, தவறா(nOkkaqqYp_payaZpatuqqu(varikaL, ["SSO"],
+    [amca_viLYvu_Akku("SSO", "மணி_கூட்டு", "1.3", 4, "")])), "hours on excluded work are refused");
+Ottam = uRuqicey(Ottam, தவறா(nOkkaqqYp_payaZpatuqqu([nOkka_vari_Akku("1.9", "Training", 16, "உள்ளது")],
     [], [])), "a misspelt decision is refused rather than dropping the row");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(நோக்கத்தைப்_பயன்படுத்து(வரிகள், ["SSO"],
-    [அம்ச_விளைவு_ஆக்கு("SSO", "மணி_சேர்", "1.2", 4, "")])), "and so is an unknown impact type");
+Ottam = uRuqicey(Ottam, தவறா(nOkkaqqYp_payaZpatuqqu(varikaL, ["SSO"],
+    [amca_viLYvu_Akku("SSO", "மணி_சேர்", "1.2", 4, "")])), "and so is an unknown impact type");
 
 // =========================================================================
 // __பல திட்டம் — the portfolio__
 // =========================================================================
 
-சுருக்கங்கள் = [
-    திட்டச்_சுருக்கம்("BK-ACM-0001", "ACME", {நிறம்: "சிவப்பு", நிறைவு: 50, நிலுவைப்_பணிகள்: 2},
-        [பணி_ஆக்கு("a", "", "நடப்பில்", 50, 40, ""), பணி_ஆக்கு("b", "", "கைவிட்டது", 0, 100, "")]),
-    திட்டச்_சுருக்கம்("BK-ACM-0002", "ACME", {நிறம்: "பச்சை", நிறைவு: 90, நிலுவைப்_பணிகள்: 0},
-        [பணி_ஆக்கு("c", "", "நடப்பில்", 90, 10, "")]),
-    திட்டச்_சுருக்கம்("BK-GLB-0003", "Globex", {நிறம்: "மூடியது", நிறைவு: 100, நிலுவைப்_பணிகள்: 0},
-        [பணி_ஆக்கு("d", "", "மூடியது", 100, 500, "")])];
-ஓட்டம் = சமம்(ஓட்டம், சுருக்கங்கள்[0].மொத்த_மணி, 40, "cancelled hours weigh nothing");
-நிலவரம்_ = பல_திட்ட_நிலவரம்(சுருக்கங்கள்);
-ஓட்டம் = சமம்(ஓட்டம், நிலவரம்_.நிறைவு, 58, "(50×40 + 90×10) ÷ 50: weighted by hours, closed work left out");
-ஓட்டம் = சமம்(ஓட்டம், நிலவரம்_.சிவப்பு, 1, "one project red");
-ஓட்டம் = சமம்(ஓட்டம், நிலவரம்_.மூடியது, 1, "one closed");
-வாரியாக = வாடிக்கையாளர்_வாரியாக(சுருக்கங்கள்);
-ஓட்டம் = சமம்(ஓட்டம், வாரியாக[0].நிலவரம்.திட்டங்கள், 2, "ACME has two projects");
-ஓட்டம் = சமம்(ஓட்டம், வாரியாக[1].வாடிக்கையாளர், "Globex", "clients in the order they first appear");
+curukkawkaL = [
+    qittac_curukkam("BK-ACM-0001", "ACME", {niRam: "civappu", niRYvu: 50, niluvYp_paNikaL: 2},
+        [paNi_Akku("a", "", "நடப்பில்", 50, 40, ""), paNi_Akku("b", "", "கைவிட்டது", 0, 100, "")]),
+    qittac_curukkam("BK-ACM-0002", "ACME", {niRam: "paccY", niRYvu: 90, niluvYp_paNikaL: 0},
+        [paNi_Akku("c", "", "நடப்பில்", 90, 10, "")]),
+    qittac_curukkam("BK-GLB-0003", "Globex", {niRam: "mUtiyaqu", niRYvu: 100, niluvYp_paNikaL: 0},
+        [paNi_Akku("d", "", "mUtiyaqu", 100, 500, "")])];
+Ottam = camam(Ottam, curukkawkaL[0].moqqa_maNi, 40, "cancelled hours weigh nothing");
+nilavaram_ = pala_qitta_nilavaram(curukkawkaL);
+Ottam = camam(Ottam, nilavaram_.niRYvu, 58, "(50×40 + 90×10) ÷ 50: weighted by hours, closed work left out");
+Ottam = camam(Ottam, nilavaram_.civappu, 1, "one project red");
+Ottam = camam(Ottam, nilavaram_.mUtiyaqu, 1, "one closed");
+vAriyAka = vAtikkYyALar_vAriyAka(curukkawkaL);
+Ottam = camam(Ottam, vAriyAka[0].nilavaram.qittawkaL, 2, "ACME has two projects");
+Ottam = camam(Ottam, vAriyAka[1].vAtikkYyALar, "Globex", "clients in the order they first appear");
 
 // =========================================================================
 // __கட்டம் — lifecycle and readiness__
 // =========================================================================
 
-ஓட்டம் = சமம்(ஓட்டம், அடுத்த_கட்டம்("திட்டமிடல்"), "செயலாக்கம்", "planning is followed by execution");
-ஓட்டம் = சமம்(ஓட்டம், அடுத்த_கட்டம்("நிறைவுறுத்தல்"), "", "and closure by nothing");
-சூழல் = {"திட்டம்": {"பெயர்": "Portal", "அனுசரணையாளர்": ""}, "மைல்கற்கள்": [1, 2], "இடர்கள்": []};
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(பாதையில்_மதிப்பு(சூழல், "திட்டம்.மேலாளர்")), "a missing path is a தவறு");
-தயார் = வார்ப்புத்_தயார்நிலை([பிணைப்பு_ஆக்கு("திட்டம்.பெயர்", மெய், "மதிப்பு"),
-                              பிணைப்பு_ஆக்கு("திட்டம்.அனுசரணையாளர்", மெய், "மதிப்பு"),
-                              பிணைப்பு_ஆக்கு("மைல்கற்கள்", மெய், "பட்டியல்"),
-                              பிணைப்பு_ஆக்கு("இடர்கள்", மெய், "பட்டியல்"),
-                              பிணைப்பு_ஆக்கு("திட்டம்.குறிப்பு", பொய், "மதிப்பு")], சூழல்);
-ஓட்டம் = சமம்(ஓட்டம், தயார்.சதவீதம், 50, "two of four required bindings are met");
-ஓட்டம் = சமம்(ஓட்டம், நீளம்(தயார்.இல்லாதவை), 2, "and the two that are not are named");
-ஓட்டம் = சமம்(ஓட்டம், வார்ப்புத்_தயார்நிலை([], சூழல்).சதவீதம், 100, "no requirements, always ready");
-ஓட்டம் = சமம்(ஓட்டம், வார்ப்புத்_தயார்நிலை([பிணைப்பு_ஆக்கு("இடர்கள்", மெய், "மதிப்பு")], சூழல்).சதவீதம், 0,
+Ottam = camam(Ottam, atuqqa_kattam("திட்டமிடல்"), "செயலாக்கம்", "planning is followed by execution");
+Ottam = camam(Ottam, atuqqa_kattam("நிறைவுறுத்தல்"), "", "and closure by nothing");
+cUzal = {"qittam": {"peyar": "Portal", "aZucaraNYyALar": ""}, "mYlkaRkaL": [1, 2], "itarkaL": []};
+Ottam = uRuqicey(Ottam, தவறா(pAqYyil_maqippu(cUzal, "qittam.mElALar")), "a missing path is a தவறு");
+qayAr = vArppuq_qayArnilY([piNYppu_Akku("qittam.peyar", மெய், "மதிப்பு"),
+                              piNYppu_Akku("qittam.aZucaraNYyALar", மெய், "மதிப்பு"),
+                              piNYppu_Akku("mYlkaRkaL", மெய், "பட்டியல்"),
+                              piNYppu_Akku("itarkaL", மெய், "பட்டியல்"),
+                              piNYppu_Akku("qittam.kuRippu", பொய், "மதிப்பு")], cUzal);
+Ottam = camam(Ottam, qayAr.caqavIqam, 50, "two of four required bindings are met");
+Ottam = camam(Ottam, நீளம்(qayAr.illAqavY), 2, "and the two that are not are named");
+Ottam = camam(Ottam, vArppuq_qayArnilY([], cUzal).caqavIqam, 100, "no requirements, always ready");
+Ottam = camam(Ottam, vArppuq_qayArnilY([piNYppu_Akku("itarkaL", மெய், "மதிப்பு")], cUzal).caqavIqam, 0,
               "an empty list is not ready even when bound as a value");
 
 // =========================================================================
 // __ஆவணச் சூழல் — document contexts__
 // =========================================================================
 
-ஓட்டம் = சமம்(ஓட்டம், ஆவண_மதிப்புகள்({"நிதி": {"தொகை": 12.50}}, "திட்டம்")[0]["குறி"], "திட்டம்.நிதி.தொகை",
+Ottam = camam(Ottam, AvaNa_maqippukaL({"niqi": {"qokY": 12.50}}, "qittam")[0]["kuRi"], "qittam.niqi.qokY",
               "nested records become dotted keys");
-ஓட்டம் = சமம்(ஓட்டம், ஆவண_மதிப்புகள்({"பெயர்": "Portal"}, "திட்டம்.")[0]["குறி"], "திட்டம்.பெயர்",
+Ottam = camam(Ottam, AvaNa_maqippukaL({"peyar": "Portal"}, "qittam.")[0]["kuRi"], "qittam.peyar",
               "a prefix ending in a dot does not double it");
-இயல் = அடுக்கிய_இயல்புகள்([{"அனுசரணையாளர்": "COO", "முகவரி": {"நகரம்": "Chennai", "நாடு": "IN"}},
-                         {"அனுசரணையாளர்": "VP Product"},
-                         {"முகவரி": {"நகரம்": "Coimbatore"}}]);
-ஓட்டம் = சமம்(ஓட்டம், இயல்.அனுசரணையாளர், "VP Product", "a later layer wins");
-ஓட்டம் = சமம்(ஓட்டம், இயல்["முகவரி"]["நாடு"], "IN", "and nested records merge rather than replace");
+iyal = atukkiya_iyalpukaL([{"aZucaraNYyALar": "COO", "mukavari": {"nakaram": "Chennai", "nAtu": "IN"}},
+                         {"aZucaraNYyALar": "VP Product"},
+                         {"mukavari": {"nakaram": "Coimbatore"}}]);
+Ottam = camam(Ottam, iyal.aZucaraNYyALar, "VP Product", "a later layer wins");
+Ottam = camam(Ottam, iyal["mukavari"]["nAtu"], "IN", "and nested records merge rather than replace");
 
-முதல் = பணி_ஆக்கு("A", "", "நடப்பில்", 20, 10, "2026-09-20");
-முதல்["விவரம்"] = "Build API";
-முதல்["தொடக்க_நாள்"] = "2026-09-01";
-இரண்டாவது = பணி_ஆக்கு("B", "", "மூடியது", 100, 30, "");
-இரண்டாவது["விவரம்"] = "Design";
-இரண்டாவது["முடிந்த_நாள்"] = "2026-09-25";
-பணிகள் = [முதல், இரண்டாவது, பணி_ஆக்கு("X", "", "கைவிட்டது", 0, 100, "")];
-காலம் = அறிக்கைக்_காலம்("2026-09-21", "2026-09-28");
-நல = திட்ட_நலம்("2026-09-01", "2026-11-01", பொய், [], பணிகள், "2026-09-28");
-அறிக்கைச்_சூழல் = நிலை_அறிக்கைச்_சூழல்("Portal", காலம், நல, அறிக்கை_வேட்பாளர்கள்(பணிகள், காலம், "2026-09-28"));
-படிவம் = "<w:body><w:tr>{{ திட்டம்.பெயர் }}: {{ நலம்.நிறம் }} {{ நலம்.நிறைவு }}%</w:tr>"
-         & "<w:tr>{%tr for சாதனை in சாதனைகள் %}</w:tr><w:tr>+ {{ சாதனை.விவரம் }}</w:tr><w:tr>{%tr endfor %}</w:tr>"
-         & "<w:tr>{%tr for தடை in தடைகள் %}</w:tr><w:tr>! {{ தடை.விவரம் }}</w:tr><w:tr>{%tr endfor %}</w:tr></w:body>";
-ஓட்டம் = சமம்(ஓட்டம், ஆவணம்_நிரப்பு(படிவம், _DOCX_வடிவம், அறிக்கைச்_சூழல்.மதிப்புகள், அறிக்கைச்_சூழல்.தொகுதிகள்),
-              "<w:body><w:tr>Portal: மஞ்சள் 80%</w:tr><w:tr>+ Design</w:tr><w:tr>! Build API</w:tr></w:body>",
+muqal = paNi_Akku("A", "", "நடப்பில்", 20, 10, "2026-09-20");
+muqal["vivaram"] = "Build API";
+muqal["qotakka_nAL"] = "2026-09-01";
+iraNtAvaqu = paNi_Akku("B", "", "mUtiyaqu", 100, 30, "");
+iraNtAvaqu["vivaram"] = "Design";
+iraNtAvaqu["mutinqa_nAL"] = "2026-09-25";
+paNikaL = [muqal, iraNtAvaqu, paNi_Akku("X", "", "கைவிட்டது", 0, 100, "")];
+kAlam = aRikkYk_kAlam("2026-09-21", "2026-09-28");
+nala = qitta_nalam("2026-09-01", "2026-11-01", பொய், [], paNikaL, "2026-09-28");
+aRikkYc_cUzal = nilY_aRikkYc_cUzal("Portal", kAlam, nala, aRikkY_vEtpALarkaL(paNikaL, kAlam, "2026-09-28"));
+pativam = "<w:body><w:tr>{{ qittam.peyar }}: {{ nalam.niRam }} {{ nalam.niRYvu }}%</w:tr>"
+         & "<w:tr>{%tr for cAqaZY in cAqaZYkaL %}</w:tr><w:tr>+ {{ cAqaZY.vivaram }}</w:tr><w:tr>{%tr endfor %}</w:tr>"
+         & "<w:tr>{%tr for qatY in qatYkaL %}</w:tr><w:tr>! {{ qatY.vivaram }}</w:tr><w:tr>{%tr endfor %}</w:tr></w:body>";
+Ottam = camam(Ottam, AvaNam_nirappu(pativam, tAks_vativam, aRikkYc_cUzal.maqippukaL, aRikkYc_cUzal.qokuqikaL),
+              "<w:body><w:tr>Portal: maWcaL 80%</w:tr><w:tr>+ Design</w:tr><w:tr>! Build API</w:tr></w:body>",
               "a status report renders from the project's own data");
-சாசனம் = சாசனச்_சூழல்(இயல், பணிகள், []);
-ஓட்டம் = உறுதிசெய்(ஓட்டம், உள்ளதா(சாசனம்.மதிப்புகள், {"குறி": "முயற்சி.நபர்_நாட்கள்", "மதிப்பு": "5"}),
+cAcaZam = cAcaZac_cUzal(iyal, paNikaL, []);
+Ottam = uRuqicey(Ottam, uLLaqA(cAcaZam.maqippukaL, {"kuRi": "muyaRci.napar_nAtkaL", "maqippu": "5"}),
                   "the charter states 40 hours as 5 person-days, leaving out cancelled work");
-ஓட்டம் = சமம்(ஓட்டம், நீளம்(சாசனம்.தொகுதிகள்[0]["வரிசைகள்"]), 2,
+Ottam = camam(Ottam, நீளம்(cAcaZam.qokuqikaL[0]["varicYkaL"]), 2,
               "and its task table leaves the cancelled task out too, so the two agree");
 
-சோதனை_முடிவு(ஓட்டம்);
+cOqaZY_mutivu(Ottam);

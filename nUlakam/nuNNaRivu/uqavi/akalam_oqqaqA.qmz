@@ -17,12 +17,12 @@
 இறக்கு "../urYyAkkam.qmz";
 இறக்கு "../utpoqippu.qmz";
 
-ஆவணங்கள் = [பொதிந்த_ஆவணம்("vari.md", [1, 0, 0])];
+AvaNawkaL = [poqinqa_AvaNam("vari.md", [1, 0, 0])];
 
 // __Worth asking once before a search rather than discovering it as an empty__
 // __result: an index built with one model and queried with another returns__
 // __nothing, and nothing looks exactly like a question with no answer.__
 // தேடுவதற்கு முன் ஒருமுறை; இல்லையெனில் காலி விடையே கிடைக்கும்
-அச்சு அகலம்_ஒத்ததா(ஆவணங்கள், [1, 0, 0]);
-அச்சு அகலம்_ஒத்ததா(ஆவணங்கள், [1, 0]);
-அச்சு அகலம்_ஒத்ததா([], [1, 0, 0]);
+அச்சு akalam_oqqaqA(AvaNawkaL, [1, 0, 0]);
+அச்சு akalam_oqqaqA(AvaNawkaL, [1, 0]);
+அச்சு akalam_oqqaqA([], [1, 0, 0]);

@@ -21,7 +21,7 @@
 // __program can say \"no model, quoting documentation instead\" before anyone has__
 // __asked anything.__
 // முதல் கேள்விக்கு முன்பே; பயனர் கேட்குமுன் நிலையைச் சொல்ல முடியும்
-எங்கும்_இல்லை = வழங்குநர்_ஆக்கு("ollama", "http://127.0.0.1:1", "granite3.3:2b", "");
+ewkum_illY = vazawkunar_Akku("ollama", "http://127.0.0.1:1", "granite3.3:2b", "");
 
-(கிடைக்கிறதா(எங்கும்_இல்லை)) எனில் { அச்சு "மாதிரி உள்ளது"; }
+(kitYkkiRaqA(ewkum_illY)) எனில் { அச்சு "மாதிரி உள்ளது"; }
 இன்றேல் { அச்சு "மாதிரி இல்லை — ஆவணத்தையே மேற்கோள் காட்டுவோம்"; }

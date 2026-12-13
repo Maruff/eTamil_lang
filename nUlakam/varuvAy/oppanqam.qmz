@@ -40,15 +40,15 @@
 // __படி 1 — the contract__
 // =========================================================================
 //
-// ஒப்பந்தம்_ஆக்கு(ஒப்பந்தக்_குறி, வாடிக்கையாளர், தொடக்க_நாள்)
-// ஒப்பந்தம்_ஆக்கு(ஒப்பந்தக்_குறி, வாடிக்கையாளர், தொடக்க_நாள்) — ஒரு ஒப்பந்தப் பதிவை உருவாக்கும்
-செயல் ஒப்பந்தம்_ஆக்கு(ஒப்பந்தக்_குறி, வாடிக்கையாளர், தொடக்க_நாள்) {
-    திரும்பு {"குறி": ஒப்பந்தக்_குறி,
-              "வாடிக்கையாளர்": வாடிக்கையாளர்,
-              "தொடக்க_நாள்": தொடக்க_நாள்};
+// __oppanqam_Akku(ஒப்பந்தக்_குறி, வாடிக்கையாளர், தொடக்க_நாள்)__
+// __oppanqam_Akku(ஒப்பந்தக்_குறி, வாடிக்கையாளர், தொடக்க_நாள்) — ஒரு ஒப்பந்தப் பதிவை உருவாக்கும்__
+செயல் oppanqam_Akku(oppanqak_kuRi, vAtikkYyALar, qotakka_nAL) {
+    திரும்பு {"kuRi": oppanqak_kuRi,
+              "vAtikkYyALar": vAtikkYyALar,
+              "qotakka_nAL": qotakka_nAL};
 }
 
-// ஒப்பந்தம்_உள்ளதா(ஒப்புதல்_உண்டா, உரிமைகள்_தெளிவா, செலுத்தும்_விதிமுறை_உண்டா,
+// __oppanqam_uLLaqA(ஒப்புதல்_உண்டா, உரிமைகள்_தெளிவா, செலுத்தும்_விதிமுறை_உண்டா,__
 //                   வணிகப்_பொருள்_உண்டா, வசூல்_வாய்ப்புள்ளதா)
 //
 // __A contract exists for accounting purposes only when all five criteria are__
@@ -59,37 +59,37 @@
 // __This is not prudence applied loosely. It is the reason a sale to a customer__
 // __in distress produces no revenue at all rather than revenue with a provision__
 // __against it, and the two look very different in a margin.__
-// ஒப்பந்தம்_உள்ளதா(ஒப்புதல்_உண்டா, உரிமைகள்_தெளிவா, செலுத்தும்_விதிமுறை_உண்டா, வணிகப்_பொருள்_உண்டா, வசூல்_வாய்ப்பு_உண்டா) — ஐந்து நிபந்தனைகளும் நிறைவேறி ஒப்பந்தம் உள்ளதா
-செயல் ஒப்பந்தம்_உள்ளதா(ஒப்புதல்_உண்டா, உரிமைகள்_தெளிவா,
-                         செலுத்தும்_விதிமுறை_உண்டா, வணிகப்_பொருள்_உண்டா,
-                         வசூல்_வாய்ப்புள்ளதா) {
-    (இல்லை ஒப்புதல்_உண்டா) எனில் { திரும்பு பொய்; }
-    (இல்லை உரிமைகள்_தெளிவா) எனில் { திரும்பு பொய்; }
-    (இல்லை செலுத்தும்_விதிமுறை_உண்டா) எனில் { திரும்பு பொய்; }
-    (இல்லை வணிகப்_பொருள்_உண்டா) எனில் { திரும்பு பொய்; }
-    திரும்பு வசூல்_வாய்ப்புள்ளதா;
+// __oppanqam_uLLaqA(ஒப்புதல்_உண்டா, உரிமைகள்_தெளிவா, செலுத்தும்_விதிமுறை_உண்டா, வணிகப்_பொருள்_உண்டா, வசூல்_வாய்ப்பு_உண்டா) — ஐந்து நிபந்தனைகளும் நிறைவேறி ஒப்பந்தம் uLLaqA__
+செயல் oppanqam_uLLaqA(oppuqal_uNtA, urimYkaL_qeLivA,
+                         celuqqum_viqimuRY_uNtA, vaNikap_poruL_uNtA,
+                         vacUl_vAyppuLLaqA) {
+    (இல்லை oppuqal_uNtA) எனில் { திரும்பு பொய்; }
+    (இல்லை urimYkaL_qeLivA) எனில் { திரும்பு பொய்; }
+    (இல்லை celuqqum_viqimuRY_uNtA) எனில் { திரும்பு பொய்; }
+    (இல்லை vaNikap_poruL_uNtA) எனில் { திரும்பு பொய்; }
+    திரும்பு vacUl_vAyppuLLaqA;
 }
 
 // =========================================================================
 // __படி 2 — performance obligations__
 // =========================================================================
 //
-// கடமை_ஆக்கு(கடமைக்_குறி, விவரம், தனி_விற்பனை_மதிப்பு, காலப்போக்கிலா)
+// __katamY_Akku(கடமைக்_குறி, விவரம், தனி_விற்பனை_மதிப்பு, kAlappOkkilA)__
 //
 // __தனி_விற்பனை_மதிப்பு is the standalone selling price — what this good or__
 // __service would sell for on its own. It is the basis for allocation and it is__
 // __**not** the price written against the line in the contract. A contract that__
 // __prices a two-year warranty at one rupee has not thereby made the warranty__
 // __worth one rupee.__
-// கடமை_ஆக்கு(கடமைக்_குறி, விவரம், தனி_விற்பனை_மதிப்பு, காலப்போக்கிலா) — நிறைவேற்றக் கடமையை உருவாக்கும்
-செயல் கடமை_ஆக்கு(கடமைக்_குறி, விவரம், தனி_விற்பனை_மதிப்பு, காலப்போக்கிலா) {
-    திரும்பு {"குறி": கடமைக்_குறி,
-              "விவரம்": விவரம்,
-              "தனி_விற்பனை_மதிப்பு": வட்டமிடு(தனி_விற்பனை_மதிப்பு, 2),
-              "காலப்போக்கிலா": காலப்போக்கிலா};
+// __katamY_Akku(கடமைக்_குறி, விவரம், தனி_விற்பனை_மதிப்பு, kAlappOkkilA) — நிறைவேற்றக் கடமையை உருவாக்கும்__
+செயல் katamY_Akku(katamYk_kuRi, vivaram, qaZi_viRpaZY_maqippu, kAlappOkkilA) {
+    திரும்பு {"kuRi": katamYk_kuRi,
+              "vivaram": vivaram,
+              "qaZi_viRpaZY_maqippu": வட்டமிடு(qaZi_viRpaZY_maqippu, 2),
+              "kAlappOkkilA": kAlappOkkilA};
 }
 
-// தனிக்_கடமையா(தனியே_பயன்தருமா, தனியே_அடையாளம்_காணலாமா)
+// __qaZik_katamYyA(தனியே_பயன்தருமா, தனியே_அடையாளம்_காணலாமா)__
 //
 // __A promised good or service is a separate performance obligation only if it__
 // __is distinct, and distinct means **both**: capable of being distinct — the__
@@ -103,16 +103,16 @@
 // __is to combine them. Treating every line on the invoice as an obligation is__
 // __the commonest error in applying this standard, and it spreads revenue across__
 // __the wrong periods.__
-// தனிக்_கடமையா(வேறுபடுத்தக்_கூடியதா, சூழலில்_தனியா) — இது தனிக் கடமையா
-செயல் தனிக்_கடமையா(தனியே_பயன்தருமா, தனியே_அடையாளம்_காணலாமா) {
-    திரும்பு தனியே_பயன்தருமா மற்றும் தனியே_அடையாளம்_காணலாமா;
+// __qaZik_katamYyA(வேறுபடுத்தக்_கூடியதா, சூழலில்_தனியா) — இது தனிக் கடமையா__
+செயல் qaZik_katamYyA(qaZiyE_payaZqarumA, qaZiyE_atYyALam_kANalAmA) {
+    திரும்பு qaZiyE_payaZqarumA மற்றும் qaZiyE_atYyALam_kANalAmA;
 }
 
 // =========================================================================
 // __படி 3 — the transaction price__
 // =========================================================================
 //
-// மாறும்_எதிர்பார்ப்பு(விளைவுகள்)
+// __mARum_eqirpArppu(விளைவுகள்)__
 //
 // __Variable consideration by the **expected value** method: each possible__
 // __outcome weighted by its probability. Suited to a large number of similar__
@@ -123,29 +123,29 @@
 // __out of a hundred. They must sum to 100, and a list that does not is a தவறு__
 // __rather than a scaled answer: probabilities that sum to 90 mean an outcome__
 // __was forgotten, and silently scaling the rest hides it.__
-// மாறும்_எதிர்பார்ப்பு(விளைவுகள்) — மாறும் தொகையின் நிகழ்தகவு சார்ந்த எதிர்பார்ப்பு
-செயல் மாறும்_எதிர்பார்ப்பு(விளைவுகள்) {
-    (நீளம்(விளைவுகள்) == 0) எனில் {
+// __mARum_eqirpArppu(விளைவுகள்) — மாறும் தொகையின் நிகழ்தகவு சார்ந்த eqirpArppu__
+செயல் mARum_eqirpArppu(viLYvukaL) {
+    (நீளம்(viLYvukaL) == 0) எனில் {
         திரும்பு தவறு("விளைவுகள் இல்லை  (no outcomes given)");
     }
 
-    நிகழ்தகவுக்_கூட்டல் = 0;
-    எடையிட்ட_கூட்டல் = 0;
-    ஒவ்வொரு ஒரு_விளைவு இல் விளைவுகள் {
-        நிகழ்தகவுக்_கூட்டல் = நிகழ்தகவுக்_கூட்டல் + ஒரு_விளைவு["நிகழ்தகவு"];
-        எடையிட்ட_கூட்டல் = எடையிட்ட_கூட்டல்
-                            + சதவீதம்(ஒரு_விளைவு["தொகை"], ஒரு_விளைவு["நிகழ்தகவு"]);
+    nikazqakavuk_kUttal = 0;
+    etYyitta_kUttal = 0;
+    ஒவ்வொரு oru_viLYvu இல் viLYvukaL {
+        nikazqakavuk_kUttal = nikazqakavuk_kUttal + oru_viLYvu["nikazqakavu"];
+        etYyitta_kUttal = etYyitta_kUttal
+                            + caqavIqam(oru_viLYvu["qokY"], oru_viLYvu["nikazqakavu"]);
     }
 
-    (நிகழ்தகவுக்_கூட்டல் != 100) எனில் {
+    (nikazqakavuk_kUttal != 100) எனில் {
         திரும்பு தவறு("நிகழ்தகவுகள் நூறாகச் சேரவில்லை  "
                        & "(the probabilities total "
-                       & சொல்லாக்கு(நிகழ்தகவுக்_கூட்டல்) & ", not 100)");
+                       & சொல்லாக்கு(nikazqakavuk_kUttal) & ", not 100)");
     }
-    திரும்பு சரி(வட்டமிடு(எடையிட்ட_கூட்டல், 2));
+    திரும்பு சரி(வட்டமிடு(etYyitta_kUttal, 2));
 }
 
-// மிக_வாய்ப்பான_தொகை(விளைவுகள்)
+// __mika_vAyppAZa_qokY(விளைவுகள்)__
 //
 // __The other method: the single most likely outcome. Suited to a contract with__
 // __only two possible outcomes — a bonus is earned or it is not — where the__
@@ -154,23 +154,23 @@
 // __The choice between the two methods is made per contract and applied__
 // __consistently. It is not a choice to be made afresh each period in whichever__
 // __direction suits.__
-// மிக_வாய்ப்பான_தொகை(விளைவுகள்) — மிகுந்த வாய்ப்புள்ள ஒற்றை விளைவின் தொகை
-செயல் மிக_வாய்ப்பான_தொகை(விளைவுகள்) {
-    (நீளம்(விளைவுகள்) == 0) எனில் {
+// __mika_vAyppAZa_qokY(விளைவுகள்) — மிகுந்த வாய்ப்புள்ள ஒற்றை விளைவின் தொகை__
+செயல் mika_vAyppAZa_qokY(viLYvukaL) {
+    (நீளம்(viLYvukaL) == 0) எனில் {
         திரும்பு தவறு("விளைவுகள் இல்லை  (no outcomes given)");
     }
-    சிறந்த_தொகை = விளைவுகள்[0]["தொகை"];
-    சிறந்த_நிகழ்தகவு = விளைவுகள்[0]["நிகழ்தகவு"];
-    ஒவ்வொரு ஒரு_விளைவு இல் விளைவுகள் {
-        (ஒரு_விளைவு["நிகழ்தகவு"] > சிறந்த_நிகழ்தகவு) எனில் {
-            சிறந்த_தொகை = ஒரு_விளைவு["தொகை"];
-            சிறந்த_நிகழ்தகவு = ஒரு_விளைவு["நிகழ்தகவு"];
+    ciRanqa_qokY = viLYvukaL[0]["qokY"];
+    ciRanqa_nikazqakavu = viLYvukaL[0]["nikazqakavu"];
+    ஒவ்வொரு oru_viLYvu இல் viLYvukaL {
+        (oru_viLYvu["nikazqakavu"] > ciRanqa_nikazqakavu) எனில் {
+            ciRanqa_qokY = oru_viLYvu["qokY"];
+            ciRanqa_nikazqakavu = oru_viLYvu["nikazqakavu"];
         }
     }
-    திரும்பு சரி(வட்டமிடு(சிறந்த_தொகை, 2));
+    திரும்பு சரி(வட்டமிடு(ciRanqa_qokY, 2));
 }
 
-// கட்டுப்பாட்டுடன்(மாறும்_தொகை, சேர்க்கும்_பகுதி)
+// __kattuppAttutaZ(மாறும்_தொகை, சேர்க்கும்_பகுதி)__
 //
 // __**The constraint**, and it is the half of variable consideration that gets__
 // __dropped. An estimate is included in the transaction price only to the extent__
@@ -185,14 +185,14 @@
 //
 // __சேர்க்கும்_பகுதி is the portion that survives the constraint, out of a__
 // __hundred. It is a judgement, so it is a parameter, and there is no default.__
-// கட்டுப்பாட்டுடன்(மதிப்பீடு, கட்டுப்பாட்டு_எல்லை) — திரும்பப் பெறும் அபாயம் கருதி வரம்பிட்ட மதிப்பு
-செயல் கட்டுப்பாட்டுடன்(மாறும்_தொகை, சேர்க்கும்_பகுதி) {
-    (சேர்க்கும்_பகுதி <= 0) எனில் { திரும்பு 0; }
-    (சேர்க்கும்_பகுதி >= 100) எனில் { திரும்பு வட்டமிடு(மாறும்_தொகை, 2); }
-    திரும்பு வட்டமிடு(சதவீதம்(மாறும்_தொகை, சேர்க்கும்_பகுதி), 2);
+// __kattuppAttutaZ(மதிப்பீடு, கட்டுப்பாட்டு_எல்லை) — திரும்பப் பெறும் அபாயம் கருதி வரம்பிட்ட மதிப்பு__
+செயல் kattuppAttutaZ(mARum_qokY, cErkkum_pakuqi) {
+    (cErkkum_pakuqi <= 0) எனில் { திரும்பு 0; }
+    (cErkkum_pakuqi >= 100) எனில் { திரும்பு வட்டமிடு(mARum_qokY, 2); }
+    திரும்பு வட்டமிடு(caqavIqam(mARum_qokY, cErkkum_pakuqi), 2);
 }
 
-// பரிமாற்ற_மதிப்பு(நிலையான_தொகை, கட்டுப்படுத்திய_மாறும்_தொகை,
+// __parimARRa_maqippu(நிலையான_தொகை, கட்டுப்படுத்திய_மாறும்_தொகை,__
 //                   வாடிக்கையாளருக்குச்_செலுத்தியது, நிதிக்_கூறு)
 //
 // __The transaction price: what the entity expects to be **entitled** to, not__
@@ -208,20 +208,20 @@
 // __where payment is due long before or long after delivery, part of the money__
 // __is for the time and not for the goods. Pass 0 where there is none, which is__
 // __the usual case and always the case when the gap is under a year.__
-// பரிமாற்ற_மதிப்பு(நிலையான_தொகை, மாறும்_தொகை, பண_மதிப்புச்_சரிப்பு) — ஒப்பந்தத்தின் மொத்தப் பரிமாற்ற மதிப்பு
-செயல் பரிமாற்ற_மதிப்பு(நிலையான_தொகை, கட்டுப்படுத்திய_மாறும்_தொகை,
-                         வாடிக்கையாளருக்குச்_செலுத்தியது, நிதிக்_கூறு) {
-    விடை = நிலையான_தொகை + கட்டுப்படுத்திய_மாறும்_தொகை
-           - வாடிக்கையாளருக்குச்_செலுத்தியது - நிதிக்_கூறு;
-    (விடை < 0) எனில் { திரும்பு 0; }
-    திரும்பு வட்டமிடு(விடை, 2);
+// __parimARRa_maqippu(நிலையான_தொகை, மாறும்_தொகை, பண_மதிப்புச்_சரிப்பு) — ஒப்பந்தத்தின் மொத்தப் பரிமாற்ற மதிப்பு__
+செயல் parimARRa_maqippu(nilYyAZa_qokY, kattuppatuqqiya_mARum_qokY,
+                         vAtikkYyALarukkuc_celuqqiyaqu, niqik_kURu) {
+    vitY = nilYyAZa_qokY + kattuppatuqqiya_mARum_qokY
+           - vAtikkYyALarukkuc_celuqqiyaqu - niqik_kURu;
+    (vitY < 0) எனில் { திரும்பு 0; }
+    திரும்பு வட்டமிடு(vitY, 2);
 }
 
 // =========================================================================
 // __படி 4 — allocation__
 // =========================================================================
 //
-// கடமைகளுக்கு_ஒதுக்கு(பரிமாற்றத்_தொகை, கடமைகள்)
+// __katamYkaLukku_oqukku(பரிமாற்றத்_தொகை, கடமைகள்)__
 //
 // __The transaction price is allocated in proportion to **standalone selling__
 // __prices** — not to the prices stated in the contract, which is the whole__
@@ -236,57 +236,57 @@
 //
 // __Obligations whose standalone selling prices sum to zero are a தவறு: with no__
 // __basis there is no allocation, and dividing equally would be an invention.__
-// கடமைகளுக்கு_ஒதுக்கு(பரிமாற்ற_மதிப்பு, கடமைகள்) — தனி விற்பனை மதிப்பின் விகிதத்தில் ஒதுக்கும்
-செயல் கடமைகளுக்கு_ஒதுக்கு(பரிமாற்றத்_தொகை, கடமைகள்) {
-    (நீளம்(கடமைகள்) == 0) எனில் {
+// __katamYkaLukku_oqukku(parimARRa_maqippu, கடமைகள்) — தனி விற்பனை மதிப்பின் விகிதத்தில் ஒதுக்கும்__
+செயல் katamYkaLukku_oqukku(parimARRaq_qokY, katamYkaL) {
+    (நீளம்(katamYkaL) == 0) எனில் {
         திரும்பு தவறு("கடமைகள் இல்லை  (no performance obligations)");
     }
 
-    எடைகள் = [];
-    எடைக்_கூட்டல் = 0;
-    ஒவ்வொரு ஒரு_கடமை இல் கடமைகள் {
+    etYkaL = [];
+    etYk_kUttal = 0;
+    ஒவ்வொரு oru_katamY இல் katamYkaL {
         // __Weights in paise as well, so the proportions are integers.__
-        இந்த_எடை = வட்டமிடு(ஒரு_கடமை["தனி_விற்பனை_மதிப்பு"] * 100, 0);
-        எடைகள் = இணை(எடைகள், இந்த_எடை);
-        எடைக்_கூட்டல் = எடைக்_கூட்டல் + இந்த_எடை;
+        inqa_etY = வட்டமிடு(oru_katamY["qaZi_viRpaZY_maqippu"] * 100, 0);
+        etYkaL = இணை(etYkaL, inqa_etY);
+        etYk_kUttal = etYk_kUttal + inqa_etY;
     }
 
-    (எடைக்_கூட்டல் <= 0) எனில் {
+    (etYk_kUttal <= 0) எனில் {
         திரும்பு தவறு("தனி விற்பனை விலைகள் இல்லை  "
                        & "(the standalone selling prices total nothing, so "
                        & "there is no basis to allocate on)");
     }
 
-    பங்குகள் = விகிதத்தில்_பிரி(வட்டமிடு(பரிமாற்றத்_தொகை * 100, 0), எடைகள்);
+    pawkukaL = vikiqaqqil_piri(வட்டமிடு(parimARRaq_qokY * 100, 0), etYkaL);
 
-    விடை = [];
-    எண்ணி = 0;
-    ஒவ்வொரு ஒரு_கடமை இல் கடமைகள் {
-        விடை = இணை(விடை, {"குறி": ஒரு_கடமை["குறி"],
-                            "விவரம்": ஒரு_கடமை["விவரம்"],
-                            "காலப்போக்கிலா": ஒரு_கடமை["காலப்போக்கிலா"],
-                            "தனி_விற்பனை_மதிப்பு": ஒரு_கடமை["தனி_விற்பனை_மதிப்பு"],
-                            "ஒதுக்கிய_மதிப்பு": பங்குகள்[எண்ணி] / 100});
-        எண்ணி = எண்ணி + 1;
+    vitY = [];
+    eNNi = 0;
+    ஒவ்வொரு oru_katamY இல் katamYkaL {
+        vitY = இணை(vitY, {"kuRi": oru_katamY["kuRi"],
+                            "vivaram": oru_katamY["vivaram"],
+                            "kAlappOkkilA": oru_katamY["kAlappOkkilA"],
+                            "qaZi_viRpaZY_maqippu": oru_katamY["qaZi_viRpaZY_maqippu"],
+                            "oqukkiya_maqippu": pawkukaL[eNNi] / 100});
+        eNNi = eNNi + 1;
     }
-    திரும்பு சரி(விடை);
+    திரும்பு சரி(vitY);
 }
 
-// ஒதுக்கியதன்_கூட்டல்(ஒதுக்கிய_கடமைகள்)
+// __oqukkiyaqaZ_kUttal(ஒதுக்கிய_கடமைகள்)__
 //
 // __What the allocation adds back to. Exists so a caller can assert it, because__
 // __an allocation that does not reconcile to the transaction price is the__
 // __failure this whole approach is designed to make impossible.__
-// ஒதுக்கியதன்_கூட்டல்(ஒதுக்கிய_கடமைகள்) — ஒதுக்கிய தொகைகளின் கூட்டுத்தொகை
-செயல் ஒதுக்கியதன்_கூட்டல்(ஒதுக்கிய_கடமைகள்) {
-    கூட்டல் = 0;
-    ஒவ்வொரு ஒரு_கடமை இல் ஒதுக்கிய_கடமைகள் {
-        கூட்டல் = கூட்டல் + ஒரு_கடமை["ஒதுக்கிய_மதிப்பு"];
+// __oqukkiyaqaZ_kUttal(ஒதுக்கிய_கடமைகள்) — ஒதுக்கிய தொகைகளின் கூட்டுத்தொகை__
+செயல் oqukkiyaqaZ_kUttal(oqukkiya_katamYkaL) {
+    kUttal = 0;
+    ஒவ்வொரு oru_katamY இல் oqukkiya_katamYkaL {
+        kUttal = kUttal + oru_katamY["oqukkiya_maqippu"];
     }
-    திரும்பு வட்டமிடு(கூட்டல், 2);
+    திரும்பு வட்டமிடு(kUttal, 2);
 }
 
-// எஞ்சிய_முறை(பரிமாற்றத்_தொகை, அறிந்த_விலைகள்)
+// __eWciya_muRY(பரிமாற்றத்_தொகை, அறிந்த_விலைகள்)__
 //
 // __The residual approach: where one obligation's standalone selling price is__
 // __highly variable or uncertain, take the observable prices of the others and__
@@ -300,21 +300,21 @@
 // __A residual of nothing or less is a தவறு: it means the observable prices__
 // __already exhaust the transaction price, and an obligation cannot be worth__
 // __nothing merely because the arithmetic ran out.__
-// எஞ்சிய_முறை(பரிமாற்ற_மதிப்பு, அறியப்பட்ட_மதிப்புகள்) — மற்றவற்றைக் கழித்து எஞ்சியதை ஒதுக்கும் முறை
-செயல் எஞ்சிய_முறை(பரிமாற்றத்_தொகை, அறிந்த_விலைகள்) {
-    அறிந்தவற்றின்_கூட்டல் = 0;
-    ஒவ்வொரு ஒரு_விலை இல் அறிந்த_விலைகள் {
-        அறிந்தவற்றின்_கூட்டல் = அறிந்தவற்றின்_கூட்டல் + ஒரு_விலை;
+// __eWciya_muRY(parimARRa_maqippu, அறியப்பட்ட_மதிப்புகள்) — மற்றவற்றைக் கழித்து எஞ்சியதை ஒதுக்கும் முறை__
+செயல் eWciya_muRY(parimARRaq_qokY, aRinqa_vilYkaL) {
+    aRinqavaRRiZ_kUttal = 0;
+    ஒவ்வொரு oru_vilY இல் aRinqa_vilYkaL {
+        aRinqavaRRiZ_kUttal = aRinqavaRRiZ_kUttal + oru_vilY;
     }
-    எஞ்சியது = வட்டமிடு(பரிமாற்றத்_தொகை - அறிந்தவற்றின்_கூட்டல், 2);
-    (எஞ்சியது <= 0) எனில் {
+    eWciyaqu = வட்டமிடு(parimARRaq_qokY - aRinqavaRRiZ_kUttal, 2);
+    (eWciyaqu <= 0) எனில் {
         திரும்பு தவறு("எஞ்சிய தொகை இல்லை  "
                        & "(the observable prices leave nothing to allocate)");
     }
-    திரும்பு சரி(எஞ்சியது);
+    திரும்பு சரி(eWciyaqu);
 }
 
-// தள்ளுபடியை_ஒதுக்கு(தள்ளுபடித்_தொகை, கடமைகள், குறிப்பிட்ட_குறிகள்)
+// __qaLLupatiyY_oqukku(தள்ளுபடித்_தொகை, கடமைகள், குறிப்பிட்ட_குறிகள்)__
 //
 // __A discount is allocated **proportionately to every obligation**, unless__
 // __there is observable evidence that it belongs to only some of them — in which__
@@ -326,29 +326,29 @@
 //
 // __குறிப்பிட்ட_குறிகள் is the list of obligation codes the evidence points to;__
 // __an empty list means proportionate across all.__
-// தள்ளுபடியை_ஒதுக்கு(தள்ளுபடித்_தொகை, கடமைகள், குறிப்பிட்ட_குறிகள்) — தள்ளுபடியைக் கடமைகளுக்குப் பிரிக்கும்
-செயல் தள்ளுபடியை_ஒதுக்கு(தள்ளுபடித்_தொகை, கடமைகள், குறிப்பிட்ட_குறிகள்) {
-    இலக்குகள் = [];
-    ஒவ்வொரு ஒரு_கடமை இல் கடமைகள் {
-        (நீளம்(குறிப்பிட்ட_குறிகள்) == 0) எனில் {
-            இலக்குகள் = இணை(இலக்குகள், ஒரு_கடமை);
+// __qaLLupatiyY_oqukku(தள்ளுபடித்_தொகை, கடமைகள், குறிப்பிட்ட_குறிகள்) — தள்ளுபடியைக் கடமைகளுக்குப் பிரிக்கும்__
+செயல் qaLLupatiyY_oqukku(qaLLupatiq_qokY, katamYkaL, kuRippitta_kuRikaL) {
+    ilakkukaL = [];
+    ஒவ்வொரு oru_katamY இல் katamYkaL {
+        (நீளம்(kuRippitta_kuRikaL) == 0) எனில் {
+            ilakkukaL = இணை(ilakkukaL, oru_katamY);
         } இன்றேல் {
-            (குறியில்_உள்ளதா(குறிப்பிட்ட_குறிகள், ஒரு_கடமை["குறி"])) எனில் {
-                இலக்குகள் = இணை(இலக்குகள், ஒரு_கடமை);
+            (kuRiyil_uLLaqA(kuRippitta_kuRikaL, oru_katamY["kuRi"])) எனில் {
+                ilakkukaL = இணை(ilakkukaL, oru_katamY);
             }
         }
     }
-    (நீளம்(இலக்குகள்) == 0) எனில் {
+    (நீளம்(ilakkukaL) == 0) எனில் {
         திரும்பு தவறு("தள்ளுபடிக்கு இலக்கு இல்லை  "
                        & "(no obligation matches the evidence given)");
     }
-    திரும்பு கடமைகளுக்கு_ஒதுக்கு(தள்ளுபடித்_தொகை, இலக்குகள்);
+    திரும்பு katamYkaLukku_oqukku(qaLLupatiq_qokY, ilakkukaL);
 }
 
 // __குறியில்_உள்ளதா(குறிகள், தேடும்_குறி) — is this code in the list?__
-// குறியில்_உள்ளதா(குறிகள், தேடும்_குறி) — இக்குறி பட்டியலில் உள்ளதா
+// __kuRiyil_uLLaqA(குறிகள், தேடும்_குறி) — இக்குறி பட்டியலில் uLLaqA__
 //
-// __Used when checking that a contract's obligations are distinct and accounted for once. Thin wrapper over உள்ளதா, named for what it is looking for so the call sites read as the rule they are enforcing.__
-செயல் குறியில்_உள்ளதா(குறிகள், தேடும்_குறி) {
-    திரும்பு உள்ளதா(குறிகள், தேடும்_குறி);
+// __Used when checking that a contract's obligations are distinct and accounted for once. Thin wrapper over uLLaqA, named for what it is looking for so the call sites read as the rule they are enforcing.__
+செயல் kuRiyil_uLLaqA(kuRikaL, qEtum_kuRi) {
+    திரும்பு uLLaqA(kuRikaL, qEtum_kuRi);
 }

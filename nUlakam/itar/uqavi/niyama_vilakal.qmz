@@ -6,11 +6,11 @@
 இறக்கு "../itar.qmz";
 இறக்கு "../mUZRuppuLLi.qmz";
 
-ஆ = மதிப்பு(முப்புள்ளி_ஆக்கு(3, 5, 13));
-அச்சு நியம_விலகல்(ஆ);
+A = மதிப்பு(muppuLLi_Akku(3, 5, 13));
+அச்சு niyama_vilakal(A);
 
 // __Six because the optimistic and pessimistic points are taken to be three__
 // __deviations either side of the mean — which is an assumption, and the one__
 // __every three-point estimate quietly rests on.__
 // ஆறு என்பது, இரு முனைகளும் சராசரியிலிருந்து மூன்று விலகல்கள் என்ற ஊகத்தின்மீதே
-அச்சு நியம_விலகல்(மதிப்பு(முப்புள்ளி_ஆக்கு(4, 4, 4)));
+அச்சு niyama_vilakal(மதிப்பு(muppuLLi_Akku(4, 4, 4)));

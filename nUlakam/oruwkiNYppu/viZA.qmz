@@ -10,7 +10,7 @@
 // __the last clean sweep.__
 //
 // __Two rules keep the sweep from missing things. The first sweep, with no__
-// __watermark, looks back தொடக்கத்_தேடல்_நாட்கள்() days rather than forever.__
+// __watermark, looks back qotakkaq_qEtal_nAtkaL() days rather than forever.__
 // __Every later one starts a day before the watermark, because an item saved in__
 // __the same second the last sweep ran may or may not have been in it, and__
 // __applying an item twice is harmless while missing it is not. The caller__
@@ -19,42 +19,42 @@
 இறக்கு "../atippatY/col.qmz";
 
 // __தொடக்கத்_தேடல்_நாட்கள்() — how far the first sweep looks back__
-// தொடக்கத்_தேடல்_நாட்கள்() — முதல் தேடல் பின்னோக்கிப் பார்க்கும் நாட்கள்
-செயல் தொடக்கத்_தேடல்_நாட்கள்() { திரும்பு 30; }
+// __qotakkaq_qEtal_nAtkaL() — முதல் தேடல் பின்னோக்கிப் பார்க்கும் nAtkaL__
+செயல் qotakkaq_qEtal_nAtkaL() { திரும்பு 30; }
 
 // __வினா_மேற்கோள்(மூல_உரை) — a WIQL string literal__
-// வினா_மேற்கோள்(மூல_உரை) — வினாவுக்கான மேற்கோள் உரை
+// __viZA_mERkOL(மூல_உரை) — வினாவுக்கான மேற்கோள் உரை__
 //
 // __Single quotes around the text, and any quote inside doubled. A project__
 // __called O'Brien Portal otherwise ends the literal early, and whatever follows__
 // __it is read as query.__
-செயல் வினா_மேற்கோள்(மூல_உரை) {
-    திரும்பு "'" & மாற்று(சொல்லாக்கு(மூல_உரை), "'", "''") & "'";
+செயல் viZA_mERkOL(mUla_urY) {
+    திரும்பு "'" & மாற்று(சொல்லாக்கு(mUla_urY), "'", "''") & "'";
 }
 
 // __தேடல்_தொடக்க_நாள்(நீர்க்குறி, இன்றைய_நாள்) — where this sweep starts__
-// தேடல்_தொடக்க_நாள்(நீர்க்குறி, இன்றைய_நாள்) — இத்தேடல் தொடங்கும் நாள்
+// __qEtal_qotakka_nAL(நீர்க்குறி, இன்றைய_நாள்) — இத்தேடல் தொடங்கும் நாள்__
 //
 // __நீர்க்குறி is the ISO date of the last clean sweep, or "" for none.__
-செயல் தேடல்_தொடக்க_நாள்(நீர்க்குறி, இன்றைய_நாள்) {
-    (நீர்க்குறி == "") எனில் {
-        திரும்பு நாள்_கூட்டு(இன்றைய_நாள், 0 - தொடக்கத்_தேடல்_நாட்கள்());
+செயல் qEtal_qotakka_nAL(nIrkkuRi, iZRYya_nAL) {
+    (nIrkkuRi == "") எனில் {
+        திரும்பு நாள்_கூட்டு(iZRYya_nAL, 0 - qotakkaq_qEtal_nAtkaL());
     }
-    திரும்பு நாள்_கூட்டு(நீர்க்குறி, 0 - 1);
+    திரும்பு நாள்_கூட்டு(nIrkkuRi, 0 - 1);
 }
 
 // __மாறியவை_வினா(திட்டப்_பெயர், முதல்_நாள், பகுதிப்_பாதை) — the WIQL for "changed since"__
-// மாறியவை_வினா(திட்டப்_பெயர், முதல்_நாள், பகுதிப்_பாதை) — இந்நாளுக்குப் பின் மாறியவற்றுக்கான வினா
+// __mARiyavY_viZA(திட்டப்_பெயர், முதல்_நாள், பகுதிப்_பாதை) — இந்நாளுக்குப் பின் மாறியவற்றுக்கான வினா__
 //
 // __Ids only, oldest change first, so the items are applied in the order they__
 // __were edited. பகுதிப்_பாதை narrows the sweep to one area — the project's own__
 // __corner of a shared Azure DevOps project — and "" searches the whole project.__
-செயல் மாறியவை_வினா(திட்டப்_பெயர், முதல்_நாள், பகுதிப்_பாதை) {
-    வினா = "SELECT [System.Id] FROM WorkItems WHERE [System.TeamProject] = "
-           & வினா_மேற்கோள்(திட்டப்_பெயர்)
-           & " AND [System.ChangedDate] >= " & வினா_மேற்கோள்(முதல்_நாள்);
-    (பகுதிப்_பாதை != "") எனில் {
-        வினா = வினா & " AND [System.AreaPath] UNDER " & வினா_மேற்கோள்(பகுதிப்_பாதை);
+செயல் mARiyavY_viZA(qittap_peyar, muqal_nAL, pakuqip_pAqY) {
+    viZA = "SELECT [System.Id] FROM WorkItems WHERE [System.TeamProject] = "
+           & viZA_mERkOL(qittap_peyar)
+           & " AND [System.ChangedDate] >= " & viZA_mERkOL(muqal_nAL);
+    (pakuqip_pAqY != "") எனில் {
+        viZA = viZA & " AND [System.AreaPath] UNDER " & viZA_mERkOL(pakuqip_pAqY);
     }
-    திரும்பு வினா & " ORDER BY [System.ChangedDate] ASC";
+    திரும்பு viZA & " ORDER BY [System.ChangedDate] ASC";
 }

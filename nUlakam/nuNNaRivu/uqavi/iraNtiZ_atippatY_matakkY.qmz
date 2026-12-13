@@ -17,10 +17,10 @@
 இறக்கு "../urYyAkkam.qmz";
 இறக்கு "../utpoqippu.qmz";
 
-அச்சு மதிப்பு(இரண்டின்_அடிப்படை_மடக்கை(8));
-அச்சு மதிப்பு(இரண்டின்_அடிப்படை_மடக்கை(1));
+அச்சு மதிப்பு(iraNtiZ_atippatY_matakkY(8));
+அச்சு மதிப்பு(iraNtiZ_atippatY_matakkY(1));
 
 // __Base two because the measures that use it are counted in halvings: a__
 // __result at rank two is worth half of one at rank one.__
 // அடிப்படை இரண்டு; அளவீடுகள் பாதியாகக் குறைவதிலேயே எண்ணப்படுகின்றன
-அச்சு தவறா(இரண்டின்_அடிப்படை_மடக்கை(0));
+அச்சு தவறா(iraNtiZ_atippatY_matakkY(0));

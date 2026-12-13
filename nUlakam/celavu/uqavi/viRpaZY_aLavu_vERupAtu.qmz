@@ -16,6 +16,6 @@
 // __not look more profitable merely because it was sold dear — the price effect__
 // __is already in the rate variance and counting it twice overstates the month.__
 // நியம பங்களிப்பின்மீதே; விலை விளைவு ஏற்கெனவே வீத வேறுபாட்டில் உள்ளது
-அச்சு விற்பனை_அளவு_வேறுபாடு(200, 10000, 9000);
-அச்சு விற்பனை_அளவு_வேறுபாடு(200, 10000, 11000);
-அச்சு விற்பனை_அளவு_வேறுபாடு(200, 10000, 10000);
+அச்சு viRpaZY_aLavu_vERupAtu(200, 10000, 9000);
+அச்சு viRpaZY_aLavu_vERupAtu(200, 10000, 11000);
+அச்சு viRpaZY_aLavu_vERupAtu(200, 10000, 10000);

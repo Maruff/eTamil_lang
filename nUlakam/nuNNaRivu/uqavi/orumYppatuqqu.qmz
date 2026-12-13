@@ -20,10 +20,10 @@
 // __Done once when a document is embedded, so similarity is a dot product__
 // __rather than a division at every comparison.__
 // ஆவணம் பொதியப்படும்போதே ஒருமுறை; ஒவ்வொரு ஒப்பீட்டிலும் வகுத்தல் தேவையில்லை
-ஒருமை = ஒருமைப்படுத்து([3, 4]);
-அச்சு வட்டமிடு((திசை_அளவு(ஒருமை)), 6);
-அச்சு வட்டமிடு(ஒருமை[0], 4);
+orumY = orumYppatuqqu([3, 4]);
+அச்சு வட்டமிடு((qicY_aLavu(orumY)), 6);
+அச்சு வட்டமிடு(orumY[0], 4);
 
 // __A zero vector is returned as it is rather than divided by its length.__
 // பூஜ்ஜியத் திசையன் அப்படியே திரும்பும்
-அச்சு ஒருமைப்படுத்து([0, 0])[0];
+அச்சு orumYppatuqqu([0, 0])[0];

@@ -5,12 +5,12 @@
 
 இறக்கு "../cOqaZY.qmz";
 
-ஓட்டம் = சோதனை_தொடக்கம்("வேறுபடு");
+Ottam = cOqaZY_qotakkam("வேறுபடு");
 
 // __For the checks where the interesting thing is that a value changed, or__
 // __that two ids are not the same one twice.__
 // மதிப்பு மாறியிருக்க வேண்டும் என்பதைச் சோதிக்க
-ஓட்டம் = வேறுபடு(ஓட்டம், "கடன்", "வரவு", "a debit is not a credit");
-ஓட்டம் = வேறுபடு(ஓட்டம், வட்டமிடு(2.5, 0), வட்டமிடு(2.4, 0), "and these round apart");
+Ottam = vERupatu(Ottam, "கடன்", "வரவு", "a debit is not a credit");
+Ottam = vERupatu(Ottam, வட்டமிடு(2.5, 0), வட்டமிடு(2.4, 0), "and these round apart");
 
-அச்சு ஓட்டம்["வெற்றி"];
+அச்சு Ottam["veRRi"];

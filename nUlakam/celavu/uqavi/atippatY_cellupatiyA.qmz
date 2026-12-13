@@ -12,10 +12,10 @@
 இறக்கு "../ceyalmuRY.qmz";
 இறக்கு "../niyamam.qmz";
 
-அச்சு அடிப்படை_செல்லுபடியா(அடிப்படை_அலகுகள்());
-அச்சு அடிப்படை_செல்லுபடியா("ஏதோ");
+அச்சு atippatY_cellupatiyA(atippatY_alakukaL());
+அச்சு atippatY_cellupatiyA("ஏதோ");
 
 // __Checked before a rate is computed, because a rate on a base nobody__
 // __recognises is a number that will be used all year.__
 // விகிதம் கணக்கிடுமுன் சரிபார்க்கப்படுகிறது
-அச்சு தவறா(உள்வாங்கல்_விகிதம்(600000, 30000, "ஏதோ"));
+அச்சு தவறா(uLvAwkal_vikiqam(600000, 30000, "ஏதோ"));

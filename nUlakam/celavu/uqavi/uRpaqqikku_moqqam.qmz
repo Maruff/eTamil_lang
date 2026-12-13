@@ -12,11 +12,11 @@
 இறக்கு "../ceyalmuRY.qmz";
 இறக்கு "../niyamam.qmz";
 
-சேவைகள் = [சேவை_நிலையம்_ஆக்கு("S1", 100000,
-               [பகிர்வு_ஆக்கு("P1", 60), பகிர்வு_ஆக்கு("P2", 40)])];
+cEvYkaL = [cEvY_nilYyam_Akku("S1", 100000,
+               [pakirvu_Akku("P1", 60), pakirvu_Akku("P2", 40)])];
 
 // __Which must equal what started, whichever method was used. It is the only__
 // __way to tell that an apportionment lost something on the way.__
-// எந்த முறையிலும் இது தொடங்கியதற்கே சமம்
-அச்சு உற்பத்திக்கு_மொத்தம்(படிநிலைப்_பகிர்வு(சேவைகள், ["P1", "P2"]));
-அச்சு நேரடிச்_செலவின்_மொத்தம்(சேவைகள்);
+// __எந்த முறையிலும் இது தொடங்கியதற்கே camam__
+அச்சு uRpaqqikku_moqqam(patinilYp_pakirvu(cEvYkaL, ["P1", "P2"]));
+அச்சு nEratic_celaviZ_moqqam(cEvYkaL);

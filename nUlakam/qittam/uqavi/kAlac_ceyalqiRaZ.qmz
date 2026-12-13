@@ -11,11 +11,11 @@
 இறக்கு "../Ittu_maqippu.qmz";
 இறக்கு "../oppanqa_vakY.qmz";
 
-அச்சு வட்டமிடு(மதிப்பு(காலச்_செயல்திறன்(250000, 300000)), 4);
+அச்சு வட்டமிடு(மதிப்பு(kAlac_ceyalqiRaZ(250000, 300000)), 4);
 
 // __It tends to one as a project finishes, whatever happened: at the end every__
 // __project has earned all of its value and planned all of it. A schedule index__
 // __is at its least useful when a project is most likely to be late.__
 // முடியும்போது இது ஒன்றை நெருங்கும்; அப்போதுதான் இது மிகக் குறைந்த பயனுள்ளது
-அச்சு மதிப்பு(காலச்_செயல்திறன்(1000000, 1000000));
-அச்சு தவறா(காலச்_செயல்திறன்(250000, 0));
+அச்சு மதிப்பு(kAlac_ceyalqiRaZ(1000000, 1000000));
+அச்சு தவறா(kAlac_ceyalqiRaZ(250000, 0));

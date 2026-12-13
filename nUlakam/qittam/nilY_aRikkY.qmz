@@ -18,55 +18,55 @@
 இறக்கு "paNi.qmz";
 
 // __அடுத்தவைக்_காலம்() — how far ahead "next steps" looks, in days__
-// அடுத்தவைக்_காலம்() — அடுத்த படிகளுக்குப் பார்க்கும் நாட்கள்
-செயல் அடுத்தவைக்_காலம்() { திரும்பு 14; }
+// __atuqqavYk_kAlam() — அடுத்த படிகளுக்குப் பார்க்கும் nAtkaL__
+செயல் atuqqavYk_kAlam() { திரும்பு 14; }
 
 // __அறிக்கைக்_காலம்(முந்தைய_அறிக்கை_நாள், இன்றைய_நாள்) — the period this report covers__
-// அறிக்கைக்_காலம்(முந்தைய_அறிக்கை_நாள், இன்றைய_நாள்) — இவ்வறிக்கை உள்ளடக்கும் காலம்
+// __aRikkYk_kAlam(முந்தைய_அறிக்கை_நாள், இன்றைய_நாள்) — இவ்வறிக்கை உள்ளடக்கும் காலம்__
 //
 // __{தொடக்கம், முடிவு}, both inclusive. Pass "" as the previous date for the__
 // __first report.__
-செயல் அறிக்கைக்_காலம்(முந்தைய_அறிக்கை_நாள், இன்றைய_நாள்) {
-    (முந்தைய_அறிக்கை_நாள் == "") எனில் {
-        திரும்பு { தொடக்கம்: நாள்_கூட்டு(இன்றைய_நாள், 0 - 6), முடிவு: இன்றைய_நாள் };
+செயல் aRikkYk_kAlam(munqYya_aRikkY_nAL, iZRYya_nAL) {
+    (munqYya_aRikkY_nAL == "") எனில் {
+        திரும்பு { qotakkam: நாள்_கூட்டு(iZRYya_nAL, 0 - 6), mutivu: iZRYya_nAL };
     }
-    திரும்பு { தொடக்கம்: நாள்_கூட்டு(முந்தைய_அறிக்கை_நாள், 1), முடிவு: இன்றைய_நாள் };
+    திரும்பு { qotakkam: நாள்_கூட்டு(munqYya_aRikkY_nAL, 1), mutivu: iZRYya_nAL };
 }
 
 // __அறிக்கை_வேட்பாளர்கள்(பணிகள், காலம், இன்றைய_நாள்) — the proposed achievements, blockers and next steps__
-// அறிக்கை_வேட்பாளர்கள்(பணிகள், காலம், இன்றைய_நாள்) — சாதனைகள், தடைகள், அடுத்த படிகள்
+// __aRikkY_vEtpALarkaL(பணிகள், காலம், இன்றைய_நாள்) — சாதனைகள், தடைகள், அடுத்த படிகள்__
 //
 // __{சாதனைகள், தடைகள், அடுத்தவை}, each a list of tasks:__
 //
 //   __சாதனைகள்  done, with முடிந்த_நாள் inside the period__
 //   __தடைகள்    in progress and past the due date__
 //   __அடுத்தவை  not done, not cancelled, and either in progress already or__
-//             __planned to start within அடுத்தவைக்_காலம்() days__
+//             __planned to start within atuqqavYk_kAlam() days__
 //
 // __A task can be both a blocker and a next step, and is listed in both: it is__
 // __late, and it is also what the team is doing next. Hiding it from one list to__
 // __keep them disjoint would understate one or the other.__
-செயல் அறிக்கை_வேட்பாளர்கள்(பணிகள், காலம், இன்றைய_நாள்) {
-    எல்லை_நாள் = நாள்_கூட்டு(இன்றைய_நாள், அடுத்தவைக்_காலம்());
-    சாதனைகள் = [];
-    தடைகள் = [];
-    அடுத்தவை = [];
-    ஒவ்வொரு ஒரு_பணி இல் பணிகள் {
-        பணி_நிலை = ஒரு_பணி.நடப்பு_நிலை;
-        முடிந்த_நாள் = புலம்_அல்லது(ஒரு_பணி, "முடிந்த_நாள்", "");
-        தொடக்க_நாள் = புலம்_அல்லது(ஒரு_பணி, "தொடக்க_நாள்", "");
-        (பணி_முடிந்ததா(பணி_நிலை) மற்றும் முடிந்த_நாள் >= காலம்.தொடக்கம்
-            மற்றும் முடிந்த_நாள் <= காலம்.முடிவு மற்றும் முடிந்த_நாள் != "") எனில் {
-            சாதனைகள் = இணை(சாதனைகள், ஒரு_பணி);
+செயல் aRikkY_vEtpALarkaL(paNikaL, kAlam, iZRYya_nAL) {
+    ellY_nAL = நாள்_கூட்டு(iZRYya_nAL, atuqqavYk_kAlam());
+    cAqaZYkaL = [];
+    qatYkaL = [];
+    atuqqavY = [];
+    ஒவ்வொரு oru_paNi இல் paNikaL {
+        paNi_nilY = oru_paNi.natappu_nilY;
+        mutinqa_nAL = புலம்_அல்லது(oru_paNi, "mutinqa_nAL", "");
+        qotakka_nAL = புலம்_அல்லது(oru_paNi, "qotakka_nAL", "");
+        (paNi_mutinqaqA(paNi_nilY) மற்றும் mutinqa_nAL >= kAlam.qotakkam
+            மற்றும் mutinqa_nAL <= kAlam.mutivu மற்றும் mutinqa_nAL != "") எனில் {
+            cAqaZYkaL = இணை(cAqaZYkaL, oru_paNi);
         }
-        (பணி_நிலை == "நடப்பில்" மற்றும் பணி_நிலுவையா(ஒரு_பணி, இன்றைய_நாள்)) எனில் {
-            தடைகள் = இணை(தடைகள், ஒரு_பணி);
+        (paNi_nilY == "நடப்பில்" மற்றும் paNi_niluvYyA(oru_paNi, iZRYya_nAL)) எனில் {
+            qatYkaL = இணை(qatYkaL, oru_paNi);
         }
-        திறந்தது = (இல்லை பணி_முடிந்ததா(பணி_நிலை)) மற்றும் பணி_நிலை != "கைவிட்டது";
-        விரைவில் = தொடக்க_நாள் != "" மற்றும் தொடக்க_நாள் <= எல்லை_நாள்;
-        (திறந்தது மற்றும் (பணி_நிலை == "நடப்பில்" அல்லது விரைவில்)) எனில் {
-            அடுத்தவை = இணை(அடுத்தவை, ஒரு_பணி);
+        qiRanqaqu = (இல்லை paNi_mutinqaqA(paNi_nilY)) மற்றும் paNi_nilY != "கைவிட்டது";
+        virYvil = qotakka_nAL != "" மற்றும் qotakka_nAL <= ellY_nAL;
+        (qiRanqaqu மற்றும் (paNi_nilY == "நடப்பில்" அல்லது virYvil)) எனில் {
+            atuqqavY = இணை(atuqqavY, oru_paNi);
         }
     }
-    திரும்பு { சாதனைகள்: சாதனைகள், தடைகள்: தடைகள், அடுத்தவை: அடுத்தவை };
+    திரும்பு { cAqaZYkaL: cAqaZYkaL, qatYkaL: qatYkaL, atuqqavY: atuqqavY };
 }

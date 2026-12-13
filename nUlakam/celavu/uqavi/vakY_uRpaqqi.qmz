@@ -15,5 +15,5 @@
 // __The only kind where cost is finally absorbed into units. Everything else__
 // __has to be re-apportioned into one of these before a product can be costed.__
 // செலவு அலகுகளில் உள்வாங்கப்படும் ஒரே வகை இதுவே
-அச்சு வகை_உற்பத்தி();
-அச்சு உற்பத்தி_நிலையமா(மதிப்பு(நிலையம்_ஆக்கு("P1", "இயந்திரப் பட்டறை", வகை_உற்பத்தி())));
+அச்சு vakY_uRpaqqi();
+அச்சு uRpaqqi_nilYyamA(மதிப்பு(nilYyam_Akku("P1", "இயந்திரப் பட்டறை", vakY_uRpaqqi())));

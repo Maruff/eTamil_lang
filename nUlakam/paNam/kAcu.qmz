@@ -30,97 +30,97 @@
 
 இறக்கு "../atippatY/kaNiqam.qmz";
 
-பைசா_ஒரு_ரூபாய் = 100;
+pYcA_oru_rUpAy = 100;
 
 // __--- making it ------------------------------------------------------------__
 //
-// __ரூபாயும்_பைசாவும்(ரூபாய், பைசா) — ₹2.05 is ரூபாயும்_பைசாவும்(2, 5)__
-// ரூபாயும்_பைசாவும்(ரூபாய், பைசா) — ரூபாயையும் பைசாவையும் சேர்த்து மொத்தப் பைசாவாக்கும்
+// __ரூபாயும்_பைசாவும்(rUpAy, பைசா) — ₹2.05 is rUpAyum_pYcAvum(2, 5)__
+// __rUpAyum_pYcAvum(rUpAy, பைசா) — ரூபாயையும் பைசாவையும் சேர்த்து மொத்தப் பைசாவாக்கும்__
 //
 // __Two whole numbers rather than one written 2.05, so that a program in paise__
 // __never has a fractional literal in it anywhere.__
-செயல் ரூபாயும்_பைசாவும்(ரூபாய், பைசா) {
-    திரும்பு ரூபாய் * பைசா_ஒரு_ரூபாய் + பைசா;
+செயல் rUpAyum_pYcAvum(rUpAy, pYcA) {
+    திரும்பு rUpAy * pYcA_oru_rUpAy + pYcA;
 }
 
-// __ரூபாயாக(ரூபாய்) — whole rupees__
-// ரூபாயாக(ரூபாய்) — முழு ரூபாயை மொத்தப் பைசாவாக்கும்
-செயல் ரூபாயாக(ரூபாய்) {
-    திரும்பு ரூபாய் * பைசா_ஒரு_ரூபாய்;
+// __ரூபாயாக(rUpAy) — whole rupees__
+// __rUpAyAka(rUpAy) — முழு ரூபாயை மொத்தப் பைசாவாக்கும்__
+செயல் rUpAyAka(rUpAy) {
+    திரும்பு rUpAy * pYcA_oru_rUpAy;
 }
 
 // __--- showing it -----------------------------------------------------------__
 //
 // __காசு_உரை(மொத்த_பைசா) — "2.05", built from the two halves rather than by__
-// காசு_உரை(மொத்த_பைசா) — பைசாவை ரூபாய்.பைசா வடிவ உரையாக்கும்
+// __kAcu_urY(மொத்த_பைசா) — பைசாவை rUpAy.பைசா வடிவ உரையாக்கும்__
 // __dividing, so no fraction is ever produced to be formatted.__
-செயல் காசு_உரை(மொத்த_பைசா) {
-    குறி = "";
-    அளவு = மொத்த_பைசா;
-    (மொத்த_பைசா < 0) எனில் {
-        குறி = "-";
-        அளவு = 0 - மொத்த_பைசா;
+செயல் kAcu_urY(moqqa_pYcA) {
+    kuRi = "";
+    aLavu = moqqa_pYcA;
+    (moqqa_pYcA < 0) எனில் {
+        kuRi = "-";
+        aLavu = 0 - moqqa_pYcA;
     }
 
-    ரூபாய்ப்_பகுதி = தரை(அளவு / பைசா_ஒரு_ரூபாய்);
-    பைசாப்_பகுதி = அளவு - ரூபாய்ப்_பகுதி * பைசா_ஒரு_ரூபாய்;
+    rUpAyp_pakuqi = தரை(aLavu / pYcA_oru_rUpAy);
+    pYcAp_pakuqi = aLavu - rUpAyp_pakuqi * pYcA_oru_rUpAy;
 
-    (பைசாப்_பகுதி < 10) எனில் {
-        திரும்பு குறி & ரூபாய்ப்_பகுதி & ".0" & பைசாப்_பகுதி;
+    (pYcAp_pakuqi < 10) எனில் {
+        திரும்பு kuRi & rUpAyp_pakuqi & ".0" & pYcAp_pakuqi;
     }
-    திரும்பு குறி & ரூபாய்ப்_பகுதி & "." & பைசாப்_பகுதி;
+    திரும்பு kuRi & rUpAyp_pakuqi & "." & pYcAp_pakuqi;
 }
 
 // __--- the exact operations -------------------------------------------------__
 //
 // __Addition, subtraction and multiplication by a count: exact on any backend,__
 // __because whole numbers are exact in a double.__
-// காசு_கூட்டு(அ, ஆ) — இரு பணத் தொகைகளைக் கூட்டும்
-செயல் காசு_கூட்டு(அ, ஆ) { திரும்பு அ + ஆ; }
+// __kAcu_kUttu(அ, ஆ) — இரு பணத் தொகைகளைக் கூட்டும்__
+செயல் kAcu_kUttu(a, A) { திரும்பு a + A; }
 // __காசு_கழி(அ, ஆ) — subtract one money amount from another__
-// காசு_கழி(அ, ஆ) — ஒரு தொகையிலிருந்து இன்னொன்றைக் கழிக்கும்
+// __kAcu_kazi(அ, ஆ) — ஒரு தொகையிலிருந்து இன்னொன்றைக் கழிக்கும்__
 //
-// __Plain subtraction, named for symmetry with காசு_கூட்டு so money arithmetic reads the same way throughout. No rounding: the operands are already at the scale money is held in, and rounding a difference that was never rounded into existence only loses paise.__
-செயல் காசு_கழி(அ, ஆ) { திரும்பு அ - ஆ; }
+// __Plain subtraction, named for symmetry with kAcu_kUttu so money arithmetic reads the same way throughout. No rounding: the operands are already at the scale money is held in, and rounding a difference that was never rounded into existence only loses paise.__
+செயல் kAcu_kazi(a, A) { திரும்பு a - A; }
 
 // __காசு_மடங்கு(மொத்த_பைசா, எண்ணிக்கை) — a price times a quantity__
-// காசு_மடங்கு(மொத்த_பைசா, எண்ணிக்கை) — விலையை எண்ணிக்கையால் பெருக்கும்
-செயல் காசு_மடங்கு(மொத்த_பைசா, எண்ணிக்கை) {
-    திரும்பு மொத்த_பைசா * எண்ணிக்கை;
+// __kAcu_matawku(மொத்த_பைசா, எண்ணிக்கை) — விலையை எண்ணிக்கையால் பெருக்கும்__
+செயல் kAcu_matawku(moqqa_pYcA, eNNikkY) {
+    திரும்பு moqqa_pYcA * eNNikkY;
 }
 
 // __காசு_கூட்டல்(பட்டியல்) — a column of money__
-// காசு_கூட்டல்(பட்டியல்) — பணத் தொகைகளின் பட்டியலைக் கூட்டும்
-செயல் காசு_கூட்டல்(பட்டியல்) {
-    கூட்டல் = 0;
-    ஒவ்வொரு ஒன்று இல் பட்டியல் {
-        கூட்டல் = கூட்டல் + ஒன்று;
+// __kAcu_kUttal(பட்டியல்) — பணத் தொகைகளின் பட்டியலைக் கூட்டும்__
+செயல் kAcu_kUttal(pattiyal) {
+    kUttal = 0;
+    ஒவ்வொரு oZRu இல் pattiyal {
+        kUttal = kUttal + oZRu;
     }
-    திரும்பு கூட்டல்;
+    திரும்பு kUttal;
 }
 
 // __--- the operation that needs rounding -----------------------------------__
 //
 // __விழுக்காடு_காசு(மொத்த_பைசா, மேல், கீழ்) — a rate as a fraction__
-// விழுக்காடு_காசு(மொத்த_பைசா, மேல், கீழ்) — வீதத்தைப் பின்னமாகக் கொண்டு தொகையைக் கணக்கிடும்
+// __vizukkAtu_kAcu(மொத்த_பைசா, மேல், கீழ்) — வீதத்தைப் பின்னமாகக் கொண்டு தொகையைக் கணக்கிடும்__
 //
 // __18% is மேல்=18, கீழ்=100. A rate of 7.5% is 75 and 1000, because writing 7.5__
 // __would be the fractional literal this whole approach avoids.__
 //
 // __Rounded half-up, once, at the end. Rounding at each step of a calculation is__
 // __how a total stops matching the sum of its lines.__
-செயல் விழுக்காடு_காசு(மொத்த_பைசா, மேல், கீழ்) {
-    (கீழ் == 0) எனில் { திரும்பு 0; }
-    (மொத்த_பைசா < 0) எனில் {
-        திரும்பு 0 - விழுக்காடு_காசு(0 - மொத்த_பைசா, மேல், கீழ்);
+செயல் vizukkAtu_kAcu(moqqa_pYcA, mEl, kIz) {
+    (kIz == 0) எனில் { திரும்பு 0; }
+    (moqqa_pYcA < 0) எனில் {
+        திரும்பு 0 - vizukkAtu_kAcu(0 - moqqa_pYcA, mEl, kIz);
     }
     // __+ கீழ்/2 before dividing is half-up rounding done in whole numbers.__
-    திரும்பு தரை((மொத்த_பைசா * மேல் + தரை(கீழ் / 2)) / கீழ்);
+    திரும்பு தரை((moqqa_pYcA * mEl + தரை(kIz / 2)) / kIz);
 }
 
 // __--- the split that does not lose paise ----------------------------------__
 //
-// சமமாகப்_பிரி(மொத்த_பைசா, எத்தனை)
+// __camamAkap_piri(மொத்த_பைசா, எத்தனை)__
 //
 // __Ten rupees three ways is 3.34, 3.33, 3.33 — not 3.33 three times, which__
 // __loses a paisa, and not 3.34 three times, which invents one. The remainder is__
@@ -129,58 +129,58 @@
 // __This is the classic way money disappears from a ledger: every share rounded__
 // __the same way, and the total quietly short.__
 // __சமமாகப்_பிரி(மொத்த_பைசா, எத்தனை) — split an amount evenly, losing no paisa__
-// சமமாகப்_பிரி(மொத்த_பைசா, எத்தனை) — தொகையைச் சமமாகப் பிரிக்கும்; மீதிப் பைசா தொலையாது
-செயல் சமமாகப்_பிரி(மொத்த_பைசா, எத்தனை) {
-    (எத்தனை <= 0) எனில் { திரும்பு []; }
+// __camamAkap_piri(மொத்த_பைசா, எத்தனை) — தொகையைச் சமமாகப் பிரிக்கும்; மீதிப் பைசா தொலையாது__
+செயல் camamAkap_piri(moqqa_pYcA, eqqaZY) {
+    (eqqaZY <= 0) எனில் { திரும்பு []; }
 
-    அடிப்படை = தரை(மொத்த_பைசா / எத்தனை);
-    மீதம் = மொத்த_பைசா - அடிப்படை * எத்தனை;
+    atippatY = தரை(moqqa_pYcA / eqqaZY);
+    mIqam = moqqa_pYcA - atippatY * eqqaZY;
 
-    பங்குகள் = [];
-    எண்ணி = 0;
-    (எண்ணி < எத்தனை) சுற்று {
-        இந்தப்_பங்கு = அடிப்படை;
-        (எண்ணி < மீதம்) எனில் {
-            இந்தப்_பங்கு = அடிப்படை + 1;
+    pawkukaL = [];
+    eNNi = 0;
+    (eNNi < eqqaZY) சுற்று {
+        inqap_pawku = atippatY;
+        (eNNi < mIqam) எனில் {
+            inqap_pawku = atippatY + 1;
         }
-        பங்குகள் = இணை(பங்குகள், இந்தப்_பங்கு);
-        எண்ணி = எண்ணி + 1;
+        pawkukaL = இணை(pawkukaL, inqap_pawku);
+        eNNi = eNNi + 1;
     }
-    திரும்பு பங்குகள்;
+    திரும்பு pawkukaL;
 }
 
 // __--- splitting in proportion ---------------------------------------------__
 //
-// விகிதத்தில்_பிரி(மொத்த_பைசா, எடைகள்)
+// __vikiqaqqil_piri(மொத்த_பைசா, எடைகள்)__
 //
 // __Apportioning a total by weights — a cost across departments, a duty across__
 // __line items. Same discipline: the shares must add to the total, so the last__
 // __one takes whatever is left rather than being rounded independently.__
 // __விகிதத்தில்_பிரி(மொத்த_பைசா, எடைகள்) — apportion an amount by weights, losing no paisa__
-// விகிதத்தில்_பிரி(மொத்த_பைசா, எடைகள்) — எடைகளுக்கு ஏற்பத் தொகையைப் பிரிக்கும்
-செயல் விகிதத்தில்_பிரி(மொத்த_பைசா, எடைகள்) {
-    மொத்த_எடை = 0;
-    ஒவ்வொரு ஒரு_எடை இல் எடைகள் {
-        மொத்த_எடை = மொத்த_எடை + ஒரு_எடை;
+// __vikiqaqqil_piri(மொத்த_பைசா, எடைகள்) — எடைகளுக்கு ஏற்பத் தொகையைப் பிரிக்கும்__
+செயல் vikiqaqqil_piri(moqqa_pYcA, etYkaL) {
+    moqqa_etY = 0;
+    ஒவ்வொரு oru_etY இல் etYkaL {
+        moqqa_etY = moqqa_etY + oru_etY;
     }
-    (மொத்த_எடை <= 0) எனில் { திரும்பு []; }
+    (moqqa_etY <= 0) எனில் { திரும்பு []; }
 
-    பங்குகள் = [];
-    ஒதுக்கியது = 0;
-    எண்ணி = 0;
-    எத்தனை = நீளம்(எடைகள்);
+    pawkukaL = [];
+    oqukkiyaqu = 0;
+    eNNi = 0;
+    eqqaZY = நீளம்(etYkaL);
 
-    (எண்ணி < எத்தனை) சுற்று {
-        (எண்ணி == எத்தனை - 1) எனில் {
+    (eNNi < eqqaZY) சுற்று {
+        (eNNi == eqqaZY - 1) எனில் {
             // __The last share closes the total exactly.__
-            இந்தப்_பங்கு = மொத்த_பைசா - ஒதுக்கியது;
+            inqap_pawku = moqqa_pYcA - oqukkiyaqu;
         }
         இன்றேல் {
-            இந்தப்_பங்கு = தரை(மொத்த_பைசா * எடைகள்[எண்ணி] / மொத்த_எடை);
+            inqap_pawku = தரை(moqqa_pYcA * etYkaL[eNNi] / moqqa_etY);
         }
-        பங்குகள் = இணை(பங்குகள், இந்தப்_பங்கு);
-        ஒதுக்கியது = ஒதுக்கியது + இந்தப்_பங்கு;
-        எண்ணி = எண்ணி + 1;
+        pawkukaL = இணை(pawkukaL, inqap_pawku);
+        oqukkiyaqu = oqukkiyaqu + inqap_pawku;
+        eNNi = eNNi + 1;
     }
-    திரும்பு பங்குகள்;
+    திரும்பு pawkukaL;
 }

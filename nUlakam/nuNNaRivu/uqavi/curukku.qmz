@@ -19,9 +19,9 @@
 
 // __The ellipsis matters: a model given a passage that stops mid-sentence with__
 // __no sign of it will answer as though the sentence ended there.__
-// முக்குறி முக்கியம்; இல்லையெனில் வாக்கியம் அங்கேயே முடிந்ததாக மாதிரி எண்ணும்
-அச்சு சுருக்கு("வணக்கம் உலகம்", 7);
+// __முக்குறி முக்கியம்; இல்லையெனில் வாக்கியம் அங்கேயே முடிந்ததாக mAqiri எண்ணும்__
+அச்சு curukku("வணக்கம் உலகம்", 7);
 
 // __Something already short enough is left exactly as it is.__
 // ஏற்கெனவே குறுகியது அப்படியே
-அச்சு சுருக்கு("வணக்கம்", 50);
+அச்சு curukku("வணக்கம்", 50);

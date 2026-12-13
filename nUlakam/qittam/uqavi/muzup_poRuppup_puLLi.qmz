@@ -15,9 +15,9 @@
 // __every further rupee is the seller's. It is the most important number in a__
 // __fixed-price incentive contract and the one least often computed.__
 // இதுவரை மிகை பகிரப்படும்; இதற்குப் பின் முழுவதும் விற்பவருடையது
-புள்ளி = மதிப்பு(முழுப்_பொறுப்புப்_புள்ளி(1000000, 100000, 1250000, 0.5));
-அச்சு புள்ளி;
+puLLi = மதிப்பு(muzup_poRuppup_puLLi(1000000, 100000, 1250000, 0.5));
+அச்சு puLLi;
 
 // __At that cost the price reaches the ceiling exactly.__
 // அந்தச் செலவில் விலை சரியாக உச்சத்தைத் தொடுகிறது
-அச்சு (நிலை_விலை_ஊக்கம்(1000000, 100000, 1250000, 0.5, புள்ளி))["இறுதி_விலை"];
+அச்சு (nilY_vilY_Ukkam(1000000, 100000, 1250000, 0.5, puLLi))["iRuqi_vilY"];

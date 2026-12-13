@@ -1,0 +1,104 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Isha Maruff and Esan Maruff
+// __atiqqaLam_சோதனை — tests for the kernel slice__
+இறக்கு "../cOqaZY/cOqaZY.qmz";
+இறக்கு "atiqqaLam.qmz";
+இறக்கு "../atippatY/poruL.qmz";
+
+Ottam = cOqaZY_qotakkam("atiqqaLam — அடித்தளம்");
+
+// __--- validation accumulates ----------------------------------------------__
+ca = atiqqaLam_caripArppu_puqiqu();
+ca = atiqqaLam_qEvY(ca, "name", "", "பெயர் வேண்டும்");
+ca = atiqqaLam_qEvY(ca, "gstin", இன்மை, "GSTIN வேண்டும்");
+ca = atiqqaLam_qEvY(ca, "phone", "9", "சரி");
+Ottam = camam(Ottam, நீளம்(ca.pizYkaL), 2, "both missing fields are reported, not just the first");
+Ottam = uRuqicey(Ottam, இல்லை atiqqaLam_cariyA(ca), "and the validation is not ok");
+Ottam = uRuqicey(Ottam, atiqqaLam_cariyA(atiqqaLam_caripArppu_puqiqu()), "an empty validation is ok");
+a = atiqqaLam_caripArppu_puqiqu();
+A = atiqqaLam_pizY_cEr(a, "f", "code", "msg");
+Ottam = camam(Ottam, நீளம்(a.pizYkaL), 0, "adding an error does not change the original");
+
+// __--- numbers -------------------------------------------------------------__
+Ottam = camam(Ottam, atiqqaLam_niqiyANtu("2026-12-13", 4), "2026-27", "December 2026 is in 2026-27");
+Ottam = camam(Ottam, atiqqaLam_niqiyANtu("2027-03-31", 4), "2026-27", "31 March ends the year");
+Ottam = camam(Ottam, atiqqaLam_niqiyANtu("2027-04-01", 4), "2027-28", "1 April starts the next");
+Ottam = camam(Ottam, atiqqaLam_niqiyANtu("2026-12-13", 1), "2026", "a January start is the calendar year");
+Ottam = camam(Ottam, atiqqaLam_niqiyANtu("2099-04-01", 4), "2099-00", "the century wraps in the two-digit end");
+Ottam = camam(Ottam, மதிப்பு(atiqqaLam_AvaNa_eN("SI", "2026-27", 7)), "SI/2026-27/000007", "a document number");
+Ottam = uRuqicey(Ottam, தவறா(atiqqaLam_AvaNa_eN("SI", "2026-27", 0)), "a counter of 0 is refused");
+
+// __--- permissions -----------------------------------------------------------__
+pA = { marunqALar: ["sales.create", "stock.read"], nirvAki: ["*"], ezuqqar: [] };
+oruvar = { kuRi: "u1", pAqqirawkaL: ["marunqALar"], kuqqakY: "t1", niRuvaZam: "c1" };
+Ottam = uRuqicey(Ottam, atiqqaLam_aZumaqi_uNtA(pA, oruvar, "sales.create"), "a role grants its permission");
+Ottam = uRuqicey(Ottam, இல்லை atiqqaLam_aZumaqi_uNtA(pA, oruvar, "ledger.post"), "and nothing else");
+Ottam = uRuqicey(Ottam, atiqqaLam_aZumaqi_uNtA(pA, { kuRi: "u2", pAqqirawkaL: ["nirvAki"], kuqqakY: "t1", niRuvaZam: "c1" }, "ledger.post"), "the wildcard grants everything");
+Ottam = uRuqicey(Ottam, இல்லை atiqqaLam_aZumaqi_uNtA(pA, { kuRi: "u3", pAqqirawkaL: [], kuqqakY: "t1", niRuvaZam: "c1" }, "sales.create"), "no role, no permission");
+Ottam = uRuqicey(Ottam, இல்லை atiqqaLam_aZumaqi_uNtA(pA, { kuRi: "u4", pAqqirawkaL: ["ghost"], kuqqakY: "t1", niRuvaZam: "c1" }, "sales.create"), "an unknown role grants nothing");
+Ottam = uRuqicey(Ottam, atiqqaLam_paqivu_urimY(oruvar, { kuqqakY: "t1", niRuvaZam: "c1" }), "own company's record");
+Ottam = uRuqicey(Ottam, இல்லை atiqqaLam_paqivu_urimY(oruvar, { kuqqakY: "t1", niRuvaZam: "c2" }), "another company's record is not visible");
+Ottam = uRuqicey(Ottam, இல்லை atiqqaLam_paqivu_urimY(oruvar, { kuqqakY: "t2", niRuvaZam: "c1" }), "another tenant's record is not visible");
+
+payaZarkaL = [{ kuRi: "a", mElALar: மெய், ceyalil: மெய் }, { kuRi: "b", mElALar: மெய், ceyalil: பொய் }, { kuRi: "c", mElALar: பொய், ceyalil: மெய் }];
+Ottam = uRuqicey(Ottam, atiqqaLam_katYci_mElALar(payaZarkaL, "a"), "a is the last ACTIVE manager (b is inactive)");
+Ottam = uRuqicey(Ottam, இல்லை atiqqaLam_katYci_mElALar(payaZarkaL, "c"), "demoting c leaves a");
+
+// __--- the list query --------------------------------------------------------__
+ne = ["name", "mrp", "created_at"];
+vi = மதிப்பு(atiqqaLam_viZA_Akku("product", ne, [atiqqaLam_vatikatti("mrp", "ge", 1000), atiqqaLam_vatikatti("name", "like", "%para%")], "name", பொய், 2, 20, "t1", "c1"));
+Ottam = camam(Ottam, vi.aLavurukkaL, ["t1", "c1", 1000, "%para%"], "values travel as parameters, tenant first");
+Ottam = uRuqicey(Ottam, koNtuLLaqA(vi.viZA, "\"kuqqakY_kuRi\" = $1 AND \"niRuvaZam_kuRi\" = $2"), "the tenant and company predicate is always present");
+Ottam = uRuqicey(Ottam, koNtuLLaqA(vi.viZA, "LIMIT 20 OFFSET 20"), "page 2 of 20 starts at offset 20");
+Ottam = uRuqicey(Ottam, koNtuLLaqA(vi.viZA, "\"mrp\" >= $3 AND \"name\" ILIKE $4"), "filter placeholders are numbered after the tenant and company");
+Ottam = uRuqicey(Ottam, இல்லை koNtuLLaqA(vi.viZA, "para"), "no value is spliced into the SQL text");
+Ottam = uRuqicey(Ottam, koNtuLLaqA(vi.eNNikkY_viZA, "COUNT(*)"), "a count query is returned with it");
+Ottam = uRuqicey(Ottam, koNtuLLaqA(vi.viZA, "SELECT \"name\", \"mrp\", \"created_at\" FROM \"product\""), "it selects the allow-listed columns, not *");
+Ottam = uRuqicey(Ottam, தவறா(atiqqaLam_viZA_Akku("product", ne, [atiqqaLam_vatikatti("name; DROP TABLE x", "eq", 1)], "name", பொய், 1, 20, "t1", "c1")), "an injected column name is refused");
+Ottam = uRuqicey(Ottam, தவறா(atiqqaLam_viZA_Akku("product", ne, [], "evil", பொய், 1, 20, "t1", "c1")), "an unlisted sort column is refused");
+Ottam = uRuqicey(Ottam, தவறா(atiqqaLam_viZA_Akku("product", ne, [atiqqaLam_vatikatti("name", "OR 1=1 --", 1)], "name", பொய், 1, 20, "t1", "c1")), "an unknown operator is refused");
+Ottam = uRuqicey(Ottam, தவறா(atiqqaLam_viZA_Akku("product", ne, [], "name", பொய், 1, 501, "t1", "c1")), "a page size above 500 is refused");
+Ottam = uRuqicey(Ottam, தவறா(atiqqaLam_viZA_Akku("product", ne, [], "name", பொய், 0, 20, "t1", "c1")), "page 0 is refused");
+
+// __--- types: a request can put anything in any field ---------------------------------__
+Ottam = uRuqicey(Ottam, atiqqaLam_muzu_eNNA(5), "5 is a whole number");
+Ottam = uRuqicey(Ottam, atiqqaLam_muzu_eNNA(0), "0 is a whole number");
+Ottam = uRuqicey(Ottam, இல்லை atiqqaLam_muzu_eNNA(5.5), "5.5 is not");
+Ottam = uRuqicey(Ottam, இல்லை atiqqaLam_muzu_eNNA("5"), "the text 5 is not a number");
+Ottam = uRuqicey(Ottam, இல்லை atiqqaLam_muzu_eNNA(இன்மை), "null is not");
+Ottam = uRuqicey(Ottam, இல்லை atiqqaLam_muzu_eNNA([5]), "an array is not");
+Ottam = uRuqicey(Ottam, இல்லை atiqqaLam_muzu_eNNA(மெய்), "a boolean is not");
+Ottam = uRuqicey(Ottam, atiqqaLam_urYyA("a"), "a string is a string");
+Ottam = uRuqicey(Ottam, இல்லை atiqqaLam_urYyA(1), "a number is not a string");
+Ottam = uRuqicey(Ottam, atiqqaLam_eNNA(2.5), "2.5 is a number");
+Ottam = uRuqicey(Ottam, இல்லை atiqqaLam_eNNA("2.5"), "the text 2.5 is not");
+
+// __--- dates ---------------------------------------------------------------------__
+Ottam = uRuqicey(Ottam, atiqqaLam_nAL_cariyA("2026-12-13"), "an ordinary date is valid");
+Ottam = uRuqicey(Ottam, atiqqaLam_nAL_cariyA("2028-02-29"), "29 February in a leap year is valid");
+Ottam = uRuqicey(Ottam, atiqqaLam_nAL_cariyA("2000-02-29"), "2000 is a leap year (divisible by 400)");
+Ottam = uRuqicey(Ottam, இல்லை atiqqaLam_nAL_cariyA("2027-02-29"), "29 February in a common year is refused");
+Ottam = uRuqicey(Ottam, இல்லை atiqqaLam_nAL_cariyA("1900-02-29"), "1900 is not a leap year (divisible by 100, not 400)");
+Ottam = uRuqicey(Ottam, இல்லை atiqqaLam_nAL_cariyA("2026-13-01"), "month 13 is refused");
+Ottam = uRuqicey(Ottam, இல்லை atiqqaLam_nAL_cariyA("2026-04-31"), "31 April is refused");
+Ottam = uRuqicey(Ottam, இல்லை atiqqaLam_nAL_cariyA("2026-00-10"), "month 0 is refused");
+Ottam = uRuqicey(Ottam, இல்லை atiqqaLam_nAL_cariyA("garbage"), "text is refused");
+Ottam = uRuqicey(Ottam, இல்லை atiqqaLam_nAL_cariyA("2026-1-1"), "a short form is refused");
+Ottam = uRuqicey(Ottam, இல்லை atiqqaLam_nAL_cariyA("2026/12/13"), "other separators are refused");
+Ottam = uRuqicey(Ottam, இல்லை atiqqaLam_nAL_cariyA("2026-1e-13"), "letters in a number are refused");
+Ottam = uRuqicey(Ottam, இல்லை atiqqaLam_nAL_cariyA(""), "an empty string is refused");
+Ottam = uRuqicey(Ottam, இல்லை atiqqaLam_nAL_cariyA(12), "a number is refused");
+
+// __--- numbers that arrive as text (a URL query string) ------------------------------__
+Ottam = camam(Ottam, மதிப்பு(atiqqaLam_urYyilirunqu_muzu_eN("90")), 90, "90 is read as 90");
+Ottam = camam(Ottam, மதிப்பு(atiqqaLam_urYyilirunqu_muzu_eN("0")), 0, "0 is read as 0");
+Ottam = camam(Ottam, மதிப்பு(atiqqaLam_urYyilirunqu_muzu_eN("007")), 7, "leading zeros are read as the number");
+Ottam = uRuqicey(Ottam, தவறா(atiqqaLam_urYyilirunqu_muzu_eN("")), "empty text is refused");
+Ottam = uRuqicey(Ottam, தவறா(atiqqaLam_urYyilirunqu_muzu_eN("-3")), "a negative is refused");
+Ottam = uRuqicey(Ottam, தவறா(atiqqaLam_urYyilirunqu_muzu_eN("1e2")), "an exponent is refused");
+Ottam = uRuqicey(Ottam, தவறா(atiqqaLam_urYyilirunqu_muzu_eN(" 5")), "a space is refused");
+Ottam = uRuqicey(Ottam, தவறா(atiqqaLam_urYyilirunqu_muzu_eN("1.5")), "a fraction is refused");
+Ottam = uRuqicey(Ottam, தவறா(atiqqaLam_urYyilirunqu_muzu_eN("1234567890")), "ten digits are refused");
+Ottam = uRuqicey(Ottam, தவறா(atiqqaLam_urYyilirunqu_muzu_eN(5)), "a number that is not text is refused");
+
+cOqaZY_mutivu(Ottam);

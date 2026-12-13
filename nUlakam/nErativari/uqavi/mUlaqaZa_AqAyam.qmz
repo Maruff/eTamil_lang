@@ -13,13 +13,13 @@
 // __Transfer costs — brokerage, stamp duty on the sale — come off the sale__
 // __value, and improvements are added to the cost.__
 // மாற்றல் செலவுகள் விற்ற மதிப்பிலிருந்து; மேம்பாடுகள் கொள்முதல் செலவில்
-அச்சு மூலதன_ஆதாயம்(5000000, 100000, 1000000, 500000);
+அச்சு mUlaqaZa_AqAyam(5000000, 100000, 1000000, 500000);
 
 // __It can be a loss, which is a different thing from a gain of nothing: a__
 // __loss can be set off and carried forward.__
 // இது இழப்பாகவும் வரலாம்; அது பூஜ்ஜிய ஆதாயம் அல்ல
-அச்சு மூலதன_ஆதாயம்(800000, 20000, 1000000, 0);
+அச்சு mUlaqaZa_AqAyam(800000, 20000, 1000000, 0);
 
-// __Used with குறியீட்டுச்_செலவு where indexation applies.__
+// __Used with kuRiyIttuc_celavu where indexation applies.__
 // குறியீட்டுச் செலவுடன் சேர்த்துப் பயன்படுத்தப்படுகிறது
-அச்சு மூலதன_ஆதாயம்(5000000, 100000, மதிப்பு(குறியீட்டுச்_செலவு(1000000, 117, 363)), 0);
+அச்சு mUlaqaZa_AqAyam(5000000, 100000, மதிப்பு(kuRiyIttuc_celavu(1000000, 117, 363)), 0);

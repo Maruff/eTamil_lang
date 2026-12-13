@@ -13,7 +13,7 @@
 // __Gross. The third party's charge is a cost of sale, not a deduction from__
 // __revenue.__
 // மொத்தமாக; மூன்றாம் தரப்புச் செலவு விற்பனைச் செலவே
-விடை = முதன்மை_வருவாய்(1000000, 850000);
-அச்சு விடை["வருவாய்"];
-அச்சு விடை["விற்பனைச்_செலவு"];
-அச்சு விடை["லாபம்"];
+vitY = muqaZmY_varuvAy(1000000, 850000);
+அச்சு vitY["varuvAy"];
+அச்சு vitY["viRpaZYc_celavu"];
+அச்சு vitY["lApam"];

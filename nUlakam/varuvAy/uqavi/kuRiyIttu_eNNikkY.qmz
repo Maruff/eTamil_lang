@@ -13,9 +13,9 @@
 // __Three indicators of being a principal: responsibility for fulfilment,__
 // __inventory risk, and discretion over price.__
 // மூன்று குறியீடுகள்: நிறைவேற்றல் பொறுப்பு, சரக்கு இடர், விலை விருப்பம்
-அச்சு குறியீட்டு_எண்ணிக்கை(மெய், மெய், மெய்);
-அச்சு குறியீட்டு_எண்ணிக்கை(மெய், பொய், பொய்);
-அச்சு குறியீட்டு_எண்ணிக்கை(பொய், பொய், பொய்);
+அச்சு kuRiyIttu_eNNikkY(மெய், மெய், மெய்);
+அச்சு kuRiyIttu_eNNikkY(மெய், பொய், பொய்);
+அச்சு kuRiyIttu_eNNikkY(பொய், பொய், பொய்);
 
 // __Control is the test; these only point at it. Two out of three is not a__
 // __rule, and this deliberately does not say which side it falls on.__

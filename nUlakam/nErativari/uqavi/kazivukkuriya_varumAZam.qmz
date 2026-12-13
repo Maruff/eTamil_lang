@@ -14,9 +14,9 @@
 // __— is not available for deductions. A year whose income is all capital gain__
 // __gets no benefit from an insurance premium.__
 // சிறப்பு வீத வருமானத்திற்கு எதிராகக் கழிவுகள் பயன்படாது
-அச்சு கழிவுக்குரிய_வருமானம்(1000000, 400000);
-அச்சு கழிவுக்குரிய_வருமானம்(1000000, 0);
+அச்சு kazivukkuriya_varumAZam(1000000, 400000);
+அச்சு kazivukkuriya_varumAZam(1000000, 0);
 
 // __And it does not go below nothing.__
 // இது பூஜ்ஜியத்திற்குக் கீழ் செல்வதில்லை
-அச்சு கழிவுக்குரிய_வருமானம்(400000, 500000);
+அச்சு kazivukkuriya_varumAZam(400000, 500000);

@@ -16,7 +16,7 @@
 // __the normal loss would have earned — which is why the two are netted rather__
 // __than the gain being taken whole.__
 // குறைவாக இழந்தது ஆதாயமே; ஆனால் கிடைத்திருக்க வேண்டிய கழிவு வருவாய் இழக்கப்படுகிறது
-விடை = அசாதாரண_ஆதாயத்தின்_மதிப்பு(200, 51.58, 20);
-அச்சு விடை["மொத்த_மதிப்பு"];
-அச்சு விடை["இழந்த_கழிவு"];
-அச்சு விடை["நிகர_ஆதாயம்"];
+vitY = acAqAraNa_AqAyaqqiZ_maqippu(200, 51.58, 20);
+அச்சு vitY["moqqa_maqippu"];
+அச்சு vitY["izanqa_kazivu"];
+அச்சு vitY["nikara_AqAyam"];

@@ -1,0 +1,124 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Isha Maruff and Esan Maruff
+// __nUlakam/vaNikam/vilY.qmz — விலை: pricing a retail line from its MRP, in whole paise__
+// எம்ஆர்பியிலிருந்து விற்பனை வரியின் விலை, முழுப் பைசாவில்
+//
+// __Every amount is a whole number of paise. Rounding happens ONCE per line, half up, and__
+// __a document's total is the sum of its rounded lines, so a total always equals its lines.__
+// __Rates are arguments: no GST rate is written here (open question Q6). A rate that is not a__
+// __non-negative number is refused, never read as zero.__
+// __MRP is tax-INCLUSIVE, as on a pack: the tax is carved out of the price, not added to it.__
+
+// __vaNikam_vIqam_cariyA(வீதம்) — a rate is a number between 0 and 100__
+செயல் vaNikam_vIqam_cariyA(vIqam) {
+    திரும்பு vIqam >= 0 மற்றும் vIqam <= 100;
+}
+
+// __vaNikam_variyYp_piri(மொத்தம், வீதம்) — சரி({அடிப்படை, வரி}); அடிப்படை + வரி = மொத்தம்__
+// __split a tax-inclusive amount: base rounded half up, tax is whatever is left, so they add back__
+செயல் vaNikam_variyYp_piri(moqqam, vIqam) {
+    (இல்லை vaNikam_vIqam_cariyA(vIqam) அல்லது moqqam < 0) எனில் {
+        திரும்பு தவறு("வீதம் அல்லது தொகை செல்லாதது  (invalid rate or amount)");
+    }
+    atippatY = வட்டமிடு(moqqam * 100 / (100 + vIqam), 0);
+    திரும்பு சரி({ atippatY: atippatY, vari: moqqam - atippatY });
+}
+
+// __vaNikam_mAnilap_pirippu(வரி, உள்_மாநிலம்) — {மத்தி, மாநிலம், ஒருங்கு}; கூட்டுத்தொகை = வரி__
+// __inside the state: half CGST, the rest SGST (so an odd paisa is never lost). Across states: all IGST.__
+செயல் vaNikam_mAnilap_pirippu(vari, uL_mAnilam) {
+    (இல்லை uL_mAnilam) எனில் { திரும்பு { maqqi: 0, mAnilam: 0, oruwku: vari }; }
+    pAqi = தரை(vari / 2);
+    திரும்பு { maqqi: pAqi, mAnilam: vari - pAqi, oruwku: 0 };
+}
+
+// __vaNikam_qaLLupati_vilY(எம்ஆர்பி, அளவு, தள்ளுபடி_சதவீதம்)__
+// __the amount payable for `அளவு` units at MRP less a percentage, rounded half up, once__
+செயல் vaNikam_qaLLupati_vilY(emArpi, aLavu, qaLLupati_caqavIqam) {
+    (qaLLupati_caqavIqam < 0 அல்லது qaLLupati_caqavIqam > 100 அல்லது aLavu <= 0 அல்லது emArpi < 0) எனில் {
+        திரும்பு தவறு("தள்ளுபடி, அளவு அல்லது எம்ஆர்பி செல்லாதது  (invalid discount, quantity or MRP)");
+    }
+    திரும்பு சரி(வட்டமிடு(emArpi * aLavu * (100 - qaLLupati_caqavIqam) / 100, 0));
+}
+
+// __vaNikam_vari_Akku(எம்ஆர்பி, அளவு, தள்ளுபடி_சதவீதம், வீதம், உள்_மாநிலம், செலவு)__
+// __one priced line: payable, base, tax split, and the cost of goods so the margin is knowable__
+செயல் vaNikam_vari_Akku(emArpi, aLavu, qaLLupati_caqavIqam, vIqam, uL_mAnilam, celavu) {
+    qa = vaNikam_qaLLupati_vilY(emArpi, aLavu, qaLLupati_caqavIqam);
+    (தவறா(qa)) எனில் { திரும்பு qa; }
+    pi = vaNikam_variyYp_piri(மதிப்பு(qa), vIqam);
+    (தவறா(pi)) எனில் { திரும்பு pi; }
+    pirivu = மதிப்பு(pi);
+    pa = vaNikam_mAnilap_pirippu(pirivu.vari, uL_mAnilam);
+    திரும்பு சரி({ moqqam: மதிப்பு(qa), atippatY: pirivu.atippatY, vari: pirivu.vari,
+                   maqqi: pa.maqqi, mAnilam: pa.mAnilam, oruwku: pa.oruwku, celavu: celavu });
+}
+
+// __vaNikam_AvaNam_kUttu(வரிகள்) — the lines added up, then rounded to the nearest rupee with an explicit round-off__
+// __payable = lines rounded half up to a whole rupee; சுற்று_வேறுபாடு = payable - lines (may be negative)__
+செயல் vaNikam_AvaNam_kUttu(varikaL) {
+    mo = 0; ati = 0; va = 0; ma = 0; mA = 0; o = 0; ce = 0;
+    ஒவ்வொரு oru_vari இல் varikaL {
+        mo = mo + oru_vari.moqqam; ati = ati + oru_vari.atippatY; va = va + oru_vari.vari;
+        ma = ma + oru_vari.maqqi; mA = mA + oru_vari.mAnilam; o = o + oru_vari.oruwku; ce = ce + oru_vari.celavu;
+    }
+    celuqqa = வட்டமிடு(mo / 100, 0) * 100;
+    திரும்பு { varikaL_moqqam: mo, atippatY: ati, vari: va, maqqi: ma, mAnilam: mA, oruwku: o, celavu: ce,
+               celuqqa_vENtiyaqu: celuqqa, cuRRu_vERupAtu: celuqqa - mo };
+}
+
+// __vaNikam_ilavaca_aLavu(வாங்கியது, எத்தனைக்கு, இலவசம்)__
+// __a scheme "buy N get M free": whole schemes only, so 25 bought on "buy 10 get 1" earns 2__
+செயல் vaNikam_ilavaca_aLavu(vAwkiyaqu, eqqaZYkku, ilavacam) {
+    (eqqaZYkku <= 0 அல்லது ilavacam < 0 அல்லது vAwkiyaqu < 0) எனில் { திரும்பு 0; }
+    திரும்பு தரை(vAwkiyaqu / eqqaZYkku) * ilavacam;
+}
+
+// __vaNikam_ilApam(அடிப்படை, செலவு) — விற்பனை அடிப்படைக்கும் செலவுக்கும் வேறுபாடு__
+// __margin on the TAX-EXCLUSIVE sale against cost; tax is not profit__
+செயல் vaNikam_ilApam(atippatY, celavu) {
+    திரும்பு atippatY - celavu;
+}
+
+// __vaNikam_kataZ_varampu_cariyA(நிலுவை, புதியது, எல்லைத்_தொகை)__
+// __a credit limit check from three numbers, with no connection: outstanding + new <= limit.__
+// __A limit of 0 means no credit at all, not unlimited.__
+செயல் vaNikam_kataZ_varampu_cariyA(niluvY, puqiyaqu, ellYq_qokY) {
+    திரும்பு niluvY + puqiyaqu <= ellYq_qokY;
+}
+
+// __vaNikam_vari_cEr(அடிப்படை, வீதம்) — சரி({அடிப்படை, வரி, மொத்தம்})__
+// __a VENDOR's bill: the price is tax-EXCLUSIVE, so tax is added on top, rounded half up once. The reverse of vaNikam_variyYp_piri.__
+செயல் vaNikam_vari_cEr(atippatY, vIqam) {
+    (இல்லை vaNikam_vIqam_cariyA(vIqam) அல்லது atippatY < 0) எனில் {
+        திரும்பு தவறு("வீதம் அல்லது தொகை செல்லாதது  (invalid rate or amount)");
+    }
+    va = வட்டமிடு(atippatY * vIqam / 100, 0);
+    திரும்பு சரி({ atippatY: atippatY, vari: va, moqqam: atippatY + va });
+}
+
+// __vaNikam_koLmuqal_vari(அடிப்படை, வீதம், உள்_மாநிலம்) — one purchase line: base, tax and its CGST/SGST/IGST split__
+செயல் vaNikam_koLmuqal_vari(atippatY, vIqam, uL_mAnilam) {
+    va = vaNikam_vari_cEr(atippatY, vIqam);
+    (தவறா(va)) எனில் { திரும்பு va; }
+    pa = vaNikam_mAnilap_pirippu(மதிப்பு(va).vari, uL_mAnilam);
+    திரும்பு சரி({ atippatY: atippatY, vari: மதிப்பு(va).vari, maqqi: pa.maqqi, mAnilam: pa.mAnilam, oruwku: pa.oruwku });
+}
+
+// __vaNikam_koLmuqal_kUttu(வரிகள்) — a purchase's lines added up. No rupee rounding: a vendor's bill is exact to the paisa.__
+செயல் vaNikam_koLmuqal_kUttu(varikaL) {
+    ati = 0; va = 0; ma = 0; mA = 0; o = 0;
+    ஒவ்வொரு oru_vari இல் varikaL { ati = ati + oru_vari.atippatY; va = va + oru_vari.vari; ma = ma + oru_vari.maqqi; mA = mA + oru_vari.mAnilam; o = o + oru_vari.oruwku; }
+    திரும்பு { atippatY: ati, vari: va, maqqi: ma, mAnilam: mA, oruwku: o, moqqam: ati + va };
+}
+
+// __vaNikam_vikiqap_pawku(தொகை, பகுதி, மொத்தம்) — சரி(the share of `தொகை` that `பகுதி` of `மொத்தம்` units carries), half up once__
+// __used by returns: pass what REMAINS of the amount and of the units, so the last return takes exactly what is left__
+// __and the returns always add up to the original, whatever the rounding on the way.__
+செயல் vaNikam_vikiqap_pawku(qokY, pakuqi, moqqam) {
+    (moqqam <= 0 அல்லது pakuqi <= 0 அல்லது pakuqi > moqqam அல்லது qokY < 0) எனில் {
+        திரும்பு தவறு("பகுதி மொத்தத்துக்குள் இருக்க வேண்டும்  (the part must be within the whole)");
+    }
+    (pakuqi == moqqam) எனில் { திரும்பு சரி(qokY); }
+    திரும்பு சரி(வட்டமிடு(qokY * pakuqi / moqqam, 0));
+}

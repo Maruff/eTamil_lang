@@ -27,19 +27,19 @@
 இறக்கு "../atippatY/aNi.qmz";
 
 // __இயல்பு_முகவரி() — where Ollama listens by default__
-// இயல்பு_முகவரி() — உட்பொதிப்புச் சேவை இயல்பாகக் கேட்கும் முகவரி
-செயல் இயல்பு_முகவரி() { திரும்பு "http://127.0.0.1:11434"; }
+// __iyalpu_mukavari() — உட்பொதிப்புச் சேவை இயல்பாகக் கேட்கும் முகவரி__
+செயல் iyalpu_mukavari() { திரும்பு "http://127.0.0.1:11434"; }
 
 // __இயல்பு_மாதிரி() — a small embedding model that runs on modest hardware__
-// இயல்பு_மாதிரி() — சிறிய இயந்திரத்திலும் ஓடும் இயல்பு மாதிரி
+// __iyalpu_mAqiri() — சிறிய இயந்திரத்திலும் ஓடும் இயல்பு mAqiri__
 //
 // __all-minilm is 45 MB and 384 dimensions. Named here so that every caller__
 // __gets the same default, since a mismatch between two callers is exactly the__
 // __failure described above.__
-செயல் இயல்பு_மாதிரி() { திரும்பு "all-minilm"; }
+செயல் iyalpu_mAqiri() { திரும்பு "all-minilm"; }
 
 // __உரை_தயாரி(தலைப்புரை, உடல்பகுதி, எல்லை) — assemble the text to embed__
-// உரை_தயாரி(தலைப்புரை, உடல்பகுதி, எல்லை) — உட்பொதிக்க வேண்டிய உரையைத் தயாரிக்கும்
+// __urY_qayAri(தலைப்புரை, உடல்பகுதி, எல்லை) — உட்பொதிக்க வேண்டிய உரையைத் தயாரிக்கும்__
 //
 // __Several plain words are unavailable as names here. முகவரி, பதில் and__
 // __வரம்பு are all reserved — they are the address, response and constraint__
@@ -51,88 +51,88 @@
 // __identifies it. The title carries most of the signal, which is why it leads.__
 //
 // __தலைப்பு is reserved (it is the HTTP header keyword), hence தலைப்புரை.__
-// உரை_தயாரி(தலைப்புரை, உடல்பகுதி, எல்லை) — தலைப்பை முதலிலும், மாதிரி கவனிக்கும் அளவு உடற்பகுதியையும் சேர்த்து உரையைத் தயாரிக்கும்
-செயல் உரை_தயாரி(தலைப்புரை, உடல்பகுதி, எல்லை) {
-    சுருக்கம் = உடல்பகுதி;
-    (நீளம்(உடல்பகுதி) > எல்லை) எனில் {
-        சுருக்கம் = துண்டு(உடல்பகுதி, 0, எல்லை);
+// __urY_qayAri(தலைப்புரை, உடல்பகுதி, எல்லை) — தலைப்பை முதலிலும், mAqiri கவனிக்கும் அளவு உடற்பகுதியையும் சேர்த்து உரையைத் தயாரிக்கும்__
+செயல் urY_qayAri(qalYppurY, utalpakuqi, ellY) {
+    curukkam = utalpakuqi;
+    (நீளம்(utalpakuqi) > ellY) எனில் {
+        curukkam = quNtu(utalpakuqi, 0, ellY);
     }
-    திரும்பு தலைப்புரை & "\n\n" & சுருக்கம்;
+    திரும்பு qalYppurY & "\n\n" & curukkam;
 }
 
-// __கோரிக்கை_உடல்(மாதிரி, உரைகள்) — the JSON body Ollama's embed endpoint wants__
-// கோரிக்கை_உடல்(மாதிரி, உரைகள்) — உட்பொதிப்புக் கோரிக்கையின் ஜேசான் உடல்
+// __கோரிக்கை_உடல்(mAqiri, உரைகள்) — the JSON body Ollama's embed endpoint wants__
+// __kOrikkY_utal(mAqiri, உரைகள்) — உட்பொதிப்புக் கோரிக்கையின் ஜேசான் உடல்__
 //
 // __Built through ஜேசான்_ஆக்கு rather than by concatenating strings, so that a__
 // __quotation mark or a newline inside a document cannot produce a malformed__
 // __request. Documentation contains both.__
-செயல் கோரிக்கை_உடல்(மாதிரி, உரைகள்) {
-    திரும்பு ஜேசான்_ஆக்கு({ model: மாதிரி, input: உரைகள் });
+செயல் kOrikkY_utal(mAqiri, urYkaL) {
+    திரும்பு ஜேசான்_ஆக்கு({ model: mAqiri, uLLIttu: urYkaL });
 }
 
 // __பதிலைப்_பிரி(பதில்_உரை, எதிர்பார்த்த_எண்ணிக்கை) — read the vectors back__
-// பதிலைப்_பிரி(பதில்_உரை, எதிர்பார்த்த_எண்ணிக்கை) — திசையன்களைப் பதிலிலிருந்து படிக்கும்
+// __paqilYp_piri(பதில்_உரை, எதிர்பார்த்த_எண்ணிக்கை) — திசையன்களைப் பதிலிலிருந்து படிக்கும்__
 //
 // __Refuses a reply with the wrong number of vectors rather than returning the__
 // __ones that arrived. A short batch would silently misalign every vector with__
 // __the wrong document, and nothing downstream could detect it — the search__
 // __would simply return wrong answers with high confidence for ever after.__
-செயல் பதிலைப்_பிரி(பதில்_உரை, எதிர்பார்த்த_எண்ணிக்கை) {
-    பகுத்தது = ஜேசான்_படி(பதில்_உரை);
-    (தவறா(பகுத்தது)) எனில் { திரும்பு பகுத்தது; }
-    விடை_பொருள் = மதிப்பு(பகுத்தது);
-    (புலம்_உள்ளதா(விடை_பொருள், "embeddings") == பொய்) எனில் {
+செயல் paqilYp_piri(paqil_urY, eqirpArqqa_eNNikkY) {
+    pakuqqaqu = ஜேசான்_படி(paqil_urY);
+    (தவறா(pakuqqaqu)) எனில் { திரும்பு pakuqqaqu; }
+    vitY_poruL = மதிப்பு(pakuqqaqu);
+    (புலம்_உள்ளதா(vitY_poruL, "embeddings") == பொய்) எனில் {
         திரும்பு தவறு("பதிலில் embeddings இல்லை  (no embeddings in the reply)");
     }
-    திசையன்கள் = விடை_பொருள்["embeddings"];
-    (நீளம்(திசையன்கள்) != எதிர்பார்த்த_எண்ணிக்கை) எனில் {
-        திரும்பு தவறு("எதிர்பார்த்தது " & சொல்லாக்கு(எதிர்பார்த்த_எண்ணிக்கை)
-                       & ", கிடைத்தது " & சொல்லாக்கு(நீளம்(திசையன்கள்))
+    qicYyaZkaL = vitY_poruL["embeddings"];
+    (நீளம்(qicYyaZkaL) != eqirpArqqa_eNNikkY) எனில் {
+        திரும்பு தவறு("எதிர்பார்த்தது " & சொல்லாக்கு(eqirpArqqa_eNNikkY)
+                       & ", கிடைத்தது " & சொல்லாக்கு(நீளம்(qicYyaZkaL))
                        & "  (vector count does not match the texts sent)");
     }
-    திரும்பு சரி(திசையன்கள்);
+    திரும்பு சரி(qicYyaZkaL);
 }
 
-// __பொதி(இணையவழி, மாதிரி, உரைகள்) — embed a batch of texts__
-// பொதி(இணையவழி, மாதிரி, உரைகள்) — ஒரு தொகுதி உரைகளை உட்பொதிக்கும்
+// __பொதி(இணையவழி, mAqiri, உரைகள்) — embed a batch of texts__
+// __poqi(இணையவழி, mAqiri, உரைகள்) — ஒரு தொகுதி உரைகளை உட்பொதிக்கும்__
 //
 // __A batch rather than one call per text: the per-request overhead dominates__
 // __otherwise. Not an unlimited batch, though — a failure costs the whole batch,__
 // __and on a small machine a very large one can exhaust memory partway.__
-செயல் பொதி(இணையவழி, மாதிரி, உரைகள்) {
-    (நீளம்(உரைகள்) == 0) எனில் { திரும்பு சரி([]); }
-    பதிலிறுப்பு = வலை_பதி(இணையவழி & "/api/embed",
-                      கோரிக்கை_உடல்(மாதிரி, உரைகள்),
+செயல் poqi(iNYyavazi, mAqiri, urYkaL) {
+    (நீளம்(urYkaL) == 0) எனில் { திரும்பு சரி([]); }
+    paqiliRuppu = வலை_பதி(iNYyavazi & "/api/embed",
+                      kOrikkY_utal(mAqiri, urYkaL),
                       { "Content-Type": "application/json" });
-    (தவறா(பதிலிறுப்பு)) எனில் {
-        திரும்பு தவறு("உட்பொதிப்பு சேவையை அணுக முடியவில்லை: " & சொல்லாக்கு(தவறு_மதிப்பு(பதிலிறுப்பு))
+    (தவறா(paqiliRuppu)) எனில் {
+        திரும்பு தவறு("உட்பொதிப்பு சேவையை அணுக முடியவில்லை: " & சொல்லாக்கு(தவறு_மதிப்பு(paqiliRuppu))
                        & "  (could not reach the embedding service)");
     }
-    விடை = மதிப்பு(பதிலிறுப்பு);
-    (விடை.நிலைக்_குறி != 200) எனில் {
-        திரும்பு தவறு("உட்பொதிப்பு சேவை " & சொல்லாக்கு(விடை.நிலைக்_குறி) & " திருப்பியது"
+    vitY = மதிப்பு(paqiliRuppu);
+    (vitY.nilYk_kuRi != 200) எனில் {
+        திரும்பு தவறு("உட்பொதிப்பு சேவை " & சொல்லாக்கு(vitY.nilYk_kuRi) & " திருப்பியது"
                        & "  (the embedding service refused the request)");
     }
-    திரும்பு பதிலைப்_பிரி(விடை.உடலுரை, நீளம்(உரைகள்));
+    திரும்பு paqilYp_piri(vitY.utalurY, நீளம்(urYkaL));
 }
 
-// __ஒன்றைப்_பொதி(இணையவழி, மாதிரி, ஒரு_உரை) — embed a single text, for a question__
-// ஒன்றைப்_பொதி(இணையவழி, மாதிரி, ஒரு_உரை) — ஒரே உரையை உட்பொதிக்கும்; கேள்விக்கு உதவும்
-செயல் ஒன்றைப்_பொதி(இணையவழி, மாதிரி, ஒரு_உரை) {
-    பல = பொதி(இணையவழி, மாதிரி, [ஒரு_உரை]);
-    (தவறா(பல)) எனில் { திரும்பு பல; }
-    திரும்பு சரி(மதிப்பு(பல)[0]);
+// __ஒன்றைப்_பொதி(இணையவழி, mAqiri, ஒரு_உரை) — embed a single text, for a question__
+// __oZRYp_poqi(இணையவழி, mAqiri, ஒரு_உரை) — ஒரே உரையை உட்பொதிக்கும்; கேள்விக்கு உதவும்__
+செயல் oZRYp_poqi(iNYyavazi, mAqiri, oru_urY) {
+    pala = poqi(iNYyavazi, mAqiri, [oru_urY]);
+    (தவறா(pala)) எனில் { திரும்பு pala; }
+    திரும்பு சரி(மதிப்பு(pala)[0]);
 }
 
 // __சேவை_இயங்குகிறதா(இணையவழி) — is there an embedder to talk to at all?__
-// சேவை_இயங்குகிறதா(இணையவழி) — பேசுவதற்கு உட்பொதிப்புச் சேவை உள்ளதா
+// __cEvY_iyawkukiRaqA(இணையவழி) — பேசுவதற்கு உட்பொதிப்புச் சேவை uLLaqA__
 //
 // __Worth asking before a long indexing run, and worth asking separately from__
 // __embedding: "the service is down" and "the text produced no vector" need__
 // __different responses, and a caller that cannot tell them apart will retry__
 // __the wrong one.__
-செயல் சேவை_இயங்குகிறதா(இணையவழி) {
-    பதிலிறுப்பு = வலை_பெறு(இணையவழி & "/api/tags", {});
-    (தவறா(பதிலிறுப்பு)) எனில் { திரும்பு பொய்; }
-    திரும்பு மதிப்பு(பதிலிறுப்பு).நிலைக்_குறி == 200;
+செயல் cEvY_iyawkukiRaqA(iNYyavazi) {
+    paqiliRuppu = வலை_பெறு(iNYyavazi & "/api/tags", {});
+    (தவறா(paqiliRuppu)) எனில் { திரும்பு பொய்; }
+    திரும்பு மதிப்பு(paqiliRuppu).nilYk_kuRi == 200;
 }

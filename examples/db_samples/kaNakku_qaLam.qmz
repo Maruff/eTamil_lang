@@ -29,31 +29,31 @@
 
 // __A parameterised read__
 தளம்_வினா "SELECT peyar, qokY FROM pativukaL WHERE vakY = ? ORDER BY qokY DESC",
-          ["வரவு"], வரவுகள்;
+          ["வரவு"], varavukaL;
 
 அச்சு "வரவுகள்";
 அச்சு "---------------------------------";
-ஒவ்வொரு பதிவு இல் வரவுகள் {
-    அச்சு "  " & பதிவு.peyar & " — " & ரூபாய்(பதிவு.qokY);
+ஒவ்வொரு paqivu இல் varavukaL {
+    அச்சு "  " & paqivu.peyar & " — " & rUpAy(paqivu.qokY);
 }
 
-தளம்_வினா "SELECT peyar, qokY FROM pativukaL WHERE vakY = ?", ["செலவு"], செலவுகள்;
+தளம்_வினா "SELECT peyar, qokY FROM pativukaL WHERE vakY = ?", ["செலவு"], celavukaL;
 
 அச்சு "";
 அச்சு "செலவுகள்";
 அச்சு "---------------------------------";
-ஒவ்வொரு பதிவு இல் செலவுகள் {
-    அச்சு "  " & பதிவு.peyar & " — " & ரூபாய்(பதிவு.qokY);
+ஒவ்வொரு paqivu இல் celavukaL {
+    அச்சு "  " & paqivu.peyar & " — " & rUpAy(paqivu.qokY);
 }
 
-// __புலம்_எடு turns the rows into a column, which கூட்டு can total__
-மொத்த_வரவு = கூட்டு(புலம்_எடு(வரவுகள், "qokY"));
-மொத்த_செலவு = கூட்டு(புலம்_எடு(செலவுகள், "qokY"));
+// __புலம்_எடு turns the rows into a column, which kUttu can total__
+moqqa_varavu = kUttu(pulam_etu(varavukaL, "qokY"));
+moqqa_celavu = kUttu(pulam_etu(celavukaL, "qokY"));
 
 அச்சு "";
 அச்சு "=================================";
-அச்சு "மொத்த வரவு : " & ரூபாய்(மொத்த_வரவு);
-அச்சு "மொத்த செலவு: " & ரூபாய்(மொத்த_செலவு);
-அச்சு "நிகர இருப்பு: " & ரூபாய்(மொத்த_வரவு - மொத்த_செலவு);
+அச்சு "மொத்த வரவு : " & rUpAy(moqqa_varavu);
+அச்சு "மொத்த செலவு: " & rUpAy(moqqa_celavu);
+அச்சு "நிகர இருப்பு: " & rUpAy(moqqa_varavu - moqqa_celavu);
 
 தளம்_பிரி சீகுலைட்;

@@ -13,10 +13,10 @@
 // __Withholding is on the value of the service, not on the tax charged on it —__
 // __where the tax is shown separately on the invoice.__
 // வரியின்மீது மூலவரி இல்லை; வரி தனியே காட்டப்பட்டிருக்க வேண்டும்
-அச்சு வரி_நீக்கிய_அடிப்படை(118000, 18000, மெய்);
+அச்சு vari_nIkkiya_atippatY(118000, 18000, மெய்);
 
 // __On an invoice that does not show it separately, the whole amount is the__
 // __base — and the difference is real money.__
 // தனியே காட்டப்படவில்லையெனில் மொத்தமே அடிப்படை
-அச்சு வரி_நீக்கிய_அடிப்படை(118000, 18000, பொய்);
-அச்சு வரி_நீக்கிய_அடிப்படை(18000, 20000, மெய்);
+அச்சு vari_nIkkiya_atippatY(118000, 18000, பொய்);
+அச்சு vari_nIkkiya_atippatY(18000, 20000, மெய்);

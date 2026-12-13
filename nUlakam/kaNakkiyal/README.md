@@ -10,19 +10,19 @@ Also here: GST on transactions, the rate that applied on a given date, depreciat
 
 | File | What it holds | Functions |
 |---|---|---|
-| `Uqiyam.qmz` | ஊதியம் (payroll) | `மொத்தச்_சம்பளம்` `நாட்களுக்கு_ஏற்ப` `வரம்புடன்_பங்களிப்பு` `தகுதிக்குள்_பங்களிப்பு` `படிநிலை_வரி` `பணிக்கொடை` `சம்பளச்_சீட்டு` |
-| `aRikkYkaL.qmz` | அறிக்கைகள் (financial statements) | `இருப்பாய்வு` `வருமான_அறிக்கை` `இருப்புநிலை` `கால_வருமான_அறிக்கை` `நாள்_இருப்புநிலை` `கால_இருப்பாய்வு` `கணக்கு_அறிக்கை` `பணப்புழக்க_அறிக்கை` `இருப்பாய்வு_அச்சிடு` `வருமான_அறிக்கை_அச்சிடு` `இருப்புநிலை_அச்சிடு` |
+| `Uqiyam.qmz` | ஊதியம் (payroll) | `moqqac_campaLam` `nAtkaLukku_ERpa` `varamputaZ_pawkaLippu` `qakuqikkuL_pawkaLippu` `patinilY_vari` `paNikkotY` `campaLac_cIttu` |
+| `aRikkYkaL.qmz` | அறிக்கைகள் (financial statements) | `இருப்பாய்வு` `வருமான_அறிக்கை` `இருப்புநிலை` `kAla_varumAZa_aRikkY` `nAL_iruppunilY` `kAla_iruppAyvu` `kaNakku_aRikkY` `paNappuzakka_aRikkY` `iruppAyvu_accitu` `varumAZa_aRikkY_accitu` `iruppunilY_accitu` |
 | `coqqu_Uqiyam_cOqaZY.qmz` | tests for depreciation and payroll | — |
-| `kAlam.qmz` | காலம் (reporting periods) | `காலம்_ஆக்கு` `இந்திய_ஆண்டு` `நாட்காட்டி_ஆண்டு` `காலத்தில்_உள்ளதா` `வரையிலா` `காலம்_விவரம்` |
-| `kaNakkukaL.qmz` | கணக்குகள் (chart of accounts) | `வகை_சொத்து` `வகை_பொறுப்பு` `வகை_பங்கு` `வகை_வருவாய்` `வகை_செலவு` `கணக்கு_ஆக்கு` `செல்லுபடியா` `பற்று_இயல்பா` `இருப்புநிலைக்கானதா` `கணக்கு_தேடு` `வகையால்_வடிகட்டு` |
-| `mutippu.qmz` | ஆண்டு முடிப்பு (period close) | `முடிப்பு_பரிவர்த்தனை` `ஆண்டை_முடி` `முடிக்கப்பட்டதா` |
-| `niRuvaZam.qmz` | நிறுவனம் and நாணயம் | `நிறுவனம்_ஆக்கு` `நிறுவனத்துடன்_பதிவிடு` `நிறுவன_வடிகட்டு` `நாணயம்_ஆக்கு` `மாற்று_விகிதம்_ஆக்கு` `அடிப்படைக்கு_மாற்று` `வேறுபாட்டுத்_தொகை` `அன்னிய_வேறுபாடு` |
-| `oqukkItu.qmz` | ஒதுக்கீடு (assignment / clearing) | `ஒதுக்கீடு_ஆக்கு` `ஒதுக்கப்பட்ட_மொத்தம்` `பயன்படுத்தப்பட்டது` `நிலுவைத்_தொகை` `ஒதுக்கு` `நிலுவைப்_பட்டியல்` `வயது_அட்டவணை` `வயது_அட்டவணை_அச்சிடு` |
-| `pErEtu.qmz` | பேரேடு (the ledger) | `வரிசை_ஆக்கு` `பற்று_வரிசை` `வரவு_வரிசை` `பரிவர்த்தனை_ஆக்கு` `மொத்த_பற்று` `மொத்த_வரவு` `சமநிலையா` `பதிவிடு` `கணக்கு_இருப்பு` `கணக்கு_பதிவுகள்` `காலம்_வடிகட்டு` `வரை_வடிகட்டு` `பரிவர்த்தனை_தொகை` `பரிவர்த்தனை_நாள்` `பரிவர்த்தனை_எண்கள்` |
-| `qEymAZam.qmz` | தேய்மானம் (depreciation) | `நேர்கோட்டு_ஆண்டு` `நேர்கோட்டு_விகிதம்` `குறையும்_ஆண்டு` `பகுதி_ஆண்டு` `நேர்கோட்டு_அட்டவணை` `குறையும்_அட்டவணை` `மொத்தத்_தேய்வு` `தொகுதி_தேய்வு` |
-| `vari.qmz` | வணிகவரி (GST) on transactions | `வரி_விகிதம்_ஆக்கு` `வரி_தொகை` `வரியுடன்_மொத்தம்` `அடிப்படையை_பிரி` `மாநில_பிரிப்பு` `விற்பனை_பரிவர்த்தனை` `கொள்முதல்_பரிவர்த்தனை` `பணம்_பெறு` `பணம்_செலுத்து` `ரொக்க_விற்பனை` `ரொக்க_கொள்முதல்` `வரவு_குறிப்பு` `பற்று_குறிப்பு` `எதிர்_பதிவு` `தொடக்க_இருப்பு` |
+| `kAlam.qmz` | காலம் (reporting periods) | `kAlam_Akku` `inqiya_ANtu` `nAtkAtti_ANtu` `kAlaqqil_uLLaqA` `varYyilA` `kAlam_vivaram` |
+| `kaNakkukaL.qmz` | கணக்குகள் (chart of accounts) | `vakY_coqqu` `vakY_poRuppu` `vakY_pawku` `vakY_varuvAy` `vakY_celavu` `kaNakku_Akku` `cellupatiyA` `paRRu_iyalpA` `iruppunilYkkAZaqA` `kaNakku_qEtu` `vakYyAl_vatikattu` |
+| `mutippu.qmz` | ஆண்டு முடிப்பு (period close) | `mutippu_parivarqqaZY` `ANtY_muti` `mutikkappattaqA` |
+| `niRuvaZam.qmz` | நிறுவனம் and நாணயம் | `niRuvaZam_Akku` `niRuvaZaqqutaZ_paqivitu` `niRuvaZa_vatikattu` `nANayam_Akku` `mARRu_vikiqam_Akku` `atippatYkku_mARRu` `vERupAttuq_qokY` `aZZiya_vERupAtu` |
+| `oqukkItu.qmz` | ஒதுக்கீடு (assignment / clearing) | `oqukkItu_Akku` `oqukkappatta_moqqam` `payaZpatuqqappattaqu` `niluvYq_qokY` `oqukku` `niluvYp_pattiyal` `vayaqu_attavaNY` `vayaqu_attavaNY_accitu` |
+| `pErEtu.qmz` | பேரேடு (the ledger) | `varicY_Akku` `paRRu_varicY` `varavu_varicY` `parivarqqaZY_Akku` `moqqa_paRRu` `moqqa_varavu` `camanilYyA` `paqivitu` `kaNakku_iruppu` `kaNakku_paqivukaL` `kAlam_vatikattu` `varY_vatikattu` `parivarqqaZY_qokY` `parivarqqaZY_nAL` `parivarqqaZY_eNkaL` |
+| `qEymAZam.qmz` | தேய்மானம் (depreciation) | `nErkOttu_ANtu` `nErkOttu_vikiqam` `kuRYyum_ANtu` `pakuqi_ANtu` `nErkOttu_attavaNY` `kuRYyum_attavaNY` `moqqaq_qEyvu` `qokuqi_qEyvu` |
+| `vari.qmz` | வணிகவரி (GST) on transactions | `vari_vikiqam_Akku` `vari_qokY` `variyutaZ_moqqam` `atippatYyY_piri` `mAnila_pirippu` `viRpaZY_parivarqqaZY` `koLmuqal_parivarqqaZY` `paNam_peRu` `paNam_celuqqu` `rokka_viRpaZY` `rokka_koLmuqal` `varavu_kuRippu` `paRRu_kuRippu` `eqir_paqivu` `qotakka_iruppu` |
 | `vari_cOqaZY.qmz` | tests for the GST module | — |
-| `vari_vikiqam.qmz` | finding the rate that applied | `விகிதம்_தேடு` `படிகளை_ஏற்று` `படி_வரி_கணக்கிடு` `உள்_மாநிலமா` `மாநிலப்_பெயர்` `மாநிலங்கள்` `சரிபார்க்கப்படாத_விகிதங்கள்` |
+| `vari_vikiqam.qmz` | finding the rate that applied | `vikiqam_qEtu` `patikaLY_ERRu` `pati_vari_kaNakkitu` `uL_mAnilamA` `mAnilap_peyar` `mAnilawkaL` `caripArkkappatAqa_vikiqawkaL` |
 | `vari_vikiqam_cOqaZY.qmz` | tests for finding the rate that applied | — |
 
 `vari_vikiqam.qmz` answers "what rate applied *then*", which is a different question from "what rate applies now" and the one an amended return actually needs.

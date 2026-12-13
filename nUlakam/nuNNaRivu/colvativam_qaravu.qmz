@@ -10,9 +10,9 @@
 // __expands to nothing, and including it would be 880 kB instead of 16.__
 // உருவாக்கப்பட்ட கோப்பு: ஒன்றுக்கு மேற்பட்ட எழுத்து வடிவம் உள்ள பெயர்கள்
 
-// __வடிவக்_குழுக்கள்() — one array per name, holding its spellings__
-// வடிவக்_குழுக்கள்() — ஒவ்வொரு பெயருக்கும் அதன் வடிவங்கள்
-செயல் வடிவக்_குழுக்கள்() {
+// __vativak_kuzukkaL() — one array per name, holding its spellings__
+// ஒவ்வொரு பெயருக்கும் அதன் வடிவங்கள்
+செயல் vativak_kuzukkaL() {
     திரும்பு [
         ["வரவு", "varavu"],
         ["பற்று", "paRRu"],

@@ -10,17 +10,17 @@
 இறக்கு "../muZvari.qmz";
 இறக்கு "../oqqivari.qmz";
 
-ஒப்பந்தம் = பிரிவு_ஆக்கு("194C", "ஒப்பந்தக்காரர்", 1, 30000, 100000);
+oppanqam = pirivu_Akku("194C", "ஒப்பந்தக்காரர்", 1, 30000, 100000);
 
 // __Four payments of 28,000. None of them passes the per-payment threshold and__
 // __the fourth crosses the year, so nothing is withheld until it does and then__
 // __the whole year is.__
 // நான்கு செலுத்தல்கள்; நான்காவதே ஆண்டு எல்லையைத் தாண்டுகிறது
-விளைவு = ஆண்டுப்_பிடித்தம்(ஒப்பந்தம், [28000, 28000, 28000, 28000], 1);
-ஒவ்வொரு ஒரு_வரிசை இல் விளைவு["வரிசைகள்"] { அச்சு ஒரு_வரிசை["பிடித்தம்"]; }
+viLYvu = ANtup_pitiqqam(oppanqam, [28000, 28000, 28000, 28000], 1);
+ஒவ்வொரு oru_varicY இல் viLYvu["varicYkaL"] { அச்சு oru_varicY["pitiqqam"]; }
 
-அச்சு விளைவு["மொத்தச்_செலுத்தல்"];
-அச்சு விளைவு["மொத்தப்_பிடித்தம்"];
+அச்சு viLYvu["moqqac_celuqqal"];
+அச்சு viLYvu["moqqap_pitiqqam"];
 
 // __Which comes to one per cent of the year, as it should — the timing moved,__
 // __not the amount.__

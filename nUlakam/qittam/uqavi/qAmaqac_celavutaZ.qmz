@@ -14,8 +14,8 @@
 // __A contract with damages of 20,000 a day changes the arithmetic entirely: a__
 // __day that costs 10,000 to buy saves 25,000, and the crash is free twice over.__
 // நாளொன்றுக்கு அபராதம் இருந்தால் கணக்கே மாறுகிறது
-அச்சு தாமதச்_செலவுடன்(200000, 5000, 20000, 20);
-அச்சு தாமதச்_செலவுடன்(230000, 5000, 20000, 17);
+அச்சு qAmaqac_celavutaZ(200000, 5000, 20000, 20);
+அச்சு qAmaqac_celavutaZ(230000, 5000, 20000, 17);
 
 // __Which is why the contract has to be read before the schedule is squeezed,__
 // __not after.__

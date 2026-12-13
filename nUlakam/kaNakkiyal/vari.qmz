@@ -11,192 +11,192 @@
 இறக்கு "pErEtu.qmz";
 இறக்கு "../atippatY/kaNiqam.qmz";
 
-// வரி_விகிதம்_ஆக்கு(பெயர், விகிதம், கட்டுப்பாட்டு_கணக்கு)
+// __vari_vikiqam_Akku(பெயர், விகிதம், கட்டுப்பாட்டு_கணக்கு)__
 // __வரி_விகிதம்_ஆக்கு(பெயர், விகிதம், கட்டுப்பாட்டு_கணக்கு) — one GST rate__
-// வரி_விகிதம்_ஆக்கு(பெயர், விகிதம், கட்டுப்பாட்டு_கணக்கு) — ஒரு வரி விகிதம்
+// __vari_vikiqam_Akku(பெயர், விகிதம், கட்டுப்பாட்டு_கணக்கு) — ஒரு வரி விகிதம்__
 //
 // __The control account travels with the rate, because tax collected is money held for the government and not revenue. Binding the two here means a posting cannot use a rate without also knowing where the tax half belongs.__
-செயல் வரி_விகிதம்_ஆக்கு(பெயர், விகிதம், கட்டுப்பாட்டு_கணக்கு) {
+செயல் vari_vikiqam_Akku(peyar, vikiqam, kattuppAttu_kaNakku) {
     திரும்பு {
-        பெயர்: பெயர்,
-        விகிதம்: விகிதம்,
-        கட்டுப்பாட்டு_கணக்கு: கட்டுப்பாட்டு_கணக்கு
+        peyar: peyar,
+        vikiqam: vikiqam,
+        kattuppAttu_kaNakku: kattuppAttu_kaNakku
     };
 }
 
 // __வரி_தொகை(அடிப்படை, விகிதம்) — the GST on a net amount, to the paisa__
-// வரி_தொகை(அடிப்படை, விகிதம்) — நிகரத் தொகைமேல் வரி, பைசா வரை
-செயல் வரி_தொகை(அடிப்படை, விகிதம்) {
-    திரும்பு சதவீதம்(அடிப்படை, விகிதம்);
+// __vari_qokY(அடிப்படை, விகிதம்) — நிகரத் தொகைமேல் வரி, பைசா வரை__
+செயல் vari_qokY(atippatY, vikiqam) {
+    திரும்பு caqavIqam(atippatY, vikiqam);
 }
 
-// வரியுடன்_மொத்தம்(அடிப்படை, விகிதம்)
+// __variyutaZ_moqqam(அடிப்படை, விகிதம்)__
 // __வரியுடன்_மொத்தம்(அடிப்படை, விகிதம்) — the invoice total, tax included__
-// வரியுடன்_மொத்தம்(அடிப்படை, விகிதம்) — வரி சேர்த்த விலைப்பட்டியல் மொத்தம்
+// __variyutaZ_moqqam(அடிப்படை, விகிதம்) — வரி சேர்த்த விலைப்பட்டியல் மொத்தம்__
 //
-// __Base plus tax, with the tax computed by வரி_தொகை so rounding happens in exactly one place. Adding a separately rounded tax to a base is how an invoice ends up a paisa away from the sum of its own lines.__
-செயல் வரியுடன்_மொத்தம்(அடிப்படை, விகிதம்) {
-    திரும்பு அடிப்படை + வரி_தொகை(அடிப்படை, விகிதம்);
+// __Base plus tax, with the tax computed by vari_qokY so rounding happens in exactly one place. Adding a separately rounded tax to a base is how an invoice ends up a paisa away from the sum of its own lines.__
+செயல் variyutaZ_moqqam(atippatY, vikiqam) {
+    திரும்பு atippatY + vari_qokY(atippatY, vikiqam);
 }
 
 // __அடிப்படையை_பிரி(மொத்தம், விகிதம்) — strip tax out of a gross amount__
-// அடிப்படையை_பிரி(மொத்தம், விகிதம்) — மொத்தத்திலிருந்து வரியைப் பிரிக்கும்
-செயல் அடிப்படையை_பிரி(மொத்தம், விகிதம்) {
-    திரும்பு வட்டமிடு(மொத்தம் * 100 / (100 + விகிதம்), 2);
+// __atippatYyY_piri(மொத்தம், விகிதம்) — மொத்தத்திலிருந்து வரியைப் பிரிக்கும்__
+செயல் atippatYyY_piri(moqqam, vikiqam) {
+    திரும்பு வட்டமிடு(moqqam * 100 / (100 + vikiqam), 2);
 }
 
-// __மாநில_பிரிப்பு(வரி, உள்_மாநிலமா) — CGST/SGST within a state, IGST across__
-// மாநில_பிரிப்பு(வரி, உள்_மாநிலமா) — மாநிலத்துக்குள் இரண்டாகப் பிரித்து, வெளியே ஒன்றாக
-செயல் மாநில_பிரிப்பு(மொத்த_வரி, உள்_மாநிலமா) {
-    (உள்_மாநிலமா) எனில் {
-        பாதி = வட்டமிடு(மொத்த_வரி / 2, 2);
+// __மாநில_பிரிப்பு(வரி, uL_mAnilamA) — CGST/SGST within a state, IGST across__
+// __mAnila_pirippu(வரி, uL_mAnilamA) — மாநிலத்துக்குள் இரண்டாகப் பிரித்து, வெளியே ஒன்றாக__
+செயல் mAnila_pirippu(moqqa_vari, uL_mAnilamA) {
+    (uL_mAnilamA) எனில் {
+        pAqi = வட்டமிடு(moqqa_vari / 2, 2);
         // __The remainder goes to the second half so the two always sum to the__
         // __whole, even when the tax is an odd number of paise.__
-        திரும்பு {cgst: பாதி, sgst: மொத்த_வரி - பாதி, igst: 0};
+        திரும்பு {cijiesti: pAqi, esjiesti: moqqa_vari - pAqi, Yjiesti: 0};
     }
-    திரும்பு {cgst: 0, sgst: 0, igst: மொத்த_வரி};
+    திரும்பு {cijiesti: 0, esjiesti: 0, Yjiesti: moqqa_vari};
 }
 
-// விற்பனை_பரிவர்த்தனை(எண், நாள், விவரம், வாடிக்கையாளர்_கணக்கு,
-//                     வருவாய்_கணக்கு, வரி_கணக்கு, அடிப்படை, விகிதம்)
+// __viRpaZY_parivarqqaZY(எண், நாள், விவரம், வாடிக்கையாளர்_கணக்கு,__
+// __வருவாய்_கணக்கு, vari_kaNakku, அடிப்படை, விகிதம்)__
 //
 // __A credit sale with output tax:__
 //   __debit  receivable      gross__
 //   __credit revenue         net__
 //   __credit tax control     tax__
-// விற்பனை_பரிவர்த்தனை(எண், நாள், விவரம், வாடிக்கையாளர்_கணக்கு, அடிப்படை, விகிதம், உள்_மாநிலமா) — கடன் விற்பனைப் பதிவு
-செயல் விற்பனை_பரிவர்த்தனை(பரிவர்த்தனை_எண், நாள், விவரம்,
-                             வாடிக்கையாளர்_கணக்கு, வருவாய்_கணக்கு,
-                             வரி_கணக்கு, அடிப்படை, விகிதம்) {
-    வரி = வரி_தொகை(அடிப்படை, விகிதம்);
-    மொத்தம் = அடிப்படை + வரி;
+// __viRpaZY_parivarqqaZY(எண், நாள், விவரம், வாடிக்கையாளர்_கணக்கு, அடிப்படை, விகிதம், uL_mAnilamA) — கடன் விற்பனைப் பதிவு__
+செயல் viRpaZY_parivarqqaZY(parivarqqaZY_eN, nAL, vivaram,
+                             vAtikkYyALar_kaNakku, varuvAy_kaNakku,
+                             vari_kaNakku, atippatY, vikiqam) {
+    vari = vari_qokY(atippatY, vikiqam);
+    moqqam = atippatY + vari;
 
-    வரிசைகள் = [
-        பற்று_வரிசை(வாடிக்கையாளர்_கணக்கு, மொத்தம்),
-        வரவு_வரிசை(வருவாய்_கணக்கு, அடிப்படை)
+    varicYkaL = [
+        paRRu_varicY(vAtikkYyALar_kaNakku, moqqam),
+        varavu_varicY(varuvAy_kaNakku, atippatY)
     ];
-    (வரி > 0) எனில் {
-        வரிசைகள் = இணை(வரிசைகள், வரவு_வரிசை(வரி_கணக்கு, வரி));
+    (vari > 0) எனில் {
+        varicYkaL = இணை(varicYkaL, varavu_varicY(vari_kaNakku, vari));
     }
-    திரும்பு பரிவர்த்தனை_ஆக்கு(பரிவர்த்தனை_எண், நாள், விவரம், வரிசைகள்);
+    திரும்பு parivarqqaZY_Akku(parivarqqaZY_eN, nAL, vivaram, varicYkaL);
 }
 
 // __கொள்முதல்_பரிவர்த்தனை(...) — a credit purchase with recoverable input tax:__
-// கொள்முதல்_பரிவர்த்தனை(எண், நாள், விவரம், விற்பனையாளர்_கணக்கு, அடிப்படை, விகிதம், உள்_மாநிலமா) — மீட்கக்கூடிய உள்ளீட்டு வரியுடன் கடன் கொள்முதல்
+// __koLmuqal_parivarqqaZY(எண், நாள், விவரம், விற்பனையாளர்_கணக்கு, அடிப்படை, விகிதம், uL_mAnilamA) — மீட்கக்கூடிய உள்ளீட்டு வரியுடன் கடன் கொள்முதல்__
 //   __debit  expense         net__
 //   __debit  tax control     tax__
 //   __credit payable         gross__
-செயல் கொள்முதல்_பரிவர்த்தனை(பரிவர்த்தனை_எண், நாள், விவரம்,
-                                விற்பனையாளர்_கணக்கு, செலவு_கணக்கு,
-                                வரி_கணக்கு, அடிப்படை, விகிதம்) {
-    வரி = வரி_தொகை(அடிப்படை, விகிதம்);
-    மொத்தம் = அடிப்படை + வரி;
+செயல் koLmuqal_parivarqqaZY(parivarqqaZY_eN, nAL, vivaram,
+                                viRpaZYyALar_kaNakku, celavu_kaNakku,
+                                vari_kaNakku, atippatY, vikiqam) {
+    vari = vari_qokY(atippatY, vikiqam);
+    moqqam = atippatY + vari;
 
-    வரிசைகள் = [பற்று_வரிசை(செலவு_கணக்கு, அடிப்படை)];
-    (வரி > 0) எனில் {
-        வரிசைகள் = இணை(வரிசைகள், பற்று_வரிசை(வரி_கணக்கு, வரி));
+    varicYkaL = [paRRu_varicY(celavu_kaNakku, atippatY)];
+    (vari > 0) எனில் {
+        varicYkaL = இணை(varicYkaL, paRRu_varicY(vari_kaNakku, vari));
     }
-    வரிசைகள் = இணை(வரிசைகள், வரவு_வரிசை(விற்பனையாளர்_கணக்கு, மொத்தம்));
-    திரும்பு பரிவர்த்தனை_ஆக்கு(பரிவர்த்தனை_எண், நாள், விவரம், வரிசைகள்);
+    varicYkaL = இணை(varicYkaL, varavu_varicY(viRpaZYyALar_kaNakku, moqqam));
+    திரும்பு parivarqqaZY_Akku(parivarqqaZY_eN, nAL, vivaram, varicYkaL);
 }
 
 // __பணம்_பெறு(...) — a receipt against a receivable__
-// பணம்_பெறு(எண், நாள், விவரம், வாடிக்கையாளர்_கணக்கு, வங்கிக்_கணக்கு, தொகை) — பெறத்தக்கதற்கு எதிராகப் பணம் பெறுதல்
-செயல் பணம்_பெறு(பரிவர்த்தனை_எண், நாள், விவரம்,
-                  வங்கி_கணக்கு, வாடிக்கையாளர்_கணக்கு, தொகை_மதிப்பு) {
-    திரும்பு பரிவர்த்தனை_ஆக்கு(பரிவர்த்தனை_எண், நாள், விவரம், [
-        பற்று_வரிசை(வங்கி_கணக்கு, தொகை_மதிப்பு),
-        வரவு_வரிசை(வாடிக்கையாளர்_கணக்கு, தொகை_மதிப்பு)
+// __paNam_peRu(எண், நாள், விவரம், வாடிக்கையாளர்_கணக்கு, வங்கிக்_கணக்கு, தொகை) — பெறத்தக்கதற்கு எதிராகப் பணம் பெறுதல்__
+செயல் paNam_peRu(parivarqqaZY_eN, nAL, vivaram,
+                  vawki_kaNakku, vAtikkYyALar_kaNakku, qokY_maqippu) {
+    திரும்பு parivarqqaZY_Akku(parivarqqaZY_eN, nAL, vivaram, [
+        paRRu_varicY(vawki_kaNakku, qokY_maqippu),
+        varavu_varicY(vAtikkYyALar_kaNakku, qokY_maqippu)
     ]);
 }
 
 // __பணம்_செலுத்து(...) — a payment against a payable__
-// பணம்_செலுத்து(எண், நாள், விவரம், விற்பனையாளர்_கணக்கு, வங்கிக்_கணக்கு, தொகை) — கொடுக்கத்தக்கதற்கு எதிராகப் பணம் செலுத்துதல்
-செயல் பணம்_செலுத்து(பரிவர்த்தனை_எண், நாள், விவரம்,
-                      வங்கி_கணக்கு, விற்பனையாளர்_கணக்கு, தொகை_மதிப்பு) {
-    திரும்பு பரிவர்த்தனை_ஆக்கு(பரிவர்த்தனை_எண், நாள், விவரம், [
-        பற்று_வரிசை(விற்பனையாளர்_கணக்கு, தொகை_மதிப்பு),
-        வரவு_வரிசை(வங்கி_கணக்கு, தொகை_மதிப்பு)
+// __paNam_celuqqu(எண், நாள், விவரம், விற்பனையாளர்_கணக்கு, வங்கிக்_கணக்கு, தொகை) — கொடுக்கத்தக்கதற்கு எதிராகப் பணம் செலுத்துதல்__
+செயல் paNam_celuqqu(parivarqqaZY_eN, nAL, vivaram,
+                      vawki_kaNakku, viRpaZYyALar_kaNakku, qokY_maqippu) {
+    திரும்பு parivarqqaZY_Akku(parivarqqaZY_eN, nAL, vivaram, [
+        paRRu_varicY(viRpaZYyALar_kaNakku, qokY_maqippu),
+        varavu_varicY(vawki_kaNakku, qokY_maqippu)
     ]);
 }
 
 // __ரொக்க_விற்பனை(...) — a sale settled immediately: the money lands in the__
-// ரொக்க_விற்பனை(எண், நாள், விவரம், வங்கிக்_கணக்கு, அடிப்படை, விகிதம், உள்_மாநிலமா) — உடனே பணம் வரும் விற்பனை
+// __rokka_viRpaZY(எண், நாள், விவரம், வங்கிக்_கணக்கு, அடிப்படை, விகிதம், uL_mAnilamA) — உடனே பணம் வரும் விற்பனை__
 // __bank instead of creating a receivable__
-செயல் ரொக்க_விற்பனை(பரிவர்த்தனை_எண், நாள், விவரம்,
-                      வங்கி_கணக்கு, வருவாய்_கணக்கு, வரி_கணக்கு,
-                      அடிப்படை, விகிதம்) {
-    திரும்பு விற்பனை_பரிவர்த்தனை(பரிவர்த்தனை_எண், நாள், விவரம்,
-                                   வங்கி_கணக்கு, வருவாய்_கணக்கு,
-                                   வரி_கணக்கு, அடிப்படை, விகிதம்);
+செயல் rokka_viRpaZY(parivarqqaZY_eN, nAL, vivaram,
+                      vawki_kaNakku, varuvAy_kaNakku, vari_kaNakku,
+                      atippatY, vikiqam) {
+    திரும்பு viRpaZY_parivarqqaZY(parivarqqaZY_eN, nAL, vivaram,
+                                   vawki_kaNakku, varuvAy_kaNakku,
+                                   vari_kaNakku, atippatY, vikiqam);
 }
 
 // __ரொக்க_கொள்முதல்(...) — a purchase paid on the spot__
-// ரொக்க_கொள்முதல்(எண், நாள், விவரம், வங்கிக்_கணக்கு, அடிப்படை, விகிதம், உள்_மாநிலமா) — உடனே பணம் செலுத்தும் கொள்முதல்
-செயல் ரொக்க_கொள்முதல்(பரிவர்த்தனை_எண், நாள், விவரம்,
-                        வங்கி_கணக்கு, செலவு_கணக்கு, வரி_கணக்கு,
-                        அடிப்படை, விகிதம்) {
-    திரும்பு கொள்முதல்_பரிவர்த்தனை(பரிவர்த்தனை_எண், நாள், விவரம்,
-                                     வங்கி_கணக்கு, செலவு_கணக்கு,
-                                     வரி_கணக்கு, அடிப்படை, விகிதம்);
+// __rokka_koLmuqal(எண், நாள், விவரம், வங்கிக்_கணக்கு, அடிப்படை, விகிதம், uL_mAnilamA) — உடனே பணம் செலுத்தும் கொள்முதல்__
+செயல் rokka_koLmuqal(parivarqqaZY_eN, nAL, vivaram,
+                        vawki_kaNakku, celavu_kaNakku, vari_kaNakku,
+                        atippatY, vikiqam) {
+    திரும்பு koLmuqal_parivarqqaZY(parivarqqaZY_eN, nAL, vivaram,
+                                     vawki_kaNakku, celavu_kaNakku,
+                                     vari_kaNakku, atippatY, vikiqam);
 }
 
 // __வரவு_குறிப்பு(...) — a credit note: a sale reversed, tax included.__
-// வரவு_குறிப்பு(எண், நாள், விவரம், வாடிக்கையாளர்_கணக்கு, அடிப்படை, விகிதம், உள்_மாநிலமா) — விற்பனையைத் திருப்பும் வரவுக் குறிப்பு
+// __varavu_kuRippu(எண், நாள், விவரம், வாடிக்கையாளர்_கணக்கு, அடிப்படை, விகிதம், uL_mAnilamA) — விற்பனையைத் திருப்பும் வரவுக் குறிப்பு__
 // __Debit revenue and tax, credit the customer.__
-செயல் வரவு_குறிப்பு(பரிவர்த்தனை_எண், நாள், விவரம்,
-                      வாடிக்கையாளர்_கணக்கு, வருவாய்_கணக்கு, வரி_கணக்கு,
-                      அடிப்படை, விகிதம்) {
-    வரி = வரி_தொகை(அடிப்படை, விகிதம்);
-    மொத்தம் = அடிப்படை + வரி;
+செயல் varavu_kuRippu(parivarqqaZY_eN, nAL, vivaram,
+                      vAtikkYyALar_kaNakku, varuvAy_kaNakku, vari_kaNakku,
+                      atippatY, vikiqam) {
+    vari = vari_qokY(atippatY, vikiqam);
+    moqqam = atippatY + vari;
 
-    வரிசைகள் = [பற்று_வரிசை(வருவாய்_கணக்கு, அடிப்படை)];
-    (வரி > 0) எனில் {
-        வரிசைகள் = இணை(வரிசைகள், பற்று_வரிசை(வரி_கணக்கு, வரி));
+    varicYkaL = [paRRu_varicY(varuvAy_kaNakku, atippatY)];
+    (vari > 0) எனில் {
+        varicYkaL = இணை(varicYkaL, paRRu_varicY(vari_kaNakku, vari));
     }
-    வரிசைகள் = இணை(வரிசைகள், வரவு_வரிசை(வாடிக்கையாளர்_கணக்கு, மொத்தம்));
-    திரும்பு பரிவர்த்தனை_ஆக்கு(பரிவர்த்தனை_எண், நாள், விவரம், வரிசைகள்);
+    varicYkaL = இணை(varicYkaL, varavu_varicY(vAtikkYyALar_kaNakku, moqqam));
+    திரும்பு parivarqqaZY_Akku(parivarqqaZY_eN, nAL, vivaram, varicYkaL);
 }
 
 // __பற்று_குறிப்பு(...) — a debit note: a purchase returned to the supplier__
-// பற்று_குறிப்பு(எண், நாள், விவரம், விற்பனையாளர்_கணக்கு, அடிப்படை, விகிதம், உள்_மாநிலமா) — கொள்முதலைத் திருப்பும் பற்றுக் குறிப்பு
-செயல் பற்று_குறிப்பு(பரிவர்த்தனை_எண், நாள், விவரம்,
-                       விற்பனையாளர்_கணக்கு, செலவு_கணக்கு, வரி_கணக்கு,
-                       அடிப்படை, விகிதம்) {
-    வரி = வரி_தொகை(அடிப்படை, விகிதம்);
-    மொத்தம் = அடிப்படை + வரி;
+// __paRRu_kuRippu(எண், நாள், விவரம், விற்பனையாளர்_கணக்கு, அடிப்படை, விகிதம், uL_mAnilamA) — கொள்முதலைத் திருப்பும் பற்றுக் குறிப்பு__
+செயல் paRRu_kuRippu(parivarqqaZY_eN, nAL, vivaram,
+                       viRpaZYyALar_kaNakku, celavu_kaNakku, vari_kaNakku,
+                       atippatY, vikiqam) {
+    vari = vari_qokY(atippatY, vikiqam);
+    moqqam = atippatY + vari;
 
-    வரிசைகள் = [பற்று_வரிசை(விற்பனையாளர்_கணக்கு, மொத்தம்),
-                 வரவு_வரிசை(செலவு_கணக்கு, அடிப்படை)];
-    (வரி > 0) எனில் {
-        வரிசைகள் = இணை(வரிசைகள், வரவு_வரிசை(வரி_கணக்கு, வரி));
+    varicYkaL = [paRRu_varicY(viRpaZYyALar_kaNakku, moqqam),
+                 varavu_varicY(celavu_kaNakku, atippatY)];
+    (vari > 0) எனில் {
+        varicYkaL = இணை(varicYkaL, varavu_varicY(vari_kaNakku, vari));
     }
-    திரும்பு பரிவர்த்தனை_ஆக்கு(பரிவர்த்தனை_எண், நாள், விவரம், வரிசைகள்);
+    திரும்பு parivarqqaZY_Akku(parivarqqaZY_eN, nAL, vivaram, varicYkaL);
 }
 
 // __எதிர்_பதிவு(...) — a contra entry: money moved between the entity's own__
-// எதிர்_பதிவு(எண், நாள், விவரம், இருந்து_கணக்கு, வரை_கணக்கு, தொகை) — நிறுவனத்தின் சொந்தக் கணக்குகளுக்கு இடையே பண நகர்வு
+// __eqir_paqivu(எண், நாள், விவரம், இருந்து_கணக்கு, வரை_கணக்கு, தொகை) — நிறுவனத்தின் சொந்தக் கணக்குகளுக்கு இடையே பண நகர்வு__
 // __accounts, such as a bank transfer or a cash deposit__
-செயல் எதிர்_பதிவு(பரிவர்த்தனை_எண், நாள், விவரம்,
-                    இருந்து_கணக்கு, க்கு_கணக்கு, தொகை_மதிப்பு) {
-    திரும்பு பரிவர்த்தனை_ஆக்கு(பரிவர்த்தனை_எண், நாள், விவரம், [
-        பற்று_வரிசை(க்கு_கணக்கு, தொகை_மதிப்பு),
-        வரவு_வரிசை(இருந்து_கணக்கு, தொகை_மதிப்பு)
+செயல் eqir_paqivu(parivarqqaZY_eN, nAL, vivaram,
+                    irunqu_kaNakku, kku_kaNakku, qokY_maqippu) {
+    திரும்பு parivarqqaZY_Akku(parivarqqaZY_eN, nAL, vivaram, [
+        paRRu_varicY(kku_kaNakku, qokY_maqippu),
+        varavu_varicY(irunqu_kaNakku, qokY_maqippu)
     ]);
 }
 
 // __தொடக்க_இருப்பு(...) — an opening balance at the start of a year__
-// தொடக்க_இருப்பு(எண், நாள், விவரம், வரிசைகள்) — ஆண்டின் தொடக்கத்தில் திறப்பு இருப்பு
-செயல் தொடக்க_இருப்பு(பரிவர்த்தனை_எண், நாள், கணக்கு_குறி,
-                       எதிர்_கணக்கு, தொகை_மதிப்பு, பற்றா) {
-    (பற்றா) எனில் {
-        திரும்பு பரிவர்த்தனை_ஆக்கு(பரிவர்த்தனை_எண், நாள், "தொடக்க இருப்பு", [
-            பற்று_வரிசை(கணக்கு_குறி, தொகை_மதிப்பு),
-            வரவு_வரிசை(எதிர்_கணக்கு, தொகை_மதிப்பு)
+// __qotakka_iruppu(எண், நாள், விவரம், வரிசைகள்) — ஆண்டின் தொடக்கத்தில் திறப்பு இருப்பு__
+செயல் qotakka_iruppu(parivarqqaZY_eN, nAL, kaNakku_kuRi,
+                       eqir_kaNakku, qokY_maqippu, paRRA) {
+    (paRRA) எனில் {
+        திரும்பு parivarqqaZY_Akku(parivarqqaZY_eN, nAL, "தொடக்க இருப்பு", [
+            paRRu_varicY(kaNakku_kuRi, qokY_maqippu),
+            varavu_varicY(eqir_kaNakku, qokY_maqippu)
         ]);
     }
-    திரும்பு பரிவர்த்தனை_ஆக்கு(பரிவர்த்தனை_எண், நாள், "தொடக்க இருப்பு", [
-        பற்று_வரிசை(எதிர்_கணக்கு, தொகை_மதிப்பு),
-        வரவு_வரிசை(கணக்கு_குறி, தொகை_மதிப்பு)
+    திரும்பு parivarqqaZY_Akku(parivarqqaZY_eN, nAL, "தொடக்க இருப்பு", [
+        paRRu_varicY(eqir_kaNakku, qokY_maqippu),
+        varavu_varicY(kaNakku_kuRi, qokY_maqippu)
     ]);
 }

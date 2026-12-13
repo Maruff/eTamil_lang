@@ -86,7 +86,8 @@ fn run_isolated(source: &str) -> (bool, String) {
 #[test]
 fn the_standard_library_is_importable_with_nothing_on_disk() {
     // The README's money example, which is the first thing a new user runs.
-    let (ok, output) = run_isolated("இறக்கு \"nUlakam/paNam/paNam.qmz\";\nஅச்சு ரூபாய்(12345678.5);\n");
+    let (ok, output) =
+        run_isolated("இறக்கு \"nUlakam/paNam/paNam.qmz\";\nஅச்சு rUpAy(12345678.5);\n");
 
     assert!(
         ok,
@@ -135,12 +136,12 @@ fn a_file_on_disk_overrides_the_built_in_copy() {
     std::fs::create_dir_all(&library).expect("temp directory");
     std::fs::write(
         library.join("paNam.qmz"),
-        "செயல் ரூபாய்(தொகை) { திரும்பு \"from disk\"; }\n",
+        "செயல் rUpAy(தொகை) { திரும்பு \"from disk\"; }\n",
     )
     .expect("write the override");
     std::fs::write(
         directory.join("program.qmz"),
-        "இறக்கு \"nUlakam/paNam/paNam.qmz\";\nஅச்சு ரூபாய்(1);\n",
+        "இறக்கு \"nUlakam/paNam/paNam.qmz\";\nஅச்சு rUpAy(1);\n",
     )
     .expect("write program");
 

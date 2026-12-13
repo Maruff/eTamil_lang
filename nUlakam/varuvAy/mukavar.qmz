@@ -32,7 +32,7 @@
 // __குறியீடுகள் — the three indicators__
 // =========================================================================
 //
-// குறியீட்டு_எண்ணிக்கை(நிறைவேற்ற_பொறுப்பா, சரக்கு_இடர்_உண்டா,
+// __kuRiyIttu_eNNikkY(நிறைவேற்ற_பொறுப்பா, சரக்கு_இடர்_உண்டா,__
 //                       விலை_விருப்பம்_உண்டா)
 //
 // __The three the standard offers that an entity controls the good or service__
@@ -52,51 +52,51 @@
 // __The one that carries most weight in practice is the first. A customer who__
 // __complains to the contractor about a subcontractor's work has told you__
 // __something about who controls the service.__
-// குறியீட்டு_எண்ணிக்கை(குறியீடுகள்) — முதன்மையைக் காட்டும் குறியீடுகள் எத்தனை
-செயல் குறியீட்டு_எண்ணிக்கை(நிறைவேற்ற_பொறுப்பா, சரக்கு_இடர்_உண்டா,
-                            விலை_விருப்பம்_உண்டா) {
-    எண்ணிக்கை = 0;
-    (நிறைவேற்ற_பொறுப்பா) எனில் { எண்ணிக்கை = எண்ணிக்கை + 1; }
-    (சரக்கு_இடர்_உண்டா) எனில் { எண்ணிக்கை = எண்ணிக்கை + 1; }
-    (விலை_விருப்பம்_உண்டா) எனில் { எண்ணிக்கை = எண்ணிக்கை + 1; }
-    திரும்பு எண்ணிக்கை;
+// __kuRiyIttu_eNNikkY(குறியீடுகள்) — முதன்மையைக் காட்டும் குறியீடுகள் எத்தனை__
+செயல் kuRiyIttu_eNNikkY(niRYvERRa_poRuppA, carakku_itar_uNtA,
+                            vilY_viruppam_uNtA) {
+    eNNikkY = 0;
+    (niRYvERRa_poRuppA) எனில் { eNNikkY = eNNikkY + 1; }
+    (carakku_itar_uNtA) எனில் { eNNikkY = eNNikkY + 1; }
+    (vilY_viruppam_uNtA) எனில் { eNNikkY = eNNikkY + 1; }
+    திரும்பு eNNikkY;
 }
 
-// குறியீட்டு_விவரம்(நிறைவேற்ற_பொறுப்பா, சரக்கு_இடர்_உண்டா,
+// __kuRiyIttu_vivaram(நிறைவேற்ற_பொறுப்பா, சரக்கு_இடர்_உண்டா,__
 //                    விலை_விருப்பம்_உண்டா)
 //
 // __The three answers kept separate as well as counted, so a file note can say__
 // __which indicators were present rather than how many. "Two of three" is not a__
 // __reason and does not survive being asked about.__
-// குறியீட்டு_விவரம்(நிறைவேற்ற_பொறுப்பா, சரக்கு_இடர்_உண்டா, விலை_நிர்ணய_உரிமை_உண்டா) — முதன்மையா என்பதைத் தீர்மானிக்கும் குறியீடுகள்
-செயல் குறியீட்டு_விவரம்(நிறைவேற்ற_பொறுப்பா, சரக்கு_இடர்_உண்டா,
-                         விலை_விருப்பம்_உண்டா) {
-    திரும்பு {"நிறைவேற்ற_பொறுப்பு": நிறைவேற்ற_பொறுப்பா,
-              "சரக்கு_இடர்": சரக்கு_இடர்_உண்டா,
-              "விலை_விருப்பம்": விலை_விருப்பம்_உண்டா,
-              "எண்ணிக்கை": குறியீட்டு_எண்ணிக்கை(நிறைவேற்ற_பொறுப்பா,
-                                                 சரக்கு_இடர்_உண்டா,
-                                                 விலை_விருப்பம்_உண்டா)};
+// __kuRiyIttu_vivaram(நிறைவேற்ற_பொறுப்பா, சரக்கு_இடர்_உண்டா, விலை_நிர்ணய_உரிமை_உண்டா) — முதன்மையா என்பதைத் தீர்மானிக்கும் குறியீடுகள்__
+செயல் kuRiyIttu_vivaram(niRYvERRa_poRuppA, carakku_itar_uNtA,
+                         vilY_viruppam_uNtA) {
+    திரும்பு {"niRYvERRa_poRuppu": niRYvERRa_poRuppA,
+              "carakku_itar": carakku_itar_uNtA,
+              "vilY_viruppam": vilY_viruppam_uNtA,
+              "eNNikkY": kuRiyIttu_eNNikkY(niRYvERRa_poRuppA,
+                                                 carakku_itar_uNtA,
+                                                 vilY_viruppam_uNtA)};
 }
 
 // =========================================================================
 // __அளவீடு — measuring the revenue__
 // =========================================================================
 //
-// முதன்மை_வருவாய்(வாடிக்கையாளர்_மதிப்பு, மூன்றாம்_தரப்பு_செலவு)
+// __muqaZmY_varuvAy(வாடிக்கையாளர்_மதிப்பு, மூன்றாம்_தரப்பு_செலவு)__
 //
 // __The principal's presentation: the whole amount the customer pays is revenue,__
 // __and what the third party charges is cost of sales.__
-// முதன்மை_வருவாய்(வாடிக்கையாளர்_மதிப்பு, மூன்றாம்_தரப்பு_செலவு) — முதன்மையாக இருந்தால் மொத்த மதிப்பே வருவாய்
-செயல் முதன்மை_வருவாய்(வாடிக்கையாளர்_மதிப்பு, மூன்றாம்_தரப்பு_செலவு) {
-    திரும்பு {"வகை": "முதன்மையாளர்",
-              "வருவாய்": வட்டமிடு(வாடிக்கையாளர்_மதிப்பு, 2),
-              "விற்பனைச்_செலவு": வட்டமிடு(மூன்றாம்_தரப்பு_செலவு, 2),
-              "லாபம்": வட்டமிடு(வாடிக்கையாளர்_மதிப்பு
-                                 - மூன்றாம்_தரப்பு_செலவு, 2)};
+// __muqaZmY_varuvAy(வாடிக்கையாளர்_மதிப்பு, மூன்றாம்_தரப்பு_செலவு) — முதன்மையாக இருந்தால் மொத்த மதிப்பே வருவாய்__
+செயல் muqaZmY_varuvAy(vAtikkYyALar_maqippu, mUZRAm_qarappu_celavu) {
+    திரும்பு {"vakY": "முதன்மையாளர்",
+              "varuvAy": வட்டமிடு(vAtikkYyALar_maqippu, 2),
+              "viRpaZYc_celavu": வட்டமிடு(mUZRAm_qarappu_celavu, 2),
+              "lApam": வட்டமிடு(vAtikkYyALar_maqippu
+                                 - mUZRAm_qarappu_celavu, 2)};
 }
 
-// முகவர்_வருவாய்(வாடிக்கையாளர்_மதிப்பு, மூன்றாம்_தரப்பு_செலவு)
+// __mukavar_varuvAy(வாடிக்கையாளர்_மதிப்பு, மூன்றாம்_தரப்பு_செலவு)__
 //
 // __The agent's: only the fee is revenue, and there is no cost of sales at all —__
 // __the third party's charge never belonged to the entity, so it is not a cost__
@@ -105,43 +105,43 @@
 // __Showing the gross amount as revenue *and* the third party's charge as cost__
 // __is the agent's presentation done as a principal's, and it is the specific__
 // __error this pair exists to make visible.__
-// முகவர்_வருவாய்(வாடிக்கையாளர்_மதிப்பு, மூன்றாம்_தரப்பு_செலவு) — முகவராக இருந்தால் கமிஷன் மட்டுமே வருவாய்
-செயல் முகவர்_வருவாய்(வாடிக்கையாளர்_மதிப்பு, மூன்றாம்_தரப்பு_செலவு) {
-    கட்டணத்_தொகை = வட்டமிடு(வாடிக்கையாளர்_மதிப்பு - மூன்றாம்_தரப்பு_செலவு, 2);
-    திரும்பு {"வகை": "முகவர்",
-              "வருவாய்": கட்டணத்_தொகை,
-              "விற்பனைச்_செலவு": 0,
-              "லாபம்": கட்டணத்_தொகை};
+// __mukavar_varuvAy(வாடிக்கையாளர்_மதிப்பு, மூன்றாம்_தரப்பு_செலவு) — முகவராக இருந்தால் கமிஷன் மட்டுமே வருவாய்__
+செயல் mukavar_varuvAy(vAtikkYyALar_maqippu, mUZRAm_qarappu_celavu) {
+    kattaNaq_qokY = வட்டமிடு(vAtikkYyALar_maqippu - mUZRAm_qarappu_celavu, 2);
+    திரும்பு {"vakY": "mukavar",
+              "varuvAy": kattaNaq_qokY,
+              "viRpaZYc_celavu": 0,
+              "lApam": kattaNaq_qokY};
 }
 
-// வருவாயை_அளவிடு(வாடிக்கையாளர்_மதிப்பு, மூன்றாம்_தரப்பு_செலவு,
+// __varuvAyY_aLavitu(வாடிக்கையாளர்_மதிப்பு, மூன்றாம்_தரப்பு_செலவு,__
 //                  முதன்மையாளரா)
 //
 // __Whichever applies. முதன்மையாளரா is the caller's conclusion about control —__
 // __this function does not reach it, because the standard does not let a count__
 // __of indicators reach it either.__
-// வருவாயை_அளவிடு(வாடிக்கையாளர்_மதிப்பு, மூன்றாம்_தரப்பு_செலவு, குறியீடுகள்) — முதன்மையா முகவரா என்பதைப் பொறுத்து வருவாயை அளக்கும்
-செயல் வருவாயை_அளவிடு(வாடிக்கையாளர்_மதிப்பு, மூன்றாம்_தரப்பு_செலவு,
-                       முதன்மையாளரா) {
-    (மூன்றாம்_தரப்பு_செலவு > வாடிக்கையாளர்_மதிப்பு) எனில் {
+// __varuvAyY_aLavitu(வாடிக்கையாளர்_மதிப்பு, மூன்றாம்_தரப்பு_செலவு, குறியீடுகள்) — முதன்மையா முகவரா என்பதைப் பொறுத்து வருவாயை அளக்கும்__
+செயல் varuvAyY_aLavitu(vAtikkYyALar_maqippu, mUZRAm_qarappu_celavu,
+                       muqaZmYyALarA) {
+    (mUZRAm_qarappu_celavu > vAtikkYyALar_maqippu) எனில் {
         திரும்பு தவறு("மூன்றாம் தரப்புச் செலவு வாடிக்கையாளர் தொகையை மீறுகிறது  "
                        & "(the third party's charge exceeds what the customer "
                        & "pays; an agent cannot earn a negative fee, and a "
                        & "principal making a loss on a pass-through should say "
                        & "so deliberately)");
     }
-    (முதன்மையாளரா) எனில் {
-        திரும்பு சரி(முதன்மை_வருவாய்(வாடிக்கையாளர்_மதிப்பு,
-                                       மூன்றாம்_தரப்பு_செலவு));
+    (muqaZmYyALarA) எனில் {
+        திரும்பு சரி(muqaZmY_varuvAy(vAtikkYyALar_maqippu,
+                                       mUZRAm_qarappu_celavu));
     }
-    திரும்பு சரி(முகவர்_வருவாய்(வாடிக்கையாளர்_மதிப்பு, மூன்றாம்_தரப்பு_செலவு));
+    திரும்பு சரி(mukavar_varuvAy(vAtikkYyALar_maqippu, mUZRAm_qarappu_celavu));
 }
 
 // =========================================================================
 // __வேறுபாடு — what turns on the answer__
 // =========================================================================
 //
-// இரு_வழியும்(வாடிக்கையாளர்_மதிப்பு, மூன்றாம்_தரப்பு_செலவு)
+// __iru_vaziyum(வாடிக்கையாளர்_மதிப்பு, மூன்றாம்_தரப்பு_செலவு)__
 //
 // __Both presentations side by side, with the difference in revenue and the__
 // __difference in profit.__
@@ -155,26 +155,26 @@
 // __presentations are actually being compared on, and they differ enormously: a__
 // __principal on these figures reports a twenty per cent margin and an agent a__
 // __hundred per cent one, on identical cash.__
-// இரு_வழியும்(வாடிக்கையாளர்_மதிப்பு, மூன்றாம்_தரப்பு_செலவு) — இரு வழியிலும் கணக்கிட்டு வேறுபாட்டைக் காட்டும்
-செயல் இரு_வழியும்(வாடிக்கையாளர்_மதிப்பு, மூன்றாம்_தரப்பு_செலவு) {
-    முதன்மை = முதன்மை_வருவாய்(வாடிக்கையாளர்_மதிப்பு, மூன்றாம்_தரப்பு_செலவு);
-    முகவர் = முகவர்_வருவாய்(வாடிக்கையாளர்_மதிப்பு, மூன்றாம்_தரப்பு_செலவு);
+// __iru_vaziyum(வாடிக்கையாளர்_மதிப்பு, மூன்றாம்_தரப்பு_செலவு) — இரு வழியிலும் கணக்கிட்டு வேறுபாட்டைக் காட்டும்__
+செயல் iru_vaziyum(vAtikkYyALar_maqippu, mUZRAm_qarappu_celavu) {
+    muqaZmY = muqaZmY_varuvAy(vAtikkYyALar_maqippu, mUZRAm_qarappu_celavu);
+    mukavar = mukavar_varuvAy(vAtikkYyALar_maqippu, mUZRAm_qarappu_celavu);
 
-    முதன்மை_விளிம்பு = 0;
-    (முதன்மை["வருவாய்"] != 0) எனில் {
-        முதன்மை_விளிம்பு = வட்டமிடு(முதன்மை["லாபம்"] * 100
-                                      / முதன்மை["வருவாய்"], 2);
+    muqaZmY_viLimpu = 0;
+    (muqaZmY["varuvAy"] != 0) எனில் {
+        muqaZmY_viLimpu = வட்டமிடு(muqaZmY["lApam"] * 100
+                                      / muqaZmY["varuvAy"], 2);
     }
-    முகவர்_விளிம்பு = 0;
-    (முகவர்["வருவாய்"] != 0) எனில் {
-        முகவர்_விளிம்பு = வட்டமிடு(முகவர்["லாபம்"] * 100 / முகவர்["வருவாய்"], 2);
+    mukavar_viLimpu = 0;
+    (mukavar["varuvAy"] != 0) எனில் {
+        mukavar_viLimpu = வட்டமிடு(mukavar["lApam"] * 100 / mukavar["varuvAy"], 2);
     }
 
-    திரும்பு {"முதன்மை": முதன்மை,
-              "முகவர்": முகவர்,
-              "வருவாய்_வேறுபாடு": வட்டமிடு(முதன்மை["வருவாய்"]
-                                            - முகவர்["வருவாய்"], 2),
-              "லாப_வேறுபாடு": வட்டமிடு(முதன்மை["லாபம்"] - முகவர்["லாபம்"], 2),
-              "முதன்மை_விளிம்பு": முதன்மை_விளிம்பு,
-              "முகவர்_விளிம்பு": முகவர்_விளிம்பு};
+    திரும்பு {"muqaZmY": muqaZmY,
+              "mukavar": mukavar,
+              "varuvAy_vERupAtu": வட்டமிடு(muqaZmY["varuvAy"]
+                                            - mukavar["varuvAy"], 2),
+              "lApa_vERupAtu": வட்டமிடு(muqaZmY["lApam"] - mukavar["lApam"], 2),
+              "muqaZmY_viLimpu": muqaZmY_viLimpu,
+              "mukavar_viLimpu": mukavar_viLimpu};
 }

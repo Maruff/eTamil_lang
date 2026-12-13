@@ -13,8 +13,8 @@
 // __The unavoidable cost is the lesser of the two, because a rational party__
 // __would take whichever is cheaper.__
 // இரண்டில் குறைவானதே தவிர்க்க முடியாதது
-அச்சு தவிர்க்க_முடியாத_செலவு(900000, 300000);
-அச்சு தவிர்க்க_முடியாத_செலவு(900000, 1500000);
+அச்சு qavirkka_mutiyAqa_celavu(900000, 300000);
+அச்சு qavirkka_mutiyAqa_celavu(900000, 1500000);
 
 // __Which is why a contract with a large exit penalty is a worse contract than__
 // __the same job with a small one: the penalty is the floor under the loss.__

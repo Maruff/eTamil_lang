@@ -9,9 +9,9 @@
 
 // __Working days, not elapsed days. A calendar with weekends and one holiday.__
 // __A week is four working days here, not seven.__
-// கழிந்த நாட்கள் அல்ல, வேலை நாட்களே
-நாட்காட்டி = நாட்காட்டி_ஆக்கு([0, 6], ["2026-03-05"]);
-அச்சு காலத்_திறன்(8, "2026-03-02", "2026-03-08", நாட்காட்டி);
+// __கழிந்த nAtkaL அல்ல, வேலை நாட்களே__
+nAtkAtti = nAtkAtti_Akku([0, 6], ["2026-03-05"]);
+அச்சு kAlaq_qiRaZ(8, "2026-03-02", "2026-03-08", nAtkAtti);
 
 // __Counting elapsed days instead would give 56 hours for the same week — a__
 // __plan that is a third longer than the team it is built on.__
@@ -21,4 +21,4 @@
 // __And the weekend adds nothing, so a period that ends on a Friday holds the__
 // __same capacity as one that ends on the Sunday after it.__
 // வார இறுதி ஒன்றும் சேர்ப்பதில்லை
-அச்சு காலத்_திறன்(8, "2026-03-02", "2026-03-06", நாட்காட்டி);
+அச்சு kAlaq_qiRaZ(8, "2026-03-02", "2026-03-06", nAtkAtti);

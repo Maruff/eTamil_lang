@@ -13,8 +13,8 @@
 // __The individual answers survive beside the count, so a paper recording the__
 // __judgement can say which indicators were present rather than how many.__
 // எண்ணிக்கையுடன் தனித்தனி விடைகளும் தங்குகின்றன
-விவரம் = குறியீட்டு_விவரம்(மெய், பொய், மெய்);
-அச்சு விவரம்["நிறைவேற்ற_பொறுப்பு"];
-அச்சு விவரம்["சரக்கு_இடர்"];
-அச்சு விவரம்["விலை_விருப்பம்"];
-அச்சு விவரம்["எண்ணிக்கை"];
+vivaram = kuRiyIttu_vivaram(மெய், பொய், மெய்);
+அச்சு vivaram["niRYvERRa_poRuppu"];
+அச்சு vivaram["carakku_itar"];
+அச்சு vivaram["vilY_viruppam"];
+அச்சு vivaram["eNNikkY"];

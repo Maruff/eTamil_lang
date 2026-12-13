@@ -25,130 +25,130 @@
 
 // __--- straight line --------------------------------------------------------__
 //
-// நேர்கோட்டு_ஆண்டு(கொள்முதல்_மதிப்பு, எஞ்சிய_மதிப்பு, பயன்_ஆண்டுகள்)
+// __nErkOttu_ANtu(கொள்முதல்_மதிப்பு, eWciya_maqippu, பயன்_ஆண்டுகள்)__
 //
 // __The same amount every year, so what the asset cost is spread over what it is__
 // __used for. A residual value is what you expect to sell it for at the end; it__
 // __is not depreciated, because you expect to get it back.__
-// நேர்கோட்டு_ஆண்டு(கொள்முதல்_மதிப்பு, எஞ்சிய_மதிப்பு, பயன்_ஆண்டுகள்) — நேர்கோட்டு முறையில் ஓராண்டுத் தேய்வு
-செயல் நேர்கோட்டு_ஆண்டு(கொள்முதல்_மதிப்பு, எஞ்சிய_மதிப்பு, பயன்_ஆண்டுகள்) {
-    (பயன்_ஆண்டுகள் <= 0) எனில் { திரும்பு 0; }
-    திரும்பு வட்டமிடு((கொள்முதல்_மதிப்பு - எஞ்சிய_மதிப்பு) / பயன்_ஆண்டுகள், 2);
+// __nErkOttu_ANtu(கொள்முதல்_மதிப்பு, eWciya_maqippu, பயன்_ஆண்டுகள்) — நேர்கோட்டு முறையில் ஓராண்டுத் தேய்வு__
+செயல் nErkOttu_ANtu(koLmuqal_maqippu, eWciya_maqippu, payaZ_ANtukaL) {
+    (payaZ_ANtukaL <= 0) எனில் { திரும்பு 0; }
+    திரும்பு வட்டமிடு((koLmuqal_maqippu - eWciya_maqippu) / payaZ_ANtukaL, 2);
 }
 
-// நேர்கோட்டு_விகிதம்(கொள்முதல்_மதிப்பு, எஞ்சிய_மதிப்பு, பயன்_ஆண்டுகள்)
+// __nErkOttu_vikiqam(கொள்முதல்_மதிப்பு, eWciya_maqippu, பயன்_ஆண்டுகள்)__
 //
 // __The same thing as a percentage of cost, which is how Schedule II states it.__
-// நேர்கோட்டு_விகிதம்(கொள்முதல்_மதிப்பு, எஞ்சிய_மதிப்பு, பயன்_ஆண்டுகள்) — நேர்கோட்டுத் தேய்வு விகிதம்
-செயல் நேர்கோட்டு_விகிதம்(கொள்முதல்_மதிப்பு, எஞ்சிய_மதிப்பு, பயன்_ஆண்டுகள்) {
-    (கொள்முதல்_மதிப்பு <= 0 அல்லது பயன்_ஆண்டுகள் <= 0) எனில் { திரும்பு 0; }
-    ஆண்டுத்_தொகை = (கொள்முதல்_மதிப்பு - எஞ்சிய_மதிப்பு) / பயன்_ஆண்டுகள்;
-    திரும்பு வட்டமிடு(ஆண்டுத்_தொகை * 100 / கொள்முதல்_மதிப்பு, 2);
+// __nErkOttu_vikiqam(கொள்முதல்_மதிப்பு, eWciya_maqippu, பயன்_ஆண்டுகள்) — நேர்கோட்டுத் தேய்வு விகிதம்__
+செயல் nErkOttu_vikiqam(koLmuqal_maqippu, eWciya_maqippu, payaZ_ANtukaL) {
+    (koLmuqal_maqippu <= 0 அல்லது payaZ_ANtukaL <= 0) எனில் { திரும்பு 0; }
+    ANtuq_qokY = (koLmuqal_maqippu - eWciya_maqippu) / payaZ_ANtukaL;
+    திரும்பு வட்டமிடு(ANtuq_qokY * 100 / koLmuqal_maqippu, 2);
 }
 
 // __--- written-down value ---------------------------------------------------__
 //
-// குறையும்_ஆண்டு(திறப்பு_மதிப்பு, ஆண்டு_விகிதம், எஞ்சிய_மதிப்பு)
+// __kuRYyum_ANtu(திறப்பு_மதிப்பு, ஆண்டு_விகிதம், eWciya_maqippu)__
 //
 // __A percentage of what is left, so the charge falls every year and never quite__
 // __reaches nothing — which is why the residual has to stop it. Without that__
 // __floor an asset depreciates for ever in ever smaller amounts.__
-// குறையும்_ஆண்டு(திறப்பு_மதிப்பு, ஆண்டு_விகிதம், எஞ்சிய_மதிப்பு) — குறையும் இருப்பு முறையில் ஓராண்டுத் தேய்வு
-செயல் குறையும்_ஆண்டு(திறப்பு_மதிப்பு, ஆண்டு_விகிதம், எஞ்சிய_மதிப்பு) {
-    கணக்கிட்டது = வட்டமிடு(சதவீதம்(திறப்பு_மதிப்பு, ஆண்டு_விகிதம்), 2);
-    தாழ்வு = திறப்பு_மதிப்பு - எஞ்சிய_மதிப்பு;
+// __kuRYyum_ANtu(திறப்பு_மதிப்பு, ஆண்டு_விகிதம், eWciya_maqippu) — குறையும் இருப்பு முறையில் ஓராண்டுத் தேய்வு__
+செயல் kuRYyum_ANtu(qiRappu_maqippu, ANtu_vikiqam, eWciya_maqippu) {
+    kaNakkittaqu = வட்டமிடு(caqavIqam(qiRappu_maqippu, ANtu_vikiqam), 2);
+    qAzvu = qiRappu_maqippu - eWciya_maqippu;
 
-    (தாழ்வு <= 0) எனில் { திரும்பு 0; }
-    (கணக்கிட்டது > தாழ்வு) எனில் { திரும்பு தாழ்வு; }
-    திரும்பு கணக்கிட்டது;
+    (qAzvu <= 0) எனில் { திரும்பு 0; }
+    (kaNakkittaqu > qAzvu) எனில் { திரும்பு qAzvu; }
+    திரும்பு kaNakkittaqu;
 }
 
 // __--- part of a year -------------------------------------------------------__
 //
-// பகுதி_ஆண்டு(ஆண்டுத்_தொகை, வைத்திருந்த_நாட்கள், ஆண்டு_நாட்கள்)
+// __pakuqi_ANtu(ஆண்டுத்_தொகை, வைத்திருந்த_நாட்கள், ஆண்டு_நாட்கள்)__
 //
 // __An asset bought in August is not depreciated for a full year. The Companies__
 // __Act wants this by days held, which is why the days are passed rather than a__
 // __number of months.__
-// பகுதி_ஆண்டு(ஆண்டுத்_தொகை, வைத்திருந்த_நாட்கள், ஆண்டு_நாட்கள்) — ஆண்டின் ஒரு பகுதிக்கு மட்டும் தேய்வு
-செயல் பகுதி_ஆண்டு(ஆண்டுத்_தொகை, வைத்திருந்த_நாட்கள், ஆண்டு_நாட்கள்) {
-    (ஆண்டு_நாட்கள் <= 0) எனில் { திரும்பு 0; }
-    (வைத்திருந்த_நாட்கள் >= ஆண்டு_நாட்கள்) எனில் { திரும்பு ஆண்டுத்_தொகை; }
-    (வைத்திருந்த_நாட்கள் <= 0) எனில் { திரும்பு 0; }
-    திரும்பு வட்டமிடு(ஆண்டுத்_தொகை * வைத்திருந்த_நாட்கள் / ஆண்டு_நாட்கள், 2);
+// __pakuqi_ANtu(ஆண்டுத்_தொகை, வைத்திருந்த_நாட்கள், ஆண்டு_நாட்கள்) — ஆண்டின் ஒரு பகுதிக்கு மட்டும் தேய்வு__
+செயல் pakuqi_ANtu(ANtuq_qokY, vYqqirunqa_nAtkaL, ANtu_nAtkaL) {
+    (ANtu_nAtkaL <= 0) எனில் { திரும்பு 0; }
+    (vYqqirunqa_nAtkaL >= ANtu_nAtkaL) எனில் { திரும்பு ANtuq_qokY; }
+    (vYqqirunqa_nAtkaL <= 0) எனில் { திரும்பு 0; }
+    திரும்பு வட்டமிடு(ANtuq_qokY * vYqqirunqa_nAtkaL / ANtu_nAtkaL, 2);
 }
 
 // __--- the schedule ---------------------------------------------------------__
 //
-// நேர்கோட்டு_அட்டவணை(கொள்முதல்_மதிப்பு, எஞ்சிய_மதிப்பு, பயன்_ஆண்டுகள்)
+// __nErkOttu_attavaNY(கொள்முதல்_மதிப்பு, eWciya_maqippu, பயன்_ஆண்டுகள்)__
 //
 // __One record per year: {ஆண்டெண், திறப்பு, தேய்வு, முடிவு}. The last year__
 // __takes whatever is left, for the same reason the last instalment of a loan__
 // __does: a charge rounded to the paisa and taken five times does not equal the__
 // __amount to be written off, and a schedule that leaves eight paise on the__
 // __books never closes the asset.__
-// நேர்கோட்டு_அட்டவணை(கொள்முதல்_மதிப்பு, எஞ்சிய_மதிப்பு, பயன்_ஆண்டுகள்) — நேர்கோட்டுத் தேய்வு அட்டவணை
-செயல் நேர்கோட்டு_அட்டவணை(கொள்முதல்_மதிப்பு, எஞ்சிய_மதிப்பு, பயன்_ஆண்டுகள்) {
-    ஆண்டுத்_தொகை = நேர்கோட்டு_ஆண்டு(கொள்முதல்_மதிப்பு, எஞ்சிய_மதிப்பு, பயன்_ஆண்டுகள்);
-    அட்டவணை = [];
-    மீதிப்_புத்தகம் = கொள்முதல்_மதிப்பு;
-    ஆண்டெண் = 1;
+// __nErkOttu_attavaNY(கொள்முதல்_மதிப்பு, eWciya_maqippu, பயன்_ஆண்டுகள்) — நேர்கோட்டுத் தேய்வு அட்டவணை__
+செயல் nErkOttu_attavaNY(koLmuqal_maqippu, eWciya_maqippu, payaZ_ANtukaL) {
+    ANtuq_qokY = nErkOttu_ANtu(koLmuqal_maqippu, eWciya_maqippu, payaZ_ANtukaL);
+    attavaNY = [];
+    mIqip_puqqakam = koLmuqal_maqippu;
+    ANteN = 1;
 
-    (ஆண்டெண் <= பயன்_ஆண்டுகள்) சுற்று {
-        (ஆண்டெண் == பயன்_ஆண்டுகள்) எனில் {
-            இந்த_ஆண்டு = மீதிப்_புத்தகம் - எஞ்சிய_மதிப்பு;
+    (ANteN <= payaZ_ANtukaL) சுற்று {
+        (ANteN == payaZ_ANtukaL) எனில் {
+            inqa_ANtu = mIqip_puqqakam - eWciya_maqippu;
         }
         இன்றேல் {
-            இந்த_ஆண்டு = ஆண்டுத்_தொகை;
+            inqa_ANtu = ANtuq_qokY;
         }
 
-        முடிவு_மதிப்பு = வட்டமிடு(மீதிப்_புத்தகம் - இந்த_ஆண்டு, 2);
-        அட்டவணை = இணை(அட்டவணை, {"ஆண்டெண்": ஆண்டெண்,
-                                  "திறப்பு": மீதிப்_புத்தகம்,
-                                  "தேய்வு": இந்த_ஆண்டு,
-                                  "முடிவு": முடிவு_மதிப்பு});
-        மீதிப்_புத்தகம் = முடிவு_மதிப்பு;
-        ஆண்டெண் = ஆண்டெண் + 1;
+        mutivu_maqippu = வட்டமிடு(mIqip_puqqakam - inqa_ANtu, 2);
+        attavaNY = இணை(attavaNY, {"ANteN": ANteN,
+                                  "qiRappu": mIqip_puqqakam,
+                                  "qEyvu": inqa_ANtu,
+                                  "mutivu": mutivu_maqippu});
+        mIqip_puqqakam = mutivu_maqippu;
+        ANteN = ANteN + 1;
     }
-    திரும்பு அட்டவணை;
+    திரும்பு attavaNY;
 }
 
-// குறையும்_அட்டவணை(கொள்முதல்_மதிப்பு, ஆண்டு_விகிதம், எஞ்சிய_மதிப்பு, எத்தனை_ஆண்டுகள்)
-// __குறையும்_அட்டவணை(கொள்முதல்_மதிப்பு, ஆண்டு_விகிதம், எஞ்சிய_மதிப்பு, எத்தனை_ஆண்டுகள்) — a reducing-balance depreciation schedule__
-// குறையும்_அட்டவணை(கொள்முதல்_மதிப்பு, ஆண்டு_விகிதம், எஞ்சிய_மதிப்பு, எத்தனை_ஆண்டுகள்) — குறையும் இருப்புத் தேய்வு அட்டவணை
+// __kuRYyum_attavaNY(கொள்முதல்_மதிப்பு, ஆண்டு_விகிதம், eWciya_maqippu, எத்தனை_ஆண்டுகள்)__
+// __குறையும்_அட்டவணை(கொள்முதல்_மதிப்பு, ஆண்டு_விகிதம், eWciya_maqippu, எத்தனை_ஆண்டுகள்) — a reducing-balance depreciation schedule__
+// __kuRYyum_attavaNY(கொள்முதல்_மதிப்பு, ஆண்டு_விகிதம், eWciya_maqippu, எத்தனை_ஆண்டுகள்) — குறையும் இருப்புத் தேய்வு அட்டவணை__
 //
 // __One row per year, carrying opening value, charge and closing value, so the schedule can be read straight into a note to the accounts. Each year works from the previous closing balance rather than recomputing from cost, which is what makes the method reducing-balance and not straight-line with a rate.__
-செயல் குறையும்_அட்டவணை(கொள்முதல்_மதிப்பு, ஆண்டு_விகிதம், எஞ்சிய_மதிப்பு, எத்தனை_ஆண்டுகள்) {
-    அட்டவணை = [];
-    மீதிப்_புத்தகம் = கொள்முதல்_மதிப்பு;
-    ஆண்டெண் = 1;
+செயல் kuRYyum_attavaNY(koLmuqal_maqippu, ANtu_vikiqam, eWciya_maqippu, eqqaZY_ANtukaL) {
+    attavaNY = [];
+    mIqip_puqqakam = koLmuqal_maqippu;
+    ANteN = 1;
 
-    (ஆண்டெண் <= எத்தனை_ஆண்டுகள்) சுற்று {
-        இந்த_ஆண்டு = குறையும்_ஆண்டு(மீதிப்_புத்தகம், ஆண்டு_விகிதம், எஞ்சிய_மதிப்பு);
-        முடிவு_மதிப்பு = வட்டமிடு(மீதிப்_புத்தகம் - இந்த_ஆண்டு, 2);
-        அட்டவணை = இணை(அட்டவணை, {"ஆண்டெண்": ஆண்டெண்,
-                                  "திறப்பு": மீதிப்_புத்தகம்,
-                                  "தேய்வு": இந்த_ஆண்டு,
-                                  "முடிவு": முடிவு_மதிப்பு});
-        மீதிப்_புத்தகம் = முடிவு_மதிப்பு;
-        ஆண்டெண் = ஆண்டெண் + 1;
+    (ANteN <= eqqaZY_ANtukaL) சுற்று {
+        inqa_ANtu = kuRYyum_ANtu(mIqip_puqqakam, ANtu_vikiqam, eWciya_maqippu);
+        mutivu_maqippu = வட்டமிடு(mIqip_puqqakam - inqa_ANtu, 2);
+        attavaNY = இணை(attavaNY, {"ANteN": ANteN,
+                                  "qiRappu": mIqip_puqqakam,
+                                  "qEyvu": inqa_ANtu,
+                                  "mutivu": mutivu_maqippu});
+        mIqip_puqqakam = mutivu_maqippu;
+        ANteN = ANteN + 1;
     }
-    திரும்பு அட்டவணை;
+    திரும்பு attavaNY;
 }
 
 // __மொத்தத்_தேய்வு(அட்டவணை) — everything written off across the schedule__
-// மொத்தத்_தேய்வு(அட்டவணை) — அட்டவணை முழுவதிலும் தேய்ந்தது
-செயல் மொத்தத்_தேய்வு(அட்டவணை) {
-    கூட்டல் = 0;
-    ஒவ்வொரு ஆண்டுப்_பதிவு இல் அட்டவணை {
-        கூட்டல் = கூட்டல் + ஆண்டுப்_பதிவு["தேய்வு"];
+// __moqqaq_qEyvu(அட்டவணை) — அட்டவணை முழுவதிலும் தேய்ந்தது__
+செயல் moqqaq_qEyvu(attavaNY) {
+    kUttal = 0;
+    ஒவ்வொரு ANtup_paqivu இல் attavaNY {
+        kUttal = kUttal + ANtup_paqivu["qEyvu"];
     }
-    திரும்பு வட்டமிடு(கூட்டல், 2);
+    திரும்பு வட்டமிடு(kUttal, 2);
 }
 
 // __--- a block of assets ----------------------------------------------------__
 //
-// தொகுதி_தேய்வு(திறப்பு_மதிப்பு, சேர்த்தவை, விற்றவை, ஆண்டு_விகிதம்,
+// __qokuqi_qEyvu(திறப்பு_மதிப்பு, சேர்த்தவை, விற்றவை, ஆண்டு_விகிதம்,__
 //                 குறைந்த_நாட்கள்_சேர்ப்பு, பாதி_விகித_எல்லை)
 //
 // __Income tax depreciates a block, not an asset: everything at one rate is__
@@ -162,21 +162,21 @@
 //
 // __குறைந்த_நாட்கள்_சேர்ப்பு is what was added while used for fewer days than__
 // __the threshold; சேர்த்தவை is everything else added.__
-// தொகுதி_தேய்வு(சொத்துகள்) — ஒரு தொகுதிச் சொத்துகளுக்கான தேய்வு
-செயல் தொகுதி_தேய்வு(திறப்பு_மதிப்பு, சேர்த்தவை, விற்றவை, ஆண்டு_விகிதம்,
-                     குறைந்த_நாட்கள்_சேர்ப்பு) {
-    முழு_விகிதப்_பகுதி = திறப்பு_மதிப்பு + சேர்த்தவை - விற்றவை;
+// __qokuqi_qEyvu(சொத்துகள்) — ஒரு தொகுதிச் சொத்துகளுக்கான தேய்வு__
+செயல் qokuqi_qEyvu(qiRappu_maqippu, cErqqavY, viRRavY, ANtu_vikiqam,
+                     kuRYnqa_nAtkaL_cErppu) {
+    muzu_vikiqap_pakuqi = qiRappu_maqippu + cErqqavY - viRRavY;
 
     // __Sales can empty a block, and a negative base is not depreciated — it is__
     // __a balancing charge, which is a different computation and not this one.__
-    (முழு_விகிதப்_பகுதி < 0) எனில் { முழு_விகிதப்_பகுதி = 0; }
+    (muzu_vikiqap_pakuqi < 0) எனில் { muzu_vikiqap_pakuqi = 0; }
 
-    முழு = வட்டமிடு(சதவீதம்(முழு_விகிதப்_பகுதி, ஆண்டு_விகிதம்), 2);
-    பாதி = வட்டமிடு(சதவீதம்(குறைந்த_நாட்கள்_சேர்ப்பு, ஆண்டு_விகிதம்) / 2, 2);
+    muzu = வட்டமிடு(caqavIqam(muzu_vikiqap_pakuqi, ANtu_vikiqam), 2);
+    pAqi = வட்டமிடு(caqavIqam(kuRYnqa_nAtkaL_cErppu, ANtu_vikiqam) / 2, 2);
 
-    திரும்பு {"முழு_விகிதம்": முழு,
-              "பாதி_விகிதம்": பாதி,
-              "மொத்தம்": வட்டமிடு(முழு + பாதி, 2),
-              "இறுதி_மதிப்பு": வட்டமிடு(முழு_விகிதப்_பகுதி + குறைந்த_நாட்கள்_சேர்ப்பு
-                                          - முழு - பாதி, 2)};
+    திரும்பு {"muzu_vikiqam": muzu,
+              "pAqi_vikiqam": pAqi,
+              "moqqam": வட்டமிடு(muzu + pAqi, 2),
+              "iRuqi_maqippu": வட்டமிடு(muzu_vikiqap_pakuqi + kuRYnqa_nAtkaL_cErppu
+                                          - muzu - pAqi, 2)};
 }

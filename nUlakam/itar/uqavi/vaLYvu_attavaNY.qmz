@@ -10,9 +10,9 @@
 // __library needs is a few dozen points and a table can be read and checked by__
 // __anyone with the standard one beside them.__
 // தொகையிடல் அல்ல, அட்டவணையே; இதைப் பார்த்துச் சரிபார்க்க முடியும்
-அட்டவணை = வளைவு_அட்டவணை();
-அச்சு நீளம்(அட்டவணை) > 0;
+attavaNY = vaLYvu_attavaNY();
+அச்சு நீளம்(attavaNY) > 0;
 
-// __Read through _நிகழ்தகவு_Z and _நம்பிக்கைக்கான_Z rather than directly.__
+// __Read through nikazqakavu_icat and nampikkYkkAZa_icat rather than directly.__
 // நேரடியாக அல்ல, அந்த இரு செயல்கள் வழியாகவே படிக்கப்படுகிறது
-அச்சு அட்டவணை[0];
+அச்சு attavaNY[0];

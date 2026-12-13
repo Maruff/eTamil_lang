@@ -17,11 +17,11 @@
 இறக்கு "../urYyAkkam.qmz";
 இறக்கு "../utpoqippu.qmz";
 
-அதிர்வெண் = பத_அதிர்வெண்(["tax", "rate", "tax"]);
-அச்சு எத்தனை_முறை(அதிர்வெண், "tax");
+aqirveN = paqa_aqirveN(["tax", "rate", "tax"]);
+அச்சு eqqaZY_muRY(aqirveN, "tax");
 
 // __A word that is not there is zero rather than an error, because scoring a__
 // __query asks about every query term against every document and most of those__
 // __questions have the answer nothing.__
 // இல்லாத பதம் பூஜ்ஜியம்; பிழை அல்ல
-அச்சு எத்தனை_முறை(அதிர்வெண், "slab");
+அச்சு eqqaZY_muRY(aqirveN, "slab");

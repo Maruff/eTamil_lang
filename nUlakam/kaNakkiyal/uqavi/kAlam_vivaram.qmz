@@ -17,6 +17,6 @@
 
 // __Every statement carries the period it covers, because a report without one__
 // __is a set of numbers that cannot be checked against anything.__
-// காலம் இல்லாத அறிக்கை சரிபார்க்க முடியாத எண்களே
-அச்சு காலம்_விவரம்(இந்திய_ஆண்டு(2026));
-அச்சு காலம்_விவரம்(நாட்காட்டி_ஆண்டு(2026));
+// __காலம் இல்லாத அறிக்கை சரிபார்க்க முடியாத eNkaLE__
+அச்சு kAlam_vivaram(inqiya_ANtu(2026));
+அச்சு kAlam_vivaram(nAtkAtti_ANtu(2026));

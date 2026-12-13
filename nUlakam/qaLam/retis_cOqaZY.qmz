@@ -14,49 +14,49 @@
 இறக்கு "../cOqaZY/cOqaZY.qmz";
 இறக்கு "retis.qmz";
 
-ஓட்டம் = சோதனை_தொடக்கம்("ரெடிஸ்");
+Ottam = cOqaZY_qotakkam("ரெடிஸ்");
 
 // __--- what needs no server -------------------------------------------------__
 //
 // __A command before connecting is a தவறு, not a crash, and it says what to do.__
-சொல்லாமல் = ரெடிஸ்_கட்டளை("PING", []);
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(சொல்லாமல்),
+collAmal = ரெடிஸ்_கட்டளை("PING", []);
+Ottam = uRuqicey(Ottam, தவறா(collAmal),
                     "a command with no connection is refused, not attempted");
 
-தொலைவு = ரெடிஸ்_இணை("127.0.0.1:1");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(தொலைவு),
+qolYvu = ரெடிஸ்_இணை("127.0.0.1:1");
+Ottam = uRuqicey(Ottam, தவறா(qolYvu),
                     "and a server that is not there is a தவறு, not a hang");
 
-முகவரி_சூழல் = சூழல்("ETAMIL_REDIS", "");
+mukavari_cUzal = சூழல்("ETAMIL_REDIS", "");
 
-(முகவரி_சூழல் == "") எனில் {
+(mukavari_cUzal == "") எனில் {
     அச்சு "";
     அச்சு "  (ETAMIL_REDIS is not set, so the server tests are skipped)";
 }
 இன்றேல் {
 
-இணைப்பு = ரெடிஸ்_இணை(முகவரி_சூழல்);
-ஓட்டம் = உறுதிசெய்(ஓட்டம், சரியா(இணைப்பு), "it connects");
+iNYppu = ரெடிஸ்_இணை(mukavari_cUzal);
+Ottam = uRuqicey(Ottam, சரியா(iNYppu), "it connects");
 
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(உயிர்ப்பா()), "PONG", "and answers a ping");
+Ottam = camam(Ottam, மதிப்பு(uyirppA()), "PONG", "and answers a ping");
 
 // __--- writing and reading --------------------------------------------------__
-நீக்கு("etamil:சோதனை");
+nIkku("etamil:சோதனை");
 
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(சேமி("etamil:சோதனை", "வணக்கம்")), "OK",
+Ottam = camam(Ottam, மதிப்பு(cEmi("etamil:சோதனை", "வணக்கம்")), "OK",
               "a value is written");
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(எடு("etamil:சோதனை")), "வணக்கம்",
+Ottam = camam(Ottam, மதிப்பு(etu("etamil:சோதனை")), "வணக்கம்",
               "and reads back — Tamil included, because the length is in bytes");
 
 // __The distinction a cache lives or dies by.__
-காணாத = எடு("etamil:இல்லாதது");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், சரியா(காணாத),
+kANAqa = etu("etamil:இல்லாதது");
+Ottam = uRuqicey(Ottam, சரியா(kANAqa),
                     "a miss is a successful read, not a failure");
-ஓட்டம் = சமம்(ஓட்டம், வகை(மதிப்பு(காணாத)), "nil",
+Ottam = camam(Ottam, வகை(மதிப்பு(kANAqa)), "nil",
               "and answers nil — the key is absent");
 
-சேமி("etamil:காலி", "");
-ஓட்டம் = சமம்(ஓட்டம், வகை(மதிப்பு(எடு("etamil:காலி"))), "a string",
+cEmi("etamil:காலி", "");
+Ottam = camam(Ottam, வகை(மதிப்பு(etu("etamil:காலி"))), "a string",
               "whereas a key holding nothing is a string, not nil");
 
 // __--- a value the protocol could have broken -------------------------------__
@@ -64,65 +64,65 @@
 // __Length-prefixed, so the delimiter inside a value is just bytes. Joining__
 // __arguments with spaces is how command injection works, and it is not__
 // __possible through ரெடிஸ்_கட்டளை.__
-ஆபத்து = "a\r\nDEL etamil:சோதனை\r\n";
-சேமி("etamil:ஆபத்து", ஆபத்து);
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(எடு("etamil:ஆபத்து")), ஆபத்து,
+Apaqqu = "a\r\nDEL etamil:சோதனை\r\n";
+cEmi("etamil:ஆபத்து", Apaqqu);
+Ottam = camam(Ottam, மதிப்பு(etu("etamil:ஆபத்து")), Apaqqu,
               "a value containing the protocol's own delimiters survives");
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(எடு("etamil:சோதனை")), "வணக்கம்",
+Ottam = camam(Ottam, மதிப்பு(etu("etamil:சோதனை")), "வணக்கம்",
               "and did not smuggle a DEL past the server");
 
 // __--- counting -------------------------------------------------------------__
-நீக்கு("etamil:எண்ணிக்கை");
-ஒன்று_கூட்டு("etamil:எண்ணிக்கை");
-இரண்டாவது = ஒன்று_கூட்டு("etamil:எண்ணிக்கை");
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(இரண்டாவது), 2,
+nIkku("etamil:எண்ணிக்கை");
+oZRu_kUttu("etamil:எண்ணிக்கை");
+iraNtAvaqu = oZRu_kUttu("etamil:எண்ணிக்கை");
+Ottam = camam(Ottam, மதிப்பு(iraNtAvaqu), 2,
               "INCR answers a number, so it can be added to without parsing");
 
 // __--- existence and removal ------------------------------------------------__
-ஓட்டம் = உறுதிசெய்(ஓட்டம், மதிப்பு(இருக்கிறதா("etamil:சோதனை")),
+Ottam = uRuqicey(Ottam, மதிப்பு(irukkiRaqA("etamil:சோதனை")),
                     "a key that was written exists");
-நீக்கு("etamil:சோதனை");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், மதிப்பு(இருக்கிறதா("etamil:சோதனை")) == பொய்,
+nIkku("etamil:சோதனை");
+Ottam = uRuqicey(Ottam, மதிப்பு(irukkiRaqA("etamil:சோதனை")) == பொய்,
                     "and does not once it is deleted");
 
 // __--- lists ----------------------------------------------------------------__
-நீக்கு("etamil:வரிசை");
-முன்_சேர்("etamil:வரிசை", "ஒன்று");
-முன்_சேர்("etamil:வரிசை", "இரண்டு");
-பட்டியல் = மதிப்பு(வரிசைப்_பகுதி("etamil:வரிசை", 0, 0 - 1));
-ஓட்டம் = சமம்(ஓட்டம், நீளம்(பட்டியல்), 2, "an array reply becomes an array");
-ஓட்டம் = சமம்(ஓட்டம், பட்டியல்[0], "இரண்டு", "and LPUSH put the last one first");
+nIkku("etamil:வரிசை");
+muZ_cEr("etamil:வரிசை", "ஒன்று");
+muZ_cEr("etamil:வரிசை", "இரண்டு");
+pattiyal = மதிப்பு(varicYp_pakuqi("etamil:வரிசை", 0, 0 - 1));
+Ottam = camam(Ottam, நீளம்(pattiyal), 2, "an array reply becomes an array");
+Ottam = camam(Ottam, pattiyal[0], "இரண்டு", "and LPUSH put the last one first");
 
 // __--- what the server refuses ----------------------------------------------__
-தெரியாதது = ரெடிஸ்_கட்டளை("NOSUCHCOMMAND", []);
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(தெரியாதது),
+qeriyAqaqu = ரெடிஸ்_கட்டளை("NOSUCHCOMMAND", []);
+Ottam = uRuqicey(Ottam, தவறா(qeriyAqaqu),
                     "a command the server rejects is a தவறு");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், கொண்டுள்ளதா_எளிது(தவறு_மதிப்பு(தெரியாதது), "unknown command"),
+Ottam = uRuqicey(Ottam, koNtuLLaqA_eLiqu(தவறு_மதிப்பு(qeriyAqaqu), "unknown command"),
                     "carrying what the server actually said");
 
 // __--- the fallback pattern -------------------------------------------------__
-ஓட்டம் = சமம்(ஓட்டம், இல்லையெனில்_இயல்பு("etamil:இல்லாதது", "கணக்கிடு"), "கணக்கிடு",
+Ottam = camam(Ottam, illYyeZil_iyalpu("etamil:இல்லாதது", "கணக்கிடு"), "கணக்கிடு",
               "a miss falls back rather than failing");
-சேமி("etamil:உள்ளது", "தேக்கப்பட்டது");
-ஓட்டம் = சமம்(ஓட்டம், இல்லையெனில்_இயல்பு("etamil:உள்ளது", "கணக்கிடு"), "தேக்கப்பட்டது",
+cEmi("etamil:உள்ளது", "தேக்கப்பட்டது");
+Ottam = camam(Ottam, illYyeZil_iyalpu("etamil:உள்ளது", "கணக்கிடு"), "தேக்கப்பட்டது",
               "and a hit is used");
 
 // __Tidy up after ourselves.__
-நீக்கு("etamil:காலி");
-நீக்கு("etamil:ஆபத்து");
-நீக்கு("etamil:எண்ணிக்கை");
-நீக்கு("etamil:வரிசை");
-நீக்கு("etamil:உள்ளது");
+nIkku("etamil:காலி");
+nIkku("etamil:ஆபத்து");
+nIkku("etamil:எண்ணிக்கை");
+nIkku("etamil:வரிசை");
+nIkku("etamil:உள்ளது");
 ரெடிஸ்_பிரி();
 
 }
 
 // __கொண்டுள்ளதா_எளிது(பாடம், தேடல்) — does this text contain that substring?__
-// கொண்டுள்ளதா_எளிது(பாடம், தேடல்) — இந்தப் பாடத்தில் அந்தத் துண்டு இருக்கிறதா
+// __koNtuLLaqA_eLiqu(பாடம், தேடல்) — இந்தப் பாடத்தில் அந்தத் quNtu irukkiRaqA__
 //
 // __A test fixture, implemented by splitting and counting the pieces rather than by scanning. Local to the Redis tests so they assert on replies without depending on col.qmz, which they are not testing.__
-செயல் கொண்டுள்ளதா_எளிது(பாடம், தேடல்) {
-    திரும்பு நீளம்(பிரி(சொல்லாக்கு(பாடம்), தேடல்)) > 1;
+செயல் koNtuLLaqA_eLiqu(pAtam, qEtal) {
+    திரும்பு நீளம்(பிரி(சொல்லாக்கு(pAtam), qEtal)) > 1;
 }
 
-சோதனை_முடிவு(ஓட்டம்);
+cOqaZY_mutivu(Ottam);

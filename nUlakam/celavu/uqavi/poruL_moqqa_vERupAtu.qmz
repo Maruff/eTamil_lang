@@ -15,5 +15,5 @@
 // __What the material should have cost, less what it did. Everything below__
 // __splits this into its causes.__
 // செலவாகியிருக்க வேண்டியதற்கும் ஆனதற்கும் உள்ள வேறுபாடு
-அச்சு பொருள்_மொத்த_வேறுபாடு(1000, 50, 1100, 48);
-அச்சு பொருள்_மொத்த_வேறுபாடு(1000, 50, 1000, 50);
+அச்சு poruL_moqqa_vERupAtu(1000, 50, 1100, 48);
+அச்சு poruL_moqqa_vERupAtu(1000, 50, 1000, 50);

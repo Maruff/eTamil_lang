@@ -17,19 +17,19 @@
 இறக்கு "vaZporuL.qmz";
 
 // __The boards this file describes. artino checks it against --board.__
-நிலை சொல் பலகைக்_கோப்பு = "uno";
+nilY col palakYk_kOppu = "uno";
 
-நிலை எண் விளக்கு_முனை = 13;          // __the on-board LED (LED_BUILTIN)__
+nilY eN viLakku_muZY = 13;          // __the on-board LED (LED_BUILTIN)__
 
 // __Analog inputs A0–A5, as pin numbers. A4 and A5 are also I2C SDA and SCL.__
-நிலை எண் ஒப்புமை_0 = 14;
-நிலை எண் ஒப்புமை_1 = 15;
-நிலை எண் ஒப்புமை_2 = 16;
-நிலை எண் ஒப்புமை_3 = 17;
-நிலை எண் ஒப்புமை_4 = 18;
-நிலை எண் ஒப்புமை_5 = 19;
-நிலை எண் ஒப்புமை_உச்சம் = 1023;       // __ஒப்புமை_படி's largest reading…__
-நிலை எண் ஒப்புமை_மில்லிவோல்ட் = 5000;  // __…and the voltage it stands for, in mV__
+nilY eN oppumY_0 = 14;
+nilY eN oppumY_1 = 15;
+nilY eN oppumY_2 = 16;
+nilY eN oppumY_3 = 17;
+nilY eN oppumY_4 = 18;
+nilY eN oppumY_5 = 19;
+nilY eN oppumY_uccam = 1023;       // __ஒப்புமை_படி's largest reading…__
+nilY eN oppumY_millivOlt = 5000;  // __…and the voltage it stands for, in mV__
 
 // __Serial: only the USB port, on D0 (RX) and D1 (TX)__
-நிலை எண் USB_துறை = 0;
+nilY eN USB_quRY = 0;

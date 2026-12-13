@@ -9,9 +9,9 @@
 // __Every pin has to be told what it is before it is used. A pin driven__
 // __without this does nothing on some boards and is a fault on others.__
 // பயன்படுத்தும் முன் ஒவ்வொரு முனைக்கும் அதன் பணி சொல்லப்பட வேண்டும்
-முனை_வெளியீடு(13);
-முனை_எழுது(13, மெய்);
-அச்சு முனை_படி(13);
+muZY_veLiyItu(13);
+muZY_ezuqu(13, மெய்);
+அச்சு muZY_pati(13);
 
 // __It answers nothing. A pin that cannot be driven is a wiring or permission__
 // __mistake found the first time the program runs, so it stops the program__

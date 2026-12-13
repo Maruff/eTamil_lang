@@ -18,8 +18,8 @@
 // __A rate belongs to a day, because a transaction is translated at the rate on__
 // __the day it happened and not at today's.__
 // விகிதம் ஒரு நாளுக்கு உரியது; இன்றையது அல்ல
-விகிதங்கள் = [மாற்று_விகிதம்_ஆக்கு("USD", "2026-04-01", 83.20),
-               மாற்று_விகிதம்_ஆக்கு("USD", "2027-03-31", 86.50)];
+vikiqawkaL = [mARRu_vikiqam_Akku("USD", "2026-04-01", 83.20),
+               mARRu_vikiqam_Akku("USD", "2027-03-31", 86.50)];
 
-அச்சு விகிதங்கள்[0]["விகிதம்"];
-அச்சு விகிதங்கள்[1]["நாள்"];
+அச்சு vikiqawkaL[0]["vikiqam"];
+அச்சு vikiqawkaL[1]["nAL"];

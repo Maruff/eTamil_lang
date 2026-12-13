@@ -19,5 +19,5 @@
 // __வரிசை_ஆக்கு, because a line that is both a debit and a credit is not a__
 // __thing and should not be expressible.__
 // பற்றும் வரவும் ஒரே வரிசையில் இருப்பது சாத்தியமே கூடாது
-அச்சு பற்று_வரிசை("1000", 5000)["பற்று_தொகை"];
-அச்சு பற்று_வரிசை("1000", 5000)["வரவு_தொகை"];
+அச்சு paRRu_varicY("1000", 5000)["paRRu_qokY"];
+அச்சு paRRu_varicY("1000", 5000)["varavu_qokY"];

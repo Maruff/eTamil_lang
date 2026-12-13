@@ -20,4 +20,4 @@
 // __The same machine again. Embedding a whole corpus sends every document__
 // __somewhere, and that somewhere should be the machine it is already on.__
 // தொகுப்பு முழுவதையும் எங்கோ அனுப்புவதைவிட, இருக்கும் இயந்திரமே சிறந்தது
-அச்சு இயல்பு_முகவரி();
+அச்சு iyalpu_mukavari();

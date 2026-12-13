@@ -1,0 +1,97 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Isha Maruff and Esan Maruff
+// __vaNikam_சோதனை — pricing, tax carving, schemes and the sale posting__
+// __Rates here (5, 18) are arguments chosen so the arithmetic is checkable by eye. They are not claims about any product's tax.__
+
+இறக்கு "../cOqaZY/cOqaZY.qmz";
+இறக்கு "vilY.qmz";
+இறக்கு "../kaNakkiyal/viRpaZY_paqivu.qmz";
+
+Ottam = cOqaZY_qotakkam("vaNikam — விலை, வரி, பதிவு");
+
+// __--- carving tax out of an inclusive price ------------------------------__
+pi = மதிப்பு(vaNikam_variyYp_piri(23600, 18));
+Ottam = camam(Ottam, pi.atippatY, 20000, "23600 inclusive of 18 is 20000 base");
+Ottam = camam(Ottam, pi.vari, 3600, "and 3600 tax");
+Ottam = camam(Ottam, pi.atippatY + pi.vari, 23600, "the parts add back to the whole");
+pi2 = மதிப்பு(vaNikam_variyYp_piri(100, 5));
+Ottam = camam(Ottam, pi2.atippatY + pi2.vari, 100, "an awkward amount still adds back exactly");
+Ottam = uRuqicey(Ottam, தவறா(vaNikam_variyYp_piri(100, -1)), "a negative rate is refused");
+Ottam = uRuqicey(Ottam, தவறா(vaNikam_variyYp_piri(100, 101)), "a rate above 100 is refused");
+Ottam = camam(Ottam, மதிப்பு(vaNikam_variyYp_piri(100, 0)).vari, 0, "a rate of 0 is an explicit zero, and valid");
+
+// __--- the state split ---------------------------------------------------__
+u = vaNikam_mAnilap_pirippu(3600, மெய்);
+Ottam = camam(Ottam, u.maqqi, 1800, "inside the state: half CGST");
+Ottam = camam(Ottam, u.mAnilam, 1800, "and half SGST");
+Ottam = camam(Ottam, u.oruwku, 0, "with no IGST");
+o = vaNikam_mAnilap_pirippu(5, மெய்);
+Ottam = camam(Ottam, o.maqqi + o.mAnilam, 5, "an odd paisa is not lost");
+ve = vaNikam_mAnilap_pirippu(3600, பொய்);
+Ottam = camam(Ottam, ve.oruwku, 3600, "across states it is all IGST");
+Ottam = camam(Ottam, ve.maqqi + ve.mAnilam, 0, "and no CGST or SGST");
+
+// __--- discount from MRP --------------------------------------------------__
+Ottam = camam(Ottam, மதிப்பு(vaNikam_qaLLupati_vilY(11800, 2, 10)), 21240, "10% off two packs at 118.00 is 212.40");
+Ottam = camam(Ottam, மதிப்பு(vaNikam_qaLLupati_vilY(11800, 2, 0)), 23600, "no discount is the full MRP");
+Ottam = uRuqicey(Ottam, தவறா(vaNikam_qaLLupati_vilY(11800, 0, 0)), "zero quantity is refused");
+Ottam = uRuqicey(Ottam, தவறா(vaNikam_qaLLupati_vilY(11800, 1, 101)), "a discount above 100% is refused");
+
+// __--- schemes and credit -------------------------------------------------__
+Ottam = camam(Ottam, vaNikam_ilavaca_aLavu(25, 10, 1), 2, "buy 10 get 1: 25 bought earns 2 free");
+Ottam = camam(Ottam, vaNikam_ilavaca_aLavu(9, 10, 1), 0, "9 is short of a whole scheme");
+Ottam = uRuqicey(Ottam, vaNikam_kataZ_varampu_cariyA(500, 500, 1000), "exactly at the limit is allowed");
+Ottam = uRuqicey(Ottam, இல்லை vaNikam_kataZ_varampu_cariyA(500, 501, 1000), "one paisa over is not");
+Ottam = camam(Ottam, vaNikam_ilApam(20000, 12000), 8000, "margin is on the tax-exclusive amount");
+
+// __--- a document, with round-off ---------------------------------------__
+va1 = மதிப்பு(vaNikam_vari_Akku(11800, 2, 0, 18, மெய், 12000));
+va2 = மதிப்பு(vaNikam_vari_Akku(50, 1, 0, 0, மெய், 30));
+A = vaNikam_AvaNam_kUttu([va1, va2]);
+Ottam = camam(Ottam, A.varikaL_moqqam, 23650, "the lines add to 236.50");
+Ottam = camam(Ottam, A.celuqqa_vENtiyaqu, 23700, "payable rounds half up to a rupee: 237.00");
+Ottam = camam(Ottam, A.cuRRu_vERupAtu, 50, "with an explicit round-off of 0.50");
+Ottam = camam(Ottam, A.atippatY + A.vari, A.varikaL_moqqam, "base plus tax is the line total");
+
+// __--- posting the sale ----------------------------------------------------__
+kaNakkukaL = { varuvAy: "4000", maqqi: "2201", mAnilam: "2202", oruwku: "2203", muzumY_kaNakku: "4900",
+               celavu_kaNakku: "5000", carakku: "1200" };
+pa = மதிப்பு(kaNakkiyal_viRpaZY_paqivu("S1", "2026-12-13", A, "1000", kaNakkukaL));
+Ottam = uRuqicey(Ottam, camanilYyA(pa), "the sale entry balances");
+Ottam = camam(Ottam, moqqa_paRRu(pa.varicYkaL), moqqa_varavu(pa.varicYkaL), "debits equal credits");
+Ottam = camam(Ottam, moqqa_paRRu(pa.varicYkaL), 23700 + 12030, "the customer's 237.00 plus the cost of goods moved out of stock");
+
+// __A sale with no round-off and across states: no round-off line, IGST only.__
+va3 = மதிப்பு(vaNikam_vari_Akku(11800, 1, 0, 18, பொய், 5000));
+A3 = vaNikam_AvaNam_kUttu([va3]);
+pa3 = மதிப்பு(kaNakkiyal_viRpaZY_paqivu("S2", "2026-12-13", A3, "1000", kaNakkukaL));
+Ottam = uRuqicey(Ottam, camanilYyA(pa3), "an inter-state sale balances");
+Ottam = camam(Ottam, A3.cuRRu_vERupAtu, 0, "no round-off on a whole-rupee total");
+Ottam = camam(Ottam, நீளம்(pa3.varicYkaL), 5, "five lines: payment, revenue, IGST, cost, stock");
+
+// __--- purchases: tax is ADDED to a tax-exclusive base ------------------------------------__
+va4 = மதிப்பு(vaNikam_vari_cEr(150000, 5));
+Ottam = camam(Ottam, va4.vari, 7500, "5 percent of 1500.00 is 75.00");
+Ottam = camam(Ottam, va4.moqqam, 157500, "total is base plus tax");
+Ottam = camam(Ottam, மதிப்பு(vaNikam_vari_cEr(333, 5)).vari, 17, "16.65 rounds half up to 17 paise");
+Ottam = uRuqicey(Ottam, தவறா(vaNikam_vari_cEr(100, 101)), "a rate above 100 is refused");
+Ottam = uRuqicey(Ottam, தவறா(vaNikam_vari_cEr(-1, 5)), "a negative base is refused");
+ko1 = மதிப்பு(vaNikam_koLmuqal_vari(150000, 5, மெய்));
+Ottam = camam(Ottam, ko1.maqqi + ko1.mAnilam + ko1.oruwku, ko1.vari, "the split adds back to the tax");
+Ottam = camam(Ottam, ko1.maqqi, 3750, "inside the state: half CGST");
+ko2 = மதிப்பு(vaNikam_koLmuqal_vari(150000, 5, பொய்));
+Ottam = camam(Ottam, ko2.oruwku, 7500, "across states: all IGST");
+kU = vaNikam_koLmuqal_kUttu([ko1, மதிப்பு(vaNikam_koLmuqal_vari(1001, 12, மெய்))]);
+Ottam = camam(Ottam, kU.moqqam, kU.atippatY + kU.vari, "a purchase total is base plus tax");
+Ottam = camam(Ottam, kU.maqqi + kU.mAnilam + kU.oruwku, kU.vari, "and its three taxes add to the tax");
+
+// __--- returns: shares of what REMAINS, so partial returns add up exactly ------------------__
+Ottam = camam(Ottam, மதிப்பு(vaNikam_vikiqap_pawku(1000, 3, 3)), 1000, "returning everything that remains returns the whole amount");
+pawku_oZRu = மதிப்பு(vaNikam_vikiqap_pawku(1000, 1, 3));
+pawku_iraNtu = மதிப்பு(vaNikam_vikiqap_pawku(1000 - pawku_oZRu, 1, 2));
+pawku_mUZRu = மதிப்பு(vaNikam_vikiqap_pawku(1000 - pawku_oZRu - pawku_iraNtu, 1, 1));
+Ottam = camam(Ottam, pawku_oZRu + pawku_iraNtu + pawku_mUZRu, 1000, "three single-unit returns add up to exactly the original 1000, not 999");
+Ottam = uRuqicey(Ottam, தவறா(vaNikam_vikiqap_pawku(1000, 4, 3)), "returning more than remains is refused");
+Ottam = uRuqicey(Ottam, தவறா(vaNikam_vikiqap_pawku(1000, 0, 3)), "returning nothing is refused");
+
+cOqaZY_mutivu(Ottam);

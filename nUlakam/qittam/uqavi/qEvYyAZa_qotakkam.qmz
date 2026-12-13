@@ -13,15 +13,15 @@
 
 // __Finish-to-start: after the predecessor finishes, plus the lag.__
 // முடிவு-தொடக்கம்: முன்னோடி முடிந்தபின், தாமதமும் சேர்த்து
-அச்சு தேவையான_தொடக்கம்(தொடர்பு_ஆக்கு("P", "Q", "முடிவு_தொடக்கம்", 0), 0, 4, 6);
-அச்சு தேவையான_தொடக்கம்(தொடர்பு_ஆக்கு("P", "Q", "முடிவு_தொடக்கம்", 2), 0, 4, 6);
+அச்சு qEvYyAZa_qotakkam(qotarpu_Akku("P", "Q", "முடிவு_தொடக்கம்", 0), 0, 4, 6);
+அச்சு qEvYyAZa_qotakkam(qotarpu_Akku("P", "Q", "முடிவு_தொடக்கம்", 2), 0, 4, 6);
 
 // __Start-to-start: the two run together, offset by the lag. This is how__
 // __overlapping work is modelled honestly.__
 // தொடக்கம்-தொடக்கம்: இரண்டும் சேர்ந்தே நடக்கும்
-அச்சு தேவையான_தொடக்கம்(தொடர்பு_ஆக்கு("P", "Q", "தொடக்கம்_தொடக்கம்", 2), 0, 4, 6);
+அச்சு qEvYyAZa_qotakkam(qotarpu_Akku("P", "Q", "தொடக்கம்_தொடக்கம்", 2), 0, 4, 6);
 
 // __Finish-to-finish: the follower may not finish before the predecessor does,__
 // __so its start is pushed back by its own duration.__
 // முடிவு-முடிவு: பின்தொடர்பவன் முன்னோடிக்கு முன் முடிய முடியாது
-அச்சு தேவையான_தொடக்கம்(தொடர்பு_ஆக்கு("P", "Q", "முடிவு_முடிவு", 0), 0, 4, 6);
+அச்சு qEvYyAZa_qotakkam(qotarpu_Akku("P", "Q", "முடிவு_முடிவு", 0), 0, 4, 6);

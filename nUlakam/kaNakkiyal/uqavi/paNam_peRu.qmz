@@ -18,6 +18,6 @@
 // __No tax here: the tax was recognised when the invoice was raised, and a__
 // __receipt only moves money.__
 // வரி ஏற்கெனவே விலைப்பட்டியலில் அங்கீகரிக்கப்பட்டது; இது பணம் நகர்வு மட்டுமே
-வரவு = பணம்_பெறு(2, "2026-04-10", "வரவு", "1000", "1100", 11800);
-அச்சு சமநிலையா(வரவு);
-அச்சு நீளம்(வரவு["வரிசைகள்"]);
+varavu = paNam_peRu(2, "2026-04-10", "வரவு", "1000", "1100", 11800);
+அச்சு camanilYyA(varavu);
+அச்சு நீளம்(varavu["varicYkaL"]);

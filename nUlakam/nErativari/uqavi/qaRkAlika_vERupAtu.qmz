@@ -13,9 +13,9 @@
 // __Temporary, because it reverses: the total deduction over the asset's life__
 // __is the same either way, and only the timing differs.__
 // இது தற்காலிகமே; காலப்போக்கில் தானாகவே மாறும்
-அச்சு தற்காலிக_வேறுபாடு(800000, 600000);
-அச்சு தற்காலிக_வேறுபாடு(500000, 0);
+அச்சு qaRkAlika_vERupAtu(800000, 600000);
+அச்சு qaRkAlika_vERupAtu(500000, 0);
 
 // __No difference at all is the ordinary case and needs no deferred tax.__
 // வேறுபாடே இல்லையெனில் ஒத்திவரியும் இல்லை
-அச்சு தற்காலிக_வேறுபாடு(800000, 800000);
+அச்சு qaRkAlika_vERupAtu(800000, 800000);

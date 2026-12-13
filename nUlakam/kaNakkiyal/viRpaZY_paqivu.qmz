@@ -1,0 +1,32 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Isha Maruff and Esan Maruff
+// __nUlakam/kaNakkiyal/viRpaZY_paqivu.qmz — விற்பனைப் பதிவு: a retail sale into the ledger__
+// விற்பனையைப் பேரேட்டில் பதிதல்
+//
+// __A sale is ONE balanced entry: the customer pays (cash, card or receivable), revenue and the__
+// __output taxes are credited, any round-off goes to its own account, and the cost of the goods__
+// __moves from stock to cost of sales. Amounts are paise. Account codes arrive in a map so no__
+// __chart of accounts is assumed. A zero line is left out rather than posted as a zero.__
+
+இறக்கு "pErEtu.qmz";
+
+// __kaNakkiyal_viRpaZY_paqivu(ஆவண_எண், நாள், ஆவணம், செலுத்தல்_கணக்கு, கணக்குகள்)__
+// __ஆவணம் is the result of vaNikam_AvaNam_kUttu. கணக்குகள் names: வருவாய், மத்தி, மாநிலம், ஒருங்கு,__
+// __முழுமை_கணக்கு, செலவு_கணக்கு, சரக்கு. Returns a transaction that balances, or a தவறு.__
+செயல் kaNakkiyal_viRpaZY_paqivu(AvaNa_eN, nAL, AvaNam, celuqqal_kaNakku, kaNakkukaL) {
+    varicYkaL = [];
+    varicYkaL = இணை(varicYkaL, paRRu_varicY(celuqqal_kaNakku, AvaNam.celuqqa_vENtiyaqu));
+    (AvaNam.cuRRu_vERupAtu > 0) எனில் { varicYkaL = இணை(varicYkaL, varavu_varicY(kaNakkukaL.muzumY_kaNakku, AvaNam.cuRRu_vERupAtu)); }
+    (AvaNam.cuRRu_vERupAtu < 0) எனில் { varicYkaL = இணை(varicYkaL, paRRu_varicY(kaNakkukaL.muzumY_kaNakku, 0 - AvaNam.cuRRu_vERupAtu)); }
+    varicYkaL = இணை(varicYkaL, varavu_varicY(kaNakkukaL.varuvAy, AvaNam.atippatY));
+    (AvaNam.maqqi > 0) எனில் { varicYkaL = இணை(varicYkaL, varavu_varicY(kaNakkukaL.maqqi, AvaNam.maqqi)); }
+    (AvaNam.mAnilam > 0) எனில் { varicYkaL = இணை(varicYkaL, varavu_varicY(kaNakkukaL.mAnilam, AvaNam.mAnilam)); }
+    (AvaNam.oruwku > 0) எனில் { varicYkaL = இணை(varicYkaL, varavu_varicY(kaNakkukaL.oruwku, AvaNam.oruwku)); }
+    (AvaNam.celavu > 0) எனில் {
+        varicYkaL = இணை(varicYkaL, paRRu_varicY(kaNakkukaL.celavu_kaNakku, AvaNam.celavu));
+        varicYkaL = இணை(varicYkaL, varavu_varicY(kaNakkukaL.carakku, AvaNam.celavu));
+    }
+    pa = parivarqqaZY_Akku(AvaNa_eN, nAL, "விற்பனை  (sale)", varicYkaL);
+    (இல்லை camanilYyA(pa)) எனில் { திரும்பு தவறு("பதிவு சமநிலையில் இல்லை  (the entry does not balance)"); }
+    திரும்பு சரி(pa);
+}

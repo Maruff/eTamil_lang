@@ -16,102 +16,102 @@
 // __code in the title; the milestone's type is "down", so its send fails with__
 // __503 and must be scheduled again rather than lost. A create returns revision__
 // __1 and an update revision 2.__
-செயல் போலி_அனுப்புவி(பணியுருப்படி_வகை, பணியுருப்படி_எண், பெற்றோர்_எண், ஒட்டுகள்) {
-    (பணியுருப்படி_வகை == "Feature") எனில் {
-        திரும்பு தவறு({ நிலைக்_குறி: 503, செய்தி: "service unavailable", மீண்டும்_முயல்_நொடிகள்: 0 });
+செயல் pOli_aZuppuvi(paNiyuruppati_vakY, paNiyuruppati_eN, peRROr_eN, ottukaL) {
+    (paNiyuruppati_vakY == "Feature") எனில் {
+        திரும்பு தவறு({ nilYk_kuRi: 503, ceyqi: "service unavailable", mINtum_muyal_notikaL: 0 });
     }
-    தலைப்பு_உரை = "";
-    ஒவ்வொரு ஒன்று இல் ஒட்டுகள் { (ஒன்று["path"] == "/fields/System.Title") எனில் { தலைப்பு_உரை = ஒன்று["value"]; } }
-    எண்கள் = {"1.1": 101, "1.2": 102, "1.3": 103, "1.4": 104, "1.7": 107, "1.3.1": 131, "2.1": 201};
-    குறி_ = பிரி(தலைப்பு_உரை, " ")[0];
-    (பணியுருப்படி_எண் != 0) எனில் { திரும்பு சரி({ பணியுருப்படி_எண்: பணியுருப்படி_எண், திருத்தம்: 2 }); }
-    திரும்பு சரி({ பணியுருப்படி_எண்: எண்கள்[குறி_], திருத்தம்: 1 });
+    qalYppu_urY = "";
+    ஒவ்வொரு oZRu இல் ottukaL { (oZRu["path"] == "/fields/System.Title") எனில் { qalYppu_urY = oZRu["value"]; } }
+    eNkaL = {"1.1": 101, "1.2": 102, "1.3": 103, "1.4": 104, "1.7": 107, "1.3.1": 131, "2.1": 201};
+    kuRi_ = பிரி(qalYppu_urY, " ")[0];
+    (paNiyuruppati_eN != 0) எனில் { திரும்பு சரி({ paNiyuruppati_eN: paNiyuruppati_eN, qiruqqam: 2 }); }
+    திரும்பு சரி({ paNiyuruppati_eN: eNkaL[kuRi_], qiruqqam: 1 });
 }
 
 // __Work item 101 as Azure DevOps now holds it: a developer closed it and renamed it.__
-செயல் போலி_பெறுவி(பணியுருப்படி_எண்) {
-    திரும்பு சரி({ திருத்தம்: 3, மாற்றியவர்: "priya@acme.com", நிலைப்_பெயர்: "Closed",
-                  நிலை_வகைமை: "Completed", முடிந்த_மணி: 32, மீதி_மணி: 0, "தலைப்பு": "1.1 renamed" });
+செயல் pOli_peRuvi(paNiyuruppati_eN) {
+    திரும்பு சரி({ qiruqqam: 3, mARRiyavar: "priya@acme.com", nilYp_peyar: "Closed",
+                  nilY_vakYmY: "Completed", mutinqa_maNi: 32, mIqi_maNi: 0, "qalYppu": "1.1 renamed" });
 }
 
 // __The same item, but the latest revision is the one we pushed ourselves.__
-செயல் எதிரொலிப்_பெறுவி(பணியுருப்படி_எண்) {
-    திரும்பு சரி({ திருத்தம்: 2, மாற்றியவர்: "pmo-service", நிலைப்_பெயர்: "Active",
-                  நிலை_வகைமை: "InProgress", முடிந்த_மணி: 0, மீதி_மணி: 32, "தலைப்பு": "1.1 தேவைப் பகுப்பாய்வு" });
+செயல் eqirolip_peRuvi(paNiyuruppati_eN) {
+    திரும்பு சரி({ qiruqqam: 2, mARRiyavar: "pmo-service", nilYp_peyar: "Active",
+                  nilY_vakYmY: "InProgress", mutinqa_maNi: 0, mIqi_maNi: 32, "qalYppu": "1.1 தேவைப் பகுப்பாய்வு" });
 }
 
-ஓட்டம் = சோதனை_தொடக்கம்("அலுவலகச் சேவை — the project office service");
-விசை_ = "test-secret";
-இன்று_ = "2026-10-09";
+Ottam = cOqaZY_qotakkam("அலுவலகச் சேவை — the project office service");
+vicY_ = "test-secret";
+iZRu_ = "2026-10-09";
 தளம்_இணை சீகுலைட், "aluvalakam_cOqaZY.db";
-களம்_அமை();
-களத்தை_அழி();
-மாதிரித்_திட்டத்தை_விதை(விசை_);
+kaLam_amY();
+kaLaqqY_azi();
+mAqiriq_qittaqqY_viqY(vicY_);
 
 // =========================================================================
 // __Reading the project__
 // =========================================================================
 
-முதல்_நலம் = நல_கையாள்("BK-ACM-0007", இன்று_);
-ஓட்டம் = சமம்(ஓட்டம், முதல்_நலம்.நிலைக்_குறி, 200, "health is served");
-ஓட்டம் = சமம்(ஓட்டம், முதல்_நலம்.விடை_உடல்.மைல்கல்_நிலை, "இடரில்",
+muqal_nalam = nala_kYyAL("BK-ACM-0007", iZRu_);
+Ottam = camam(Ottam, muqal_nalam.nilYk_kuRi, 200, "health is served");
+Ottam = camam(Ottam, muqal_nalam.vitY_utal.mYlkal_nilY, "இடரில்",
               "with nothing recorded, unstarted work waits for today and go-live slips");
-ஓட்டம் = சமம்(ஓட்டம், நல_கையாள்("NO-SUCH", இன்று_).நிலைக்_குறி, 404, "an unknown project is a 404");
+Ottam = camam(Ottam, nala_kYyAL("NO-SUCH", iZRu_).nilYk_kuRi, 404, "an unknown project is a 404");
 
 // =========================================================================
 // __Recording progress__
 // =========================================================================
 
-முடிந்தது = முன்னேற்ற_கையாள்("BK-ACM-0007", "1.1",
-    "{\"நடப்பு_நிலை\": \"மூடியது\", \"உண்மைத்_தொடக்கம்\": \"2026-09-28\", \"முடிந்த_நாள்\": \"2026-10-01\"}",
-    இன்று_, விசை_);
-ஓட்டம் = சமம்(ஓட்டம், முடிந்தது.நிலைக்_குறி, 200, "closing a baselined task is progress, and allowed");
-ஓட்டம் = சமம்(ஓட்டம், முடிந்தது.விடை_உடல்.பணி.நிறைவு, 100, "closing implies 100%");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், முடிந்தது.விடை_உடல்.வரிசைப்பட்டதா, "and the status change is queued for Azure DevOps");
-நடப்பது = முன்னேற்ற_கையாள்("BK-ACM-0007", "1.2",
-    "{\"நடப்பு_நிலை\": \"நடப்பில்\", \"நிறைவு\": 60, \"உண்மைத்_தொடக்கம்\": \"2026-10-05\"}", இன்று_, விசை_);
-ஓட்டம் = சமம்(ஓட்டம், நடப்பது.நிலைக்_குறி, 200, "design is 60% through");
+mutinqaqu = muZZERRa_kYyAL("BK-ACM-0007", "1.1",
+    "{\"natappu_nilY\": \"mUtiyaqu\", \"uNmYq_qotakkam\": \"2026-09-28\", \"mutinqa_nAL\": \"2026-10-01\"}",
+    iZRu_, vicY_);
+Ottam = camam(Ottam, mutinqaqu.nilYk_kuRi, 200, "closing a baselined task is progress, and allowed");
+Ottam = camam(Ottam, mutinqaqu.vitY_utal.paNi.niRYvu, 100, "closing implies 100%");
+Ottam = uRuqicey(Ottam, mutinqaqu.vitY_utal.varicYppattaqA, "and the status change is queued for Azure DevOps");
+natappaqu = muZZERRa_kYyAL("BK-ACM-0007", "1.2",
+    "{\"natappu_nilY\": \"நடப்பில்\", \"niRYvu\": 60, \"uNmYq_qotakkam\": \"2026-10-05\"}", iZRu_, vicY_);
+Ottam = camam(Ottam, natappaqu.nilYk_kuRi, 200, "design is 60% through");
 
-அட்டவணை = அட்டவணை_கையாள்("BK-ACM-0007", இன்று_);
-ஓட்டம் = சமம்(ஓட்டம், அட்டவணை.விடை_உடல்.அடிப்படை_முடிவு, "2026-11-11", "the baseline go-live");
-ஓட்டம் = சமம்(ஓட்டம், அட்டவணை.விடை_உடல்.முன்கணிப்பு, "2026-11-12", "rescheduled on actuals it is a day late");
-ஓட்டம் = சமம்(ஓட்டம், நல_கையாள்("BK-ACM-0007", இன்று_).விடை_உடல்.நிறம், "மஞ்சள்", "which makes the project amber");
+attavaNY = attavaNY_kYyAL("BK-ACM-0007", iZRu_);
+Ottam = camam(Ottam, attavaNY.vitY_utal.atippatY_mutivu, "2026-11-11", "the baseline go-live");
+Ottam = camam(Ottam, attavaNY.vitY_utal.muZkaNippu, "2026-11-12", "rescheduled on actuals it is a day late");
+Ottam = camam(Ottam, nala_kYyAL("BK-ACM-0007", iZRu_).vitY_utal.niRam, "maWcaL", "which makes the project amber");
 
-ஓட்டம் = சமம்(ஓட்டம், முன்னேற்ற_கையாள்("BK-ACM-0007", "1.3", "{\"இறுதி_நாள்\": \"2026-12-01\"}",
-              இன்று_, விசை_).நிலைக்_குறி, 409, "moving a planned date on a baselined project needs a change request");
-ஓட்டம் = சமம்(ஓட்டம், முன்னேற்ற_கையாள்("BK-ACM-0007", "1.3", "not json", இன்று_, விசை_).நிலைக்_குறி, 400,
+Ottam = camam(Ottam, muZZERRa_kYyAL("BK-ACM-0007", "1.3", "{\"iRuqi_nAL\": \"2026-12-01\"}",
+              iZRu_, vicY_).nilYk_kuRi, 409, "moving a planned date on a baselined project needs a change request");
+Ottam = camam(Ottam, muZZERRa_kYyAL("BK-ACM-0007", "1.3", "not json", iZRu_, vicY_).nilYk_kuRi, 400,
               "a body that is not JSON is a 400");
-ஓட்டம் = சமம்(ஓட்டம், முன்னேற்ற_கையாள்("BK-ACM-0007", "9.9", "{}", இன்று_, விசை_).நிலைக்_குறி, 404,
+Ottam = camam(Ottam, muZZERRa_kYyAL("BK-ACM-0007", "9.9", "{}", iZRu_, vicY_).nilYk_kuRi, 404,
               "an unknown task is a 404");
-ஓட்டம் = சமம்(ஓட்டம், முன்னேற்ற_கையாள்("BK-ACM-0007", "1.3", "{\"நடப்பு_நிலை\": \"முடிந்தது\"}",
-              இன்று_, விசை_).நிலைக்_குறி, 400, "an unknown status is a 400");
+Ottam = camam(Ottam, muZZERRa_kYyAL("BK-ACM-0007", "1.3", "{\"natappu_nilY\": \"முடிந்தது\"}",
+              iZRu_, vicY_).nilYk_kuRi, 400, "an unknown status is a 400");
 
 // =========================================================================
 // __The change request__
 // =========================================================================
 
-ஓட்டம் = சமம்(ஓட்டம், மாற்ற_நகர்வு_கையாள்("CR-3", "{\"புதிய_நிலை\": \"ஏற்றது\", \"செய்தவர்\": \"சுதா\"}",
-              இன்று_, விசை_).நிலைக்_குறி, 409, "approval cannot skip review");
-மாற்ற_நகர்வு_கையாள்("CR-3", "{\"புதிய_நிலை\": \"மதிப்பாய்ந்தது\", \"செய்தவர்\": \"அருண்\"}", இன்று_, விசை_);
-மாற்ற_நகர்வு_கையாள்("CR-3", "{\"புதிய_நிலை\": \"ஒப்புக்கொண்டது\", \"செய்தவர்\": \"மீனா\"}", இன்று_, விசை_);
-ஏற்பு = மாற்ற_நகர்வு_கையாள்("CR-3", "{\"புதிய_நிலை\": \"ஏற்றது\", \"செய்தவர்\": \"சுதா\"}", இன்று_, விசை_);
-ஓட்டம் = சமம்(ஓட்டம், ஏற்பு.நிலைக்_குறி, 200, "reviewed, acknowledged, approved");
-ஓட்டம் = சமம்(ஓட்டம், ஏற்பு.விடை_உடல்.மாற்றம்["ஏற்றவர்"], "சுதா", "the approver is stamped");
-ஓட்டம் = சமம்(ஓட்டம், ஏற்பு.விடை_உடல்.புதிய_பணிகள்[0].பணி_குறி, "1.3.1", "and the PDF export is now a task");
-ஓட்டம் = சமம்(ஓட்டம், நீளம்(நிகழ்வுகள்("CR-3")), 3, "every move is in the audit trail");
-சோதனை_பணி = இன்மை;
-ஒவ்வொரு ஒன்று இல் திட்டப்_பணிகள்("BK-ACM-0007") { (ஒன்று.பணி_குறி == "1.4") எனில் { சோதனை_பணி = ஒன்று; } }
-ஓட்டம் = உறுதிசெய்(ஓட்டம், உள்ளதா(சோதனை_பணி.முன்னோடிகள், "1.3.1"), "testing now waits for the new work");
-ஓட்டம் = சமம்(ஓட்டம், அட்டவணை_கையாள்("BK-ACM-0007", இன்று_).விடை_உடல்.முன்கணிப்பு, "2026-11-12",
+Ottam = camam(Ottam, mARRa_nakarvu_kYyAL("CR-3", "{\"puqiya_nilY\": \"ERRaqu\", \"ceyqavar\": \"சுதா\"}",
+              iZRu_, vicY_).nilYk_kuRi, 409, "approval cannot skip review");
+mARRa_nakarvu_kYyAL("CR-3", "{\"puqiya_nilY\": \"maqippAynqaqu\", \"ceyqavar\": \"அருண்\"}", iZRu_, vicY_);
+mARRa_nakarvu_kYyAL("CR-3", "{\"puqiya_nilY\": \"oppukkoNtaqu\", \"ceyqavar\": \"மீனா\"}", iZRu_, vicY_);
+ERpu = mARRa_nakarvu_kYyAL("CR-3", "{\"puqiya_nilY\": \"ERRaqu\", \"ceyqavar\": \"சுதா\"}", iZRu_, vicY_);
+Ottam = camam(Ottam, ERpu.nilYk_kuRi, 200, "reviewed, acknowledged, approved");
+Ottam = camam(Ottam, ERpu.vitY_utal.mARRam["ERRavar"], "சுதா", "the approver is stamped");
+Ottam = camam(Ottam, ERpu.vitY_utal.puqiya_paNikaL[0].paNi_kuRi, "1.3.1", "and the PDF export is now a task");
+Ottam = camam(Ottam, நீளம்(nikazvukaL("CR-3")), 3, "every move is in the audit trail");
+cOqaZY_paNi = இன்மை;
+ஒவ்வொரு oZRu இல் qittap_paNikaL("BK-ACM-0007") { (oZRu.paNi_kuRi == "1.4") எனில் { cOqaZY_paNi = oZRu; } }
+Ottam = uRuqicey(Ottam, uLLaqA(cOqaZY_paNi.muZZOtikaL, "1.3.1"), "testing now waits for the new work");
+Ottam = camam(Ottam, attavaNY_kYyAL("BK-ACM-0007", iZRu_).vitY_utal.muZkaNippu, "2026-11-12",
               "and the float in the build absorbs it");
 
 // =========================================================================
 // __The portfolio__
 // =========================================================================
 
-தொகுப்பு_விடை = பல_திட்ட_கையாள்(இன்று_);
-ஓட்டம் = சமம்(ஓட்டம், தொகுப்பு_விடை.விடை_உடல்.மொத்தம்.திட்டங்கள், 2, "two projects in the portfolio");
-ஓட்டம் = சமம்(ஓட்டம், தொகுப்பு_விடை.விடை_உடல்.வாடிக்கையாளர்கள்[0].வாடிக்கையாளர், "ACME", "both ACME's");
+qokuppu_vitY = pala_qitta_kYyAL(iZRu_);
+Ottam = camam(Ottam, qokuppu_vitY.vitY_utal.moqqam.qittawkaL, 2, "two projects in the portfolio");
+Ottam = camam(Ottam, qokuppu_vitY.vitY_utal.vAtikkYyALarkaL[0].vAtikkYyALar, "ACME", "both ACME's");
 
 // =========================================================================
 // __The outbox__
@@ -120,283 +120,283 @@
 // __Six seeded tasks, two status changes and one new task are nine rows. The__
 // __milestone's send fails; the rest go, the child after its parent.__
 
-ஓட்டம் = சமம்(ஓட்டம், நீளம்(வரிசை_உருப்படிகள்()), 9, "nine jobs are waiting");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை வரிசையில்_சேர்("BK-ACM-0007", சோதனை_பணி, திட்டப்_பணிகள்("BK-ACM-0007"), விசை_),
+Ottam = camam(Ottam, நீளம்(varicY_uruppatikaL()), 9, "nine jobs are waiting");
+Ottam = uRuqicey(Ottam, இல்லை varicYyil_cEr("BK-ACM-0007", cOqaZY_paNi, qittap_paNikaL("BK-ACM-0007"), vicY_),
                   "queueing a task whose owned fields have not changed adds nothing");
-சுற்று_ = வரிசையை_அனுப்பு(1000, 1, போலி_அனுப்புவி);
-ஓட்டம் = சமம்(ஓட்டம், சுற்று_.அனுப்பியவை, 8, "eight sent");
-ஓட்டம் = சமம்(ஓட்டம், சுற்று_.தோல்விகள், 1, "the milestone failed");
-ஓட்டம் = சமம்(ஓட்டம், சுற்று_.தள்ளியவை, 0, "and the child did not wait: its parent went first");
-தேவை = இன்மை;
-ஒவ்வொரு ஒன்று இல் திட்டப்_பணிகள்("BK-ACM-0007") { (ஒன்று.பணி_குறி == "1.1") எனில் { தேவை = ஒன்று; } }
-ஓட்டம் = சமம்(ஓட்டம், தேவை.பணியுருப்படி_எண், 101, "the task records its work item");
-ஓட்டம் = சமம்(ஓட்டம், தேவை.அனுப்பிய_திருத்தம், 2, "created, then updated with its new status");
-நின்றது = இன்மை;
-ஒவ்வொரு ஒன்று இல் வரிசை_உருப்படிகள்() { (ஒன்று.பொருள்_குறி == "M") எனில் { நின்றது = ஒன்று; } }
-ஓட்டம் = சமம்(ஓட்டம், நின்றது.அடுத்த_முயற்சி, 1002, "the failed row waits two seconds, not forever");
-ஓட்டம் = சமம்(ஓட்டம், வரிசையை_அனுப்பு(1001, 1, போலி_அனுப்புவி).அனுப்பியவை, 0, "and is not retried before then");
-ஓட்டம் = சமம்(ஓட்டம், வரிசையை_அனுப்பு(1002, 1, போலி_அனுப்புவி).தோல்விகள், 1, "but is tried again once due");
+cuRRu_ = varicYyY_aZuppu(1000, 1, pOli_aZuppuvi);
+Ottam = camam(Ottam, cuRRu_.aZuppiyavY, 8, "eight sent");
+Ottam = camam(Ottam, cuRRu_.qOlvikaL, 1, "the milestone failed");
+Ottam = camam(Ottam, cuRRu_.qaLLiyavY, 0, "and the child did not wait: its parent went first");
+qEvY = இன்மை;
+ஒவ்வொரு oZRu இல் qittap_paNikaL("BK-ACM-0007") { (oZRu.paNi_kuRi == "1.1") எனில் { qEvY = oZRu; } }
+Ottam = camam(Ottam, qEvY.paNiyuruppati_eN, 101, "the task records its work item");
+Ottam = camam(Ottam, qEvY.aZuppiya_qiruqqam, 2, "created, then updated with its new status");
+niZRaqu = இன்மை;
+ஒவ்வொரு oZRu இல் varicY_uruppatikaL() { (oZRu.poruL_kuRi == "M") எனில் { niZRaqu = oZRu; } }
+Ottam = camam(Ottam, niZRaqu.atuqqa_muyaRci, 1002, "the failed row waits two seconds, not forever");
+Ottam = camam(Ottam, varicYyY_aZuppu(1001, 1, pOli_aZuppuvi).aZuppiyavY, 0, "and is not retried before then");
+Ottam = camam(Ottam, varicYyY_aZuppu(1002, 1, pOli_aZuppuvi).qOlvikaL, 1, "but is tried again once due");
 
 // =========================================================================
 // __Service hooks__
 // =========================================================================
 
-பதிந்த_சீட்டு = கைரேகை("hook-token", விசை_);
-கொக்கி_உடல் = "{\"id\": \"evt-9\", \"eventType\": \"workitem.updated\", \"resource\": {\"id\": 4, \"workItemId\": 101, \"rev\": 3}}";
-ஓட்டம் = சமம்(ஓட்டம், கொக்கி_கையாள்("wrong", கொக்கி_உடல், பதிந்த_சீட்டு, விசை_, "pmo-service", போலி_பெறுவி).நிலைக்_குறி,
+paqinqa_cIttu = kYrEkY("hook-token", vicY_);
+kokki_utal = "{\"id\": \"evt-9\", \"eventType\": \"workitem.updated\", \"resource\": {\"id\": 4, \"workItemId\": 101, \"rev\": 3}}";
+Ottam = camam(Ottam, kokki_kYyAL("wrong", kokki_utal, paqinqa_cIttu, vicY_, "pmo-service", pOli_peRuvi).nilYk_kuRi,
               401, "a hook with the wrong token is refused");
-ஓட்டம் = சமம்(ஓட்டம், கொக்கி_கையாள்("hook-token", கொக்கி_உடல், பதிந்த_சீட்டு, விசை_, "pmo-service",
-              எதிரொலிப்_பெறுவி).விடை_உடல்.முடிவு, "எதிரொலி", "our own change coming back is an echo");
-வந்தது = கொக்கி_கையாள்("hook-token", கொக்கி_உடல், பதிந்த_சீட்டு, விசை_, "pmo-service", போலி_பெறுவி);
-ஓட்டம் = சமம்(ஓட்டம், வந்தது.விடை_உடல்.முடிவு, "ஏற்கலாம்", "a developer's change is applied");
-ஓட்டம் = சமம்(ஓட்டம், வந்தது.விடை_உடல்.ஏற்பவை.நிறைவு, 100, "their progress is taken");
-ஓட்டம் = சமம்(ஓட்டம், வந்தது.விடை_உடல்.மறுப்பவை, ["தலைப்பு"], "their rename of our title is refused");
-ஓட்டம் = சமம்(ஓட்டம், கொக்கி_கையாள்("hook-token", கொக்கி_உடல், பதிந்த_சீட்டு, விசை_, "pmo-service",
-              போலி_பெறுவி).விடை_உடல்.முடிவு, "மாற்றமில்லை", "the same change delivered again changes nothing");
-ஓட்டம் = சமம்(ஓட்டம், கொக்கி_கையாள்("hook-token",
-              "{\"id\": \"evt-10\", \"resource\": {\"workItemId\": 999, \"rev\": 1}}", பதிந்த_சீட்டு, விசை_,
-              "pmo-service", போலி_பெறுவி).விடை_உடல்.முடிவு, "தெரியாதது", "an item no task owns is noted, not applied");
+Ottam = camam(Ottam, kokki_kYyAL("hook-token", kokki_utal, paqinqa_cIttu, vicY_, "pmo-service",
+              eqirolip_peRuvi).vitY_utal.mutivu, "எதிரொலி", "our own change coming back is an echo");
+vanqaqu = kokki_kYyAL("hook-token", kokki_utal, paqinqa_cIttu, vicY_, "pmo-service", pOli_peRuvi);
+Ottam = camam(Ottam, vanqaqu.vitY_utal.mutivu, "ஏற்கலாம்", "a developer's change is applied");
+Ottam = camam(Ottam, vanqaqu.vitY_utal.ERpavY.niRYvu, 100, "their progress is taken");
+Ottam = camam(Ottam, vanqaqu.vitY_utal.maRuppavY, ["qalYppu"], "their rename of our title is refused");
+Ottam = camam(Ottam, kokki_kYyAL("hook-token", kokki_utal, paqinqa_cIttu, vicY_, "pmo-service",
+              pOli_peRuvi).vitY_utal.mutivu, "மாற்றமில்லை", "the same change delivered again changes nothing");
+Ottam = camam(Ottam, kokki_kYyAL("hook-token",
+              "{\"id\": \"evt-10\", \"resource\": {\"workItemId\": 999, \"rev\": 1}}", paqinqa_cIttu, vicY_,
+              "pmo-service", pOli_peRuvi).vitY_utal.mutivu, "தெரியாதது", "an item no task owns is noted, not applied");
 
 // =========================================================================
 // __Signing in, and who may do what__
 // =========================================================================
 
-உள்நுழைவு = உள்நுழைவு_கையாள்("{\"பயனர்_பெயர்\": \"meena\", \"கடவுச்சொல்\": \"demo-password\"}");
-ஓட்டம் = சமம்(ஓட்டம், உள்நுழைவு.நிலைக்_குறி, 200, "the manager signs in");
-ஓட்டம் = சமம்(ஓட்டம், உள்நுழைவு.விடை_உடல்.பயனர்_பங்கு, "மேலாளர்", "as a manager");
-ஓட்டம் = சமம்(ஓட்டம், உள்நுழைவு_கையாள்("{\"பயனர்_பெயர்\": \"meena\", \"கடவுச்சொல்\": \"guess\"}").நிலைக்_குறி,
+uLnuzYvu = uLnuzYvu_kYyAL("{\"payaZar_peyar\": \"meena\", \"katavuccol\": \"demo-password\"}");
+Ottam = camam(Ottam, uLnuzYvu.nilYk_kuRi, 200, "the manager signs in");
+Ottam = camam(Ottam, uLnuzYvu.vitY_utal.payaZar_pawku, "mElALar", "as a manager");
+Ottam = camam(Ottam, uLnuzYvu_kYyAL("{\"payaZar_peyar\": \"meena\", \"katavuccol\": \"guess\"}").nilYk_kuRi,
               401, "a wrong password is refused");
-ஓட்டம் = சமம்(ஓட்டம், உள்நுழைவு_கையாள்("{\"பயனர்_பெயர்\": \"nobody\", \"கடவுச்சொல்\": \"demo-password\"}").நிலைக்_குறி,
+Ottam = camam(Ottam, uLnuzYvu_kYyAL("{\"payaZar_peyar\": \"nobody\", \"katavuccol\": \"demo-password\"}").nilYk_kuRi,
               401, "and an unknown name gets the same answer");
-மேலாளர்_தலைப்பு = "Bearer " & உள்நுழைவு.விடை_உடல்.சீட்டு;
-உறுப்பினர்_தலைப்பு = "Bearer " & உள்நுழைவு_கையாள்("{\"பயனர்_பெயர்\": \"arun\", \"கடவுச்சொல்\": \"demo-password\"}").விடை_உடல்.சீட்டு;
-பார்வையாளர்_தலைப்பு = "Bearer " & உள்நுழைவு_கையாள்("{\"பயனர்_பெயர்\": \"ravi\", \"கடவுச்சொல்\": \"demo-password\"}").விடை_உடல்.சீட்டு;
+mElALar_qalYppu = "Bearer " & uLnuzYvu.vitY_utal.cIttu;
+uRuppiZar_qalYppu = "Bearer " & uLnuzYvu_kYyAL("{\"payaZar_peyar\": \"arun\", \"katavuccol\": \"demo-password\"}").vitY_utal.cIttu;
+pArvYyALar_qalYppu = "Bearer " & uLnuzYvu_kYyAL("{\"payaZar_peyar\": \"ravi\", \"katavuccol\": \"demo-password\"}").vitY_utal.cIttu;
 
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(அனுமதி_பெறு(மேலாளர்_தலைப்பு, மேலாளர்கள்())).பயனர்_பெயர், "meena",
+Ottam = camam(Ottam, மதிப்பு(aZumaqi_peRu(mElALar_qalYppu, mElALarkaL())).payaZar_peyar, "meena",
               "a signed-in manager may change the plan");
-ஓட்டம் = சமம்(ஓட்டம், தவறு_மதிப்பு(அனுமதி_பெறு("", படிப்போர்())).நிலைக்_குறி, 401, "no token, no entry");
-ஓட்டம் = சமம்(ஓட்டம், தவறு_மதிப்பு(அனுமதி_பெறு("Bearer forged.token.here", படிப்போர்())).நிலைக்_குறி, 401,
+Ottam = camam(Ottam, தவறு_மதிப்பு(aZumaqi_peRu("", patippOr())).nilYk_kuRi, 401, "no token, no entry");
+Ottam = camam(Ottam, தவறு_மதிப்பு(aZumaqi_peRu("Bearer forged.token.here", patippOr())).nilYk_kuRi, 401,
               "a forged token is refused");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், சரியா(அனுமதி_பெறு(உறுப்பினர்_தலைப்பு, பதிவோர்())), "a team member may record progress");
-ஓட்டம் = சமம்(ஓட்டம், தவறு_மதிப்பு(அனுமதி_பெறு(உறுப்பினர்_தலைப்பு, மேலாளர்கள்())).நிலைக்_குறி, 403,
+Ottam = uRuqicey(Ottam, சரியா(aZumaqi_peRu(uRuppiZar_qalYppu, paqivOr())), "a team member may record progress");
+Ottam = camam(Ottam, தவறு_மதிப்பு(aZumaqi_peRu(uRuppiZar_qalYppu, mElALarkaL())).nilYk_kuRi, 403,
               "but may not move a change request");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், சரியா(அனுமதி_பெறு(பார்வையாளர்_தலைப்பு, படிப்போர்())), "a stakeholder may read");
-ஓட்டம் = சமம்(ஓட்டம், தவறு_மதிப்பு(அனுமதி_பெறு(பார்வையாளர்_தலைப்பு, பதிவோர்())).நிலைக்_குறி, 403,
+Ottam = uRuqicey(Ottam, சரியா(aZumaqi_peRu(pArvYyALar_qalYppu, patippOr())), "a stakeholder may read");
+Ottam = camam(Ottam, தவறு_மதிப்பு(aZumaqi_peRu(pArvYyALar_qalYppu, paqivOr())).nilYk_kuRi, 403,
               "and nothing more");
 
 // =========================================================================
 // __Managing users__
 // =========================================================================
 
-பட்டியல் = பயனர்_பட்டியல்_கையாள்();
-ஓட்டம் = சமம்(ஓட்டம், நீளம்(பட்டியல்.விடை_உடல்.பயனர்கள்), 3, "the three seeded users are listed");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை கொண்டுள்ளதா(ஜேசான்_ஆக்கு(பட்டியல்.விடை_உடல்), "மறையீடு"),
+pattiyal = payaZar_pattiyal_kYyAL();
+Ottam = camam(Ottam, நீளம்(pattiyal.vitY_utal.payaZarkaL), 3, "the three seeded users are listed");
+Ottam = uRuqicey(Ottam, இல்லை koNtuLLaqA(ஜேசான்_ஆக்கு(pattiyal.vitY_utal), "maRYyItu"),
                   "without their password hashes");
 
-சேர்த்தது = பயனர்_சேர்_கையாள்("{\"பயனர்_பெயர்\": \"priya\", \"கடவுச்சொல்\": \"a-long-passphrase\", \"பயனர்_பங்கு\": \"உறுப்பினர்\"}");
-ஓட்டம் = சமம்(ஓட்டம், சேர்த்தது.நிலைக்_குறி, 201, "a manager adds a team member");
-ஓட்டம் = சமம்(ஓட்டம், உள்நுழைவு_கையாள்("{\"பயனர்_பெயர்\": \"priya\", \"கடவுச்சொல்\": \"a-long-passphrase\"}").நிலைக்_குறி,
+cErqqaqu = payaZar_cEr_kYyAL("{\"payaZar_peyar\": \"priya\", \"katavuccol\": \"a-long-passphrase\", \"payaZar_pawku\": \"உறுப்பினர்\"}");
+Ottam = camam(Ottam, cErqqaqu.nilYk_kuRi, 201, "a manager adds a team member");
+Ottam = camam(Ottam, uLnuzYvu_kYyAL("{\"payaZar_peyar\": \"priya\", \"katavuccol\": \"a-long-passphrase\"}").nilYk_kuRi,
               200, "who can then sign in");
-ஓட்டம் = சமம்(ஓட்டம், பயனர்_சேர்_கையாள்("{\"பயனர்_பெயர்\": \"priya\", \"கடவுச்சொல்\": \"another-passphrase\", \"பயனர்_பங்கு\": \"மேலாளர்\"}").நிலைக்_குறி,
+Ottam = camam(Ottam, payaZar_cEr_kYyAL("{\"payaZar_peyar\": \"priya\", \"katavuccol\": \"another-passphrase\", \"payaZar_pawku\": \"mElALar\"}").nilYk_kuRi,
               409, "adding a name that is taken does not overwrite them");
-ஓட்டம் = சமம்(ஓட்டம், பயனர்_சேர்_கையாள்("{\"பயனர்_பெயர்\": \"kavin\", \"கடவுச்சொல்\": \"short\", \"பயனர்_பங்கு\": \"உறுப்பினர்\"}").நிலைக்_குறி,
+Ottam = camam(Ottam, payaZar_cEr_kYyAL("{\"payaZar_peyar\": \"kavin\", \"katavuccol\": \"short\", \"payaZar_pawku\": \"உறுப்பினர்\"}").nilYk_kuRi,
               400, "a short password is refused");
-ஓட்டம் = சமம்(ஓட்டம், பயனர்_சேர்_கையாள்("{\"பயனர்_பெயர்\": \"kavin\", \"கடவுச்சொல்\": \"a-long-passphrase\", \"பயனர்_பங்கு\": \"root\"}").நிலைக்_குறி,
+Ottam = camam(Ottam, payaZar_cEr_kYyAL("{\"payaZar_peyar\": \"kavin\", \"katavuccol\": \"a-long-passphrase\", \"payaZar_pawku\": \"root\"}").nilYk_kuRi,
               400, "so is a role that does not exist");
 
-பிரியா_தலைப்பு = "Bearer " & உள்நுழைவு_கையாள்("{\"பயனர்_பெயர்\": \"priya\", \"கடவுச்சொல்\": \"a-long-passphrase\"}").விடை_உடல்.சீட்டு;
-ஓட்டம் = உறுதிசெய்(ஓட்டம், சரியா(அனுமதி_பெறு(பிரியா_தலைப்பு, பதிவோர்())), "priya may record progress");
-ஓட்டம் = சமம்(ஓட்டம், பங்கு_மாற்று_கையாள்("priya", "{\"பயனர்_பங்கு\": \"பார்வையாளர்\"}").நிலைக்_குறி, 200,
+piriyA_qalYppu = "Bearer " & uLnuzYvu_kYyAL("{\"payaZar_peyar\": \"priya\", \"katavuccol\": \"a-long-passphrase\"}").vitY_utal.cIttu;
+Ottam = uRuqicey(Ottam, சரியா(aZumaqi_peRu(piriyA_qalYppu, paqivOr())), "priya may record progress");
+Ottam = camam(Ottam, pawku_mARRu_kYyAL("priya", "{\"payaZar_pawku\": \"பார்வையாளர்\"}").nilYk_kuRi, 200,
               "a manager makes her a stakeholder");
-ஓட்டம் = சமம்(ஓட்டம், தவறு_மதிப்பு(அனுமதி_பெறு(பிரியா_தலைப்பு, பதிவோர்())).நிலைக்_குறி, 403,
+Ottam = camam(Ottam, தவறு_மதிப்பு(aZumaqi_peRu(piriyA_qalYppu, paqivOr())).nilYk_kuRi, 403,
               "and the token she already holds loses the right at once");
-ஓட்டம் = சமம்(ஓட்டம், பங்கு_மாற்று_கையாள்("meena", "{\"பயனர்_பங்கு\": \"உறுப்பினர்\"}").நிலைக்_குறி, 409,
+Ottam = camam(Ottam, pawku_mARRu_kYyAL("meena", "{\"payaZar_pawku\": \"உறுப்பினர்\"}").nilYk_kuRi, 409,
               "the last manager cannot be demoted");
-ஓட்டம் = சமம்(ஓட்டம், பங்கு_மாற்று_கையாள்("nobody", "{\"பயனர்_பங்கு\": \"உறுப்பினர்\"}").நிலைக்_குறி, 404,
+Ottam = camam(Ottam, pawku_mARRu_kYyAL("nobody", "{\"payaZar_pawku\": \"உறுப்பினர்\"}").nilYk_kuRi, 404,
               "an unknown user is a 404");
 
-ஓட்டம் = சமம்(ஓட்டம், கடவுச்சொல்_மாற்று_கையாள்("priya", "{\"கடவுச்சொல்\": \"a-new-passphrase\"}").நிலைக்_குறி, 200,
+Ottam = camam(Ottam, katavuccol_mARRu_kYyAL("priya", "{\"katavuccol\": \"a-new-passphrase\"}").nilYk_kuRi, 200,
               "a manager resets her password");
-ஓட்டம் = சமம்(ஓட்டம், தவறு_மதிப்பு(அனுமதி_பெறு(பிரியா_தலைப்பு, படிப்போர்())).நிலைக்_குறி, 401,
+Ottam = camam(Ottam, தவறு_மதிப்பு(aZumaqi_peRu(piriyA_qalYppu, patippOr())).nilYk_kuRi, 401,
               "which signs her out: the old token is refused");
-ஓட்டம் = சமம்(ஓட்டம், உள்நுழைவு_கையாள்("{\"பயனர்_பெயர்\": \"priya\", \"கடவுச்சொல்\": \"a-long-passphrase\"}").நிலைக்_குறி,
+Ottam = camam(Ottam, uLnuzYvu_kYyAL("{\"payaZar_peyar\": \"priya\", \"katavuccol\": \"a-long-passphrase\"}").nilYk_kuRi,
               401, "the old password no longer works");
-புதிய_தலைப்பு = "Bearer " & உள்நுழைவு_கையாள்("{\"பயனர்_பெயர்\": \"priya\", \"கடவுச்சொல்\": \"a-new-passphrase\"}").விடை_உடல்.சீட்டு;
-ஓட்டம் = உறுதிசெய்(ஓட்டம், சரியா(அனுமதி_பெறு(புதிய_தலைப்பு, படிப்போர்())), "and the new one signs her back in");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், சரியா(அனுமதி_பெறு(மேலாளர்_தலைப்பு, மேலாளர்கள்())),
+puqiya_qalYppu = "Bearer " & uLnuzYvu_kYyAL("{\"payaZar_peyar\": \"priya\", \"katavuccol\": \"a-new-passphrase\"}").vitY_utal.cIttu;
+Ottam = uRuqicey(Ottam, சரியா(aZumaqi_peRu(puqiya_qalYppu, patippOr())), "and the new one signs her back in");
+Ottam = uRuqicey(Ottam, சரியா(aZumaqi_peRu(mElALar_qalYppu, mElALarkaL())),
                   "nobody else was signed out");
 
 // =========================================================================
 // __Scope, on a project not yet baselined__
 // =========================================================================
 
-திட்டத்தைச்_சேமி({ திட்டக்_குறி: "BK-GLB-0009", பெயர்: "முனையம்", வாடிக்கையாளர்: "Globex",
-                   தொடக்க_நாள்: "2026-10-12", அடிப்படை_முடிவு: "2026-12-18",
-                   விடுமுறைகள்: [], மூடியதா: பொய், பூட்டியதா: பொய் });
-முதல்_நோக்கம் = "{\"வரிகள்\": [{\"பகுப்புக்_குறி\": \"3.1\", \"விவரம்\": \"Design\", \"அடிப்படை_மணி\": 40, \"நோக்க_முடிவு\": \"உள்ளே\"},"
-    & " {\"பகுப்புக்_குறி\": \"3.2\", \"விவரம்\": \"Build\", \"அடிப்படை_மணி\": 80, \"நோக்க_முடிவு\": \"உள்ளே\", \"முன்னோடிகள்\": [\"3.1\"]},"
-    & " {\"பகுப்புக்_குறி\": \"3.3\", \"விவரம்\": \"Legacy import\", \"அடிப்படை_மணி\": 24, \"நோக்க_முடிவு\": \"உள்ளே\"},"
-    & " {\"பகுப்புக்_குறி\": \"3.4\", \"விவரம்\": \"Old reports\", \"அடிப்படை_மணி\": 16, \"நோக்க_முடிவு\": \"உள்ளே\"}],"
-    & " \"தேர்ந்த_அம்சங்கள்\": [], \"விளைவுகள்\": []}";
-ஓட்டம் = சமம்(ஓட்டம், நோக்க_கையாள்("BK-GLB-0009", முதல்_நோக்கம், விசை_).விடை_உடல்.பணிகள், 4, "four tasks from the scope");
+qittaqqYc_cEmi({ qittak_kuRi: "BK-GLB-0009", peyar: "முனையம்", vAtikkYyALar: "Globex",
+                   qotakka_nAL: "2026-10-12", atippatY_mutivu: "2026-12-18",
+                   vitumuRYkaL: [], mUtiyaqA: பொய், pUttiyaqA: பொய் });
+muqal_nOkkam = "{\"varikaL\": [{\"pakuppuk_kuRi\": \"3.1\", \"vivaram\": \"Design\", \"atippatY_maNi\": 40, \"nOkka_mutivu\": \"உள்ளே\"},"
+    & " {\"pakuppuk_kuRi\": \"3.2\", \"vivaram\": \"Build\", \"atippatY_maNi\": 80, \"nOkka_mutivu\": \"உள்ளே\", \"muZZOtikaL\": [\"3.1\"]},"
+    & " {\"pakuppuk_kuRi\": \"3.3\", \"vivaram\": \"Legacy import\", \"atippatY_maNi\": 24, \"nOkka_mutivu\": \"உள்ளே\"},"
+    & " {\"pakuppuk_kuRi\": \"3.4\", \"vivaram\": \"Old reports\", \"atippatY_maNi\": 16, \"nOkka_mutivu\": \"உள்ளே\"}],"
+    & " \"qErnqa_amcawkaL\": [], \"viLYvukaL\": []}";
+Ottam = camam(Ottam, nOkka_kYyAL("BK-GLB-0009", muqal_nOkkam, vicY_).vitY_utal.paNikaL, 4, "four tasks from the scope");
 
 // __Design gets under way, and old reports is already a work item, before the__
 // __customer drops legacy import and old reports and chooses SSO.__
-வடிவமைப்பு = இன்மை;
-பழைய_அறிக்கை = இன்மை;
-ஒவ்வொரு ஒன்று இல் திட்டப்_பணிகள்("BK-GLB-0009") {
-    (ஒன்று.பணி_குறி == "3.1") எனில் { வடிவமைப்பு = ஒன்று; }
-    (ஒன்று.பணி_குறி == "3.4") எனில் { பழைய_அறிக்கை = ஒன்று; }
+vativamYppu = இன்மை;
+pazYya_aRikkY = இன்மை;
+ஒவ்வொரு oZRu இல் qittap_paNikaL("BK-GLB-0009") {
+    (oZRu.paNi_kuRi == "3.1") எனில் { vativamYppu = oZRu; }
+    (oZRu.paNi_kuRi == "3.4") எனில் { pazYya_aRikkY = oZRu; }
 }
-வடிவமைப்பு["நடப்பு_நிலை"] = "நடப்பில்";
-வடிவமைப்பு["நிறைவு"] = 25;
-பணியைச்_சேமி("BK-GLB-0009", வடிவமைப்பு);
-பழைய_அறிக்கை["பணியுருப்படி_எண்"] = 344;
-பணியைச்_சேமி("BK-GLB-0009", பழைய_அறிக்கை);
-இரண்டாம்_நோக்கம் = "{\"வரிகள்\": [{\"பகுப்புக்_குறி\": \"3.1\", \"விவரம்\": \"Design\", \"அடிப்படை_மணி\": 48, \"நோக்க_முடிவு\": \"உள்ளே\"},"
-    & " {\"பகுப்புக்_குறி\": \"3.2\", \"விவரம்\": \"Build\", \"அடிப்படை_மணி\": 80, \"நோக்க_முடிவு\": \"உள்ளே\", \"முன்னோடிகள்\": [\"3.1\"]},"
-    & " {\"பகுப்புக்_குறி\": \"3.3\", \"விவரம்\": \"Legacy import\", \"அடிப்படை_மணி\": 24, \"நோக்க_முடிவு\": \"விலக்கு\"}],"
-    & " \"தேர்ந்த_அம்சங்கள்\": [\"SSO\"],"
-    & " \"விளைவுகள்\": [{\"அம்சக்_குறி\": \"SSO\", \"விளைவு_வகை\": \"பணி_சேர்\", \"பகுப்புக்_குறி\": \"3.5\","
-    & " \"கூடுதல்_மணி\": 8, \"விவரம்\": \"Entra\", \"முன்னோடிகள்\": [\"3.1\"]}]}";
-மீள்நோக்கு = நோக்க_கையாள்("BK-GLB-0009", இரண்டாம்_நோக்கம், விசை_);
-ஓட்டம் = சமம்(ஓட்டம், மீள்நோக்கு.விடை_உடல்.நீக்கியவை, ["3.3"], "work that leaves scope is deleted");
-ஓட்டம் = சமம்(ஓட்டம், மீள்நோக்கு.விடை_உடல்.கைவிட்டவை, ["3.4"], "unless it is a work item, which is cancelled instead");
-ஓட்டம் = சமம்(ஓட்டம், மீள்நோக்கு.விடை_உடல்.விலக்குகள்[0].பகுப்புக்_குறி, "3.3", "and the exclusion is recorded");
-ஒவ்வொரு ஒன்று இல் திட்டப்_பணிகள்("BK-GLB-0009") { (ஒன்று.பணி_குறி == "3.1") எனில் { வடிவமைப்பு = ஒன்று; } }
-ஓட்டம் = சமம்(ஓட்டம், வடிவமைப்பு.நிறைவு, 25, "a task that stays keeps its progress");
-ஓட்டம் = சமம்(ஓட்டம், வடிவமைப்பு.மதிப்பீட்டு_மணி, 48, "and takes the new estimate");
-ஓட்டம் = சமம்(ஓட்டம், நோக்க_கையாள்("BK-ACM-0007", இரண்டாம்_நோக்கம், விசை_).நிலைக்_குறி, 409,
+vativamYppu["natappu_nilY"] = "நடப்பில்";
+vativamYppu["niRYvu"] = 25;
+paNiyYc_cEmi("BK-GLB-0009", vativamYppu);
+pazYya_aRikkY["paNiyuruppati_eN"] = 344;
+paNiyYc_cEmi("BK-GLB-0009", pazYya_aRikkY);
+iraNtAm_nOkkam = "{\"varikaL\": [{\"pakuppuk_kuRi\": \"3.1\", \"vivaram\": \"Design\", \"atippatY_maNi\": 48, \"nOkka_mutivu\": \"உள்ளே\"},"
+    & " {\"pakuppuk_kuRi\": \"3.2\", \"vivaram\": \"Build\", \"atippatY_maNi\": 80, \"nOkka_mutivu\": \"உள்ளே\", \"muZZOtikaL\": [\"3.1\"]},"
+    & " {\"pakuppuk_kuRi\": \"3.3\", \"vivaram\": \"Legacy import\", \"atippatY_maNi\": 24, \"nOkka_mutivu\": \"விலக்கு\"}],"
+    & " \"qErnqa_amcawkaL\": [\"SSO\"],"
+    & " \"viLYvukaL\": [{\"amcak_kuRi\": \"SSO\", \"viLYvu_vakY\": \"பணி_சேர்\", \"pakuppuk_kuRi\": \"3.5\","
+    & " \"kUtuqal_maNi\": 8, \"vivaram\": \"Entra\", \"muZZOtikaL\": [\"3.1\"]}]}";
+mILnOkku = nOkka_kYyAL("BK-GLB-0009", iraNtAm_nOkkam, vicY_);
+Ottam = camam(Ottam, mILnOkku.vitY_utal.nIkkiyavY, ["3.3"], "work that leaves scope is deleted");
+Ottam = camam(Ottam, mILnOkku.vitY_utal.kYvittavY, ["3.4"], "unless it is a work item, which is cancelled instead");
+Ottam = camam(Ottam, mILnOkku.vitY_utal.vilakkukaL[0].pakuppuk_kuRi, "3.3", "and the exclusion is recorded");
+ஒவ்வொரு oZRu இல் qittap_paNikaL("BK-GLB-0009") { (oZRu.paNi_kuRi == "3.1") எனில் { vativamYppu = oZRu; } }
+Ottam = camam(Ottam, vativamYppu.niRYvu, 25, "a task that stays keeps its progress");
+Ottam = camam(Ottam, vativamYppu.maqippIttu_maNi, 48, "and takes the new estimate");
+Ottam = camam(Ottam, nOkka_kYyAL("BK-ACM-0007", iraNtAm_nOkkam, vicY_).nilYk_kuRi, 409,
               "a baselined project's scope moves only by change request");
 
 // =========================================================================
 // __Documents__
 // =========================================================================
 
-அறிக்கை_விடை = அறிக்கை_கையாள்("BK-ACM-0007", "", இன்று_, "no/such/template.docx");
-ஓட்டம் = சமம்(ஓட்டம், அறிக்கை_விடை.நிலைக்_குறி, 200, "the status report is drafted");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், உள்ளதா(அறிக்கை_விடை.விடை_உடல்.அடுத்தவை, "1.3"), "with the build among next steps");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், கொண்டுள்ளதா(அறிக்கை_விடை.விடை_உடல்.ஆவண_உடல், "அடுத்து: உருவாக்கம்"),
+aRikkY_vitY = aRikkY_kYyAL("BK-ACM-0007", "", iZRu_, "no/such/template.docx");
+Ottam = camam(Ottam, aRikkY_vitY.nilYk_kuRi, 200, "the status report is drafted");
+Ottam = uRuqicey(Ottam, uLLaqA(aRikkY_vitY.vitY_utal.atuqqavY, "1.3"), "with the build among next steps");
+Ottam = uRuqicey(Ottam, koNtuLLaqA(aRikkY_vitY.vitY_utal.AvaNa_utal, "அடுத்து: உருவாக்கம்"),
                   "and rendered into the document body");
-ஓட்டம் = சமம்(ஓட்டம், அறிக்கை_விடை.விடை_உடல்.வார்ப்பு_மூலம், "நிரல்",
+Ottam = camam(Ottam, aRikkY_vitY.vitY_utal.vArppu_mUlam, "நிரல்",
               "from the template in the code when no Word template is installed");
-சாசன_விடை = சாசன_கையாள்("BK-ACM-0007", "no/such/template.docx");
-ஓட்டம் = சமம்(ஓட்டம், சாசன_விடை.விடை_உடல்.தயார்நிலை, 50, "the charter is half ready");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், உள்ளதா(சாசன_விடை.விடை_உடல்.இல்லாதவை, "திட்டம்.அனுசரணையாளர்"),
+cAcaZa_vitY = cAcaZa_kYyAL("BK-ACM-0007", "no/such/template.docx");
+Ottam = camam(Ottam, cAcaZa_vitY.vitY_utal.qayArnilY, 50, "the charter is half ready");
+Ottam = uRuqicey(Ottam, uLLaqA(cAcaZa_vitY.vitY_utal.illAqavY, "qittam.aZucaraNYyALar"),
                   "and says it lacks a sponsor");
 
 // __The Word templates, filled into real files, found where the service finds__
 // __them: ALUVALAKAM_TEMPLATES, or vArppukaL from the repository root.__
-வார்ப்பு_அடைவு = சூழல்("ALUVALAKAM_TEMPLATES", "examples/aluvalakam/vArppukaL");
-வெளியீட்டு_அடைவு = சூழல்("TEMP", சூழல்("TMPDIR", "/tmp"));
-அறிக்கைக்_கோப்பு = அறிக்கைக்_கோப்பு_கையாள்("BK-ACM-0007", "", இன்று_, வார்ப்பு_அடைவு & "/aRikkY.docx",
-                                             வெளியீட்டு_அடைவு & "/aluvalakam_cOqaZY_aRikkY.docx");
-ஓட்டம் = சமம்(ஓட்டம், அறிக்கைக்_கோப்பு.நிலைக்_குறி, 200, "the status report is filled into a .docx");
-நிரம்பியது = மதிப்பு(பொதி_படி(வெளியீட்டு_அடைவு & "/aluvalakam_cOqaZY_aRikkY.docx", "word/document.xml"));
-ஓட்டம் = உறுதிசெய்(ஓட்டம், கொண்டுள்ளதா(நிரம்பியது, "உருவாக்கம்"), "with the build in its next-steps table");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை கொண்டுள்ளதா(நிரம்பியது, "{%tr"), "and no loop markers left behind");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை கொண்டுள்ளதா(நிரம்பியது, "{{ நலம்."), "and the health filled in");
-சாசனக்_கோப்பு = சாசனக்_கோப்பு_கையாள்("BK-ACM-0007", வார்ப்பு_அடைவு & "/cAcaZam.docx",
-                                       வெளியீட்டு_அடைவு & "/aluvalakam_cOqaZY_cAcaZam.docx");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், கொண்டுள்ளதா(மதிப்பு(பொதி_படி(வெளியீட்டு_அடைவு & "/aluvalakam_cOqaZY_cAcaZam.docx", "word/document.xml")), "ACME"),
+vArppu_atYvu = சூழல்("ALUVALAKAM_TEMPLATES", "examples/aluvalakam/vArppukaL");
+veLiyIttu_atYvu = சூழல்("TEMP", சூழல்("TMPDIR", "/tmp"));
+aRikkYk_kOppu = aRikkYk_kOppu_kYyAL("BK-ACM-0007", "", iZRu_, vArppu_atYvu & "/aRikkY.docx",
+                                             veLiyIttu_atYvu & "/aluvalakam_cOqaZY_aRikkY.docx");
+Ottam = camam(Ottam, aRikkYk_kOppu.nilYk_kuRi, 200, "the status report is filled into a .docx");
+nirampiyaqu = மதிப்பு(பொதி_படி(veLiyIttu_atYvu & "/aluvalakam_cOqaZY_aRikkY.docx", "word/document.xml"));
+Ottam = uRuqicey(Ottam, koNtuLLaqA(nirampiyaqu, "உருவாக்கம்"), "with the build in its next-steps table");
+Ottam = uRuqicey(Ottam, இல்லை koNtuLLaqA(nirampiyaqu, "{%tr"), "and no loop markers left behind");
+Ottam = uRuqicey(Ottam, இல்லை koNtuLLaqA(nirampiyaqu, "{{ நலம்."), "and the health filled in");
+cAcaZak_kOppu = cAcaZak_kOppu_kYyAL("BK-ACM-0007", vArppu_atYvu & "/cAcaZam.docx",
+                                       veLiyIttu_atYvu & "/aluvalakam_cOqaZY_cAcaZam.docx");
+Ottam = uRuqicey(Ottam, koNtuLLaqA(மதிப்பு(பொதி_படி(veLiyIttu_atYvu & "/aluvalakam_cOqaZY_cAcaZam.docx", "word/document.xml")), "ACME"),
                   "the charter is filled into a .docx with the customer's name");
-ஓட்டம் = சமம்(ஓட்டம், சாசனக்_கோப்பு_கையாள்("BK-ACM-0007", "no/such/template.docx", "unused.docx").நிலைக்_குறி, 503,
+Ottam = camam(Ottam, cAcaZak_kOppu_kYyAL("BK-ACM-0007", "no/such/template.docx", "unused.docx").nilYk_kuRi, 503,
               "a template that is not installed is a 503, not an empty document");
-ஓட்டம் = சமம்(ஓட்டம், சாசனக்_கோப்பு_கையாள்("NO-SUCH", வார்ப்பு_அடைவு & "/cAcaZam.docx", "unused.docx").நிலைக்_குறி,
+Ottam = camam(Ottam, cAcaZak_kOppu_kYyAL("NO-SUCH", vArppu_atYvu & "/cAcaZam.docx", "unused.docx").nilYk_kuRi,
               404, "and an unknown project a 404");
 
 // __With a Word template installed, the JSON reply renders from it too, so an edit__
 // __made in Word shows there as well as in the download.__
-வார்ப்பிலிருந்து = அறிக்கை_கையாள்("BK-ACM-0007", "", இன்று_, வார்ப்பு_அடைவு & "/aRikkY.docx");
-ஓட்டம் = சமம்(ஓட்டம், வார்ப்பிலிருந்து.விடை_உடல்.வார்ப்பு_மூலம், "கோப்பு", "the JSON report reads the Word template");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், கொண்டுள்ளதா(வார்ப்பிலிருந்து.விடை_உடல்.ஆவண_உடல், "நிலை அறிக்கை — வாசல்"),
+vArppilirunqu = aRikkY_kYyAL("BK-ACM-0007", "", iZRu_, vArppu_atYvu & "/aRikkY.docx");
+Ottam = camam(Ottam, vArppilirunqu.vitY_utal.vArppu_mUlam, "கோப்பு", "the JSON report reads the Word template");
+Ottam = uRuqicey(Ottam, koNtuLLaqA(vArppilirunqu.vitY_utal.AvaNa_utal, "நிலை அறிக்கை — வாசல்"),
                   "and renders its heading");
-ஓட்டம் = சமம்(ஓட்டம், சாசன_கையாள்("BK-ACM-0007", வார்ப்பு_அடைவு & "/cAcaZam.docx").விடை_உடல்.வார்ப்பு_மூலம், "கோப்பு",
+Ottam = camam(Ottam, cAcaZa_kYyAL("BK-ACM-0007", vArppu_atYvu & "/cAcaZam.docx").vitY_utal.vArppu_mUlam, "கோப்பு",
               "and so does the charter");
 
 // __A template as Word leaves it after an edit: the project name's placeholder__
 // __split across two runs, the second bold. Filled, the name is there all the same.__
-உடல்_ = மதிப்பு(பொதி_படி(வார்ப்பு_அடைவு & "/aRikkY.docx", "word/document.xml"));
-பிளந்த_உடல் = மாற்று(உடல்_, "{{ திட்டம்.பெயர் }}</w:t>",
-                      "{{ திட்டம்.பெ</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t>யர் }}</w:t>");
-பிளந்த_படிவம் = வெளியீட்டு_அடைவு & "/aluvalakam_cOqaZY_split.docx";
-மாற்றம்_ = {};
-மாற்றம்_["word/document.xml"] = பிளந்த_உடல்;
-பொதி_மாற்று(வார்ப்பு_அடைவு & "/aRikkY.docx", பிளந்த_படிவம், மாற்றம்_);
-ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை கொண்டுள்ளதா(மதிப்பு(பொதி_படி(பிளந்த_படிவம், "word/document.xml")), "{{ திட்டம்.பெயர் }}"),
+utal_ = மதிப்பு(பொதி_படி(vArppu_atYvu & "/aRikkY.docx", "word/document.xml"));
+piLanqa_utal = மாற்று(utal_, "{{ qittam.peyar }}</w:t>",
+                      "{{ qittam.pe</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t>yar }}</w:t>");
+piLanqa_pativam = veLiyIttu_atYvu & "/aluvalakam_cOqaZY_split.docx";
+mARRam_ = {};
+mARRam_["word/document.xml"] = piLanqa_utal;
+பொதி_மாற்று(vArppu_atYvu & "/aRikkY.docx", piLanqa_pativam, mARRam_);
+Ottam = uRuqicey(Ottam, இல்லை koNtuLLaqA(மதிப்பு(பொதி_படி(piLanqa_pativam, "word/document.xml")), "{{ qittam.peyar }}"),
                   "a placeholder split by Word is not whole in the file");
-அறிக்கைக்_கோப்பு_கையாள்("BK-ACM-0007", "", இன்று_, பிளந்த_படிவம், வெளியீட்டு_அடைவு & "/aluvalakam_cOqaZY_split_out.docx");
-பிளந்து_நிரம்பியது = மதிப்பு(பொதி_படி(வெளியீட்டு_அடைவு & "/aluvalakam_cOqaZY_split_out.docx", "word/document.xml"));
-ஓட்டம் = உறுதிசெய்(ஓட்டம், கொண்டுள்ளதா(பிளந்து_நிரம்பியது, "நிலை அறிக்கை — வாசல்"), "but it is filled all the same");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை கொண்டுள்ளதா(பிளந்து_நிரம்பியது, "{{"), "leaving no placeholder behind");
+aRikkYk_kOppu_kYyAL("BK-ACM-0007", "", iZRu_, piLanqa_pativam, veLiyIttu_atYvu & "/aluvalakam_cOqaZY_split_out.docx");
+piLanqu_nirampiyaqu = மதிப்பு(பொதி_படி(veLiyIttu_atYvu & "/aluvalakam_cOqaZY_split_out.docx", "word/document.xml"));
+Ottam = uRuqicey(Ottam, koNtuLLaqA(piLanqu_nirampiyaqu, "நிலை அறிக்கை — வாசல்"), "but it is filled all the same");
+Ottam = uRuqicey(Ottam, இல்லை koNtuLLaqA(piLanqu_nirampiyaqu, "{{"), "leaving no placeholder behind");
 
 // =========================================================================
 // __Customer commitments__
 // =========================================================================
 
-பலகை = வாக்குறுதி_பலகை_கையாள்(இன்று_);
-ஓட்டம் = சமம்(ஓட்டம், பலகை.விடை_உடல்.எண்ணிக்கைகள்.அறிவிப்பு_தேவை, 1, "the slipped SSO promise must be told");
-தெரிவித்தது = தெரிவிப்பு_கையாள்("ACME-SSO", இன்று_);
-ஓட்டம் = சமம்(ஓட்டம், தெரிவித்தது.விடை_உடல்.தெரிவித்த_நாள், இன்று_, "telling the customer is recorded");
-ஓட்டம் = சமம்(ஓட்டம், வாக்குறுதி_பலகை_கையாள்(இன்று_).விடை_உடல்.எண்ணிக்கைகள்.அறிவிப்பு_தேவை, 0,
+palakY = vAkkuRuqi_palakY_kYyAL(iZRu_);
+Ottam = camam(Ottam, palakY.vitY_utal.eNNikkYkaL.aRivippu_qEvY, 1, "the slipped SSO promise must be told");
+qeriviqqaqu = qerivippu_kYyAL("ACME-SSO", iZRu_);
+Ottam = camam(Ottam, qeriviqqaqu.vitY_utal.qeriviqqa_nAL, iZRu_, "telling the customer is recorded");
+Ottam = camam(Ottam, vAkkuRuqi_palakY_kYyAL(iZRu_).vitY_utal.eNNikkYkaL.aRivippu_qEvY, 0,
               "and the notice is no longer due");
-ஓட்டம் = சமம்(ஓட்டம், தெரிவிப்பு_கையாள்("ACME-SSO", "2026-10-20").விடை_உடல்.தெரிவித்த_நாள், இன்று_,
+Ottam = camam(Ottam, qerivippu_kYyAL("ACME-SSO", "2026-10-20").vitY_utal.qeriviqqa_nAL, iZRu_,
               "telling them again keeps the first date");
-ஓட்டம் = சமம்(ஓட்டம், தெரிவிப்பு_கையாள்("NO-SUCH", இன்று_).நிலைக்_குறி, 404, "an unknown commitment is a 404");
+Ottam = camam(Ottam, qerivippu_kYyAL("NO-SUCH", iZRu_).nilYk_kuRi, 404, "an unknown commitment is a 404");
 
 // =========================================================================
 // __A project's life, from opening to close__
 // =========================================================================
 
-புதியது = "{\"திட்டக்_குறி\": \"BK-INI-0011\", \"பெயர்\": \"கையேடு\", \"வாடிக்கையாளர்\": \"Initech\","
-        & " \"தொடக்க_நாள்\": \"2026-10-12\", \"விடுமுறைகள்\": [\"2026-10-20\"]}";
-ஓட்டம் = சமம்(ஓட்டம், திட்டம்_சேர்_கையாள்(புதியது).நிலைக்_குறி, 201, "a manager opens a project");
-ஓட்டம் = சமம்(ஓட்டம், திட்டம்_சேர்_கையாள்(புதியது).நிலைக்_குறி, 409, "and cannot open the same code twice");
-ஓட்டம் = சமம்(ஓட்டம், திட்டம்_சேர்_கையாள்("{\"திட்டக்_குறி\": \"../x\", \"பெயர்\": \"x\", \"தொடக்க_நாள்\": \"2026-10-12\"}").நிலைக்_குறி,
+puqiyaqu = "{\"qittak_kuRi\": \"BK-INI-0011\", \"peyar\": \"கையேடு\", \"vAtikkYyALar\": \"Initech\","
+        & " \"qotakka_nAL\": \"2026-10-12\", \"vitumuRYkaL\": [\"2026-10-20\"]}";
+Ottam = camam(Ottam, qittam_cEr_kYyAL(puqiyaqu).nilYk_kuRi, 201, "a manager opens a project");
+Ottam = camam(Ottam, qittam_cEr_kYyAL(puqiyaqu).nilYk_kuRi, 409, "and cannot open the same code twice");
+Ottam = camam(Ottam, qittam_cEr_kYyAL("{\"qittak_kuRi\": \"../x\", \"peyar\": \"x\", \"qotakka_nAL\": \"2026-10-12\"}").nilYk_kuRi,
               400, "a code that could climb out of a directory is refused");
-ஓட்டம் = சமம்(ஓட்டம், திட்டம்_சேர்_கையாள்("{\"திட்டக்_குறி\": \"BK-X\", \"பெயர்\": \"x\", \"தொடக்க_நாள்\": \"2026-02-31\"}").நிலைக்_குறி,
+Ottam = camam(Ottam, qittam_cEr_kYyAL("{\"qittak_kuRi\": \"BK-X\", \"peyar\": \"x\", \"qotakka_nAL\": \"2026-02-31\"}").nilYk_kuRi,
               400, "so is a start date that does not exist");
-ஓட்டம் = சமம்(ஓட்டம், திட்டம்_சேர்_கையாள்("{\"திட்டக்_குறி\": \"BK-X\", \"தொடக்க_நாள்\": \"2026-10-12\"}").நிலைக்_குறி,
+Ottam = camam(Ottam, qittam_cEr_kYyAL("{\"qittak_kuRi\": \"BK-X\", \"qotakka_nAL\": \"2026-10-12\"}").nilYk_kuRi,
               400, "and a project with no name");
-பதிவு_ = திட்டப்_பதிவு_கையாள்("BK-INI-0011");
-ஓட்டம் = சமம்(ஓட்டம், பதிவு_.விடை_உடல்.திட்டம்.வாடிக்கையாளர், "Initech", "the record reads back");
-ஓட்டம் = சமம்(ஓட்டம், பதிவு_.விடை_உடல்.பணி_எண்ணிக்கை, 0, "with no tasks yet");
-ஓட்டம் = சமம்(ஓட்டம், அடிப்படையிடு_கையாள்("BK-INI-0011").நிலைக்_குறி, 409, "nothing to baseline before the scope");
+paqivu_ = qittap_paqivu_kYyAL("BK-INI-0011");
+Ottam = camam(Ottam, paqivu_.vitY_utal.qittam.vAtikkYyALar, "Initech", "the record reads back");
+Ottam = camam(Ottam, paqivu_.vitY_utal.paNi_eNNikkY, 0, "with no tasks yet");
+Ottam = camam(Ottam, atippatYyitu_kYyAL("BK-INI-0011").nilYk_kuRi, 409, "nothing to baseline before the scope");
 
-ஓட்டம் = சமம்(ஓட்டம், திட்டம்_திருத்து_கையாள்("BK-INI-0011",
-                  "{\"அனுசரணையாளர்\": \"Bill\", \"குறிக்கோள்\": \"ஒரே கையேடு\", \"தொடக்க_நாள்\": \"2026-10-13\"}").நிலைக்_குறி,
+Ottam = camam(Ottam, qittam_qiruqqu_kYyAL("BK-INI-0011",
+                  "{\"aZucaraNYyALar\": \"Bill\", \"kuRikkOL\": \"ஒரே கையேடு\", \"qotakka_nAL\": \"2026-10-13\"}").nilYk_kuRi,
               200, "the sponsor, objective and start are set before the baseline");
-ஓட்டம் = சமம்(ஓட்டம், திட்டம்_திருத்து_கையாள்("BK-INI-0011", "{\"அனுசரனையாளர்\": \"Bill\"}").நிலைக்_குறி, 400,
+Ottam = camam(Ottam, qittam_qiruqqu_kYyAL("BK-INI-0011", "{\"aZucaraZYyALar\": \"Bill\"}").nilYk_kuRi, 400,
               "a misspelt field is refused, not dropped");
-ஓட்டம் = சமம்(ஓட்டம், சாசன_கையாள்("BK-INI-0011", "no/such/template.docx").விடை_உடல்.இல்லாதவை, ["பணிகள்"],
+Ottam = camam(Ottam, cAcaZa_kYyAL("BK-INI-0011", "no/such/template.docx").vitY_utal.illAqavY, ["paNikaL"],
               "and the charter now lacks only its tasks");
 
-நோக்க_கையாள்("BK-INI-0011", "{\"வரிகள்\": [{\"பகுப்புக்_குறி\": \"4.1\", \"விவரம்\": \"Write\", \"அடிப்படை_மணி\": 40, \"நோக்க_முடிவு\": \"உள்ளே\"},"
-    & " {\"பகுப்புக்_குறி\": \"4.2\", \"விவரம்\": \"Review\", \"அடிப்படை_மணி\": 16, \"நோக்க_முடிவு\": \"உள்ளே\", \"முன்னோடிகள்\": [\"4.1\"]}]}", விசை_);
-அடிப்படை_ = அடிப்படையிடு_கையாள்("BK-INI-0011");
-ஓட்டம் = சமம்(ஓட்டம், அடிப்படை_.நிலைக்_குறி, 200, "with the scope set, the project is baselined");
-ஓட்டம் = சமம்(ஓட்டம், அடிப்படை_.விடை_உடல்.அடிப்படை_முடிவு, "2026-10-22",
+nOkka_kYyAL("BK-INI-0011", "{\"varikaL\": [{\"pakuppuk_kuRi\": \"4.1\", \"vivaram\": \"Write\", \"atippatY_maNi\": 40, \"nOkka_mutivu\": \"உள்ளே\"},"
+    & " {\"pakuppuk_kuRi\": \"4.2\", \"vivaram\": \"Review\", \"atippatY_maNi\": 16, \"nOkka_mutivu\": \"உள்ளே\", \"muZZOtikaL\": [\"4.1\"]}]}", vicY_);
+atippatY_ = atippatYyitu_kYyAL("BK-INI-0011");
+Ottam = camam(Ottam, atippatY_.nilYk_kuRi, 200, "with the scope set, the project is baselined");
+Ottam = camam(Ottam, atippatY_.vitY_utal.atippatY_mutivu, "2026-10-22",
               "seven working days from Tuesday the 13th, over a weekend and the 20th off");
-ஓட்டம் = சமம்(ஓட்டம், அடிப்படையிடு_கையாள்("BK-INI-0011").நிலைக்_குறி, 409, "and keeps the baseline it has");
-ஓட்டம் = சமம்(ஓட்டம், நோக்க_கையாள்("BK-INI-0011", "{\"வரிகள்\": []}", விசை_).நிலைக்_குறி, 409,
+Ottam = camam(Ottam, atippatYyitu_kYyAL("BK-INI-0011").nilYk_kuRi, 409, "and keeps the baseline it has");
+Ottam = camam(Ottam, nOkka_kYyAL("BK-INI-0011", "{\"varikaL\": []}", vicY_).nilYk_kuRi, 409,
               "after which the scope is locked");
-ஓட்டம் = சமம்(ஓட்டம், திட்டம்_திருத்து_கையாள்("BK-INI-0011", "{\"அடிப்படை_முடிவு\": \"2026-12-31\"}").நிலைக்_குறி, 409,
+Ottam = camam(Ottam, qittam_qiruqqu_kYyAL("BK-INI-0011", "{\"atippatY_mutivu\": \"2026-12-31\"}").nilYk_kuRi, 409,
               "and the dates cannot be moved by hand");
-ஓட்டம் = சமம்(ஓட்டம், திட்டம்_திருத்து_கையாள்("BK-INI-0011", "{\"பெயர்\": \"பயனர் கையேடு\"}").நிலைக்_குறி, 200,
+Ottam = camam(Ottam, qittam_qiruqqu_kYyAL("BK-INI-0011", "{\"peyar\": \"பயனர் கையேடு\"}").nilYk_kuRi, 200,
               "though the name still can");
 
-ஓட்டம் = சமம்(ஓட்டம், மூடு_கையாள்("BK-INI-0011", இன்று_).நிலைக்_குறி, 200, "the project is closed");
-ஓட்டம் = சமம்(ஓட்டம், மூடு_கையாள்("BK-INI-0011", இன்று_).நிலைக்_குறி, 409, "once");
-ஓட்டம் = சமம்(ஓட்டம், திட்டம்_திருத்து_கையாள்("BK-INI-0011", "{\"பெயர்\": \"x\"}").நிலைக்_குறி, 409,
+Ottam = camam(Ottam, mUtu_kYyAL("BK-INI-0011", iZRu_).nilYk_kuRi, 200, "the project is closed");
+Ottam = camam(Ottam, mUtu_kYyAL("BK-INI-0011", iZRu_).nilYk_kuRi, 409, "once");
+Ottam = camam(Ottam, qittam_qiruqqu_kYyAL("BK-INI-0011", "{\"peyar\": \"x\"}").nilYk_kuRi, 409,
               "and takes no more changes");
-ஓட்டம் = சமம்(ஓட்டம், முன்னேற்ற_கையாள்("BK-INI-0011", "4.1", "{\"நிறைவு\": 50}", இன்று_, விசை_).நிலைக்_குறி, 409,
+Ottam = camam(Ottam, muZZERRa_kYyAL("BK-INI-0011", "4.1", "{\"niRYvu\": 50}", iZRu_, vicY_).nilYk_kuRi, 409,
               "no progress is recorded on it");
-ஓட்டம் = சமம்(ஓட்டம், நோக்க_கையாள்("BK-INI-0011", "{\"வரிகள்\": []}", விசை_).விடை_உடல்.பிழைச்_செய்தி,
+Ottam = camam(Ottam, nOkka_kYyAL("BK-INI-0011", "{\"varikaL\": []}", vicY_).vitY_utal.pizYc_ceyqi,
               "திட்டம் மூடப்பட்டது  (the project is closed)", "its scope is refused as closed, not as locked");
-மாற்றத்தைச்_சேமி({ மாற்றக்_குறி: "CR-9", திட்டக்_குறி: "BK-INI-0011", நடப்பு_நிலை: "கோரியது", உருப்படிகள்: [] });
-ஓட்டம் = சமம்(ஓட்டம், மாற்ற_நகர்வு_கையாள்("CR-9", "{\"புதிய_நிலை\": \"மதிப்பாய்ந்தது\", \"செய்தவர்\": \"meena\"}", இன்று_, விசை_).விடை_உடல்.பிழைச்_செய்தி,
+mARRaqqYc_cEmi({ mARRak_kuRi: "CR-9", qittak_kuRi: "BK-INI-0011", natappu_nilY: "kOriyaqu", uruppatikaL: [] });
+Ottam = camam(Ottam, mARRa_nakarvu_kYyAL("CR-9", "{\"puqiya_nilY\": \"maqippAynqaqu\", \"ceyqavar\": \"meena\"}", iZRu_, vicY_).vitY_utal.pizYc_ceyqi,
               "திட்டம் மூடப்பட்டது  (the project is closed)", "and a change request of its own no longer moves");
-ஓட்டம் = சமம்(ஓட்டம், திட்டப்_பதிவு_கையாள்("NO-SUCH").நிலைக்_குறி, 404, "an unknown project is a 404");
+Ottam = camam(Ottam, qittap_paqivu_kYyAL("NO-SUCH").nilYk_kuRi, 404, "an unknown project is a 404");
 
 தளம்_பிரி சீகுலைட்;
-சோதனை_முடிவு(ஓட்டம்);
+cOqaZY_mutivu(Ottam);

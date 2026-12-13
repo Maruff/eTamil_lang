@@ -12,16 +12,16 @@
 இறக்கு "../ceyalmuRY.qmz";
 இறக்கு "../niyamam.qmz";
 
-செயல்பாடுகள் = [செயல்பாடு_ஆக்கு("A1", "அமைத்தல்", 200000, "அமைப்புகள்", 500),
-                 செயல்பாடு_ஆக்கு("A2", "ஆய்வு", 150000, "ஆய்வுகள்", 3000)];
-நுகர்வுகள் = [நுகர்வு_ஆக்கு("A1", 100), நுகர்வு_ஆக்கு("A2", 400)];
+ceyalpAtukaL = [ceyalpAtu_Akku("A1", "அமைத்தல்", 200000, "அமைப்புகள்", 500),
+                 ceyalpAtu_Akku("A2", "ஆய்வு", 150000, "ஆய்வுகள்", 3000)];
+nukarvukaL = [nukarvu_Akku("A1", 100), nukarvu_Akku("A2", 400)];
 
 // __Both answers, and the difference. A low-volume product made in small__
 // __batches is usually costed far too low by a volume base, and priced on that.__
 // குறைந்த அளவில், சிறு தொகுதிகளில் செய்யப்படும் தயாரிப்பு மிகக் குறைவாகவே கணக்கிடப்படும்
-ஒப்பீடு = மதிப்பு(குறுக்கு_மானியம்(செயல்பாடுகள், நுகர்வுகள், 10000, 2000, 1000));
-அச்சு ஒப்பீடு["செயல்பாட்டு_அடிப்படை"];
-அச்சு ஒப்பீடு["பாரம்பரியம்"];
-அச்சு ஒப்பீடு["மாற்றம்"];
-அச்சு ஒப்பீடு["அலகுக்கு_செயல்பாடு"];
-அச்சு ஒப்பீடு["அலகுக்கு_பாரம்பரியம்"];
+oppItu = மதிப்பு(kuRukku_mAZiyam(ceyalpAtukaL, nukarvukaL, 10000, 2000, 1000));
+அச்சு oppItu["ceyalpAttu_atippatY"];
+அச்சு oppItu["pArampariyam"];
+அச்சு oppItu["mARRam"];
+அச்சு oppItu["alakukku_ceyalpAtu"];
+அச்சு oppItu["alakukku_pArampariyam"];

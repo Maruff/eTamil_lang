@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Mohammed Maruff (Esan Maruff) <esan@etamil.in>
 // __பிரிப்பானா(எழுத்து_ஒன்று) — does this character end a word?__
-// இந்த எழுத்து ஒரு பதத்தை முடிக்குமா
+// __இந்த ezuqqu ஒரு பதத்தை முடிக்குமா__
 
 இறக்கு "../coRpiri.qmz";
 இறக்கு "../eNNikkY.qmz";
@@ -17,12 +17,12 @@
 இறக்கு "../urYyAkkam.qmz";
 இறக்கு "../utpoqippu.qmz";
 
-அச்சு பிரிப்பானா(" ");
-அச்சு பிரிப்பானா(".");
-அச்சு பிரிப்பானா("அ");
+அச்சு pirippAZA(" ");
+அச்சு pirippAZA(".");
+அச்சு pirippAZA("அ");
 
 // __An underscore is not a separator, because eTamil function names are full__
-// __of them and splitting on one would turn கடமை_ஆக்கு into two words that__
+// __of them and splitting on one would turn katamY_Akku into two words that__
 // __match nothing.__
 // அடிக்கோடு பிரிப்பான் அல்ல; செயல் பெயர்கள் அதனால் உடையும்
-அச்சு பிரிப்பானா("_");
+அச்சு pirippAZA("_");

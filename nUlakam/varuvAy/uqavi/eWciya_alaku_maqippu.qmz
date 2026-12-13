@@ -13,9 +13,9 @@
 // __Terminate-and-replace: everything left is priced at one blended rate from__
 // __here on, and nothing already recognised is touched.__
 // இனி வரும் அனைத்தும் ஒரே கலப்பு விலையில்; ஏற்கெனவே அங்கீகரித்தது தொடப்படுவதில்லை
-அச்சு மதிப்பு(எஞ்சிய_அலகு_மதிப்பு(800000, 40));
+அச்சு மதிப்பு(eWciya_alaku_maqippu(800000, 40));
 
 // __With no units left there is nothing to spread the money over, which is a__
 // __தவறு rather than a division by zero.__
 // அலகுகளே இல்லையெனில் பரப்ப ஒன்றுமில்லை
-அச்சு தவறா(எஞ்சிய_அலகு_மதிப்பு(800000, 0));
+அச்சு தவறா(eWciya_alaku_maqippu(800000, 0));

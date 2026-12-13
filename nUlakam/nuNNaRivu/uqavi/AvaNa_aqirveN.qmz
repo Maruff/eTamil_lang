@@ -17,13 +17,13 @@
 இறக்கு "../urYyAkkam.qmz";
 இறக்கு "../utpoqippu.qmz";
 
-ஆவணங்கள் = [ஆவணம்_ஆக்கு("a", ["வரி", "வீதம்"]),
-              ஆவணம்_ஆக்கு("b", ["வரி", "படி"]),
-              ஆவணம்_ஆக்கு("c", ["வரி", "வரி", "வரி"])];
+AvaNawkaL = [AvaNam_Akku("a", ["வரி", "வீதம்"]),
+              AvaNam_Akku("b", ["வரி", "படி"]),
+              AvaNam_Akku("c", ["வரி", "வரி", "வரி"])];
 
 // __Documents, not occurrences: a word repeated three times in one document__
 // __still counts once here, which is what makes it a measure of how common a__
 // __word is across a corpus.__
 // ஆவணங்களே எண்ணப்படுகின்றன; ஒரே ஆவணத்தில் மீண்டும் வருவது ஒன்றே
-அச்சு ஆவண_அதிர்வெண்(ஆவணங்கள்)["வரி"];
-அச்சு ஆவண_அதிர்வெண்(ஆவணங்கள்)["படி"];
+அச்சு AvaNa_aqirveN(AvaNawkaL)["வரி"];
+அச்சு AvaNa_aqirveN(AvaNawkaL)["படி"];

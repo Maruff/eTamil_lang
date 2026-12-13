@@ -9,9 +9,9 @@
 // __Always two decimal places. A trailing zero is written back on, and a whole__
 // __number gets both — some PSPs reject 249.5 and accept 249.50.__
 // எப்போதும் இரண்டு தசம இடங்கள்; சில செயலிகள் 249.5-ஐ ஏற்பதில்லை
-அச்சு தொகை_உரை(249.5);
-அச்சு தொகை_உரை(100);
+அச்சு qokY_urY(249.5);
+அச்சு qokY_urY(100);
 
 // __An amount already in paise is left alone.__
 // ஏற்கெனவே பைசாவில் உள்ள தொகை அப்படியே இருக்கும்
-அச்சு தொகை_உரை(99.99);
+அச்சு qokY_urY(99.99);

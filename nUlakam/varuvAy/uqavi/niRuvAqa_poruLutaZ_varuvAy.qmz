@@ -14,8 +14,8 @@
 // __the contract carries its margin as usual. Both halves are reported, because__
 // __a single total hides why the margin moved this period.__
 // பொருளுக்கு விளிம்பு இல்லை; மீதிக்கு வழக்கம்போல
-நிலவரம் = மதிப்பு(நிறுவாத_பொருளுடன்_வருவாய்(2000000, 500000, 1500000, 400000));
-அச்சு நிலவரம்["முன்னேற்றம்"];
-அச்சு நிலவரம்["விளிம்புள்ள_வருவாய்"];
-அச்சு நிலவரம்["விளிம்பற்ற_வருவாய்"];
-அச்சு நிலவரம்["மொத்த_வருவாய்"];
+nilavaram = மதிப்பு(niRuvAqa_poruLutaZ_varuvAy(2000000, 500000, 1500000, 400000));
+அச்சு nilavaram["muZZERRam"];
+அச்சு nilavaram["viLimpuLLa_varuvAy"];
+அச்சு nilavaram["viLimpaRRa_varuvAy"];
+அச்சு nilavaram["moqqa_varuvAy"];

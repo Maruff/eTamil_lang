@@ -14,5 +14,5 @@
 
 // __What tells the re-apportionment where a cost can finally rest.__
 // செலவு எங்கே இறுதியாகத் தங்கலாம் என்பதைச் சொல்வது இதுவே
-அச்சு உற்பத்தியா(["P1", "P2"], "P1");
-அச்சு உற்பத்தியா(["P1", "P2"], "S1");
+அச்சு uRpaqqiyA(["P1", "P2"], "P1");
+அச்சு uRpaqqiyA(["P1", "P2"], "S1");

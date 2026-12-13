@@ -20,7 +20,7 @@
 // __The path of least resistance, on purpose: the easiest thing to reach for__
 // __should be the one that costs nothing and sends nothing anywhere.__
 // எளிதில் கிடைப்பது, பணம் கேட்காததும் வெளியே ஒன்றும் அனுப்பாததுமாக இருக்க வேண்டும்
-வழங்குநர் = உள்ளூர்_வழங்குநர்_ஆக்கு();
-அச்சு வழங்குநர்["பெயர்"];
-அச்சு வழங்குநர்["இணையவழி"];
-அச்சு வழங்குநர்["மாதிரி"];
+vazawkunar = uLLUr_vazawkunar_Akku();
+அச்சு vazawkunar["peyar"];
+அச்சு vazawkunar["iNYyavazi"];
+அச்சு vazawkunar["mAqiri"];

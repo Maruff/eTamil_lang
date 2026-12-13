@@ -11,17 +11,17 @@
 இறக்கு "../Ittu_maqippu.qmz";
 இறக்கு "../oppanqa_vakY.qmz";
 
-தொகுதி = நிதித்_தொகுதி_ஆக்கு(1000000, 150000, 100000);
+qokuqi = niqiq_qokuqi_Akku(1000000, 150000, 100000);
 
 // __A formal act: the baseline changes, and the reserve shrinks by the same__
 // __amount. A release recorded as an increase in the baseline alone is how a__
 // __project's budget grows without anyone approving it.__
 // அடிப்படை பெருகும், இருப்பு அதே அளவு குறையும்
-புதியது = மதிப்பு(இருப்பை_விடுவி(தொகுதி, 60000));
-அச்சு புதியது["அடிப்படை_நிதி"];
-அச்சு புதியது["மேலாண்மை_இருப்பு"];
-அச்சு அனுமதித்த_நிதி(புதியது);
+puqiyaqu = மதிப்பு(iruppY_vituvi(qokuqi, 60000));
+அச்சு puqiyaqu["atippatY_niqi"];
+அச்சு puqiyaqu["mElANmY_iruppu"];
+அச்சு aZumaqiqqa_niqi(puqiyaqu);
 
 // __More than there is in the reserve is refused.__
 // இருப்பில் உள்ளதைவிட அதிகம் மறுக்கப்படும்
-அச்சு தவறா(இருப்பை_விடுவி(தொகுதி, 500000));
+அச்சு தவறா(iruppY_vituvi(qokuqi, 500000));

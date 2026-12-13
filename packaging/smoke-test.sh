@@ -114,7 +114,7 @@ expect "runs the accounting cycle" "சொத்து" "" \
 
 # The standard library, reached through ETAMIL_PATH from a directory that has
 # no nUlakam of its own.
-printf 'இறக்கு "nUlakam/paNam/paNam.qmz";\nஅச்சு ரூபாய்(12345678.5);\n' > money.qmz
+printf 'இறக்கு "nUlakam/paNam/paNam.qmz";\nஅச்சு rUpAy(12345678.5);\n' > money.qmz
 expect "resolves nUlakam through ETAMIL_PATH" "1,23,45,678.50" "" \
     "$BIN" --vm money.qmz
 

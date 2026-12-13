@@ -14,10 +14,10 @@
 // __salaried person whose employer withholds correctly has almost no assessed__
 // __tax and therefore no advance tax liability.__
 // மூலவரியும் நிவாரணங்களும் போக மிஞ்சுவதே
-அச்சு மதிப்பிட்ட_வரி(250000, 180000, 0);
-அச்சு மதிப்பிட்ட_வரி(250000, 250000, 0);
+அச்சு maqippitta_vari(250000, 180000, 0);
+அச்சு maqippitta_vari(250000, 250000, 0);
 
 // __It does not go negative: an over-withheld year is a refund, not a negative__
 // __advance-tax base.__
 // இது எதிர்மறையாவதில்லை
-அச்சு மதிப்பிட்ட_வரி(250000, 300000, 0);
+அச்சு maqippitta_vari(250000, 300000, 0);

@@ -8,8 +8,8 @@
 இறக்கு "../poruL.qmz";
 இறக்கு "../kaNiqam.qmz";
 
-அச்சு இடமிருந்து_நிரப்பு("7", 3, "0");
+அச்சு itamirunqu_nirappu("7", 3, "0");
 
 // __Already wide enough: left as it is rather than truncated.__
 // ஏற்கனவே அகலமாக இருந்தால் வெட்டாமல் அப்படியே விடப்படும்
-அச்சு இடமிருந்து_நிரப்பு("1234", 3, "0");
+அச்சு itamirunqu_nirappu("1234", 3, "0");

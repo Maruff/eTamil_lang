@@ -6,15 +6,15 @@
 இறக்கு "../vaZporuL.qmz";
 இறக்கு "../rAspY.qmz";
 
-தொடக்கம் = மில்லி_நொடி();
+qotakkam = milli_noti();
 
 // __On the simulated board a pause advances simulated time instead of actually__
 // __waiting, so a program that blinks once a second can be tested in full__
 // __without taking a second per blink.__
 // போலிப் பலகையில் இது காத்திருப்பதில்லை; நேரத்தை நகர்த்துகிறது
-காத்திரு(1000);
-அச்சு மில்லி_நொடி() - தொடக்கம்;
+kAqqiru(1000);
+அச்சு milli_noti() - qotakkam;
 
 // __On a real board it stops the program. Anything that has to keep responding__
-// __while it waits should compare மில்லி_நொடி readings instead.__
+// __while it waits should compare milli_noti readings instead.__
 // உண்மையான பலகையில் இது நிரலையே நிறுத்தும்

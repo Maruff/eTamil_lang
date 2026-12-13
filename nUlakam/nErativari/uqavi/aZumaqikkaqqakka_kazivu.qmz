@@ -13,6 +13,6 @@
 // __Deductions cannot create a loss. They are limited to the income they are__
 // __set against, and anything over is simply lost.__
 // கழிவுகள் இழப்பை உருவாக்குவதில்லை
-அச்சு அனுமதிக்கத்தக்க_கழிவு(200000, 800000);
-அச்சு அனுமதிக்கத்தக்க_கழிவு(200000, 150000);
-அச்சு அனுமதிக்கத்தக்க_கழிவு(0, 800000);
+அச்சு aZumaqikkaqqakka_kazivu(200000, 800000);
+அச்சு aZumaqikkaqqakka_kazivu(200000, 150000);
+அச்சு aZumaqikkaqqakka_kazivu(0, 800000);

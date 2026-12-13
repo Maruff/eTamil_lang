@@ -16,30 +16,30 @@
 // __arrays, no text beyond the labels, because those need a value representation__
 // __the backend does not have yet. See docs/llvm-backend-gaps.md.__
 
-பைசா_ஒரு_ரூபாய் = 100;
+pYcA_oru_rUpAy = 100;
 
 // __A global a செயல் reads. Worth saying out loud, because the LLVM backend__
 // __used to compile a name a function could not see as 0 and carry on, so this__
 // __line answered 0 rather than 205.__
-செயல் ரூபாயும்_பைசாவும்(ரூபாய், பைசா) {
-    திரும்பு ரூபாய் * பைசா_ஒரு_ரூபாய் + பைசா;
+செயல் rUpAyum_pYcAvum(rUpAy, pYcA) {
+    திரும்பு rUpAy * pYcA_oru_rUpAy + pYcA;
 }
 
 // __முழு_ரூபாய்(மொத்த_பைசா) — how many whole rupees are in this many paise__
 //
 // __Floor division by 100. Money is carried as whole paise throughout this example so that both backends agree: the VM computes in fixed-point decimal and LLVM in whole numbers, and any fraction of a paisa is where the two would start to differ.__
-செயல் முழு_ரூபாய்(மொத்த_பைசா) {
-    திரும்பு தரை(மொத்த_பைசா / பைசா_ஒரு_ரூபாய்);
+செயல் muzu_rUpAy(moqqa_pYcA) {
+    திரும்பு தரை(moqqa_pYcA / pYcA_oru_rUpAy);
 }
 
 // __மீதிப்_பைசா(மொத்த_பைசா) — the paise left over after the whole rupees__
 //
 // __Derived by subtracting the rupees back out rather than by a separate remainder, so the two halves always reconstruct the original amount exactly.__
-செயல் மீதிப்_பைசா(மொத்த_பைசா) {
-    திரும்பு மொத்த_பைசா - முழு_ரூபாய்(மொத்த_பைசா) * பைசா_ஒரு_ரூபாய்;
+செயல் mIqip_pYcA(moqqa_pYcA) {
+    திரும்பு moqqa_pYcA - muzu_rUpAy(moqqa_pYcA) * pYcA_oru_rUpAy;
 }
 
-// விழுக்காடு_காசு(மொத்த_பைசா, விகித_மேல், விகித_கீழ்)
+// __vizukkAtu_kAcu(மொத்த_பைசா, விகித_மேல், விகித_கீழ்)__
 //
 // __18% is 18 and 100. A rate of 7.5% is 75 and 1000, because writing 7.5 would__
 // __be the fractional literal this whole approach exists to avoid.__
@@ -47,41 +47,41 @@
 // __Adding விகித_கீழ்/2 before dividing is half-up rounding done in whole__
 // __numbers, and it rounds once rather than at every step: rounding each line of__
 // __a calculation is how a total stops matching the sum of its lines.__
-செயல் விழுக்காடு_காசு(மொத்த_பைசா, விகித_மேல், விகித_கீழ்) {
+செயல் vizukkAtu_kAcu(moqqa_pYcA, vikiqa_mEl, vikiqa_kIz) {
     // __A guard clause. This is also the shape that used to make the backend__
     // __emit a branch after a return — invalid IR, unreachable until a function__
     // __like this one could compile at all.__
-    (விகித_கீழ் == 0) எனில் { திரும்பு 0; }
-    திரும்பு தரை((மொத்த_பைசா * விகித_மேல் + தரை(விகித_கீழ் / 2)) / விகித_கீழ்);
+    (vikiqa_kIz == 0) எனில் { திரும்பு 0; }
+    திரும்பு தரை((moqqa_pYcA * vikiqa_mEl + தரை(vikiqa_kIz / 2)) / vikiqa_kIz);
 }
 
 அச்சு "=== பைசா கணக்கு ===";
 அச்சு "";
 
-விலை = ரூபாயும்_பைசாவும்(2, 5);
-அச்சு "விலை (பைசா)          : " & விலை;
-அச்சு "ரூபாய்ப் பகுதி        : " & முழு_ரூபாய்(விலை);
-அச்சு "பைசாப் பகுதி          : " & மீதிப்_பைசா(விலை);
+vilY = rUpAyum_pYcAvum(2, 5);
+அச்சு "விலை (பைசா)          : " & vilY;
+அச்சு "ரூபாய்ப் பகுதி        : " & muzu_rUpAy(vilY);
+அச்சு "பைசாப் பகுதி          : " & mIqip_pYcA(vilY);
 அச்சு "";
 
 // __A price times a quantity: exact on any backend, because whole numbers are.__
-மொத்தம் = விலை * 7;
-வரி = விழுக்காடு_காசு(மொத்தம், 18, 100);
-அச்சு "ஏழு பொருள் (பைசா)     : " & மொத்தம்;
-அச்சு "18% வரி (பைசா)        : " & வரி;
+moqqam = vilY * 7;
+vari = vizukkAtu_kAcu(moqqam, 18, 100);
+அச்சு "ஏழு பொருள் (பைசா)     : " & moqqam;
+அச்சு "18% வரி (பைசா)        : " & vari;
 // __The brackets are not decoration: & and + bind equally and associate left,__
 // __so `"..." & மொத்தம் + வரி` is `("..." & மொத்தம்) + வரி`, which is a number__
 // __and prints without the label.__
-அச்சு "வரியுடன் (பைசா)       : " & (மொத்தம் + வரி);
-அச்சு "பூஜ்ஜிய கீழ் (காவல்)   : " & விழுக்காடு_காசு(மொத்தம், 18, 0);
+அச்சு "வரியுடன் (பைசா)       : " & (moqqam + vari);
+அச்சு "பூஜ்ஜிய கீழ் (காவல்)   : " & vizukkAtu_kAcu(moqqam, 18, 0);
 அச்சு "";
 
 // __A split that adds up. Ten rupees three ways is 334, 333, 333 — the odd paisa__
 // __handed out rather than lost, which is the classic way money leaves a ledger.__
-அடிப்படை = தரை(1000 / 3);
-மீதம் = 1000 - அடிப்படை * 3;
-அச்சு "1000 பைசா ÷ 3        : " & அடிப்படை;
-அச்சு "விட்டுச் சென்ற பைசா    : " & மீதம்;
+atippatY = தரை(1000 / 3);
+mIqam = 1000 - atippatY * 3;
+அச்சு "1000 பைசா ÷ 3        : " & atippatY;
+அச்சு "விட்டுச் சென்ற பைசா    : " & mIqam;
 அச்சு "";
 
 // __தரை is the floor and மேல் is the ceiling, and for a negative quotient those__
@@ -95,13 +95,13 @@
 அச்சு "";
 
 // __A loop, accumulating.__
-எண்ணி = 1;
-கூட்டல் = 0;
-(எண்ணி <= 5) சுற்று {
-    கூட்டல் = கூட்டல் + விலை * எண்ணி;
-    எண்ணி = எண்ணி + 1;
+eNNi = 1;
+kUttal = 0;
+(eNNi <= 5) சுற்று {
+    kUttal = kUttal + vilY * eNNi;
+    eNNi = eNNi + 1;
 }
-அச்சு "விலை × 1..5 (பைசா)    : " & கூட்டல்;
+அச்சு "விலை × 1..5 (பைசா)    : " & kUttal;
 
 // __And the range the f64 backend used to lose. A double is exact to 2^53, about__
 // __₹90,000 crore expressed in paise; an i64 is exact to 2^63. This figure is__

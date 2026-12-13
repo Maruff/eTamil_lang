@@ -4,7 +4,7 @@
 // அளவீடு: தேடல் வேலை செய்கிறதா என அளத்தல்
 //
 // __Without this file the rest of nuNNaRivu is guesswork. Every knob in it —__
-// __கே1, பி, the fusion constant, the kind weights — can be moved in either__
+// __கே1, pi, the fusion constant, the kind weights — can be moved in either__
 // __direction with a plausible argument, and the only way to know which way is__
 // __right is to ask a set of questions whose answers are known and count.__
 //
@@ -23,86 +23,86 @@
 இறக்கு "../atippatY/kaNiqam.qmz";
 
 // __சோதனை_ஆக்கு(கேள்வி_உரை, எதிர்பார்த்த_குறி) — one question and its answer__
-// சோதனை_ஆக்கு(கேள்வி_உரை, எதிர்பார்த்த_குறி) — ஒரு கேள்வியும் அதன் விடையும்
-செயல் சோதனை_ஆக்கு(கேள்வி_உரை, எதிர்பார்த்த_குறி) {
-    திரும்பு { கேள்வி: கேள்வி_உரை, எதிர்பார்ப்பு: எதிர்பார்த்த_குறி };
+// __cOqaZY_Akku(கேள்வி_உரை, எதிர்பார்த்த_குறி) — ஒரு கேள்வியும் அதன் விடையும்__
+செயல் cOqaZY_Akku(kELvi_urY, eqirpArqqa_kuRi) {
+    திரும்பு { kELvi: kELvi_urY, eqirpArppu: eqirpArqqa_kuRi };
 }
 
 // __கண்டுபிடித்த_இடம்(தரவரிசை, எதிர்பார்த்த_குறி) — where the right answer landed__
-// கண்டுபிடித்த_இடம்(தரவரிசை, எதிர்பார்த்த_குறி) — சரியான விடை எந்த இடத்தில் வந்தது
+// __kaNtupitiqqa_itam(தரவரிசை, எதிர்பார்த்த_குறி) — சரியான விடை எந்த இடத்தில் வந்தது__
 //
 // __1-based, or -1 when it is not in the list at all. The distinction matters:__
 // __an answer at rank 40 and an answer that was never retrieved need different__
 // __fixes, and averaging them together hides both.__
-செயல் கண்டுபிடித்த_இடம்(தரவரிசை, எதிர்பார்த்த_குறி) {
-    திரும்பு இடம்_குறி(தரவரிசை, "குறி", எதிர்பார்த்த_குறி);
+செயல் kaNtupitiqqa_itam(qaravaricY, eqirpArqqa_kuRi) {
+    திரும்பு itam_kuRi(qaravaricY, "kuRi", eqirpArqqa_kuRi);
 }
 
 // __தலைகீழ்_இடம்(இடநிலை) — 1/rank, or zero when the answer was not found__
-// தலைகீழ்_இடம்(இடநிலை) — இடத்தின் தலைகீழ்; கிடைக்கவில்லையெனில் பூஜ்ஜியம்
+// __qalYkIz_itam(இடநிலை) — இடத்தின் qalYkIz; கிடைக்கவில்லையெனில் பூஜ்ஜியம்__
 //
 // __The per-question score behind MRR. Rank 1 scores 1, rank 2 scores a half,__
 // __rank 10 a tenth — the fall is steep on purpose, because the difference__
 // __between first and second place is what a reader actually experiences and__
 // __the difference between ninth and tenth is not.__
-செயல் தலைகீழ்_இடம்(இடநிலை) {
-    (இடநிலை < 1) எனில் { திரும்பு 0; }
-    திரும்பு 1 / இடநிலை;
+செயல் qalYkIz_itam(itanilY) {
+    (itanilY < 1) எனில் { திரும்பு 0; }
+    திரும்பு 1 / itanilY;
 }
 
 // __சராசரி_தலைகீழ்_இடம்(இடநிலைகள்) — MRR over a set of questions__
-// சராசரி_தலைகீழ்_இடம்(இடநிலைகள்) — கேள்விகள் அனைத்துக்கும் சராசரித் தலைகீழ் இடம்
+// __carAcari_qalYkIz_itam(இடநிலைகள்) — கேள்விகள் அனைத்துக்கும் சராசரித் qalYkIz இடம்__
 //
 // __Divided by the number of questions asked, not the number answered. A system__
 // __that finds three answers brilliantly and misses seventeen must not score__
 // __the same as one that finds all twenty at rank 1.__
-செயல் சராசரி_தலைகீழ்_இடம்(இடநிலைகள்) {
-    மொத்தம் = நீளம்(இடநிலைகள்);
-    (மொத்தம் == 0) எனில் { திரும்பு 0; }
-    கூட்டல் = 0;
-    ஒவ்வொரு ஒரு_இடநிலை இல் இடநிலைகள் {
-        கூட்டல் = கூட்டல் + தலைகீழ்_இடம்(ஒரு_இடநிலை);
+செயல் carAcari_qalYkIz_itam(itanilYkaL) {
+    moqqam = நீளம்(itanilYkaL);
+    (moqqam == 0) எனில் { திரும்பு 0; }
+    kUttal = 0;
+    ஒவ்வொரு oru_itanilY இல் itanilYkaL {
+        kUttal = kUttal + qalYkIz_itam(oru_itanilY);
     }
-    திரும்பு கூட்டல் / மொத்தம்;
+    திரும்பு kUttal / moqqam;
 }
 
-// __எத்தனை_முதல்_சிலவற்றில்(இடநிலைகள், ஆழம்) — how many answers fell within n__
-// எத்தனை_முதல்_சிலவற்றில்(இடநிலைகள், ஆழம்) — முதல் சிலவற்றுக்குள் எத்தனை விடைகள் வந்தன
+// __எத்தனை_முதல்_சிலவற்றில்(இடநிலைகள், Azam) — how many answers fell within n__
+// __eqqaZY_muqal_cilavaRRil(இடநிலைகள், Azam) — முதல் சிலவற்றுக்குள் எத்தனை விடைகள் வந்தன__
 //
 // __recall@n as a count. Reported alongside MRR rather than instead of it: a__
 // __change that moves an answer from rank 11 to rank 9 leaves MRR almost__
 // __unmoved while changing entirely whether anybody sees it.__
-செயல் எத்தனை_முதல்_சிலவற்றில்(இடநிலைகள், ஆழம்) {
-    எண்ணிக்கை = 0;
-    ஒவ்வொரு ஒரு_இடநிலை இல் இடநிலைகள் {
-        (ஒரு_இடநிலை >= 1 மற்றும் ஒரு_இடநிலை <= ஆழம்) எனில் {
-            எண்ணிக்கை = எண்ணிக்கை + 1;
+செயல் eqqaZY_muqal_cilavaRRil(itanilYkaL, Azam) {
+    eNNikkY = 0;
+    ஒவ்வொரு oru_itanilY இல் itanilYkaL {
+        (oru_itanilY >= 1 மற்றும் oru_itanilY <= Azam) எனில் {
+            eNNikkY = eNNikkY + 1;
         }
     }
-    திரும்பு எண்ணிக்கை;
+    திரும்பு eNNikkY;
 }
 
-// __கண்டுபிடிப்பு_விகிதம்(இடநிலைகள், ஆழம்) — recall@n as a fraction__
-// கண்டுபிடிப்பு_விகிதம்(இடநிலைகள், ஆழம்) — அதே கணக்கு, பின்னமாக
-செயல் கண்டுபிடிப்பு_விகிதம்(இடநிலைகள், ஆழம்) {
-    மொத்தம் = நீளம்(இடநிலைகள்);
-    (மொத்தம் == 0) எனில் { திரும்பு 0; }
-    திரும்பு எத்தனை_முதல்_சிலவற்றில்(இடநிலைகள், ஆழம்) / மொத்தம்;
+// __கண்டுபிடிப்பு_விகிதம்(இடநிலைகள், Azam) — recall@n as a fraction__
+// __kaNtupitippu_vikiqam(இடநிலைகள், Azam) — அதே கணக்கு, பின்னமாக__
+செயல் kaNtupitippu_vikiqam(itanilYkaL, Azam) {
+    moqqam = நீளம்(itanilYkaL);
+    (moqqam == 0) எனில் { திரும்பு 0; }
+    திரும்பு eqqaZY_muqal_cilavaRRil(itanilYkaL, Azam) / moqqam;
 }
 
 // __முடிவுகளைத்_தொகு(இடநிலைகள்) — the whole report for one configuration__
-// முடிவுகளைத்_தொகு(இடநிலைகள்) — ஓர் அமைப்புக்கான முழு அறிக்கை
+// __mutivukaLYq_qoku(இடநிலைகள்) — ஓர் அமைப்புக்கான முழு அறிக்கை__
 //
 // __Everything at once, because these numbers are only meaningful beside each__
 // __other. A single figure quoted alone is how a change that helped one__
 // __question and hurt three gets described as an improvement.__
-செயல் முடிவுகளைத்_தொகு(இடநிலைகள்) {
+செயல் mutivukaLYq_qoku(itanilYkaL) {
     திரும்பு {
-        கேள்விகள்: நீளம்(இடநிலைகள்),
-        முதலில்: எத்தனை_முதல்_சிலவற்றில்(இடநிலைகள், 1),
-        மூன்றில்: எத்தனை_முதல்_சிலவற்றில்(இடநிலைகள், 3),
-        பத்தில்: எத்தனை_முதல்_சிலவற்றில்(இடநிலைகள், 10),
-        கிடைக்காதவை: நீளம்(இடநிலைகள்) - எத்தனை_முதல்_சிலவற்றில்(இடநிலைகள், நீளம்(இடநிலைகள்) + 1000000),
-        சராசரி_தலைகீழ்: சராசரி_தலைகீழ்_இடம்(இடநிலைகள்)
+        kELvikaL: நீளம்(itanilYkaL),
+        muqalil: eqqaZY_muqal_cilavaRRil(itanilYkaL, 1),
+        mUZRil: eqqaZY_muqal_cilavaRRil(itanilYkaL, 3),
+        paqqil: eqqaZY_muqal_cilavaRRil(itanilYkaL, 10),
+        kitYkkAqavY: நீளம்(itanilYkaL) - eqqaZY_muqal_cilavaRRil(itanilYkaL, நீளம்(itanilYkaL) + 1000000),
+        carAcari_qalYkIz: carAcari_qalYkIz_itam(itanilYkaL)
     };
 }

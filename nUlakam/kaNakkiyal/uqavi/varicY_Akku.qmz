@@ -19,7 +19,7 @@
 // __this way because a line with a signed amount cannot be read without__
 // __knowing the account's element.__
 // இரு பக்கமும் ஒரே வரிசையில்; ஒன்று எப்போதும் பூஜ்ஜியம்
-ஒரு_வரிசை = வரிசை_ஆக்கு("1000", 5000, 0);
-அச்சு ஒரு_வரிசை["கணக்கு_குறி"];
-அச்சு ஒரு_வரிசை["பற்று_தொகை"];
-அச்சு ஒரு_வரிசை["வரவு_தொகை"];
+oru_varicY = varicY_Akku("1000", 5000, 0);
+அச்சு oru_varicY["kaNakku_kuRi"];
+அச்சு oru_varicY["paRRu_qokY"];
+அச்சு oru_varicY["varavu_qokY"];

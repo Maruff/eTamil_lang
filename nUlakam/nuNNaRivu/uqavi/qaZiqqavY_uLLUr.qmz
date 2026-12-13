@@ -20,5 +20,5 @@
 // __Kept here rather than imported, so the counting file stands on its own.__
 // __A duplicate helper is cheaper than an import that only one line needs.__
 // இக்கோப்புக்கே உரியது; ஒரே வரிக்காக இறக்குமதி செய்வதைவிடச் சிக்கனம்
-அச்சு நீளம்(தனித்தவை_உள்ளூர்(["tax", "rate", "tax"]));
-அச்சு நீளம்(தனித்தவை_உள்ளூர்([]));
+அச்சு நீளம்(qaZiqqavY_uLLUr(["tax", "rate", "tax"]));
+அச்சு நீளம்(qaZiqqavY_uLLUr([]));

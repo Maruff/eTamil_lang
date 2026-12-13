@@ -15,12 +15,12 @@
 இறக்கு "../vari.qmz";
 இறக்கு "../vari_vikiqam.qmz";
 
-ஏடு = [];
-ஏடு = மதிப்பு(பதிவிடு(ஏடு, பரிவர்த்தனை_ஆக்கு(1, "2026-04-01", "விற்பனை",
-    [பற்று_வரிசை("1100", 5000), வரவு_வரிசை("4000", 5000)])));
+Etu = [];
+Etu = மதிப்பு(paqivitu(Etu, parivarqqaZY_Akku(1, "2026-04-01", "விற்பனை",
+    [paRRu_varicY("1100", 5000), varavu_varicY("4000", 5000)])));
 
 // __What an ageing schedule is computed from: an invoice is as old as its__
 // __posting date, not as its allocation.__
 // வயது அட்டவணை இதன்மீதே கணக்கிடப்படுகிறது
-அச்சு பரிவர்த்தனை_நாள்(ஏடு, 1);
-அச்சு "[" & பரிவர்த்தனை_நாள்(ஏடு, 9) & "]";
+அச்சு parivarqqaZY_nAL(Etu, 1);
+அச்சு "[" & parivarqqaZY_nAL(Etu, 9) & "]";

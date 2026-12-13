@@ -14,9 +14,9 @@
 // __Below one is over budget. An index rather than a variance, because it is__
 // __comparable between projects of different sizes and it extrapolates.__
 // ஒன்றுக்குக் கீழே என்றால் நிதியை மீறியது; இது வெவ்வேறு அளவு திட்டங்களை ஒப்பிடும்
-அச்சு வட்டமிடு(மதிப்பு(செலவுச்_செயல்திறன்(250000, 300000)), 4);
-அச்சு மதிப்பு(செலவுச்_செயல்திறன்(300000, 250000));
+அச்சு வட்டமிடு(மதிப்பு(celavuc_ceyalqiRaZ(250000, 300000)), 4);
+அச்சு மதிப்பு(celavuc_ceyalqiRaZ(300000, 250000));
 
 // __With nothing spent there is no index, which is a தவறு rather than infinity.__
 // ஒன்றும் செலவழிக்கவில்லையெனில் குறியீடே இல்லை
-அச்சு தவறா(செலவுச்_செயல்திறன்(250000, 0));
+அச்சு தவறா(celavuc_ceyalqiRaZ(250000, 0));

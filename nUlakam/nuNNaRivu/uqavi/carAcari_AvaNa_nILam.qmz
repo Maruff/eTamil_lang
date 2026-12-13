@@ -17,11 +17,11 @@
 இறக்கு "../urYyAkkam.qmz";
 இறக்கு "../utpoqippu.qmz";
 
-ஆவணங்கள் = [ஆவணம்_ஆக்கு("a", ["வரி", "வீதம்"]),
-              ஆவணம்_ஆக்கு("b", ["tax", "slab", "rate", "year"])];
+AvaNawkaL = [AvaNam_Akku("a", ["வரி", "வீதம்"]),
+              AvaNam_Akku("b", ["tax", "slab", "rate", "year"])];
 
 // __What length normalisation is measured against: a long document is not more__
 // __relevant merely for containing a word more often.__
 // நீளமான ஆவணம் ஒரு பதத்தை அதிகம் கொண்டிருப்பதால் மட்டும் பொருத்தமாகாது
-அச்சு சராசரி_ஆவண_நீளம்(ஆவணங்கள்);
-அச்சு சராசரி_ஆவண_நீளம்([]);
+அச்சு carAcari_AvaNa_nILam(AvaNawkaL);
+அச்சு carAcari_AvaNa_nILam([]);

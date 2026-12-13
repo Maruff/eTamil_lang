@@ -10,12 +10,12 @@ Dates and working days.
 
 | File | What it holds | Functions |
 |---|---|---|
-| `caripArppu.qmz` | சரிபார்ப்பு: is this a date, and what is in it | `காலத்_தொடக்கம்` `நாள்_வடிவமா` `நாள்_செல்லுபடியா` `நாள்_சரிபார்` `நாளாக_வடிவமை` `நாள்_ஆக்கு` `ஆண்டைப்_பெறு` `மாதத்தைப்_பெறு` `நாளைப்_பெறு` `நெட்டாண்டா` `மாத_நாட்கள்` |
-| `mAqam.qmz` | மாதம்: month ends, and arithmetic in months and years | `மாத_முதல்` `மாத_இறுதி` `மாத_இறுதியா` `மாதங்களைக்_கூட்டு` `ஆண்டுகளைக்_கூட்டு` `முடிந்த_மாதங்கள்` `முடிந்த_ஆண்டுகள்` `பகுதி_மாதங்கள்` `முந்தையது` `பிந்தையது` |
+| `caripArppu.qmz` | சரிபார்ப்பு: is this a date, and what is in it | `kAlaq_qotakkam` `nAL_vativamA` `nAL_cellupatiyA` `nAL_caripAr` `nALAka_vativamY` `nAL_Akku` `ANtYp_peRu` `mAqaqqYp_peRu` `nALYp_peRu` `nettANtA` `mAqa_nAtkaL` |
+| `mAqam.qmz` | மாதம்: month ends, and arithmetic in months and years | `mAqa_muqal` `mAqa_iRuqi` `mAqa_iRuqiyA` `mAqawkaLYk_kUttu` `ANtukaLYk_kUttu` `mutinqa_mAqawkaL` `mutinqa_ANtukaL` `pakuqi_mAqawkaL` `munqYyaqu` `pinqYyaqu` |
 | `nAL.qmz` | நாள், the calendar itself | — |
 | `nAtkAtti_cOqaZY.qmz` | tests for the calendar | — |
-| `vAram.qmz` | வாரம்: weekdays, quarters and the financial year | `வாரநாள்` `வாரநாள்_பெயர்` `நிதியாண்டின்_தொடக்க_ஆண்டு` `கால்_ஆண்டு_எண்` |
-| `vElYnAL.qmz` | வேலைநாள் (working days) | `தேடல்_எல்லை` `நாட்காட்டி_ஆக்கு` `பட்டியலில்_உள்ளதா` `வார_ஓய்வா` `விடுமுறையா` `வேலை_நாளா` `வேலை_வாரம்_உள்ளதா` `அடுத்த_வேலை_நாள்` `முந்தைய_வேலை_நாள்` `நகர்த்தி_வேலை_நாள்` `வேலை_நாட்களைக்_கூட்டு` `வேலை_நாட்களை_எண்ணு` `முடிவு_நாள்` `பணி_அட்டவணை` `உருட்டு` |
+| `vAram.qmz` | வாரம்: weekdays, quarters and the financial year | `vAranAL` `vAranAL_peyar` `niqiyANtiZ_qotakka_ANtu` `kAl_ANtu_eN` |
+| `vElYnAL.qmz` | வேலைநாள் (working days) | `qEtal_ellY` `nAtkAtti_Akku` `pattiyalil_uLLaqA` `vAra_OyvA` `vitumuRYyA` `vElY_nALA` `vElY_vAram_uLLaqA` `atuqqa_vElY_nAL` `munqYya_vElY_nAL` `nakarqqi_vElY_nAL` `vElY_nAtkaLYk_kUttu` `vElY_nAtkaLY_eNNu` `mutivu_nAL` `paNi_attavaNY` `uruttu` |
 
 ## uqavi — உதவி (worked examples)
 

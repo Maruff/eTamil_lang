@@ -7,16 +7,16 @@
 இறக்கு "../nEraqqAL.qmz";
 இறக்கு "../paqivu.qmz";
 
-நடப்புக்_கணக்கு = நடப்புக்_கணக்குக்_குறி("SNG", "S2");
+natappuk_kaNakku = natappuk_kaNakkuk_kuRi("SNG", "S2");
 
 // __Debit work in progress, credit payroll. The project picks up the cost and__
 // __the payroll account is relieved of it.__
 // நடப்புக் கணக்கு பற்று; ஊதியக் கணக்கு வரவு
-பதிவு = உழைப்புப்_பதிவு(1, "2026-03-02", "உழைப்பு", நடப்புக்_கணக்கு,
+paqivu = uzYppup_paqivu(1, "2026-03-02", "உழைப்பு", natappuk_kaNakku,
                          "PAYROLL", 12000);
 
 // __Every posting balances, and it is built rather than written out, so it__
 // __cannot fail to.__
 // ஒவ்வொரு பதிவும் சமநிலையில் உள்ளது
-அச்சு சமநிலையா(பதிவு);
-அச்சு நீளம்(பதிவு["வரிசைகள்"]);
+அச்சு camanilYyA(paqivu);
+அச்சு நீளம்(paqivu["varicYkaL"]);

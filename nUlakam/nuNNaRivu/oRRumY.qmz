@@ -28,17 +28,17 @@
 இறக்கு "../atippatY/aNi.qmz";
 
 // __பொதிந்த_ஆவணம்(குறி, திசையன்) — a document represented by its vector__
-// பொதிந்த_ஆவணம்(குறி, திசையன்) — திசையனால் குறிக்கப்படும் ஓர் ஆவணம்
+// __poqinqa_AvaNam(குறி, திசையன்) — திசையனால் குறிக்கப்படும் ஓர் ஆவணம்__
 //
 // __Stored normalised. Between unit vectors the cosine is the plain dot__
 // __product, so normalising once when a document is indexed removes a square__
 // __root from every comparison it is ever part of.__
-செயல் பொதிந்த_ஆவணம்(குறி, திசையன்) {
-    திரும்பு { குறி: குறி, திசையன்: ஒருமைப்படுத்து(திசையன்) };
+செயல் poqinqa_AvaNam(kuRi, qicYyaZ) {
+    திரும்பு { kuRi: kuRi, qicYyaZ: orumYppatuqqu(qicYyaZ) };
 }
 
 // __அண்மையவை(பொதிந்த_ஆவணங்கள், கேள்வித்_திசையன், எண்ணிக்கை) — nearest by meaning__
-// அண்மையவை(பொதிந்த_ஆவணங்கள், கேள்வித்_திசையன், எண்ணிக்கை) — பொருளால் மிக அண்மையான ஆவணங்கள்
+// __aNmYyavY(பொதிந்த_ஆவணங்கள், கேள்வித்_திசையன், எண்ணிக்கை) — பொருளால் மிக அண்மையான ஆவணங்கள்__
 //
 // __Compares against every document. That is honest about what it costs: there__
 // __is no index here, and on a large collection this is the slow part. It is__
@@ -48,42 +48,42 @@
 // __Vectors of a different width are skipped rather than scored. They came from__
 // __a different model, and the alternative to skipping is a confident number__
 // __computed across two unrelated spaces.__
-// அண்மையவை(பொதிந்த_ஆவணங்கள், கேள்வித்_திசையன், எண்ணிக்கை) — கேள்விக்கு மிக அண்மையான ஆவணங்கள்; அனைத்தோடும் ஒப்பிடுவதால் சரியானது, ஆனால் மெதுவானது
-செயல் அண்மையவை(பொதிந்த_ஆவணங்கள், கேள்வித்_திசையன், எண்ணிக்கை) {
-    ஆய்வு = ஒருமைப்படுத்து(கேள்வித்_திசையன்);
-    அகலம் = நீளம்(ஆய்வு);
-    விடை = [];
-    ஒவ்வொரு ஆவணம் இல் பொதிந்த_ஆவணங்கள் {
-        (நீளம்(ஆவணம்.திசையன்) == அகலம்) எனில் {
-            ஒப்பீடு = புள்ளிப்_பெருக்கம்(ஆய்வு, ஆவணம்.திசையன்);
-            (சரியா(ஒப்பீடு)) எனில் {
-                விடை = இணை(விடை, { குறி: ஆவணம்.குறி, மதிப்பெண்: மதிப்பு(ஒப்பீடு) });
+// __aNmYyavY(பொதிந்த_ஆவணங்கள், கேள்வித்_திசையன், எண்ணிக்கை) — கேள்விக்கு மிக அண்மையான ஆவணங்கள்; அனைத்தோடும் ஒப்பிடுவதால் சரியானது, ஆனால் மெதுவானது__
+செயல் aNmYyavY(poqinqa_AvaNawkaL, kELviq_qicYyaZ, eNNikkY) {
+    Ayvu = orumYppatuqqu(kELviq_qicYyaZ);
+    akalam = நீளம்(Ayvu);
+    vitY = [];
+    ஒவ்வொரு AvaNam இல் poqinqa_AvaNawkaL {
+        (நீளம்(AvaNam.qicYyaZ) == akalam) எனில் {
+            oppItu = puLLip_perukkam(Ayvu, AvaNam.qicYyaZ);
+            (சரியா(oppItu)) எனில் {
+                vitY = இணை(vitY, { kuRi: AvaNam.kuRi, maqippeN: மதிப்பு(oppItu) });
             }
         }
     }
-    திரும்பு முதல்_சில(விடை, எண்ணிக்கை);
+    திரும்பு muqal_cila(vitY, eNNikkY);
 }
 
 // __அகலம்_ஒத்ததா(பொதிந்த_ஆவணங்கள், கேள்வித்_திசையன்) — do the widths agree?__
-// அகலம்_ஒத்ததா(பொதிந்த_ஆவணங்கள், கேள்வித்_திசையன்) — திசையன் அகலங்கள் ஒத்துப்போகின்றனவா
+// __akalam_oqqaqA(பொதிந்த_ஆவணங்கள், கேள்வித்_திசையன்) — திசையன் அகலங்கள் ஒத்துப்போகின்றனவா__
 //
 // __Worth asking explicitly, because the failure is silent otherwise: every__
 // __document is skipped, the result is an empty list, and an empty list looks__
 // __exactly like "nothing was relevant". A caller that checks this can say__
 // __"the index was built with a different model" instead.__
-செயல் அகலம்_ஒத்ததா(பொதிந்த_ஆவணங்கள், கேள்வித்_திசையன்) {
-    (நீளம்(பொதிந்த_ஆவணங்கள்) == 0) எனில் { திரும்பு பொய்; }
-    திரும்பு நீளம்(பொதிந்த_ஆவணங்கள்[0].திசையன்) == நீளம்(கேள்வித்_திசையன்);
+செயல் akalam_oqqaqA(poqinqa_AvaNawkaL, kELviq_qicYyaZ) {
+    (நீளம்(poqinqa_AvaNawkaL) == 0) எனில் { திரும்பு பொய்; }
+    திரும்பு நீளம்(poqinqa_AvaNawkaL[0].qicYyaZ) == நீளம்(kELviq_qicYyaZ);
 }
 
 // __வரம்புக்குள்_அண்மையவை(பொதிந்த_ஆவணங்கள், கேள்வித்_திசையன், குறைந்தபட்சம்) —__
 // __everything above a similarity floor, however many that is__
 //
-// __The other way of asking. அண்மையவை always returns n results, including n__
+// __The other way of asking. aNmYyavY always returns n results, including n__
 // __bad ones when nothing matches; this returns none when nothing is close__
 // __enough, which is what a completion suggestion wants.__
-// வரம்புக்குள்_அண்மையவை(பொதிந்த_ஆவணங்கள், கேள்வித்_திசையன், குறைந்தபட்சம்) — சொன்ன ஒற்றுமைக்கு மேல் உள்ள அனைத்தும்
-செயல் வரம்புக்குள்_அண்மையவை(பொதிந்த_ஆவணங்கள், கேள்வித்_திசையன், குறைந்தபட்சம்) {
-    அனைத்தும் = அண்மையவை(பொதிந்த_ஆவணங்கள், கேள்வித்_திசையன், நீளம்(பொதிந்த_ஆவணங்கள்));
-    திரும்பு வரம்புக்கு_மேல்(அனைத்தும், குறைந்தபட்சம்);
+// __varampukkuL_aNmYyavY(பொதிந்த_ஆவணங்கள், கேள்வித்_திசையன், குறைந்தபட்சம்) — சொன்ன ஒற்றுமைக்கு மேல் உள்ள அனைத்தும்__
+செயல் varampukkuL_aNmYyavY(poqinqa_AvaNawkaL, kELviq_qicYyaZ, kuRYnqapatcam) {
+    aZYqqum = aNmYyavY(poqinqa_AvaNawkaL, kELviq_qicYyaZ, நீளம்(poqinqa_AvaNawkaL));
+    திரும்பு varampukku_mEl(aZYqqum, kuRYnqapatcam);
 }

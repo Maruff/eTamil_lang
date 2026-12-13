@@ -10,20 +10,20 @@
 இறக்கு "../muZvari.qmz";
 இறக்கு "../oqqivari.qmz";
 
-படிகள் = [{"முதல்": 0, "விகிதம்": 0},
-           {"முதல்": 250000, "விகிதம்": 5},
-           {"முதல்": 500000, "விகிதம்": 20},
-           {"முதல்": 1000000, "விகிதம்": 30}];
-மேல்வரிப்_படிகள் = [{"முதல்": 0, "விகிதம்": 0},
-                     {"முதல்": 5000000, "விகிதம்": 10}];
+patikaL = [{"muqal": 0, "vikiqam": 0},
+           {"muqal": 250000, "vikiqam": 5},
+           {"muqal": 500000, "vikiqam": 20},
+           {"muqal": 1000000, "vikiqam": 30}];
+mElvarip_patikaL = [{"muqal": 0, "vikiqam": 0},
+                     {"muqal": 5000000, "vikiqam": 10}];
 
 // __Every step is reported, not just the total — because the step that__
 // __surprises a taxpayer is never the last one.__
 // ஒவ்வொரு படியும் அறிவிக்கப்படுகிறது; மொத்தம் மட்டுமல்ல
-விளைவு = வரியைக்_கணக்கிடு(850000, படிகள், மேல்வரிப்_படிகள், 500000, 12500, 4);
-அச்சு விளைவு["படி_வரி"];
-அச்சு விளைவு["தள்ளுபடி"];
-அச்சு விளைவு["மேல்வரி_நிகரம்"];
-அச்சு விளைவு["கழிவு_வரி"];
-அச்சு விளைவு["மொத்த_வரி"];
-அச்சு விளைவு["வட்டமிட்ட_வரி"];
+viLYvu = variyYk_kaNakkitu(850000, patikaL, mElvarip_patikaL, 500000, 12500, 4);
+அச்சு viLYvu["pati_vari"];
+அச்சு viLYvu["qaLLupati"];
+அச்சு viLYvu["mElvari_nikaram"];
+அச்சு viLYvu["kazivu_vari"];
+அச்சு viLYvu["moqqa_vari"];
+அச்சு viLYvu["vattamitta_vari"];

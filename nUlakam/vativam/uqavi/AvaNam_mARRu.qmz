@@ -11,12 +11,12 @@
 // __is soffice on one machine and libreoffice on another, and guessing wrong__
 // __fails at the end of a long report rather than at its configuration.__
 // நிரலின் பெயர் அழைப்பவரிடமிருந்தே வருகிறது; தேடப்படுவதில்லை
-விளைவு = _pdf_ஆக்கு("etamil-no-such-converter", "அறிக்கை.docx", ".");
+viLYvu = pitiehp_Akku("etamil-no-such-converter", "அறிக்கை.docx", ".");
 
 // __A converter that is not installed is a தவறு, not a crash, so a report can__
 // __fall back to handing over the .docx it already made.__
 // நிறுவப்படாத நிரல் தவறே; நிரல் விழுவதில்லை
-அச்சு தவறா(விளைவு);
+அச்சு தவறா(viLYvu);
 
 // __It runs headless and is given two minutes, which is generous for one file__
 // __and short enough that a converter waiting on a dialogue box does not hold__

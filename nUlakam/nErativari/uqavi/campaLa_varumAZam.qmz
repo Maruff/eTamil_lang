@@ -14,10 +14,10 @@
 // __tax. The order matters because the standard deduction is capped at what is__
 // __left rather than at the gross.__
 // விலக்குகள் முதலில், பின் நியமக் கழிவு, பின் தொழில் வரி
-அச்சு சம்பள_வருமானம்(1200000, 150000, 50000, 2500);
+அச்சு campaLa_varumAZam(1200000, 150000, 50000, 2500);
 
 // __A small salary cannot be deducted below nothing: the standard deduction__
 // __is limited to the taxable part, not carried as a loss.__
 // சிறு சம்பளம் பூஜ்ஜியத்திற்குக் கீழ் செல்வதில்லை
-அச்சு சம்பள_வருமானம்(40000, 0, 50000, 0);
-அச்சு சம்பள_வருமானம்(100000, 120000, 50000, 0);
+அச்சு campaLa_varumAZam(40000, 0, 50000, 0);
+அச்சு campaLa_varumAZam(100000, 120000, 50000, 0);

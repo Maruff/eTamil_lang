@@ -13,10 +13,10 @@
 // __Early in a contract, where the outcome is genuinely unknown: revenue equal__
 // __to cost, so no profit is taken and no loss is invented.__
 // லாபமும் இல்லை, நட்டமும் இல்லை — செலவளவே வருவாய்
-அச்சு மீட்பளவு_வருவாய்(300000, மெய்);
+அச்சு mItpaLavu_varuvAy(300000, மெய்);
 
 // __And where the cost is not expected to be recovered at all, no revenue.__
 // __That is the difference between not knowing and knowing it is bad.__
 // மீட்க முடியாதெனில் வருவாயே இல்லை
-அச்சு மீட்பளவு_வருவாய்(300000, பொய்);
-அச்சு மீட்பளவு_வருவாய்(0, மெய்);
+அச்சு mItpaLavu_varuvAy(300000, பொய்);
+அச்சு mItpaLavu_varuvAy(0, மெய்);

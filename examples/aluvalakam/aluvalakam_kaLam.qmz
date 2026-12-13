@@ -15,8 +15,8 @@
 // __time is what the host provides.__
 
 // __களம்_அமை() — create the tables if they are not there__
-// களம்_அமை() — அட்டவணைகள் இல்லையெனில் உருவாக்கும்
-செயல் களம்_அமை() {
+// __kaLam_amY() — அட்டவணைகள் இல்லையெனில் உருவாக்கும்__
+செயல் kaLam_amY() {
     தளம்_செய் "CREATE TABLE IF NOT EXISTS qittawkaL (kuRi TEXT PRIMARY KEY, qaravu TEXT)", [];
     தளம்_செய் "CREATE TABLE IF NOT EXISTS paNikaL (qittak_kuRi TEXT, paNi_kuRi TEXT, qaravu TEXT,
                PRIMARY KEY (qittak_kuRi, paNi_kuRi))", [];
@@ -29,145 +29,145 @@
 }
 
 // __களத்தை_அழி() — empty every table; for seeding and tests__
-// களத்தை_அழி() — எல்லா அட்டவணைகளையும் காலியாக்கும்
-செயல் களத்தை_அழி() {
-    ஒவ்வொரு அட்டவணைப்_பெயர் இல் ["qittawkaL", "paNikaL", "mARRawkaL", "aZuppu_varicY", "nikazvukaL",
+// __kaLaqqY_azi() — எல்லா அட்டவணைகளையும் காலியாக்கும்__
+செயல் kaLaqqY_azi() {
+    ஒவ்வொரு attavaNYp_peyar இல் ["qittawkaL", "paNikaL", "mARRawkaL", "aZuppu_varicY", "nikazvukaL",
                                        "payaZarkaL", "vAkkuRuqikaL"] {
-        தளம்_செய் "DELETE FROM " & அட்டவணைப்_பெயர், [];
+        தளம்_செய் "DELETE FROM " & attavaNYp_peyar, [];
     }
 }
 
 // __வரிகளைப்_பதிவாக்கு(வரிகள்) — rows of JSON back into records__
-// வரிகளைப்_பதிவாக்கு(வரிகள்) — ஜேசான் வரிகளைப் பதிவுகளாக்கும்
-செயல் வரிகளைப்_பதிவாக்கு(வரிகள்) {
-    விடை = [];
-    ஒவ்வொரு ஒன்று இல் வரிகள் { விடை = இணை(விடை, மதிப்பு(ஜேசான்_படி(ஒன்று["qaravu"]))); }
-    திரும்பு விடை;
+// __varikaLYp_paqivAkku(வரிகள்) — ஜேசான் வரிகளைப் பதிவுகளாக்கும்__
+செயல் varikaLYp_paqivAkku(varikaL) {
+    vitY = [];
+    ஒவ்வொரு oZRu இல் varikaL { vitY = இணை(vitY, மதிப்பு(ஜேசான்_படி(oZRu["qaravu"]))); }
+    திரும்பு vitY;
 }
 
 // __திட்டத்தைச்_சேமி(திட்டம்_பதிவு) — save a project, by its திட்டக்_குறி__
-// திட்டத்தைச்_சேமி(திட்டம்_பதிவு) — ஒரு திட்டத்தைச் சேமிக்கும்
-செயல் திட்டத்தைச்_சேமி(திட்டம்_பதிவு) {
+// __qittaqqYc_cEmi(திட்டம்_பதிவு) — ஒரு திட்டத்தைச் சேமிக்கும்__
+செயல் qittaqqYc_cEmi(qittam_paqivu) {
     தளம்_செய் "INSERT OR REPLACE INTO qittawkaL (kuRi, qaravu) VALUES (?, ?)",
-             [திட்டம்_பதிவு["திட்டக்_குறி"], ஜேசான்_ஆக்கு(திட்டம்_பதிவு)];
+             [qittam_paqivu["qittak_kuRi"], ஜேசான்_ஆக்கு(qittam_paqivu)];
 }
 
 // __திட்டத்தைப்_பெறு(திட்டக்_குறி) — one project, or தவறு__
-// திட்டத்தைப்_பெறு(திட்டக்_குறி) — ஒரு திட்டம், அல்லது தவறு
-செயல் திட்டத்தைப்_பெறு(திட்டக்_குறி) {
-    தளம்_வினா "SELECT qaravu FROM qittawkaL WHERE kuRi = ?", [திட்டக்_குறி], வரிகள்;
-    (நீளம்(வரிகள்) == 0) எனில் { திரும்பு தவறு("திட்டம் இல்லை: " & திட்டக்_குறி); }
-    திரும்பு சரி(வரிகளைப்_பதிவாக்கு(வரிகள்)[0]);
+// __qittaqqYp_peRu(திட்டக்_குறி) — ஒரு திட்டம், அல்லது தவறு__
+செயல் qittaqqYp_peRu(qittak_kuRi) {
+    தளம்_வினா "SELECT qaravu FROM qittawkaL WHERE kuRi = ?", [qittak_kuRi], varikaL;
+    (நீளம்(varikaL) == 0) எனில் { திரும்பு தவறு("திட்டம் இல்லை: " & qittak_kuRi); }
+    திரும்பு சரி(varikaLYp_paqivAkku(varikaL)[0]);
 }
 
 // __எல்லாத்_திட்டங்களும்() — every project__
-// எல்லாத்_திட்டங்களும்() — எல்லாத் திட்டங்களும்
-செயல் எல்லாத்_திட்டங்களும்() {
-    தளம்_வினா "SELECT qaravu FROM qittawkaL ORDER BY kuRi", [], வரிகள்;
-    திரும்பு வரிகளைப்_பதிவாக்கு(வரிகள்);
+// __ellAq_qittawkaLum() — எல்லாத் திட்டங்களும்__
+செயல் ellAq_qittawkaLum() {
+    தளம்_வினா "SELECT qaravu FROM qittawkaL ORDER BY kuRi", [], varikaL;
+    திரும்பு varikaLYp_paqivAkku(varikaL);
 }
 
 // __பணியைச்_சேமி(திட்டக்_குறி, ஒரு_பணி) — save one task of a project__
-// பணியைச்_சேமி(திட்டக்_குறி, ஒரு_பணி) — ஒரு திட்டத்தின் ஒரு பணியைச் சேமிக்கும்
-செயல் பணியைச்_சேமி(திட்டக்_குறி, ஒரு_பணி) {
+// __paNiyYc_cEmi(திட்டக்_குறி, ஒரு_பணி) — ஒரு திட்டத்தின் ஒரு பணியைச் சேமிக்கும்__
+செயல் paNiyYc_cEmi(qittak_kuRi, oru_paNi) {
     தளம்_செய் "INSERT OR REPLACE INTO paNikaL (qittak_kuRi, paNi_kuRi, qaravu) VALUES (?, ?, ?)",
-             [திட்டக்_குறி, ஒரு_பணி["பணி_குறி"], ஜேசான்_ஆக்கு(ஒரு_பணி)];
+             [qittak_kuRi, oru_paNi["paNi_kuRi"], ஜேசான்_ஆக்கு(oru_paNi)];
 }
 
 // __திட்டப்_பணிகள்(திட்டக்_குறி) — every task of a project, in code order__
-// திட்டப்_பணிகள்(திட்டக்_குறி) — ஒரு திட்டத்தின் எல்லாப் பணிகளும்
-செயல் திட்டப்_பணிகள்(திட்டக்_குறி) {
+// __qittap_paNikaL(திட்டக்_குறி) — ஒரு திட்டத்தின் எல்லாப் பணிகளும்__
+செயல் qittap_paNikaL(qittak_kuRi) {
     தளம்_வினா "SELECT qaravu FROM paNikaL WHERE qittak_kuRi = ? ORDER BY paNi_kuRi",
-              [திட்டக்_குறி], வரிகள்;
-    திரும்பு வரிகளைப்_பதிவாக்கு(வரிகள்);
+              [qittak_kuRi], varikaL;
+    திரும்பு varikaLYp_paqivAkku(varikaL);
 }
 
 // __பணியை_நீக்கு(திட்டக்_குறி, பணிக்_குறி) — remove one task of a project__
-// பணியை_நீக்கு(திட்டக்_குறி, பணிக்_குறி) — ஒரு பணியை நீக்கும்
-செயல் பணியை_நீக்கு(திட்டக்_குறி, பணிக்_குறி) {
-    தளம்_செய் "DELETE FROM paNikaL WHERE qittak_kuRi = ? AND paNi_kuRi = ?", [திட்டக்_குறி, பணிக்_குறி];
+// __paNiyY_nIkku(திட்டக்_குறி, பணிக்_குறி) — ஒரு பணியை நீக்கும்__
+செயல் paNiyY_nIkku(qittak_kuRi, paNik_kuRi) {
+    தளம்_செய் "DELETE FROM paNikaL WHERE qittak_kuRi = ? AND paNi_kuRi = ?", [qittak_kuRi, paNik_kuRi];
 }
 
 // __மாற்றத்தைச்_சேமி(மாற்றப்_பதிவு) — save a change request, by its மாற்றக்_குறி__
-// மாற்றத்தைச்_சேமி(மாற்றப்_பதிவு) — ஒரு மாற்றக் கோரிக்கையைச் சேமிக்கும்
-செயல் மாற்றத்தைச்_சேமி(மாற்றப்_பதிவு) {
+// __mARRaqqYc_cEmi(மாற்றப்_பதிவு) — ஒரு மாற்றக் கோரிக்கையைச் சேமிக்கும்__
+செயல் mARRaqqYc_cEmi(mARRap_paqivu) {
     தளம்_செய் "INSERT OR REPLACE INTO mARRawkaL (kuRi, qaravu) VALUES (?, ?)",
-             [மாற்றப்_பதிவு["மாற்றக்_குறி"], ஜேசான்_ஆக்கு(மாற்றப்_பதிவு)];
+             [mARRap_paqivu["mARRak_kuRi"], ஜேசான்_ஆக்கு(mARRap_paqivu)];
 }
 
 // __மாற்றத்தைப்_பெறு(மாற்றக்_குறி) — one change request, or தவறு__
-// மாற்றத்தைப்_பெறு(மாற்றக்_குறி) — ஒரு மாற்றக் கோரிக்கை, அல்லது தவறு
-செயல் மாற்றத்தைப்_பெறு(மாற்றக்_குறி) {
-    தளம்_வினா "SELECT qaravu FROM mARRawkaL WHERE kuRi = ?", [மாற்றக்_குறி], வரிகள்;
-    (நீளம்(வரிகள்) == 0) எனில் { திரும்பு தவறு("மாற்றக் கோரிக்கை இல்லை: " & மாற்றக்_குறி); }
-    திரும்பு சரி(வரிகளைப்_பதிவாக்கு(வரிகள்)[0]);
+// __mARRaqqYp_peRu(மாற்றக்_குறி) — ஒரு மாற்றக் கோரிக்கை, அல்லது தவறு__
+செயல் mARRaqqYp_peRu(mARRak_kuRi) {
+    தளம்_வினா "SELECT qaravu FROM mARRawkaL WHERE kuRi = ?", [mARRak_kuRi], varikaL;
+    (நீளம்(varikaL) == 0) எனில் { திரும்பு தவறு("மாற்றக் கோரிக்கை இல்லை: " & mARRak_kuRi); }
+    திரும்பு சரி(varikaLYp_paqivAkku(varikaL)[0]);
 }
 
 // __வரிசை_உருப்படியைச்_சேமி(உருப்படி) — save an outbox row, by its ஒருமுறைக்_குறி__
-// வரிசை_உருப்படியைச்_சேமி(உருப்படி) — வெளியனுப்பும் வரிசை உருப்படியைச் சேமிக்கும்
+// __varicY_uruppatiyYc_cEmi(உருப்படி) — வெளியனுப்பும் வரிசை உருப்படியைச் சேமிக்கும்__
 //
 // __Keyed by the idempotency key, so saving a job that is already queued replaces__
 // __it rather than adding it twice — the database's unique key doing what__
 // __வரிசையில்_உள்ளதா does in memory.__
-செயல் வரிசை_உருப்படியைச்_சேமி(உருப்படி) {
+செயல் varicY_uruppatiyYc_cEmi(uruppati) {
     தளம்_செய் "INSERT OR REPLACE INTO aZuppu_varicY (kuRi, qaravu) VALUES (?, ?)",
-             [உருப்படி["ஒருமுறைக்_குறி"], ஜேசான்_ஆக்கு(உருப்படி)];
+             [uruppati["orumuRYk_kuRi"], ஜேசான்_ஆக்கு(uruppati)];
 }
 
 // __வரிசை_உருப்படிகள்() — every outbox row__
-// வரிசை_உருப்படிகள்() — வெளியனுப்பும் வரிசையின் எல்லா உருப்படிகளும்
-செயல் வரிசை_உருப்படிகள்() {
-    தளம்_வினா "SELECT qaravu FROM aZuppu_varicY ORDER BY kuRi", [], வரிகள்;
-    திரும்பு வரிகளைப்_பதிவாக்கு(வரிகள்);
+// __varicY_uruppatikaL() — வெளியனுப்பும் வரிசையின் எல்லா உருப்படிகளும்__
+செயல் varicY_uruppatikaL() {
+    தளம்_வினா "SELECT qaravu FROM aZuppu_varicY ORDER BY kuRi", [], varikaL;
+    திரும்பு varikaLYp_paqivAkku(varikaL);
 }
 
 // __நிகழ்வைப்_பதி(பொருள்_குறி, நிகழ்வு) — append one audit event__
-// நிகழ்வைப்_பதி(பொருள்_குறி, நிகழ்வு) — ஒரு தணிக்கை நிகழ்வைச் சேர்க்கும்
-செயல் நிகழ்வைப்_பதி(பொருள்_குறி, நிகழ்வு) {
+// __nikazvYp_paqi(பொருள்_குறி, நிகழ்வு) — ஒரு தணிக்கை நிகழ்வைச் சேர்க்கும்__
+செயல் nikazvYp_paqi(poruL_kuRi, nikazvu) {
     தளம்_செய் "INSERT INTO nikazvukaL (poruL_kuRi, qaravu) VALUES (?, ?)",
-             [பொருள்_குறி, ஜேசான்_ஆக்கு(நிகழ்வு)];
+             [poruL_kuRi, ஜேசான்_ஆக்கு(nikazvu)];
 }
 
 // __நிகழ்வுகள்(பொருள்_குறி) — the audit trail of one record, oldest first__
-// நிகழ்வுகள்(பொருள்_குறி) — ஒரு பதிவின் தணிக்கைத் தடம்
-செயல் நிகழ்வுகள்(பொருள்_குறி) {
+// __nikazvukaL(பொருள்_குறி) — ஒரு பதிவின் தணிக்கைத் தடம்__
+செயல் nikazvukaL(poruL_kuRi) {
     தளம்_வினா "SELECT qaravu FROM nikazvukaL WHERE poruL_kuRi = ? ORDER BY varicY_eN",
-              [பொருள்_குறி], வரிகள்;
-    திரும்பு வரிகளைப்_பதிவாக்கு(வரிகள்);
+              [poruL_kuRi], varikaL;
+    திரும்பு varikaLYp_paqivAkku(varikaL);
 }
 
 // __பயனரைச்_சேமி(பயனர்_பதிவு) — save a user, by their பயனர்_பெயர்__
-// பயனரைச்_சேமி(பயனர்_பதிவு) — ஒரு பயனரைச் சேமிக்கும்
-செயல் பயனரைச்_சேமி(பயனர்_பதிவு) {
+// __payaZarYc_cEmi(பயனர்_பதிவு) — ஒரு பயனரைச் சேமிக்கும்__
+செயல் payaZarYc_cEmi(payaZar_paqivu) {
     தளம்_செய் "INSERT OR REPLACE INTO payaZarkaL (kuRi, qaravu) VALUES (?, ?)",
-             [பயனர்_பதிவு["பயனர்_பெயர்"], ஜேசான்_ஆக்கு(பயனர்_பதிவு)];
+             [payaZar_paqivu["payaZar_peyar"], ஜேசான்_ஆக்கு(payaZar_paqivu)];
 }
 
 // __பயனரைப்_பெறு(பயனர்_பெயர்) — one user, or தவறு__
-// பயனரைப்_பெறு(பயனர்_பெயர்) — ஒரு பயனர், அல்லது தவறு
-செயல் பயனரைப்_பெறு(பயனர்_பெயர்) {
-    தளம்_வினா "SELECT qaravu FROM payaZarkaL WHERE kuRi = ?", [பயனர்_பெயர்], வரிகள்;
-    (நீளம்(வரிகள்) == 0) எனில் { திரும்பு தவறு("பயனர் இல்லை: " & பயனர்_பெயர்); }
-    திரும்பு சரி(வரிகளைப்_பதிவாக்கு(வரிகள்)[0]);
+// __payaZarYp_peRu(பயனர்_பெயர்) — ஒரு பயனர், அல்லது தவறு__
+செயல் payaZarYp_peRu(payaZar_peyar) {
+    தளம்_வினா "SELECT qaravu FROM payaZarkaL WHERE kuRi = ?", [payaZar_peyar], varikaL;
+    (நீளம்(varikaL) == 0) எனில் { திரும்பு தவறு("பயனர் இல்லை: " & payaZar_peyar); }
+    திரும்பு சரி(varikaLYp_paqivAkku(varikaL)[0]);
 }
 
 // __எல்லாப்_பயனர்களும்() — every user, by name__
-// எல்லாப்_பயனர்களும்() — எல்லாப் பயனர்களும், பெயர் வரிசையில்
-செயல் எல்லாப்_பயனர்களும்() {
-    தளம்_வினா "SELECT qaravu FROM payaZarkaL ORDER BY kuRi", [], வரிகள்;
-    திரும்பு வரிகளைப்_பதிவாக்கு(வரிகள்);
+// __ellAp_payaZarkaLum() — எல்லாப் பயனர்களும், பெயர் வரிசையில்__
+செயல் ellAp_payaZarkaLum() {
+    தளம்_வினா "SELECT qaravu FROM payaZarkaL ORDER BY kuRi", [], varikaL;
+    திரும்பு varikaLYp_paqivAkku(varikaL);
 }
 
 // __வாக்குறுதியைச்_சேமி(வாக்குறுதிப்_பதிவு) — save a customer commitment, by its code__
-// வாக்குறுதியைச்_சேமி(வாக்குறுதிப்_பதிவு) — ஒரு வாக்குறுதியைச் சேமிக்கும்
-செயல் வாக்குறுதியைச்_சேமி(வாக்குறுதிப்_பதிவு) {
+// __vAkkuRuqiyYc_cEmi(வாக்குறுதிப்_பதிவு) — ஒரு வாக்குறுதியைச் சேமிக்கும்__
+செயல் vAkkuRuqiyYc_cEmi(vAkkuRuqip_paqivu) {
     தளம்_செய் "INSERT OR REPLACE INTO vAkkuRuqikaL (kuRi, qaravu) VALUES (?, ?)",
-             [வாக்குறுதிப்_பதிவு["வாக்குறுதிக்_குறி"], ஜேசான்_ஆக்கு(வாக்குறுதிப்_பதிவு)];
+             [vAkkuRuqip_paqivu["vAkkuRuqik_kuRi"], ஜேசான்_ஆக்கு(vAkkuRuqip_paqivu)];
 }
 
 // __எல்லா_வாக்குறுதிகளும்() — every customer commitment__
-// எல்லா_வாக்குறுதிகளும்() — எல்லா வாக்குறுதிகளும்
-செயல் எல்லா_வாக்குறுதிகளும்() {
-    தளம்_வினா "SELECT qaravu FROM vAkkuRuqikaL ORDER BY kuRi", [], வரிகள்;
-    திரும்பு வரிகளைப்_பதிவாக்கு(வரிகள்);
+// __ellA_vAkkuRuqikaLum() — எல்லா வாக்குறுதிகளும்__
+செயல் ellA_vAkkuRuqikaLum() {
+    தளம்_வினா "SELECT qaravu FROM vAkkuRuqikaL ORDER BY kuRi", [], varikaL;
+    திரும்பு varikaLYp_paqivAkku(varikaL);
 }

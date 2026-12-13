@@ -14,9 +14,9 @@
 // __threshold — this counts them so a judgement can be recorded with the__
 // __evidence beside it rather than asserted.__
 // இவை குறியீடுகளே; சோதனை அல்ல, எல்லையும் இல்லை
-அச்சு கட்டுப்பாட்டு_குறியீடுகள்(மெய், மெய், மெய், மெய், மெய்);
-அச்சு கட்டுப்பாட்டு_குறியீடுகள்(மெய், மெய், பொய், பொய், பொய்);
-அச்சு கட்டுப்பாட்டு_குறியீடுகள்(பொய், பொய், பொய், பொய், பொய்);
+அச்சு kattuppAttu_kuRiyItukaL(மெய், மெய், மெய், மெய், மெய்);
+அச்சு kattuppAttu_kuRiyItukaL(மெய், மெய், பொய், பொய், பொய்);
+அச்சு kattuppAttu_kuRiyItukaL(பொய், பொய், பொய், பொய், பொய்);
 
 // __Legal title without physical possession, and possession without title, are__
 // __both ordinary — which is why neither settles it.__

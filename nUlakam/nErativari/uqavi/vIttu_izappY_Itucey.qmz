@@ -13,12 +13,12 @@
 // __Only part of a house-property loss can be set off against other income in__
 // __the year. What is left is carried forward rather than lost, and losing__
 // __track of it is losing a real deduction.__
-// ஒரு பகுதியே இந்த ஆண்டில் ஈடுசெய்யப்படும்; மீதி முன் கொண்டு செல்லப்படும்
-விளைவு = வீட்டு_இழப்பை_ஈடுசெய்(400000, 200000);
-அச்சு விளைவு["ஈடுசெய்தது"];
-அச்சு விளைவு["முன்_கொண்டுசெல்வது"];
+// __ஒரு பகுதியே இந்த ஆண்டில் ஈடுசெய்யப்படும்; mIqi முன் கொண்டு செல்லப்படும்__
+viLYvu = vIttu_izappY_Itucey(400000, 200000);
+அச்சு viLYvu["Ituceyqaqu"];
+அச்சு viLYvu["muZ_koNtucelvaqu"];
 
 // __A loss inside the cap is set off whole, and nothing is carried.__
 // வரம்புக்குள் உள்ள இழப்பு முழுவதும் ஈடுசெய்யப்படும்
-அச்சு வீட்டு_இழப்பை_ஈடுசெய்(150000, 200000)["முன்_கொண்டுசெல்வது"];
-அச்சு வீட்டு_இழப்பை_ஈடுசெய்(0, 200000)["ஈடுசெய்தது"];
+அச்சு vIttu_izappY_Itucey(150000, 200000)["muZ_koNtucelvaqu"];
+அச்சு vIttu_izappY_Itucey(0, 200000)["Ituceyqaqu"];

@@ -12,14 +12,14 @@
 
 // __Everything paid during the year, against the tax and the interest.__
 // ஆண்டில் செலுத்திய அனைத்தும், வரிக்கும் வட்டிக்கும் எதிராக
-விளைவு = செலுத்த_வேண்டியது(250000, 180000, 50000, 0, 3500);
-அச்சு விளைவு["செலுத்தியவை"];
-அச்சு விளைவு["நிகரம்"];
-அச்சு விளைவு["திரும்பப்_பெறுவதா"];
+viLYvu = celuqqa_vENtiyaqu(250000, 180000, 50000, 0, 3500);
+அச்சு viLYvu["celuqqiyavY"];
+அச்சு viLYvu["nikaram"];
+அச்சு viLYvu["qirumpap_peRuvaqA"];
 
 // __A negative net is a refund, and it is said so explicitly rather than left__
 // __as a sign for the caller to interpret.__
 // எதிர்மறை நிகரம் என்பது திரும்பப் பெறுவது; அது வெளிப்படையாகவே சொல்லப்படுகிறது
-திரும்பல் = செலுத்த_வேண்டியது(250000, 280000, 0, 0, 0);
-அச்சு திரும்பல்["நிகரம்"];
-அச்சு திரும்பல்["திரும்பப்_பெறுவதா"];
+qirumpal = celuqqa_vENtiyaqu(250000, 280000, 0, 0, 0);
+அச்சு qirumpal["nikaram"];
+அச்சு qirumpal["qirumpap_peRuvaqA"];

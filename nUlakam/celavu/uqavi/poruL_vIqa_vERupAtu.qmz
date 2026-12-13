@@ -15,5 +15,5 @@
 // __Priced on the ACTUAL quantity, because the buyer's saving applies to what__
 // __was actually bought rather than to what was supposed to be needed.__
 // உண்மை அளவின்மீதே; வாங்கியதற்கே சேமிப்பு பொருந்தும்
-அச்சு பொருள்_வீத_வேறுபாடு(1100, 50, 48);
-அச்சு பொருள்_வீத_வேறுபாடு(1100, 50, 52);
+அச்சு poruL_vIqa_vERupAtu(1100, 50, 48);
+அச்சு poruL_vIqa_vERupAtu(1100, 50, 52);

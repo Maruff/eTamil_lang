@@ -10,10 +10,10 @@
 // __into a link unescaped ends the payee-name parameter and starts one called__
 // __" Sons", and the payer sees a different name than the sticker says.__
 // & குறியே முக்கியம்; மறைக்கப்படாவிட்டால் அளபுருவை அங்கேயே முடித்துவிடும்
-அச்சு உரை_மறை("Raja & Sons");
+அச்சு urY_maRY("Raja & Sons");
 
 // __The percent sign is escaped first, so an already-escaped value is not__
 // __quietly decoded by the escaping itself.__
 // விழுக்காட்டுக் குறியே முதலில் மறைக்கப்படுகிறது
-அச்சு உரை_மறை("50% off");
-அச்சு உரை_மறை("a=b?c#d");
+அச்சு urY_maRY("50% off");
+அச்சு urY_maRY("a=b?c#d");

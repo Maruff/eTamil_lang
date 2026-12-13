@@ -15,10 +15,10 @@
 // __either — which is why this is for work nobody can scope rather than for__
 // __work nobody wants to price.__
 // விற்பவருக்கு இடரும் இல்லை, செலவைக் கட்டுப்படுத்தக் காரணமும் இல்லை
-விடை = செலவுடன்_நிலைக்_கட்டணம்(1100000, 100000);
-அச்சு விடை["விற்பவர்_கட்டணம்"];
-அச்சு விடை["வாங்குபவர்_செலவு"];
+vitY = celavutaZ_nilYk_kattaNam(1100000, 100000);
+அச்சு vitY["viRpavar_kattaNam"];
+அச்சு vitY["vAwkupavar_celavu"];
 
 // __The fee is the same whatever the cost comes to.__
 // செலவு எதுவானாலும் கட்டணம் அதுவே
-அச்சு செலவுடன்_நிலைக்_கட்டணம்(900000, 100000)["விற்பவர்_கட்டணம்"];
+அச்சு celavutaZ_nilYk_kattaNam(900000, 100000)["viRpavar_kattaNam"];

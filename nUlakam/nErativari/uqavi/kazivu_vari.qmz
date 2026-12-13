@@ -13,9 +13,9 @@
 // __Charged on the tax plus the surcharge, so it compounds on both — which is__
 // __why the effective top rate is higher than the headline one.__
 // வரியின்மீதும் மேல்வரியின்மீதும் சேர்த்து
-அச்சு கழிவு_வரி(1350000, 4);
-அச்சு கழிவு_வரி(1485000, 4);
+அச்சு kazivu_vari(1350000, 4);
+அச்சு kazivu_vari(1485000, 4);
 
 // __No tax, no cess.__
 // வரி இல்லை, கழிவும் இல்லை
-அச்சு கழிவு_வரி(0, 4);
+அச்சு kazivu_vari(0, 4);

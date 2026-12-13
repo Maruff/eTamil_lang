@@ -324,7 +324,7 @@ mod tests {
         }
         files.insert(
             "main.qmz".to_string(),
-            "இறக்கு \"nUlakam/paNam/paNam.qmz\";\nஅச்சு ரூபாய்(1500);\n".to_string(),
+            "இறக்கு \"nUlakam/paNam/paNam.qmz\";\nஅச்சு rUpAy(1500);\n".to_string(),
         );
         let printed = run(&files, "main.qmz").unwrap();
         assert!(printed.contains("1,500"), "{printed}");

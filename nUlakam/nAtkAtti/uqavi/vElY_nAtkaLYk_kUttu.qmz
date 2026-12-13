@@ -7,16 +7,16 @@
 இறக்கு "../vAram.qmz";
 இறக்கு "../vElYnAL.qmz";
 
-நாட்காட்டி = நாட்காட்டி_ஆக்கு([0, 6], ["2026-03-05"]);
+nAtkAtti = nAtkAtti_Akku([0, 6], ["2026-03-05"]);
 
 // __Five working days from a Monday is the next Monday, not the Saturday.__
-// திங்களிலிருந்து ஐந்து வேலை நாட்கள் என்பது அடுத்த திங்கள்
-அச்சு மதிப்பு(வேலை_நாட்களைக்_கூட்டு("2026-03-02", 5, நாட்காட்டி));
+// __திங்களிலிருந்து ஐந்து வேலை nAtkaL என்பது அடுத்த திங்கள்__
+அச்சு மதிப்பு(vElY_nAtkaLYk_kUttu("2026-03-02", 5, nAtkAtti));
 
 // __The holiday on the Thursday pushes everything after it by a day.__
 // வியாழன் விடுமுறை, அதற்குப் பின் அனைத்தையும் ஒரு நாள் தள்ளுகிறது
-அச்சு மதிப்பு(வேலை_நாட்களைக்_கூட்டு("2026-03-02", 3, நாட்காட்டி));
+அச்சு மதிப்பு(vElY_nAtkaLYk_kUttu("2026-03-02", 3, nAtkAtti));
 
 // __Adding nothing leaves the day where it is, provided it works.__
 // ஒன்றும் கூட்டாவிட்டால் நாள் அப்படியே
-அச்சு மதிப்பு(வேலை_நாட்களைக்_கூட்டு("2026-03-02", 0, நாட்காட்டி));
+அச்சு மதிப்பு(vElY_nAtkaLYk_kUttu("2026-03-02", 0, nAtkAtti));

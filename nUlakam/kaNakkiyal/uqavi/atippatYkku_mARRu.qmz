@@ -18,5 +18,5 @@
 // __Multiply and round to paise. Everything in the ledger is in the reporting__
 // __currency, so this happens once at the point of posting.__
 // பேரேட்டில் உள்ளதெல்லாம் அறிக்கை நாணயத்திலேயே
-அச்சு அடிப்படைக்கு_மாற்று(1000, 83.20);
-அச்சு அடிப்படைக்கு_மாற்று(1000, 86.50);
+அச்சு atippatYkku_mARRu(1000, 83.20);
+அச்சு atippatYkku_mARRu(1000, 86.50);

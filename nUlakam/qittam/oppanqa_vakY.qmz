@@ -32,7 +32,7 @@
 // __வகைகள் — who carries the risk__
 // =========================================================================
 //
-// விற்பவர்_இடர்(ஒப்பந்த_வகை)
+// __viRpavar_itar(ஒப்பந்த_வகை)__
 //
 // __How much of a cost overrun falls on the seller, as a word. It is the one__
 // __question that distinguishes the types, and a table of it is more use than__
@@ -42,13 +42,13 @@
 // __"பகிர்வு" — shared to a ceiling, then all the seller's.__
 // __"கட்டணம்_மட்டும்" — the seller's fee is at risk, the cost is not.__
 // __"இல்லை" — the seller recovers whatever it spends.__
-// விற்பவர்_இடர்(ஒப்பந்த_வகை) — இவ்வகை ஒப்பந்தத்தில் விற்பவர் சுமக்கும் இடர்
-செயல் விற்பவர்_இடர்(ஒப்பந்த_வகை) {
-    (ஒப்பந்த_வகை == "உறுதி_நிலை_விலை") எனில் { திரும்பு "முழு"; }
-    (ஒப்பந்த_வகை == "நிலை_விலை_ஊக்கம்") எனில் { திரும்பு "பகிர்வு"; }
-    (ஒப்பந்த_வகை == "செலவுடன்_ஊக்கம்") எனில் { திரும்பு "கட்டணம்_மட்டும்"; }
-    (ஒப்பந்த_வகை == "செலவுடன்_நிலைக்_கட்டணம்") எனில் { திரும்பு "இல்லை"; }
-    (ஒப்பந்த_வகை == "நேரமும்_பொருளும்") எனில் { திரும்பு "இல்லை"; }
+// __viRpavar_itar(ஒப்பந்த_வகை) — இவ்வகை ஒப்பந்தத்தில் விற்பவர் சுமக்கும் இடர்__
+செயல் viRpavar_itar(oppanqa_vakY) {
+    (oppanqa_vakY == "uRuqi_nilY_vilY") எனில் { திரும்பு "muzu"; }
+    (oppanqa_vakY == "nilY_vilY_Ukkam") எனில் { திரும்பு "பகிர்வு"; }
+    (oppanqa_vakY == "செலவுடன்_ஊக்கம்") எனில் { திரும்பு "கட்டணம்_மட்டும்"; }
+    (oppanqa_vakY == "celavutaZ_nilYk_kattaNam") எனில் { திரும்பு "இல்லை"; }
+    (oppanqa_vakY == "நேரமும்_பொருளும்") எனில் { திரும்பு "இல்லை"; }
     திரும்பு "";
 }
 
@@ -56,7 +56,7 @@
 // __உறுதி நிலை விலை — firm fixed price__
 // =========================================================================
 //
-// உறுதி_நிலை_லாபம்(ஒப்பந்த_மதிப்பு, உண்மைச்_செலவு)
+// __uRuqi_nilY_lApam(ஒப்பந்த_மதிப்பு, உண்மைச்_செலவு)__
 //
 // __The price is the price. Every rupee saved is the seller's and every rupee__
 // __overspent is the seller's, and the answer goes negative without comment__
@@ -66,16 +66,16 @@
 // __for, and is paid for in the margin the seller prices in for bearing the__
 // __whole risk. A buyer who believes a fixed price contains no contingency has__
 // __not thought about who else would carry it.__
-// உறுதி_நிலை_லாபம்(ஒப்பந்த_மதிப்பு, உண்மைச்_செலவு) — உறுதி விலை ஒப்பந்தத்தில் லாபம்
-செயல் உறுதி_நிலை_லாபம்(ஒப்பந்த_மதிப்பு, உண்மைச்_செலவு) {
-    திரும்பு வட்டக்_கழி(ஒப்பந்த_மதிப்பு, உண்மைச்_செலவு);
+// __uRuqi_nilY_lApam(ஒப்பந்த_மதிப்பு, உண்மைச்_செலவு) — உறுதி விலை ஒப்பந்தத்தில் lApam__
+செயல் uRuqi_nilY_lApam(oppanqa_maqippu, uNmYc_celavu) {
+    திரும்பு vattak_kazi(oppanqa_maqippu, uNmYc_celavu);
 }
 
 // =========================================================================
 // __ஊக்கக் கட்டணம் — the incentive__
 // =========================================================================
 //
-// ஊக்கக்_கட்டணம்(இலக்குச்_செலவு, இலக்குக்_கட்டணம், உண்மைச்_செலவு,
+// __Ukkak_kattaNam(இலக்குச்_செலவு, இலக்குக்_கட்டணம், உண்மைச்_செலவு,__
 //                 விற்பவர்_பகிர்வு)
 //
 // __The fee moves against the cost: an underrun raises it, an overrun lowers it,__
@@ -91,14 +91,14 @@
 // __The sign works itself out. An underrun makes the bracket positive and the__
 // __fee rises; an overrun makes it negative and the fee falls, which is the__
 // __whole mechanism.__
-// ஊக்கக்_கட்டணம்(இலக்குச்_செலவு, உண்மைச்_செலவு, இலக்குக்_கட்டணம், பகிர்வு_விகிதம்) — சேமிப்பையோ மிகையையோ பகிர்ந்த பின் கட்டணம்
-செயல் ஊக்கக்_கட்டணம்(இலக்குச்_செலவு, இலக்குக்_கட்டணம், உண்மைச்_செலவு,
-                      விற்பவர்_பகிர்வு) {
-    திரும்பு வட்டமிடு(இலக்குக்_கட்டணம்
-                       + (இலக்குச்_செலவு - உண்மைச்_செலவு) * விற்பவர்_பகிர்வு, 2);
+// __Ukkak_kattaNam(இலக்குச்_செலவு, உண்மைச்_செலவு, இலக்குக்_கட்டணம், பகிர்வு_விகிதம்) — சேமிப்பையோ மிகையையோ பகிர்ந்த பின் கட்டணம்__
+செயல் Ukkak_kattaNam(ilakkuc_celavu, ilakkuk_kattaNam, uNmYc_celavu,
+                      viRpavar_pakirvu) {
+    திரும்பு வட்டமிடு(ilakkuk_kattaNam
+                       + (ilakkuc_celavu - uNmYc_celavu) * viRpavar_pakirvu, 2);
 }
 
-// கட்டணத்தை_வரம்பிடு(கட்டணத்_தொகை, குறைந்த_கட்டணம், உச்சக்_கட்டணம்)
+// __kattaNaqqY_varampitu(கட்டணத்_தொகை, குறைந்த_கட்டணம், உச்சக்_கட்டணம்)__
 //
 // __Cost-plus-incentive-fee arrangements bound the fee at both ends: the seller__
 // __cannot lose its whole fee however badly the work goes, and cannot earn__
@@ -107,21 +107,21 @@
 // __Pass 0 as the maximum for no upper bound. The minimum is taken as given,__
 // __including zero — a floor of zero is a real term and means the fee can be__
 // __wiped out but not go negative.__
-// கட்டணத்தை_வரம்பிடு(கட்டணத்_தொகை, குறைந்த_கட்டணம், உச்சக்_கட்டணம்) — கட்டணத்தை இரு எல்லைகளுக்குள் வைக்கும்
-செயல் கட்டணத்தை_வரம்பிடு(கட்டணத்_தொகை, குறைந்த_கட்டணம், உச்சக்_கட்டணம்) {
-    விடை = கட்டணத்_தொகை;
-    (விடை < குறைந்த_கட்டணம்) எனில் { விடை = குறைந்த_கட்டணம்; }
-    (உச்சக்_கட்டணம் > 0 மற்றும் விடை > உச்சக்_கட்டணம்) எனில் {
-        விடை = உச்சக்_கட்டணம்;
+// __kattaNaqqY_varampitu(கட்டணத்_தொகை, குறைந்த_கட்டணம், உச்சக்_கட்டணம்) — கட்டணத்தை இரு எல்லைகளுக்குள் வைக்கும்__
+செயல் kattaNaqqY_varampitu(kattaNaq_qokY, kuRYnqa_kattaNam, uccak_kattaNam) {
+    vitY = kattaNaq_qokY;
+    (vitY < kuRYnqa_kattaNam) எனில் { vitY = kuRYnqa_kattaNam; }
+    (uccak_kattaNam > 0 மற்றும் vitY > uccak_kattaNam) எனில் {
+        vitY = uccak_kattaNam;
     }
-    திரும்பு வட்டமிடு(விடை, 2);
+    திரும்பு வட்டமிடு(vitY, 2);
 }
 
 // =========================================================================
 // __முழுப் பொறுப்புப் புள்ளி — the point of total assumption__
 // =========================================================================
 //
-// முழுப்_பொறுப்புப்_புள்ளி(இலக்குச்_செலவு, இலக்குக்_கட்டணம், உச்ச_விலை,
+// __muzup_poRuppup_puLLi(இலக்குச்_செலவு, இலக்குக்_கட்டணம், உச்ச_விலை,__
 //                           வாங்குபவர்_பகிர்வு)
 //
 // __On a fixed price incentive contract the buyer shares an overrun **only until__
@@ -142,34 +142,34 @@
 // __A buyer share of nothing is a தவறு rather than an infinity: with no sharing__
 // __there is no incentive arrangement and the contract is a fixed price one,__
 // __which has no such point.__
-// முழுப்_பொறுப்புப்_புள்ளி(இலக்குச்_செலவு, இலக்குக்_கட்டணம், உச்ச_விலை, பகிர்வு_விகிதம்) — இதற்கு மேல் மிகையை விற்பவரே முழுவதும் சுமப்பார்
-செயல் முழுப்_பொறுப்புப்_புள்ளி(இலக்குச்_செலவு, இலக்குக்_கட்டணம், உச்ச_விலை,
-                                வாங்குபவர்_பகிர்வு) {
-    (வாங்குபவர்_பகிர்வு <= 0) எனில் {
+// __muzup_poRuppup_puLLi(இலக்குச்_செலவு, இலக்குக்_கட்டணம், உச்ச_விலை, பகிர்வு_விகிதம்) — இதற்கு மேல் மிகையை விற்பவரே முழுவதும் சுமப்பார்__
+செயல் muzup_poRuppup_puLLi(ilakkuc_celavu, ilakkuk_kattaNam, ucca_vilY,
+                                vAwkupavar_pakirvu) {
+    (vAwkupavar_pakirvu <= 0) எனில் {
         திரும்பு தவறு("வாங்குபவர் பகிர்வு இல்லை  "
                        & "(with no buyer share there is no incentive "
                        & "arrangement and no point of total assumption)");
     }
-    இலக்கு_விலை = இலக்குச்_செலவு + இலக்குக்_கட்டணம்;
-    (உச்ச_விலை < இலக்கு_விலை) எனில் {
+    ilakku_vilY = ilakkuc_celavu + ilakkuk_kattaNam;
+    (ucca_vilY < ilakku_vilY) எனில் {
         திரும்பு தவறு("உச்ச விலை இலக்கு விலைக்குக் கீழே உள்ளது  "
                        & "(the ceiling price is below the target price, so the "
                        & "seller is past total assumption before it starts)");
     }
-    திரும்பு சரி(வட்டமிடு(இலக்குச்_செலவு
-                           + (உச்ச_விலை - இலக்கு_விலை) / வாங்குபவர்_பகிர்வு, 2));
+    திரும்பு சரி(வட்டமிடு(ilakkuc_celavu
+                           + (ucca_vilY - ilakku_vilY) / vAwkupavar_pakirvu, 2));
 }
 
-// புள்ளியைத்_தாண்டியதா(உண்மைச்_செலவு, புள்ளி)
+// __puLLiyYq_qANtiyaqA(உண்மைச்_செலவு, புள்ளி)__
 // __புள்ளியைத்_தாண்டியதா(உண்மைச்_செலவு, புள்ளி) — has cost passed the point of total assumption?__
-// புள்ளியைத்_தாண்டியதா(உண்மைச்_செலவு, புள்ளி) — செலவு முழுப் பொறுப்புப் புள்ளியைத் தாண்டிவிட்டதா
+// __puLLiyYq_qANtiyaqA(உண்மைச்_செலவு, புள்ளி) — செலவு முழுப் பொறுப்புப் புள்ளியைத் தாண்டிவிட்டதா__
 //
 // __Beyond it the contractor bears every further rupee, so the incentive stops working: there is nothing left to share and the only remaining question is who absorbs the overrun. The point where a cost-plus-incentive contract turns into a fixed price in all but name.__
-செயல் புள்ளியைத்_தாண்டியதா(உண்மைச்_செலவு, புள்ளி) {
-    திரும்பு உண்மைச்_செலவு > புள்ளி;
+செயல் puLLiyYq_qANtiyaqA(uNmYc_celavu, puLLi) {
+    திரும்பு uNmYc_celavu > puLLi;
 }
 
-// நிலை_விலை_ஊக்கம்(இலக்குச்_செலவு, இலக்குக்_கட்டணம், உச்ச_விலை,
+// __nilY_vilY_Ukkam(இலக்குச்_செலவு, இலக்குக்_கட்டணம், உச்ச_விலை,__
 //                   விற்பவர்_பகிர்வு, உண்மைச்_செலவு)
 //
 // __The whole settlement for a fixed price incentive contract: the fee, the__
@@ -180,29 +180,29 @@
 // __negative, and why a seller far past the point of total assumption is paying__
 // __to finish the work. Capping the fee at zero instead would hide that, and a__
 // __contract that can produce it should say so.__
-// நிலை_விலை_ஊக்கம்(இலக்குச்_செலவு, இலக்குக்_கட்டணம், உச்ச_விலை, பகிர்வு_விகிதம், உண்மைச்_செலவு) — நிலை விலை ஊக்க ஒப்பந்தத்தின் முடிவு
-செயல் நிலை_விலை_ஊக்கம்(இலக்குச்_செலவு, இலக்குக்_கட்டணம், உச்ச_விலை,
-                        விற்பவர்_பகிர்வு, உண்மைச்_செலவு) {
-    கச்சாக்_கட்டணம் = ஊக்கக்_கட்டணம்(இலக்குச்_செலவு, இலக்குக்_கட்டணம்,
-                                      உண்மைச்_செலவு, விற்பவர்_பகிர்வு);
-    கச்சா_விலை = உண்மைச்_செலவு + கச்சாக்_கட்டணம்;
+// __nilY_vilY_Ukkam(இலக்குச்_செலவு, இலக்குக்_கட்டணம், உச்ச_விலை, பகிர்வு_விகிதம், உண்மைச்_செலவு) — நிலை விலை ஊக்க ஒப்பந்தத்தின் முடிவு__
+செயல் nilY_vilY_Ukkam(ilakkuc_celavu, ilakkuk_kattaNam, ucca_vilY,
+                        viRpavar_pakirvu, uNmYc_celavu) {
+    kaccAk_kattaNam = Ukkak_kattaNam(ilakkuc_celavu, ilakkuk_kattaNam,
+                                      uNmYc_celavu, viRpavar_pakirvu);
+    kaccA_vilY = uNmYc_celavu + kaccAk_kattaNam;
 
-    உச்சம்_தொட்டதா = கச்சா_விலை > உச்ச_விலை;
-    இறுதி_விலை = கச்சா_விலை;
-    (உச்சம்_தொட்டதா) எனில் { இறுதி_விலை = உச்ச_விலை; }
+    uccam_qottaqA = kaccA_vilY > ucca_vilY;
+    iRuqi_vilY = kaccA_vilY;
+    (uccam_qottaqA) எனில் { iRuqi_vilY = ucca_vilY; }
 
-    திரும்பு {"கட்டணம்": வட்டமிடு(இறுதி_விலை - உண்மைச்_செலவு, 2),
-              "கட்டணம்_வரம்பின்றி": கச்சாக்_கட்டணம்,
-              "இறுதி_விலை": வட்டமிடு(இறுதி_விலை, 2),
-              "உச்சம்_தொட்டதா": உச்சம்_தொட்டதா,
-              "விற்பவர்_லாபம்": வட்டமிடு(இறுதி_விலை - உண்மைச்_செலவு, 2)};
+    திரும்பு {"kattaNam": வட்டமிடு(iRuqi_vilY - uNmYc_celavu, 2),
+              "kattaNam_varampiZRi": kaccAk_kattaNam,
+              "iRuqi_vilY": வட்டமிடு(iRuqi_vilY, 2),
+              "uccam_qottaqA": uccam_qottaqA,
+              "viRpavar_lApam": வட்டமிடு(iRuqi_vilY - uNmYc_celavu, 2)};
 }
 
 // =========================================================================
 // __செலவுக் கூடு — cost plus__
 // =========================================================================
 //
-// செலவுடன்_நிலைக்_கட்டணம்(உண்மைச்_செலவு, நிலையான_கட்டணம்)
+// __celavutaZ_nilYk_kattaNam(உண்மைச்_செலவு, நிலையான_கட்டணம்)__
 //
 // __The fee is fixed in rupees at the outset and does not move with the cost.__
 // __The seller therefore has **no financial reason to control cost at all** —__
@@ -213,13 +213,13 @@
 // __The fee not moving is the point. A fee fixed as a *percentage* of cost would__
 // __rise with the overrun, which is why that arrangement is prohibited in public__
 // __procurement almost everywhere.__
-// செலவுடன்_நிலைக்_கட்டணம்(உண்மைச்_செலவு, நிலையான_கட்டணம்) — செலவுடன் நிலையான கட்டணம்
-செயல் செலவுடன்_நிலைக்_கட்டணம்(உண்மைச்_செலவு, நிலையான_கட்டணம்) {
-    திரும்பு {"விற்பவர்_கட்டணம்": வட்டமிடு(நிலையான_கட்டணம், 2),
-              "வாங்குபவர்_செலவு": வட்டமிடு(உண்மைச்_செலவு + நிலையான_கட்டணம், 2)};
+// __celavutaZ_nilYk_kattaNam(உண்மைச்_செலவு, நிலையான_கட்டணம்) — செலவுடன் நிலையான கட்டணம்__
+செயல் celavutaZ_nilYk_kattaNam(uNmYc_celavu, nilYyAZa_kattaNam) {
+    திரும்பு {"viRpavar_kattaNam": வட்டமிடு(nilYyAZa_kattaNam, 2),
+              "vAwkupavar_celavu": வட்டமிடு(uNmYc_celavu + nilYyAZa_kattaNam, 2)};
 }
 
-// செலவுடன்_ஊக்கம்(இலக்குச்_செலவு, இலக்குக்_கட்டணம், உண்மைச்_செலவு,
+// __celavutaZ_Ukkam(இலக்குச்_செலவு, இலக்குக்_கட்டணம், உண்மைச்_செலவு,__
 //                  விற்பவர்_பகிர்வு, குறைந்த_கட்டணம், உச்சக்_கட்டணம்)
 //
 // __Cost plus incentive fee: the same sharing formula, bounded at both ends, and__
@@ -229,23 +229,23 @@
 // __seller's exposure is bounded by the fee floor, which is the structural__
 // __difference from the fixed price incentive form and the reason a buyer pays__
 // __more for this one.__
-// செலவுடன்_ஊக்கம்(இலக்குச்_செலவு, இலக்குக்_கட்டணம், உண்மைச்_செலவு, பகிர்வு_விகிதம்) — செலவுடன் ஊக்கக் கட்டணம்
-செயல் செலவுடன்_ஊக்கம்(இலக்குச்_செலவு, இலக்குக்_கட்டணம், உண்மைச்_செலவு,
-                       விற்பவர்_பகிர்வு, குறைந்த_கட்டணம், உச்சக்_கட்டணம்) {
-    கச்சாக்_கட்டணம் = ஊக்கக்_கட்டணம்(இலக்குச்_செலவு, இலக்குக்_கட்டணம்,
-                                      உண்மைச்_செலவு, விற்பவர்_பகிர்வு);
-    கட்டணத்_தொகை = கட்டணத்தை_வரம்பிடு(கச்சாக்_கட்டணம், குறைந்த_கட்டணம்,
-                                  உச்சக்_கட்டணம்);
-    திரும்பு {"விற்பவர்_கட்டணம்": கட்டணத்_தொகை,
-              "கட்டணம்_வரம்பின்றி": கச்சாக்_கட்டணம்,
-              "வாங்குபவர்_செலவு": வட்டமிடு(உண்மைச்_செலவு + கட்டணத்_தொகை, 2)};
+// __celavutaZ_Ukkam(இலக்குச்_செலவு, இலக்குக்_கட்டணம், உண்மைச்_செலவு, பகிர்வு_விகிதம்) — செலவுடன் ஊக்கக் கட்டணம்__
+செயல் celavutaZ_Ukkam(ilakkuc_celavu, ilakkuk_kattaNam, uNmYc_celavu,
+                       viRpavar_pakirvu, kuRYnqa_kattaNam, uccak_kattaNam) {
+    kaccAk_kattaNam = Ukkak_kattaNam(ilakkuc_celavu, ilakkuk_kattaNam,
+                                      uNmYc_celavu, viRpavar_pakirvu);
+    kattaNaq_qokY = kattaNaqqY_varampitu(kaccAk_kattaNam, kuRYnqa_kattaNam,
+                                  uccak_kattaNam);
+    திரும்பு {"viRpavar_kattaNam": kattaNaq_qokY,
+              "kattaNam_varampiZRi": kaccAk_kattaNam,
+              "vAwkupavar_celavu": வட்டமிடு(uNmYc_celavu + kattaNaq_qokY, 2)};
 }
 
 // =========================================================================
 // __நேரமும் பொருளும் — time and materials__
 // =========================================================================
 //
-// நேரமும்_பொருளும்(மணிகள், மணி_விகிதம், பொருள்_செலவு, மீற_இயலா_எல்லை)
+// __nEramum_poruLum(மணிகள், மணி_விகிதம், பொருள்_செலவு, மீற_இயலா_எல்லை)__
 //
 // __Hours at a rate, plus materials. The rate already contains the seller's__
 // __profit, so there is no separate fee.__
@@ -259,28 +259,28 @@
 //
 // __The record says whether the ceiling bit and how many hours went unpaid,__
 // __because that is the number a dispute is actually about.__
-// நேரமும்_பொருளும்(மணிகள், மணி_விகிதம், பொருள்_செலவு) — நேரமும் பொருளும் அடிப்படையிலான ஒப்பந்தம்
-செயல் நேரமும்_பொருளும்(மணிகள், மணி_விகிதம், பொருள்_செலவு, மீற_இயலா_எல்லை) {
-    ஈட்டியது = வட்டமிடு(மணிகள் * மணி_விகிதம் + பொருள்_செலவு, 2);
+// __nEramum_poruLum(மணிகள், மணி_விகிதம், பொருள்_செலவு) — நேரமும் பொருளும் அடிப்படையிலான ஒப்பந்தம்__
+செயல் nEramum_poruLum(maNikaL, maNi_vikiqam, poruL_celavu, mIRa_iyalA_ellY) {
+    Ittiyaqu = வட்டமிடு(maNikaL * maNi_vikiqam + poruL_celavu, 2);
 
-    (மீற_இயலா_எல்லை <= 0 அல்லது ஈட்டியது <= மீற_இயலா_எல்லை) எனில் {
-        திரும்பு {"வசூலிப்பது": ஈட்டியது,
-                  "ஈட்டியது": ஈட்டியது,
-                  "எல்லை_தொட்டதா": பொய்,
-                  "வசூலிக்க_இயலாதது": 0};
+    (mIRa_iyalA_ellY <= 0 அல்லது Ittiyaqu <= mIRa_iyalA_ellY) எனில் {
+        திரும்பு {"vacUlippaqu": Ittiyaqu,
+                  "Ittiyaqu": Ittiyaqu,
+                  "ellY_qottaqA": பொய்,
+                  "vacUlikka_iyalAqaqu": 0};
     }
 
-    திரும்பு {"வசூலிப்பது": வட்டமிடு(மீற_இயலா_எல்லை, 2),
-              "ஈட்டியது": ஈட்டியது,
-              "எல்லை_தொட்டதா": மெய்,
-              "வசூலிக்க_இயலாதது": வட்டமிடு(ஈட்டியது - மீற_இயலா_எல்லை, 2)};
+    திரும்பு {"vacUlippaqu": வட்டமிடு(mIRa_iyalA_ellY, 2),
+              "Ittiyaqu": Ittiyaqu,
+              "ellY_qottaqA": மெய்,
+              "vacUlikka_iyalAqaqu": வட்டமிடு(Ittiyaqu - mIRa_iyalA_ellY, 2)};
 }
 
 // =========================================================================
 // __ஒப்பீடு — the same overrun, four ways__
 // =========================================================================
 //
-// மிகைச்_செலவின்_விளைவு(இலக்குச்_செலவு, இலக்குக்_கட்டணம், உச்ச_விலை,
+// __mikYc_celaviZ_viLYvu(இலக்குச்_செலவு, இலக்குக்_கட்டணம், உச்ச_விலை,__
 //                        விற்பவர்_பகிர்வு, உண்மைச்_செலவு)
 //
 // __What one overrun does to the seller's profit under each type, side by side.__
@@ -289,16 +289,16 @@
 // __identical at target cost under all of them and diverges immediately, and a__
 // __project manager reporting a cost variance without saying which contract it__
 // __arises under has reported half a fact.__
-// மிகைச்_செலவின்_விளைவு(இலக்குச்_செலவு, இலக்குக்_கட்டணம், உச்ச_விலை, பகிர்வு_விகிதம், மிகைச்_செலவு) — மிகைச் செலவு யாரைப் பாதிக்கிறது என்பதைக் காட்டும்
-செயல் மிகைச்_செலவின்_விளைவு(இலக்குச்_செலவு, இலக்குக்_கட்டணம், உச்ச_விலை,
-                             விற்பவர்_பகிர்வு, உண்மைச்_செலவு) {
-    இலக்கு_விலை = இலக்குச்_செலவு + இலக்குக்_கட்டணம்;
-    ஊக்கம் = நிலை_விலை_ஊக்கம்(இலக்குச்_செலவு, இலக்குக்_கட்டணம், உச்ச_விலை,
-                               விற்பவர்_பகிர்வு, உண்மைச்_செலவு);
-    செலவுக்கூடு = செலவுடன்_நிலைக்_கட்டணம்(உண்மைச்_செலவு, இலக்குக்_கட்டணம்);
+// __mikYc_celaviZ_viLYvu(இலக்குச்_செலவு, இலக்குக்_கட்டணம், உச்ச_விலை, பகிர்வு_விகிதம், மிகைச்_செலவு) — மிகைச் செலவு யாரைப் பாதிக்கிறது என்பதைக் காட்டும்__
+செயல் mikYc_celaviZ_viLYvu(ilakkuc_celavu, ilakkuk_kattaNam, ucca_vilY,
+                             viRpavar_pakirvu, uNmYc_celavu) {
+    ilakku_vilY = ilakkuc_celavu + ilakkuk_kattaNam;
+    Ukkam = nilY_vilY_Ukkam(ilakkuc_celavu, ilakkuk_kattaNam, ucca_vilY,
+                               viRpavar_pakirvu, uNmYc_celavu);
+    celavukkUtu = celavutaZ_nilYk_kattaNam(uNmYc_celavu, ilakkuk_kattaNam);
 
-    திரும்பு {"உறுதி_நிலை_விலை": உறுதி_நிலை_லாபம்(இலக்கு_விலை, உண்மைச்_செலவு),
-              "நிலை_விலை_ஊக்கம்": ஊக்கம்["விற்பவர்_லாபம்"],
-              "செலவுடன்_நிலைக்_கட்டணம்": செலவுக்கூடு["விற்பவர்_கட்டணம்"],
-              "உண்மைச்_செலவு": வட்டமிடு(உண்மைச்_செலவு, 2)};
+    திரும்பு {"uRuqi_nilY_vilY": uRuqi_nilY_lApam(ilakku_vilY, uNmYc_celavu),
+              "nilY_vilY_Ukkam": Ukkam["viRpavar_lApam"],
+              "celavutaZ_nilYk_kattaNam": celavukkUtu["viRpavar_kattaNam"],
+              "uNmYc_celavu": வட்டமிடு(uNmYc_celavu, 2)};
 }

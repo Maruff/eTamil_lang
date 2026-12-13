@@ -7,7 +7,7 @@
 // __3. Recording sales__
 // __4. Calculating revenue__
 
-எண் product_id = 0;
+எண் paNtam_kuRi = 0;
 எண் stock_quantity = 0;
 எண் sale_amount = 0;
 எண் _revenue = 0;

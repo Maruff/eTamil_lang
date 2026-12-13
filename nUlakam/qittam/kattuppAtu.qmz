@@ -24,57 +24,57 @@
 
 // __--- The control account -------------------------------------------------__
 
-// கட்டுப்பாட்டுக்_கணக்கு_ஆக்கு(கணக்குக்_குறி, கணு_குறி, உரிமையாளர்)
+// __kattuppAttuk_kaNakku_Akku(கணக்குக்_குறி, கணு_குறி, urimYyALar)__
 //
 // __கணக்குக்_குறி is the code the ledger knows. கணு_குறி is the WBS node it sits__
 // __on. Keeping them as separate fields rather than one identifier is what lets__
 // __the accounting structure and the work structure be renamed independently,__
 // __which they will be.__
-// கட்டுப்பாட்டுக்_கணக்கு_ஆக்கு(கணக்குக்_குறி, கணு_குறி, உரிமையாளர்) — ஒரு கட்டுப்பாட்டுக் கணக்கை உருவாக்கும்
-செயல் கட்டுப்பாட்டுக்_கணக்கு_ஆக்கு(கணக்குக்_குறி, கணு_குறி, உரிமையாளர்) {
+// __kattuppAttuk_kaNakku_Akku(கணக்குக்_குறி, கணு_குறி, urimYyALar) — ஒரு கட்டுப்பாட்டுக் கணக்கை உருவாக்கும்__
+செயல் kattuppAttuk_kaNakku_Akku(kaNakkuk_kuRi, kaNu_kuRi, urimYyALar) {
     திரும்பு {
-        கணக்குக்_குறி: கணக்குக்_குறி,
-        கணு_குறி: கணு_குறி,
-        உரிமையாளர்: உரிமையாளர்
+        kaNakkuk_kuRi: kaNakkuk_kuRi,
+        kaNu_kuRi: kaNu_kuRi,
+        urimYyALar: urimYyALar
     };
 }
 
-// ஒரே_கணக்கா(கணக்குகள், கணுக்கள், கணு_குறி)
+// __orE_kaNakkA(கணக்குகள், கணுக்கள், கணு_குறி)__
 //
 // __Exactly one control account must lie on the path from a work package to the__
 // __root. Two means the package's cost is counted twice; none means it is__
 // __counted nowhere. Neither shows up in a tree view, and both show up in the__
 // __totals, which is the worst possible combination.__
-// ஒரே_கணக்கா(கணக்குகள், கணுக்கள், கணு_குறி) — இக்கணு ஒரே ஒரு கட்டுப்பாட்டுக் கணக்கின் கீழ் வருகிறதா
-செயல் ஒரே_கணக்கா(கணக்குகள், கணுக்கள், கணு_குறி) {
-    திரும்பு பாதையில்_கணக்குகள்(கணக்குகள், கணுக்கள், கணு_குறி) == 1;
+// __orE_kaNakkA(கணக்குகள், கணுக்கள், கணு_குறி) — இக்கணு ஒரே ஒரு கட்டுப்பாட்டுக் கணக்கின் கீழ் வருகிறதா__
+செயல் orE_kaNakkA(kaNakkukaL, kaNukkaL, kaNu_kuRi) {
+    திரும்பு pAqYyil_kaNakkukaL(kaNakkukaL, kaNukkaL, kaNu_kuRi) == 1;
 }
 
 // __பாதையில்_கணக்குகள்(கணக்குகள், கணுக்கள், கணு_குறி) — how many control accounts lie on the path to the root__
-// பாதையில்_கணக்குகள்(கணக்குகள், கணுக்கள், கணு_குறி) — மூலம் வரையிலான பாதையில் எத்தனை கட்டுப்பாட்டுக் கணக்குகள்
+// __pAqYyil_kaNakkukaL(கணக்குகள், கணுக்கள், கணு_குறி) — மூலம் வரையிலான பாதையில் எத்தனை கட்டுப்பாட்டுக் கணக்குகள்__
 //
 // __Walks up the parent chain counting as it goes. More than one is the error worth finding: a WBS branch controlled at two levels has its cost counted twice in the roll-up, and the totals still look plausible because every individual number is right.__
-செயல் பாதையில்_கணக்குகள்(கணக்குகள், கணுக்கள், கணு_குறி) {
-    (கணு_குறி == "") எனில் { திரும்பு 0; }
-    எண்ணிக்கை = 0;
-    ஒவ்வொரு ஒரு_கணக்கு இல் கணக்குகள் {
-        (ஒரு_கணக்கு.கணு_குறி == கணு_குறி) எனில் { எண்ணிக்கை = எண்ணிக்கை + 1; }
+செயல் pAqYyil_kaNakkukaL(kaNakkukaL, kaNukkaL, kaNu_kuRi) {
+    (kaNu_kuRi == "") எனில் { திரும்பு 0; }
+    eNNikkY = 0;
+    ஒவ்வொரு oru_kaNakku இல் kaNakkukaL {
+        (oru_kaNakku.kaNu_kuRi == kaNu_kuRi) எனில் { eNNikkY = eNNikkY + 1; }
     }
-    விடை = கணு_தேடு(கணுக்கள், கணு_குறி);
-    (தவறா(விடை)) எனில் { திரும்பு எண்ணிக்கை; }
-    திரும்பு எண்ணிக்கை
-           + பாதையில்_கணக்குகள்(கணக்குகள், கணுக்கள்,
-                                 மதிப்பு(விடை).பெற்றோர்_குறி);
+    vitY = kaNu_qEtu(kaNukkaL, kaNu_kuRi);
+    (தவறா(vitY)) எனில் { திரும்பு eNNikkY; }
+    திரும்பு eNNikkY
+           + pAqYyil_kaNakkukaL(kaNakkukaL, kaNukkaL,
+                                 மதிப்பு(vitY).peRROr_kuRi);
 }
 
 // __கட்டமைப்பை_சரிபார்(கணக்குகள், கணுக்கள்) — every work package, checked__
-// கட்டமைப்பை_சரிபார்(கணக்குகள், கணுக்கள்) — ஒவ்வொரு வேலைத் தொகுப்பையும் சரிபார்க்கும்
-செயல் கட்டமைப்பை_சரிபார்(கணக்குகள், கணுக்கள்) {
-    ஒவ்வொரு ஒரு_கணு இல் வேலைத்_தொகுப்புகள்(கணுக்கள்) {
-        எத்தனை = பாதையில்_கணக்குகள்(கணக்குகள், கணுக்கள், ஒரு_கணு.கணு_குறி);
-        (எத்தனை != 1) எனில் {
-            திரும்பு தவறு(ஒரு_கணு.கணு_குறி & ": பாதையில் "
-                          & எத்தனை & " கட்டுப்பாட்டுக் கணக்குகள், ஒன்று வேண்டும்");
+// __kattamYppY_caripAr(கணக்குகள், கணுக்கள்) — ஒவ்வொரு வேலைத் தொகுப்பையும் சரிபார்க்கும்__
+செயல் kattamYppY_caripAr(kaNakkukaL, kaNukkaL) {
+    ஒவ்வொரு oru_kaNu இல் vElYq_qokuppukaL(kaNukkaL) {
+        eqqaZY = pAqYyil_kaNakkukaL(kaNakkukaL, kaNukkaL, oru_kaNu.kaNu_kuRi);
+        (eqqaZY != 1) எனில் {
+            திரும்பு தவறு(oru_kaNu.kaNu_kuRi & ": பாதையில் "
+                          & eqqaZY & " கட்டுப்பாட்டுக் கணக்குகள், ஒன்று வேண்டும்");
         }
     }
     திரும்பு சரி(மெய்);
@@ -83,43 +83,43 @@
 // __--- The time-phased budget ---------------------------------------------__
 
 // __காலப்_பகிர்வு(காலம்_எண், காலத்_தொகை) — one period's slice of the budget__
-// காலப்_பகிர்வு(காலம்_எண், காலத்_தொகை) — ஒரு காலத்துக்கான நிதிப் பங்கு
+// __kAlap_pakirvu(காலம்_எண், காலத்_தொகை) — ஒரு காலத்துக்கான நிதிப் பங்கு__
 //
 // __A time-phased budget is a list of these. Held as period number and amount rather than as dates, because the phasing is relative to the project and survives the start date moving.__
-செயல் காலப்_பகிர்வு(காலம்_எண், காலத்_தொகை) {
-    திரும்பு { காலம்_எண்: காலம்_எண், காலத்_தொகை: காலத்_தொகை };
+செயல் kAlap_pakirvu(kAlam_eN, kAlaq_qokY) {
+    திரும்பு { kAlam_eN: kAlam_eN, kAlaq_qokY: kAlaq_qokY };
 }
 
 // __திரட்டிய_நிதி(பகிர்வுகள், காலம்_வரை) — the S-curve read at one period__
-// திரட்டிய_நிதி(பகிர்வுகள், காலம்_வரை) — சொன்ன காலம் வரை திரட்டிய நிதி
+// __qirattiya_niqi(பகிர்வுகள், காலம்_வரை) — சொன்ன காலம் வரை திரட்டிய நிதி__
 //
 // __This is planned value. It is cumulative by definition: PV at period 10 is__
 // __everything scheduled to be complete by then, not period 10's slice.__
-செயல் திரட்டிய_நிதி(பகிர்வுகள், காலம்_வரை) {
-    ஓடும்_கூட்டல் = 0;
-    ஒவ்வொரு ஒரு_பகிர்வு இல் பகிர்வுகள் {
-        (ஒரு_பகிர்வு.காலம்_எண் <= காலம்_வரை) எனில் {
-            ஓடும்_கூட்டல் = ஓடும்_கூட்டல் + ஒரு_பகிர்வு.காலத்_தொகை;
+செயல் qirattiya_niqi(pakirvukaL, kAlam_varY) {
+    Otum_kUttal = 0;
+    ஒவ்வொரு oru_pakirvu இல் pakirvukaL {
+        (oru_pakirvu.kAlam_eN <= kAlam_varY) எனில் {
+            Otum_kUttal = Otum_kUttal + oru_pakirvu.kAlaq_qokY;
         }
     }
-    திரும்பு ஓடும்_கூட்டல்;
+    திரும்பு Otum_kUttal;
 }
 
 // __மொத்த_நிதி(பகிர்வுகள்) — the phased budget added back up__
-// மொத்த_நிதி(பகிர்வுகள்) — காலவாரியாகப் பகிர்ந்த நிதியின் கூட்டுத்தொகை
+// __moqqa_niqi(பகிர்வுகள்) — காலவாரியாகப் பகிர்ந்த நிதியின் கூட்டுத்தொகை__
 //
 // __Must equal the budget at completion. The check that phasing has not quietly changed the total: moving money between periods is replanning, and creating or losing some is an error.__
-செயல் மொத்த_நிதி(பகிர்வுகள்) {
-    ஓடும்_கூட்டல் = 0;
-    ஒவ்வொரு ஒரு_பகிர்வு இல் பகிர்வுகள் {
-        ஓடும்_கூட்டல் = ஓடும்_கூட்டல் + ஒரு_பகிர்வு.காலத்_தொகை;
+செயல் moqqa_niqi(pakirvukaL) {
+    Otum_kUttal = 0;
+    ஒவ்வொரு oru_pakirvu இல் pakirvukaL {
+        Otum_kUttal = Otum_kUttal + oru_pakirvu.kAlaq_qokY;
     }
-    திரும்பு ஓடும்_கூட்டல்;
+    திரும்பு Otum_kUttal;
 }
 
 // __--- Reserves ------------------------------------------------------------__
 
-// நிதித்_தொகுதி_ஆக்கு(அடிப்படை_நிதி, தற்செயல்_இருப்பு, மேலாண்மை_இருப்பு)
+// __niqiq_qokuqi_Akku(அடிப்படை_நிதி, தற்செயல்_இருப்பு, மேலாண்மை_இருப்பு)__
 //
 // __Two reserves, and the distinction is not bureaucratic. Contingency reserve__
 // __covers *identified* risks, sits inside the performance measurement baseline__
@@ -130,45 +130,45 @@
 // __inside it, drawing on the reserve would improve reported performance, which__
 // __is exactly backwards — and is how a project 30% over budget reports itself__
 // __as on plan.__
-// நிதித்_தொகுதி_ஆக்கு(அடிப்படை_நிதி, தற்செயல்_இருப்பு, மேலாண்மை_இருப்பு) — நிதித் தொகுதியை உருவாக்கும்
-செயல் நிதித்_தொகுதி_ஆக்கு(அடிப்படை_நிதி, தற்செயல்_இருப்பு, மேலாண்மை_இருப்பு) {
+// __niqiq_qokuqi_Akku(அடிப்படை_நிதி, தற்செயல்_இருப்பு, மேலாண்மை_இருப்பு) — நிதித் தொகுதியை உருவாக்கும்__
+செயல் niqiq_qokuqi_Akku(atippatY_niqi, qaRceyal_iruppu, mElANmY_iruppu) {
     திரும்பு {
-        அடிப்படை_நிதி: அடிப்படை_நிதி,
-        தற்செயல்_இருப்பு: தற்செயல்_இருப்பு,
-        மேலாண்மை_இருப்பு: மேலாண்மை_இருப்பு
+        atippatY_niqi: atippatY_niqi,
+        qaRceyal_iruppu: qaRceyal_iruppu,
+        mElANmY_iruppu: mElANmY_iruppu
     };
 }
 
 // __அளவீட்டு_அடிப்படை(தொகுதி) — the performance measurement baseline__
-// அளவீட்டு_அடிப்படை(தொகுதி) — செயல்திறன் அளவீட்டுக்கான அடிப்படை
-செயல் அளவீட்டு_அடிப்படை(தொகுதி) {
-    திரும்பு தொகுதி.அடிப்படை_நிதி + தொகுதி.தற்செயல்_இருப்பு;
+// __aLavIttu_atippatY(தொகுதி) — செயல்திறன் அளவீட்டுக்கான அடிப்படை__
+செயல் aLavIttu_atippatY(qokuqi) {
+    திரும்பு qokuqi.atippatY_niqi + qokuqi.qaRceyal_iruppu;
 }
 
 // __அனுமதித்த_நிதி(தொகுதி) — baseline plus management reserve__
-// அனுமதித்த_நிதி(தொகுதி) — அடிப்படையுடன் மேலாண்மை இருப்பும் சேர்த்தது
-செயல் அனுமதித்த_நிதி(தொகுதி) {
-    திரும்பு அளவீட்டு_அடிப்படை(தொகுதி) + தொகுதி.மேலாண்மை_இருப்பு;
+// __aZumaqiqqa_niqi(தொகுதி) — அடிப்படையுடன் மேலாண்மை இருப்பும் சேர்த்தது__
+செயல் aZumaqiqqa_niqi(qokuqi) {
+    திரும்பு aLavIttu_atippatY(qokuqi) + qokuqi.mElANmY_iruppu;
 }
 
-// இருப்பை_விடுவி(தொகுதி, விடுவிக்கும்_தொகை)
+// __iruppY_vituvi(தொகுதி, விடுவிக்கும்_தொகை)__
 //
 // __Releasing management reserve moves value into the baseline; it does not__
 // __create any. The total authorised funding is unchanged by the transfer, which__
 // __is the property the test asserts. A release larger than the reserve is a__
 // __தவறு rather than a silent overdraft.__
-// இருப்பை_விடுவி(தொகுதி, விடுவிக்கும்_தொகை) — மேலாண்மை இருப்பிலிருந்து ஒரு தொகையை விடுவிக்கும்
-செயல் இருப்பை_விடுவி(தொகுதி, விடுவிக்கும்_தொகை) {
-    (விடுவிக்கும்_தொகை <= 0) எனில் {
+// __iruppY_vituvi(தொகுதி, விடுவிக்கும்_தொகை) — மேலாண்மை இருப்பிலிருந்து ஒரு தொகையை விடுவிக்கும்__
+செயல் iruppY_vituvi(qokuqi, vituvikkum_qokY) {
+    (vituvikkum_qokY <= 0) எனில் {
         திரும்பு தவறு("விடுவிப்புத் தொகை பூஜ்யம் அல்லது எதிர்மறை");
     }
-    (விடுவிக்கும்_தொகை > தொகுதி.மேலாண்மை_இருப்பு) எனில் {
-        திரும்பு தவறு("மேலாண்மை இருப்பு " & தொகுதி.மேலாண்மை_இருப்பு
-                      & " மட்டுமே; " & விடுவிக்கும்_தொகை & " கேட்கப்பட்டது");
+    (vituvikkum_qokY > qokuqi.mElANmY_iruppu) எனில் {
+        திரும்பு தவறு("மேலாண்மை இருப்பு " & qokuqi.mElANmY_iruppu
+                      & " மட்டுமே; " & vituvikkum_qokY & " கேட்கப்பட்டது");
     }
     திரும்பு சரி({
-        அடிப்படை_நிதி: தொகுதி.அடிப்படை_நிதி + விடுவிக்கும்_தொகை,
-        தற்செயல்_இருப்பு: தொகுதி.தற்செயல்_இருப்பு,
-        மேலாண்மை_இருப்பு: தொகுதி.மேலாண்மை_இருப்பு - விடுவிக்கும்_தொகை
+        atippatY_niqi: qokuqi.atippatY_niqi + vituvikkum_qokY,
+        qaRceyal_iruppu: qokuqi.qaRceyal_iruppu,
+        mElANmY_iruppu: qokuqi.mElANmY_iruppu - vituvikkum_qokY
     });
 }

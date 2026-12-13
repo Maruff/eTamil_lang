@@ -18,6 +18,6 @@
 // __What is left of the assets once the liabilities are met. It behaves like a__
 // __liability because it is one: what the business owes its owners.__
 // சொத்திலிருந்து பொறுப்பு போக எஞ்சுவது; அதுவும் ஒரு பொறுப்பே
-அச்சு வகை_பங்கு();
-அச்சு பற்று_இயல்பா(வகை_பங்கு());
-அச்சு இருப்புநிலைக்கானதா(வகை_பங்கு());
+அச்சு vakY_pawku();
+அச்சு paRRu_iyalpA(vakY_pawku());
+அச்சு iruppunilYkkAZaqA(vakY_pawku());

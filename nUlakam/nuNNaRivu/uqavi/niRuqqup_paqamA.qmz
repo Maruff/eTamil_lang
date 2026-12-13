@@ -19,7 +19,7 @@
 
 // __A word that appears in every document distinguishes none of them.__
 // எல்லா ஆவணங்களிலும் வரும் பதம் எதையும் வேறுபடுத்தாது
-அச்சு நிறுத்துப்_பதமா("the");
-அச்சு நிறுத்துப்_பதமா("is");
-அச்சு நிறுத்துப்_பதமா("tax");
-அச்சு நிறுத்துப்_பதமா("கடமை");
+அச்சு niRuqqup_paqamA("the");
+அச்சு niRuqqup_paqamA("is");
+அச்சு niRuqqup_paqamA("tax");
+அச்சு niRuqqup_paqamA("கடமை");

@@ -11,9 +11,9 @@
 // __be utilised, and a utilisation figure that says otherwise punishes people__
 // __for taking the holiday they are owed.__
 // விடுப்பில் உள்ளவர் பயன்படுத்தப்படாதவர் அல்ல
-அச்சு கிடைக்கும்_மணிகள்(32, 8);
+அச்சு kitYkkum_maNikaL(32, 8);
 
 // __And availability does not go negative, however much leave is recorded.__
 // கிடைக்கும் மணிகள் எதிர்மறையாவதில்லை
-அச்சு கிடைக்கும்_மணிகள்(32, 40);
-அச்சு கிடைக்கும்_மணிகள்(32, 0);
+அச்சு kitYkkum_maNikaL(32, 40);
+அச்சு kitYkkum_maNikaL(32, 0);

@@ -14,9 +14,9 @@
 // __modification. This is the pool a terminate-and-replace spreads over what__
 // __remains to be done.__
 // முடித்து புதியது என்ற வழியில் இதுவே எஞ்சியவற்றுக்குப் பரவும் தொகை
-அச்சு எஞ்சிய_மதிப்பு(1000000, 400000, 200000);
+அச்சு eWciya_maqippu(1000000, 400000, 200000);
 
 // __It does not go below nothing, so a contract already over-recognised does__
 // __not produce a negative pool to divide.__
 // இது பூஜ்ஜியத்துக்குக் கீழ் செல்வதில்லை
-அச்சு எஞ்சிய_மதிப்பு(1000000, 1400000, 0);
+அச்சு eWciya_maqippu(1000000, 1400000, 0);

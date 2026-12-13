@@ -11,12 +11,12 @@
 // __PLACEHOLDER was invented to make the code run, and a provision computed__
 // __from it is a number with nothing behind it.__
 // ஒவ்வொரு விதிமுறையும் தன் மூலத்தைச் சுமக்கிறது
-விதிகள் = [{"vakY": "நல்லது", "mUlam": "சுற்றறிக்கை 2020/14"},
+viqikaL = [{"vakY": "நல்லது", "mUlam": "சுற்றறிக்கை 2020/14"},
             {"vakY": "இழப்பு", "mUlam": "PLACEHOLDER — invented"}];
 
 // __Meant to be called before a report goes out, so the unchecked rules are__
 // __listed on it rather than discovered by whoever relies on it.__
 // அறிக்கை வெளியேறுமுன் அழைக்கப்பட வேண்டியது
-ஒவ்வொரு ஒரு_வகை இல் சரிபார்க்கப்படாதவை(விதிகள்) { அச்சு ஒரு_வகை; }
+ஒவ்வொரு oru_vakY இல் caripArkkappatAqavY(viqikaL) { அச்சு oru_vakY; }
 
-அச்சு நீளம்(சரிபார்க்கப்படாதவை(விதிகள்));
+அச்சு நீளம்(caripArkkappatAqavY(viqikaL));

@@ -21,8 +21,8 @@
              amal_mutivu TEXT,
              mUlam TEXT NOT NULL)", [];
 
-நிரல்கள் = "(vakY, nAtkaL_muqal, nAtkaL_varY, oqukkItu_vikiqam, amal_qotakkam, mUlam)";
-தளம்_செய் "INSERT INTO coqqu_viqimuRY " & நிரல்கள் & " VALUES (?,?,?,?,?,?)",
+niralkaL = "(vakY, nAtkaL_muqal, nAtkaL_varY, oqukkItu_vikiqam, amal_qotakkam, mUlam)";
+தளம்_செய் "INSERT INTO coqqu_viqimuRY " & niralkaL & " VALUES (?,?,?,?,?,?)",
           ["நல்லது", 0, 90, 1, "2020-01-01", "எடுத்துக்காட்டு"];
 
 // __A rule that was replaced: in force until 2020, and it must not turn up__
@@ -34,5 +34,5 @@
              VALUES (?,?,?,?,?,?,?)",
           ["பழையது", 0, 90, 5, "2010-01-01", "2020-01-01", "எடுத்துக்காட்டு"];
 
-அச்சு நீளம்(விதிமுறைகளை_ஏற்று("2026-08-22"));
-அச்சு நீளம்(விதிமுறைகளை_ஏற்று("2015-08-22"));
+அச்சு நீளம்(viqimuRYkaLY_ERRu("2026-08-22"));
+அச்சு நீளம்(viqimuRYkaLY_ERRu("2015-08-22"));

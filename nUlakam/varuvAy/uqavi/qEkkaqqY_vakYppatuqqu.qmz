@@ -13,11 +13,11 @@
 // __If the only thing left is time — the defects period running out — it is a__
 // __receivable.__
 // காலம் கழிவது மட்டுமே மிச்சம் என்றால் அது பெறவேண்டியது
-அச்சு தேக்கத்தை_வகைப்படுத்து(50000, மெய்)["வகை"];
+அச்சு qEkkaqqY_vakYppatuqqu(50000, மெய்)["vakY"];
 
 // __If defects have to be made good first, payment is conditional on doing__
 // __more work, and it is a contract asset. Most retentions are this, and most__
 // __balance sheets show them as receivables.__
 // குறைகளை நீக்க வேண்டுமென்றால் அது ஒப்பந்தச் சொத்தே
-அச்சு தேக்கத்தை_வகைப்படுத்து(50000, பொய்)["வகை"];
-அச்சு தேக்கத்தை_வகைப்படுத்து(50000, பொய்)["தொகை"];
+அச்சு qEkkaqqY_vakYppatuqqu(50000, பொய்)["vakY"];
+அச்சு qEkkaqqY_vakYppatuqqu(50000, பொய்)["qokY"];

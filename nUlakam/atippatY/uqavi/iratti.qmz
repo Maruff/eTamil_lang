@@ -10,8 +10,8 @@
 
 இறக்கு "../aNi_cOqaZY.qmz";
 
-அச்சு இரட்டி(21);
+அச்சு iratti(21);
 
-// __Its purpose is to be passed, not called: ஒவ்வொன்றுக்கும் takes it.__
+// __Its purpose is to be passed, not called: ovvoZRukkum takes it.__
 // இதன் நோக்கம் மதிப்பாகக் கொடுக்கப்படுவதே
-அச்சு ஒவ்வொன்றுக்கும்([1, 2], இரட்டி)[1];
+அச்சு ovvoZRukkum([1, 2], iratti)[1];

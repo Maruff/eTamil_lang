@@ -16,10 +16,10 @@
 // __unit cost, so a bad month silently makes every unit look dearer and nobody__
 // __is asked why.__
 // இது வேண்டுமென்றே; உண்மை வெளியீட்டால் வகுத்தால் அசாதாரண இழப்பு மறைந்துவிடும்
-அச்சு மதிப்பு(அலகுக்கான_செலவு(490000, 10000, 500));
-அச்சு (அலகுக்கான_செலவு_தவறாக(490000, 9300));
+அச்சு மதிப்பு(alakukkAZa_celavu(490000, 10000, 500));
+அச்சு (alakukkAZa_celavu_qavaRAka(490000, 9300));
 
 // __The difference is the abnormal loss, hidden in the cost of the good units__
 // __instead of being reported as a loss.__
 // வேறுபாடே அசாதாரண இழப்பு; அது நல்ல அலகுகளின் செலவுக்குள் மறைந்துள்ளது
-அச்சு அலகுக்கான_செலவு_தவறாக(490000, 0);
+அச்சு alakukkAZa_celavu_qavaRAka(490000, 0);

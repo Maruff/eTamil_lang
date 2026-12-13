@@ -43,7 +43,7 @@ performs comes out right:
 Formatting follows Indian convention — three digits, then pairs:
 
     இறக்கு "nUlakam/paNam/paNam.qmz";
-    அச்சு ரூபாய்(12345678.5);   →  ₹1,23,45,678.50
+    அச்சு rUpAy(12345678.5);   →  ₹1,23,45,678.50
 
 
 WHAT IS IN THE BOX

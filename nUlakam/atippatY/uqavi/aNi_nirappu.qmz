@@ -8,9 +8,9 @@
 இறக்கு "../poruL.qmz";
 இறக்கு "../kaNiqam.qmz";
 
-பூஜ்ஜியங்கள் = அணி_நிரப்பு(0, 4);
-அச்சு நீளம்(பூஜ்ஜியங்கள்);
-அச்சு பூஜ்ஜியங்கள்[3];
+pUjjiyawkaL = aNi_nirappu(0, 4);
+அச்சு நீளம்(pUjjiyawkaL);
+அச்சு pUjjiyawkaL[3];
 
 // __Useful as the starting state of a tally.__
 // எண்ணிக்கையின் தொடக்க நிலையாகப் பயன்படும்

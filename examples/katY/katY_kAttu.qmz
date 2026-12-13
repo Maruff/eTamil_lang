@@ -29,57 +29,57 @@
 
 அச்சு "=== கடை பட்டியல் (catalogue) ===";
 தளம்_வினா "SELECT kuRi, peyar, vilY, vari_viqam, iruppu FROM carakkukaL ORDER BY kuRi",
-          [], பட்டியல்;
-ஒவ்வொரு ஒரு_சரக்கு இல் பட்டியல் {
-    அச்சு "  " & ஒரு_சரக்கு.kuRi & "  " & இடமிருந்து_நிரப்பு(ஒரு_சரக்கு.peyar, 18, " ")
-          & "  " & இடமிருந்து_நிரப்பு(ரூபாய்(ஒரு_சரக்கு.vilY), 12, " ")
-          & "  வரி " & ஒரு_சரக்கு.vari_viqam & "%   இருப்பு " & ஒரு_சரக்கு.iruppu;
+          [], pattiyal;
+ஒவ்வொரு oru_carakku இல் pattiyal {
+    அச்சு "  " & oru_carakku.kuRi & "  " & itamirunqu_nirappu(oru_carakku.peyar, 18, " ")
+          & "  " & itamirunqu_nirappu(rUpAy(oru_carakku.vilY), 12, " ")
+          & "  வரி " & oru_carakku.vari_viqam & "%   இருப்பு " & oru_carakku.iruppu;
 }
 
 // __--- Order placement ------------------------------------------------------__
 
-// ஆணை_இடு(ஆணை_எண், வாடிக்கையாளர், வரிசைகள்)
+// __ANY_itu(ஆணை_எண், வாடிக்கையாளர், வரிசைகள்)__
 //
 // __Wrapped in a transaction, because two things have to happen together: stock__
 // __comes down and the order goes in. Driven as plain SQL through தளம்_செய் —__
 // __the VM holds one connection across statements, so BEGIN and COMMIT mean what__
 // __they say. Without this an order could be recorded against stock that was__
 // __never reserved, or stock could vanish with no order to show for it.__
-செயல் ஆணை_இடு(ஆணை_எண், வாடிக்கையாளர்_பெயர், நாள், ஆணை_வரிசைகள், செலுத்தவேண்டியது) {
+செயல் ANY_itu(ANY_eN, vAtikkYyALar_peyar, nAL, ANY_varicYkaL, celuqqavENtiyaqu) {
     தளம்_செய் "BEGIN", [];
 
     // __Every line is checked before anything is written: a partial order is__
     // __worse than a refused one.__
-    ஒவ்வொரு ஒரு_வரிசை இல் ஆணை_வரிசைகள் {
+    ஒவ்வொரு oru_varicY இல் ANY_varicYkaL {
         தளம்_வினா "SELECT iruppu FROM carakkukaL WHERE kuRi = ?",
-                  [ஒரு_வரிசை.சரக்கு_குறி], கிடைப்பு;
-        (நீளம்(கிடைப்பு) == 0) எனில் {
+                  [oru_varicY.carakku_kuRi], kitYppu;
+        (நீளம்(kitYppu) == 0) எனில் {
             தளம்_செய் "ROLLBACK", [];
-            திரும்பு தவறு("அறியப்படாத சரக்கு: " & ஒரு_வரிசை.சரக்கு_குறி);
+            திரும்பு தவறு("அறியப்படாத சரக்கு: " & oru_varicY.carakku_kuRi);
         }
-        (கிடைப்பு[0].iruppu < ஒரு_வரிசை.அளவு) எனில் {
+        (kitYppu[0].iruppu < oru_varicY.aLavu) எனில் {
             தளம்_செய் "ROLLBACK", [];
-            திரும்பு தவறு("இருப்பு போதவில்லை: " & ஒரு_வரிசை.பெயர்
-                            & " (கேட்டது " & ஒரு_வரிசை.அளவு
-                            & ", உள்ளது " & கிடைப்பு[0].iruppu & ")");
+            திரும்பு தவறு("இருப்பு போதவில்லை: " & oru_varicY.peyar
+                            & " (கேட்டது " & oru_varicY.aLavu
+                            & ", உள்ளது " & kitYppu[0].iruppu & ")");
         }
     }
 
     தளம்_செய் "INSERT INTO ANYkaL (kuRi, vAtikkYyALar, nAL, qokY, nilY)
                VALUES (?, ?, ?, ?, ?)",
-              [ஆணை_எண், வாடிக்கையாளர்_பெயர், நாள், செலுத்தவேண்டியது, "இடப்பட்டது"];
+              [ANY_eN, vAtikkYyALar_peyar, nAL, celuqqavENtiyaqu, "இடப்பட்டது"];
 
-    ஒவ்வொரு ஒரு_வரிசை இல் ஆணை_வரிசைகள் {
+    ஒவ்வொரு oru_varicY இல் ANY_varicYkaL {
         தளம்_செய் "INSERT INTO ANY_varicYkaL (ANY_kuRi, carakku_kuRi, aLavu, alaku_vilY, vari_viqam)
                    VALUES (?, ?, ?, ?, ?)",
-                  [ஆணை_எண், ஒரு_வரிசை.சரக்கு_குறி, ஒரு_வரிசை.அளவு,
-                   ஒரு_வரிசை.அலகு_விலை, ஒரு_வரிசை.வரி_விகிதம்];
+                  [ANY_eN, oru_varicY.carakku_kuRi, oru_varicY.aLavu,
+                   oru_varicY.alaku_vilY, oru_varicY.vari_vikiqam];
         தளம்_செய் "UPDATE carakkukaL SET iruppu = iruppu - ? WHERE kuRi = ?",
-                  [ஒரு_வரிசை.அளவு, ஒரு_வரிசை.சரக்கு_குறி];
+                  [oru_varicY.aLavu, oru_varicY.carakku_kuRi];
     }
 
     தளம்_செய் "COMMIT", [];
-    திரும்பு சரி(ஆணை_எண்);
+    திரும்பு சரி(ANY_eN);
 }
 
 தளம்_செய் "DROP TABLE IF EXISTS ANYkaL", [];
@@ -94,80 +94,80 @@
 
 // __--- A customer buys something -------------------------------------------__
 
-வண்டி = [
-    வண்டி_ஒரு_வரிசை("P1", "பட்டுப் புடவை", 4500, 2, 5),
-    வண்டி_ஒரு_வரிசை("P2", "கைப்பேசி உறை", 349.50, 3, 18)
+vaNti = [
+    vaNti_oru_varicY("P1", "பட்டுப் புடவை", 4500, 2, 5),
+    vaNti_oru_varicY("P2", "கைப்பேசி உறை", 349.50, 3, 18)
 ];
 
-கணக்கு = வண்டி_கணக்கு(வண்டி, மெய்);      // __மெய் = within the state__
+kaNakku = vaNti_kaNakku(vaNti, மெய்);      // __மெய் = within the state__
 
 அச்சு "";
-விலைப்பட்டியல்_அச்சிடு("INV-001", "ரவி குமார்", "2026-08-20", வண்டி, கணக்கு);
+vilYppattiyal_accitu("INV-001", "ரவி குமார்", "2026-08-20", vaNti, kaNakku);
 
-விளைவு = ஆணை_இடு("ORD-001", "ரவி குமார்", "2026-08-20", வண்டி, கணக்கு.செலுத்தவேண்டியது);
+viLYvu = ANY_itu("ORD-001", "ரவி குமார்", "2026-08-20", vaNti, kaNakku.celuqqavENtiyaqu);
 அச்சு "";
-அச்சு "ஆணை: " & இயல்பு(விளைவு, "மறுக்கப்பட்டது");
+அச்சு "ஆணை: " & இயல்பு(viLYvu, "மறுக்கப்பட்டது");
 
 // __--- And one that cannot be filled ---------------------------------------__
 
-பெரிய_வண்டி = [வண்டி_ஒரு_வரிசை("P3", "வெண்கல விளக்கு", 1250, 10, 12)];
-மறுப்பு = ஆணை_இடு("ORD-002", "பிரியா", "2026-08-20", பெரிய_வண்டி, 14000);
-அச்சு "மறுக்கப்பட்டதா: " & தவறா(மறுப்பு);
+periya_vaNti = [vaNti_oru_varicY("P3", "வெண்கல விளக்கு", 1250, 10, 12)];
+maRuppu = ANY_itu("ORD-002", "பிரியா", "2026-08-20", periya_vaNti, 14000);
+அச்சு "மறுக்கப்பட்டதா: " & தவறா(maRuppu);
 
 // __The rollback has to have put the stock back exactly as it was.__
-தளம்_வினா "SELECT iruppu FROM carakkukaL WHERE kuRi = ?", ["P3"], மீதி;
-அச்சு "P3 இருப்பு: " & மீதி[0].iruppu & "  (3 = rollback restored it)";
+தளம்_வினா "SELECT iruppu FROM carakkukaL WHERE kuRi = ?", ["P3"], mIqi;
+அச்சு "P3 இருப்பு: " & mIqi[0].iruppu & "  (3 = rollback restored it)";
 
-தளம்_வினா "SELECT COUNT(*) AS எண்ணிக்கை FROM ANYkaL", [], ஆணைகள்;
-அச்சு "பதிந்த ஆணைகள்: " & ஆணைகள்[0].எண்ணிக்கை & "  (1 = the refused one left nothing)";
+தளம்_வினா "SELECT COUNT(*) AS eNNikkY FROM ANYkaL", [], ANYkaL;
+அச்சு "பதிந்த ஆணைகள்: " & ANYkaL[0].eNNikkY & "  (1 = the refused one left nothing)";
 
 // __--- The books ------------------------------------------------------------__
 // __The same order, posted as double entry. This is the part a shop usually__
 // __bolts on afterwards.__
 
-கணக்குகள் = கடை_கணக்குகள்();
-பேரேடு = [];
+kaNakkukaL = katY_kaNakkukaL();
+pErEtu = [];
 
 // __Opening capital.__
-தொடக்கம் = பரிவர்த்தனை_ஆக்கு("JV-000", "2026-04-01", "தொடக்க மூலதனம்", [
-    பற்று_வரிசை(கணக்கு_வங்கி(), 200000),
-    வரவு_வரிசை(கணக்கு_மூலதனம்(), 200000)
+qotakkam = parivarqqaZY_Akku("JV-000", "2026-04-01", "தொடக்க மூலதனம்", [
+    paRRu_varicY(kaNakku_vawki(), 200000),
+    varavu_varicY(kaNakku_mUlaqaZam(), 200000)
 ]);
-பேரேடு = மதிப்பு(பதிவிடு(பேரேடு, தொடக்கம்));
+pErEtu = மதிப்பு(paqivitu(pErEtu, qotakkam));
 
 // __The sale: the customer owes the gross, revenue takes the net, and the tax__
 // __sits in a liability until it is paid over.__
-// __Posted with பரிவர்த்தனை_ஆக்கு rather than விற்பனை_பரிவர்த்தனை: that helper__
+// __Posted with parivarqqaZY_Akku rather than viRpaZY_parivarqqaZY: that helper__
 // __applies one rate to the whole invoice, and the tax here was already worked__
 // __out per line, so recomputing it would disagree with what the customer was__
 // __charged.__
-விற்பனை = பரிவர்த்தனை_ஆக்கு("INV-001", "2026-08-20", "ரவி குமார் — INV-001", [
-    பற்று_வரிசை(கணக்கு_வாடிக்கையாளர்(), கணக்கு.செலுத்தவேண்டியது),
-    வரவு_வரிசை(கணக்கு_விற்பனை(), கணக்கு.அடிப்படை),
-    வரவு_வரிசை(கணக்கு_வரி_செலுத்த(), கணக்கு.வரி)
+viRpaZY = parivarqqaZY_Akku("INV-001", "2026-08-20", "ரவி குமார் — INV-001", [
+    paRRu_varicY(kaNakku_vAtikkYyALar(), kaNakku.celuqqavENtiyaqu),
+    varavu_varicY(kaNakku_viRpaZY(), kaNakku.atippatY),
+    varavu_varicY(kaNakku_vari_celuqqa(), kaNakku.vari)
 ]);
-பேரேடு = மதிப்பு(பதிவிடு(பேரேடு, விற்பனை));
+pErEtu = மதிப்பு(paqivitu(pErEtu, viRpaZY));
 
 // __The customer pays.__
-வரவு_பணம் = பணம்_பெறு("RCT-001", "2026-08-21", "ரவி குமார் — INV-001",
-                        கணக்கு_வங்கி(), கணக்கு_வாடிக்கையாளர்(),
-                        கணக்கு.செலுத்தவேண்டியது);
-பேரேடு = மதிப்பு(பதிவிடு(பேரேடு, வரவு_பணம்));
+varavu_paNam = paNam_peRu("RCT-001", "2026-08-21", "ரவி குமார் — INV-001",
+                        kaNakku_vawki(), kaNakku_vAtikkYyALar(),
+                        kaNakku.celuqqavENtiyaqu);
+pErEtu = மதிப்பு(paqivitu(pErEtu, varavu_paNam));
 
 அச்சு "";
 அச்சு "=== நிலுவை (what the customer still owes) ===";
-அச்சு "  " & ரூபாய்(கணக்கு_இருப்பு(பேரேடு, கணக்கு_வாடிக்கையாளர்(), "சொத்து"))
+அச்சு "  " & rUpAy(kaNakku_iruppu(pErEtu, kaNakku_vAtikkYyALar(), "சொத்து"))
       & "  (0 = paid in full)";
 அச்சு "=== வணிகவரி செலுத்தவேண்டியது (GST owed to the government) ===";
-அச்சு "  " & ரூபாய்(கணக்கு_இருப்பு(பேரேடு, கணக்கு_வரி_செலுத்த(), "பொறுப்பு"));
+அச்சு "  " & rUpAy(kaNakku_iruppu(pErEtu, kaNakku_vari_celuqqa(), "பொறுப்பு"));
 
 அச்சு "";
-இருப்பாய்வு_அச்சிடு(இருப்பாய்வு(பேரேடு, கணக்குகள்));
+iruppAyvu_accitu(இருப்பாய்வு(pErEtu, kaNakkukaL));
 
 அச்சு "";
-வருமான_அறிக்கை_அச்சிடு(வருமான_அறிக்கை(பேரேடு, கணக்குகள்));
+varumAZa_aRikkY_accitu(வருமான_அறிக்கை(pErEtu, kaNakkukaL));
 
 அச்சு "";
-இருப்புநிலை_அச்சிடு(இருப்புநிலை(பேரேடு, கணக்குகள்));
+iruppunilY_accitu(இருப்புநிலை(pErEtu, kaNakkukaL));
 
 தளம்_பிரி சீகுலைட்;

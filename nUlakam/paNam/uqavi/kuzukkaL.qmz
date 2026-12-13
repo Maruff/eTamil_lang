@@ -8,11 +8,11 @@
 
 // __Not thousands all the way up. 10,00,000 is ten lakh, and writing it__
 // __1,000,000 reads as a million to a reader who has been told it is rupees.__
-// ஆயிரம் ஆயிரமாக அல்ல; 10,00,000 என்பது பத்து லட்சம்
-அச்சு குழுக்கள்("1000000");
-அச்சு குழுக்கள்("10000000");
+// __ஆயிரம் ஆயிரமாக அல்ல; 10,00,000 என்பது பத்து latcam__
+அச்சு kuzukkaL("1000000");
+அச்சு kuzukkaL("10000000");
 
 // __Three digits or fewer are left alone.__
 // மூன்று இலக்கங்களுக்குக் குறைவானவை அப்படியே
-அச்சு குழுக்கள்("999");
-அச்சு குழுக்கள்("1000");
+அச்சு kuzukkaL("999");
+அச்சு kuzukkaL("1000");

@@ -15,5 +15,5 @@
 // __The least defensible of the five, and in use wherever material is the__
 // __biggest number on the sheet.__
 // ஐந்தில் மிகக் குறைவாக நியாயப்படுத்தக்கூடியது
-அச்சு அடிப்படை_நேரடிப்_பொருள்();
-அச்சு அடிப்படை_செல்லுபடியா(அடிப்படை_நேரடிப்_பொருள்());
+அச்சு atippatY_nEratip_poruL();
+அச்சு atippatY_cellupatiyA(atippatY_nEratip_poruL());

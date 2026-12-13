@@ -17,8 +17,8 @@
 
 // __Kept beside the ledger rather than in it, because an allocation is not a__
 // __transaction: no money moves when a receipt is matched to an invoice.__
-// ஒதுக்கீடு ஒரு பரிவர்த்தனை அல்ல; பணம் நகர்வதில்லை
-ஒதுக்கீடு = ஒதுக்கீடு_ஆக்கு(2, 1, 3000);
-அச்சு ஒதுக்கீடு["மூல_எண்"];
-அச்சு ஒதுக்கீடு["இலக்கு_எண்"];
-அச்சு ஒதுக்கீடு["தொகை_மதிப்பு"];
+// __oqukkItu ஒரு பரிவர்த்தனை அல்ல; பணம் நகர்வதில்லை__
+oqukkItu = oqukkItu_Akku(2, 1, 3000);
+அச்சு oqukkItu["mUla_eN"];
+அச்சு oqukkItu["ilakku_eN"];
+அச்சு oqukkItu["qokY_maqippu"];

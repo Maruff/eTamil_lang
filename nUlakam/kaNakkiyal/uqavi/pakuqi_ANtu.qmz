@@ -18,6 +18,6 @@
 // __An asset bought in December gets a month of depreciation, not a year's.__
 // __Under Indian rules the day count matters, not the month.__
 // டிசம்பரில் வாங்கிய சொத்துக்கு ஒரு மாதத் தேய்வே
-அச்சு பகுதி_ஆண்டு(90000, 90, 365);
-அச்சு பகுதி_ஆண்டு(90000, 365, 365);
-அச்சு பகுதி_ஆண்டு(90000, 0, 365);
+அச்சு pakuqi_ANtu(90000, 90, 365);
+அச்சு pakuqi_ANtu(90000, 365, 365);
+அச்சு pakuqi_ANtu(90000, 0, 365);

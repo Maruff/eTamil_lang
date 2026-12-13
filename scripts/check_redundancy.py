@@ -75,12 +75,18 @@ ALLOW: dict[str, str] = {
         "comments work hardest to make visible: which quantity weights which "
         "difference, and where the sign turns over.",
 
-    "( @1 < = 0 ) எனில் { திரும்பு 0 ; } திரும்பு வட்டப்_பங்கு ( @0 , @1 ) ; }":
+    "( @1 < = 0 ) எனில் { திரும்பு 0 ; } திரும்பு vattap_pawku ( @0 , @1 ) ; }":
         "மேல்வரி_தொகை and தேக்கத்_தொகை already share the formula — வட்டப்_பங்கு "
         "is the shared part. What is left is a two-line guard, and folding that "
         "into வட்டப்_பங்கு would change what its other three callers do with a "
         "negative rate. 'No rate, no charge' is these two callers' rule, not the "
         "primitive's.",
+
+    "ஒவ்வொரு oZRu இல் @0 { ( oZRu = = @1 ) எனில் { திரும்பு மெய் ; } } திரும்பு பொய் ; }":
+        "atiqqaLam_netuvaricY_uNtA (does a column list hold this name) and kuRi_uLLaqA "
+        "(does a code list hold this code) are the same loop over different kinds of "
+        "list. atiqqaLam and qittam are independent families, so neither may import "
+        "the other to share a four-line membership test.",
 
     "திரும்பு நீளம் ( @0 ) = = 0 ; }":
         "காலியா asks it of an array and காலியா_பதிவேடு of a record. The bodies "

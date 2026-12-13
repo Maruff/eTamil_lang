@@ -29,62 +29,62 @@
 // __which is the check that catches a typed address; the rest is the PSP's__
 // __business, and refusing an address it would have accepted is worse than__
 // __passing one it will reject with a clear message.__
-// முகவரி_சரியா(வி_பி_ஏ) — இது முறையான பணப்பரிமாற்ற முகவரியா
-செயல் முகவரி_சரியா(வி_பி_ஏ) {
-    (நீளம்(வி_பி_ஏ) == 0) எனில் { திரும்பு பொய்; }
+// __mukavari_cariyA(வி_பி_ஏ) — இது முறையான பணப்பரிமாற்ற முகவரியா__
+செயல் mukavari_cariyA(vi_pi_E) {
+    (நீளம்(vi_pi_E) == 0) எனில் { திரும்பு பொய்; }
 
-    பகுதிகள் = பிரி(வி_பி_ஏ, "@");
-    (நீளம்(பகுதிகள்) != 2) எனில் { திரும்பு பொய்; }
+    pakuqikaL = பிரி(vi_pi_E, "@");
+    (நீளம்(pakuqikaL) != 2) எனில் { திரும்பு பொய்; }
 
-    பெயர்ப்_பகுதி = பகுதிகள்[0];
-    கைப்_பகுதி = பகுதிகள்[1];
+    peyarp_pakuqi = pakuqikaL[0];
+    kYp_pakuqi = pakuqikaL[1];
 
-    (நீளம்(பெயர்ப்_பகுதி) == 0 அல்லது நீளம்(கைப்_பகுதி) == 0) எனில் {
+    (நீளம்(peyarp_pakuqi) == 0 அல்லது நீளம்(kYp_pakuqi) == 0) எனில் {
         திரும்பு பொய்;
     }
 
     // __A space is the one character that certainly does not belong, and the one__
     // __a person typing an address most often leaves in.__
-    (கொண்டுள்ளதா(வி_பி_ஏ, " ")) எனில் { திரும்பு பொய்; }
+    (koNtuLLaqA(vi_pi_E, " ")) எனில் { திரும்பு பொய்; }
 
     திரும்பு மெய்;
 }
 
 // __கை_பகுதி(வி_பி_ஏ) — the handle, which says which PSP holds the account__
-// கை_பகுதி(வி_பி_ஏ) — முகவரியின் பின் பகுதி; கணக்கை வைத்திருப்பவரைக் குறிக்கும்
-செயல் கை_பகுதி(வி_பி_ஏ) {
-    (முகவரி_சரியா(வி_பி_ஏ) == பொய்) எனில் { திரும்பு ""; }
-    திரும்பு பிரி(வி_பி_ஏ, "@")[1];
+// __kY_pakuqi(வி_பி_ஏ) — முகவரியின் பின் பகுதி; கணக்கை வைத்திருப்பவரைக் குறிக்கும்__
+செயல் kY_pakuqi(vi_pi_E) {
+    (mukavari_cariyA(vi_pi_E) == பொய்) எனில் { திரும்பு ""; }
+    திரும்பு பிரி(vi_pi_E, "@")[1];
 }
 
 // __--- the amount -----------------------------------------------------------__
 //
 // __தொகை_சரியா(தொகை_மதிப்பு) — is this an amount UPI will take?__
-// தொகை_சரியா(தொகை_மதிப்பு) — இதைப் பணப்பரிமாற்றம் ஏற்குமா
+// __qokY_cariyA(தொகை_மதிப்பு) — இதைப் பணப்பரிமாற்றம் ஏற்குமா__
 //
 // __Positive, and not more than two decimal places. The second is the one that__
 // __bites: an amount computed as a third of something arrives with a tail of__
 // __digits, the PSP rejects it, and the rejection reads like the payment failed__
 // __rather than like the request was malformed.__
-செயல் தொகை_சரியா(தொகை_மதிப்பு) {
-    (தொகை_மதிப்பு <= 0) எனில் { திரும்பு பொய்; }
-    திரும்பு வட்டமிடு(தொகை_மதிப்பு, 2) == தொகை_மதிப்பு;
+செயல் qokY_cariyA(qokY_maqippu) {
+    (qokY_maqippu <= 0) எனில் { திரும்பு பொய்; }
+    திரும்பு வட்டமிடு(qokY_maqippu, 2) == qokY_maqippu;
 }
 
 // __தொகை_உரை(தொகை_மதிப்பு) — the amount as UPI wants it written__
-// தொகை_உரை(தொகை_மதிப்பு) — பணப்பரிமாற்றம் எதிர்பார்க்கும் வடிவத்தில் தொகை
+// __qokY_urY(தொகை_மதிப்பு) — பணப்பரிமாற்றம் எதிர்பார்க்கும் வடிவத்தில் தொகை__
 //
 // __Always two decimal places. A decimal normalises 249.50 to 249.5, and while__
 // __most apps accept that, the spec writes rupees and paise and some payment__
 // __service providers hold you to it. Padding costs nothing; being rejected at a__
 // __counter for a missing zero costs a sale.__
-செயல் தொகை_உரை(தொகை_மதிப்பு) {
-    வட்டமிட்டது = சொல்லாக்கு(வட்டமிடு(தொகை_மதிப்பு, 2));
-    பகுதிகள் = பிரி(வட்டமிட்டது, ".");
+செயல் qokY_urY(qokY_maqippu) {
+    vattamittaqu = சொல்லாக்கு(வட்டமிடு(qokY_maqippu, 2));
+    pakuqikaL = பிரி(vattamittaqu, ".");
 
-    (நீளம்(பகுதிகள்) == 1) எனில் { திரும்பு வட்டமிட்டது & ".00"; }
-    (நீளம்(பகுதிகள்[1]) == 1) எனில் { திரும்பு வட்டமிட்டது & "0"; }
-    திரும்பு வட்டமிட்டது;
+    (நீளம்(pakuqikaL) == 1) எனில் { திரும்பு vattamittaqu & ".00"; }
+    (நீளம்(pakuqikaL[1]) == 1) எனில் { திரும்பு vattamittaqu & "0"; }
+    திரும்பு vattamittaqu;
 }
 
 // __--- percent-encoding -----------------------------------------------------__
@@ -93,21 +93,21 @@
 // __Sons" would otherwise end the parameter at the ampersand. Only what has to__
 // __be escaped is escaped: over-escaping produces a link that works and displays__
 // __wrongly in the payer's app.__
-// உரை_மறை(மூலப்_பாடம்) — இணைப்பில் பாதுகாப்பாக வைக்க உரையை விடுவிக்கும்
-செயல் உரை_மறை(மூலப்_பாடம்) {
-    வெளியே = மாற்று(மூலப்_பாடம், "%", "%25");
-    வெளியே = மாற்று(வெளியே, "&", "%26");
-    வெளியே = மாற்று(வெளியே, "=", "%3D");
-    வெளியே = மாற்று(வெளியே, "?", "%3F");
-    வெளியே = மாற்று(வெளியே, "#", "%23");
-    வெளியே = மாற்று(வெளியே, " ", "%20");
-    திரும்பு வெளியே;
+// __urY_maRY(மூலப்_பாடம்) — இணைப்பில் பாதுகாப்பாக வைக்க உரையை விடுவிக்கும்__
+செயல் urY_maRY(mUlap_pAtam) {
+    veLiyE = மாற்று(mUlap_pAtam, "%", "%25");
+    veLiyE = மாற்று(veLiyE, "&", "%26");
+    veLiyE = மாற்று(veLiyE, "=", "%3D");
+    veLiyE = மாற்று(veLiyE, "?", "%3F");
+    veLiyE = மாற்று(veLiyE, "#", "%23");
+    veLiyE = மாற்று(veLiyE, " ", "%20");
+    திரும்பு veLiyE;
 }
 
 // __--- the link -------------------------------------------------------------__
 //
 // __பணம்_இணைப்பு(விவரங்கள்) — the upi:// link behind every payment QR__
-// பணம்_இணைப்பு(பெறுநர், பெயர், தொகை, குறிப்பு) — கட்டணம் செலுத்தும் இணைப்பைக் கட்டும்
+// __paNam_iNYppu(பெறுநர், பெயர், தொகை, குறிப்பு) — கட்டணம் செலுத்தும் இணைப்பைக் கட்டும்__
 //
 // __விவரங்கள் carries what the spec names:__
 //   __pa  the payee address, required__
@@ -121,70 +121,70 @@
 // __Answers a தவறு rather than a link when the address or amount is wrong. A__
 // __malformed link becomes a QR that a shop prints, sticks to a counter, and__
 // __discovers is unscannable one customer at a time.__
-// பணம்_இணைப்பு(விவரங்கள்) — செலுத்துவோர் திறக்கக்கூடிய பணம் செலுத்தும் இணைப்பை உருவாக்கும்
-செயல் பணம்_இணைப்பு(விவரங்கள்) {
-    முகவரி = புலம்_அல்லது(விவரங்கள், "pa", "");
-    (முகவரி_சரியா(முகவரி) == பொய்) எனில் {
-        திரும்பு தவறு("செல்லாத முகவரி  (not a valid VPA): " & முகவரி);
+// __paNam_iNYppu(விவரங்கள்) — செலுத்துவோர் திறக்கக்கூடிய பணம் செலுத்தும் இணைப்பை உருவாக்கும்__
+செயல் paNam_iNYppu(vivarawkaL) {
+    mukavari = புலம்_அல்லது(vivarawkaL, "pa", "");
+    (mukavari_cariyA(mukavari) == பொய்) எனில் {
+        திரும்பு தவறு("செல்லாத முகவரி  (not a valid VPA): " & mukavari);
     }
 
-    பெயர் = புலம்_அல்லது(விவரங்கள், "pn", "");
-    (நீளம்(பெயர்) == 0) எனில் {
+    peyar = புலம்_அல்லது(vivarawkaL, "pn", "");
+    (நீளம்(peyar) == 0) எனில் {
         திரும்பு தவறு("பெறுநர் பெயர் தேவை  (a payee name is required)");
     }
 
-    இணைப்பு = "upi://pay?pa=" & உரை_மறை(முகவரி) & "&pn=" & உரை_மறை(பெயர்);
+    iNYppu = "upi://pay?pa=" & urY_maRY(mukavari) & "&pn=" & urY_maRY(peyar);
 
-    தொகை_மதிப்பு = புலம்_அல்லது(விவரங்கள், "am", 0);
-    (தொகை_மதிப்பு != 0) எனில் {
-        (தொகை_சரியா(தொகை_மதிப்பு) == பொய்) எனில் {
+    qokY_maqippu = புலம்_அல்லது(vivarawkaL, "am", 0);
+    (qokY_maqippu != 0) எனில் {
+        (qokY_cariyA(qokY_maqippu) == பொய்) எனில் {
             திரும்பு தவறு("செல்லாத தொகை  (an amount must be positive and "
-                           & "no more than two decimal places): " & தொகை_மதிப்பு);
+                           & "no more than two decimal places): " & qokY_maqippu);
         }
-        இணைப்பு = இணைப்பு & "&am=" & தொகை_உரை(தொகை_மதிப்பு);
+        iNYppu = iNYppu & "&am=" & qokY_urY(qokY_maqippu);
     }
 
     // __The currency is always INR. It is written anyway, because the spec says__
     // __so and a payer's app is entitled to insist.__
-    இணைப்பு = இணைப்பு & "&cu=INR";
+    iNYppu = iNYppu & "&cu=INR";
 
-    இணைப்பு = விருப்பத்தைச்_சேர்(இணைப்பு, "tn", புலம்_அல்லது(விவரங்கள், "tn", ""));
-    இணைப்பு = விருப்பத்தைச்_சேர்(இணைப்பு, "tr", புலம்_அல்லது(விவரங்கள், "tr", ""));
-    இணைப்பு = விருப்பத்தைச்_சேர்(இணைப்பு, "mc", புலம்_அல்லது(விவரங்கள், "mc", ""));
+    iNYppu = viruppaqqYc_cEr(iNYppu, "tn", புலம்_அல்லது(vivarawkaL, "tn", ""));
+    iNYppu = viruppaqqYc_cEr(iNYppu, "tr", புலம்_அல்லது(vivarawkaL, "tr", ""));
+    iNYppu = viruppaqqYc_cEr(iNYppu, "mc", புலம்_அல்லது(vivarawkaL, "mc", ""));
 
-    திரும்பு சரி(இணைப்பு);
+    திரும்பு சரி(iNYppu);
 }
 
 // __விருப்பத்தைச்_சேர்(இணைப்பு, பெயர், மதிப்பீடு) — append one optional parameter to a UPI link__
-// விருப்பத்தைச்_சேர்(இணைப்பு, பெயர், மதிப்பீடு) — இணைப்புடன் ஒரு விருப்ப அளபுருவைச் சேர்க்கும்
+// __viruppaqqYc_cEr(இணைப்பு, பெயர், மதிப்பீடு) — இணைப்புடன் ஒரு விருப்ப அளபுருவைச் சேர்க்கும்__
 //
 // __An empty value is dropped rather than written as an empty parameter, because some UPI apps treat a present-but-blank field as a value and refuse the link. The value is percent-encoded; a payee name with a space is otherwise a link that ends at the space.__
-செயல் விருப்பத்தைச்_சேர்(இணைப்பு, பெயர், மதிப்பீடு) {
-    (நீளம்(சொல்லாக்கு(மதிப்பீடு)) == 0) எனில் { திரும்பு இணைப்பு; }
-    திரும்பு இணைப்பு & "&" & பெயர் & "=" & உரை_மறை(சொல்லாக்கு(மதிப்பீடு));
+செயல் viruppaqqYc_cEr(iNYppu, peyar, maqippItu) {
+    (நீளம்(சொல்லாக்கு(maqippItu)) == 0) எனில் { திரும்பு iNYppu; }
+    திரும்பு iNYppu & "&" & peyar & "=" & urY_maRY(சொல்லாக்கு(maqippItu));
 }
 
 // __--- reading one back -----------------------------------------------------__
 //
 // __இணைப்பைப்_படி(இணைப்பு) — the parameters of a upi:// link, as a record__
-// இணைப்பைப்_படி(இணைப்பு) — கட்டண இணைப்பின் அளபுருக்களைப் பதிவேடாகப் படிக்கும்
+// __iNYppYp_pati(இணைப்பு) — கட்டண இணைப்பின் அளபுருக்களைப் பதிவேடாகப் படிக்கும்__
 //
 // __For checking what was printed on a sticker, and for a payer app reading what__
 // __it was handed. Values are left percent-encoded: decoding needs the reverse__
-// __of உரை_மறை and every escape a payer's app might have used, which is more__
+// __of urY_maRY and every escape a payer's app might have used, which is more__
 // __than this claims to do.__
-செயல் இணைப்பைப்_படி(இணைப்பு) {
-    (தொடங்குகிறதா(இணைப்பு, "upi://pay?") == பொய்) எனில் {
+செயல் iNYppYp_pati(iNYppu) {
+    (qotawkukiRaqA(iNYppu, "upi://pay?") == பொய்) எனில் {
         திரும்பு தவறு("upi://pay? இல் தொடங்கவில்லை  (not a UPI pay link)");
     }
 
-    வினவல் = துண்டு(இணைப்பு, 10, நீளம்(இணைப்பு) - 10);
-    விடை = {};
-    ஒவ்வொரு இணை_பகுதி இல் பிரி(வினவல், "&") {
-        இரண்டு = பிரி(இணை_பகுதி, "=");
-        (நீளம்(இரண்டு) == 2) எனில் {
-            விடை[இரண்டு[0]] = இரண்டு[1];
+    viZaval = quNtu(iNYppu, 10, நீளம்(iNYppu) - 10);
+    vitY = {};
+    ஒவ்வொரு iNY_pakuqi இல் பிரி(viZaval, "&") {
+        iraNtu = பிரி(iNY_pakuqi, "=");
+        (நீளம்(iraNtu) == 2) எனில் {
+            vitY[iraNtu[0]] = iraNtu[1];
         }
     }
-    திரும்பு சரி(விடை);
+    திரும்பு சரி(vitY);
 }

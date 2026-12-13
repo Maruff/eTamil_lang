@@ -133,12 +133,12 @@ variables, and that is where firmware keeps its state: counters, baselines, alar
 இறக்கு "nUlakam/vaZporuL/vaZporuL.qmz";
 
 நிலை எண் விளக்கு = 13;
-முனை_வெளியீடு(விளக்கு);            // once
+muZY_veLiyItu(விளக்கு);            // once
 தொடர்_தொடங்கு(115200);
 
 இடைவெளி 0.5 {                       // every half second
-    முனை_மாற்று(விளக்கு);
-    அச்சு "புகை: " & ஒப்புமை_படி(0);
+    muZY_mARRu(விளக்கு);
+    அச்சு "புகை: " & oppumY_pati(0);
 }
 ```
 
@@ -194,7 +194,7 @@ backend work is done.
 | `செயல்` with parameters and returns | crypto, JWT, bcrypt, JSON |
 | `எனில்` / `இன்றேல்`, `சுற்று`, `ஒவ்வொரு … இல்` | records whose keys are computed (`பொருள்[சாவி]`) |
 | `வடிவம்` shapes, methods, constructors | `இணை` on an array with no fixed capacity |
-| arrays of fixed length, `அணி_நிரப்பு` | lambdas that capture variables |
+| arrays of fixed length, `aNi_nirappu` | lambdas that capture variables |
 | text of fixed capacity, `&` | `உள்ளிடு` — read the serial port instead |
 | `சரி` / `தவறு` and `?` | `இறக்கு` of a module using anything in this column |
 | `அச்சு` (to serial), `இடைவெளி`, `சுழற்சி` | |
@@ -205,7 +205,7 @@ so a board cannot run out of memory an hour into a shift.
 - **Text** capacity is 48 bytes unless the manifest says otherwise. A `&` that would overflow it
   truncates and reports. Literals live in flash. Tamil stays UTF-8 and prints correctly over serial.
 - **Arrays** take their length from their literal, or from a new constructor
-  `அணி_நிரப்பு(மதிப்பு, எண்ணிக்கை)`, added to the VM too so one program runs on both. `இணை` works on
+  `aNi_nirappu(மதிப்பு, எண்ணிக்கை)`, added to the VM too so one program runs on both. `இணை` works on
   such an array up to its length.
 
 ## The hardware module: `nUlakam/vaZporuL/vaZporuL.qmz`
@@ -233,8 +233,8 @@ its board's file and names pins rather than numbers:
 ```etamil
 இறக்கு "nUlakam/vaZporuL/pIkO.qmz";
 
-முனை_வெளியீடு(விளக்கு_முனை);
-இடைவெளி 0.5 { முனை_மாற்று(விளக்கு_முனை); }
+muZY_veLiyItu(விளக்கு_முனை);
+இடைவெளி 0.5 { muZY_mARRu(விளக்கு_முனை); }
 ```
 
 Each board file binds `நிலை சொல் பலகைக்_கோப்பு` to the boards it describes, and artino refuses a
@@ -258,9 +258,9 @@ The library's own rules:
 - **Pin and time calls return plain values.** A pin that cannot be driven stops the program with the
   host's message.
 - **Opening a serial port returns `சரி`/`தவறு`**, because a port can be unplugged at any time.
-- **`காத்திரு` (a blocking pause) is for Raspberry Pi programs only**; artino refuses it in favour of
+- **`kAqqiru` (a blocking pause) is for Raspberry Pi programs only**; artino refuses it in favour of
   `இடைவெளி`.
-- **A Raspberry Pi has no analog inputs.** `ஒப்புமை_படி` there is refused with a pointer to an
+- **A Raspberry Pi has no analog inputs.** `oppumY_pati` there is refused with a pointer to an
   external ADC.
 
 ## Calling C++ libraries
@@ -280,17 +280,17 @@ header = "Servo.h"
 cpp = "Servo kaqavu;"
 
 [[function]]                # an eTamil name for a C++ call
-etamil = "கதவு_திருப்பு"
+etamil = "kaqavu_qiruppu"
 cpp = "kaqavu.write"       # called with the arguments…
 args = ["int"]              # int | num | bool | text
 returns = "void"            # void | int | num | bool | text; void when left out
 
 [[function]]
-etamil = "விளக்கு_நிறம்"
+etamil = "viLakku_niRam"
 cpp = "valayam.setPixelColor({0}, valayam.Color({1}, {2}, {3}))"   # …or a template
 args = ["int", "int", "int", "int"]
 
-[[port]]                    # a Stream as serial port 1–3, for தொடர்_திற and the rest
+[[port]]                    # a Stream as serial port 1–3, for qotar_qiRa and the rest
 number = 1
 cpp = "bus"                 # an [[object]] with begin(baud)
 boards = ["uno", "nano"]
@@ -388,14 +388,14 @@ The blink is smaller than B0's hand-written IR (3,872 B on the Uno), because B1 
 | Statements | assignment, `நிலை`, `செயல்` with parameters and returns, `எனில்`/`இன்றேல்`, `சுற்று`, `திரும்பு`, `அச்சு`, `இடைவெளி`, `சுழற்சி` |
 | Operators | `+` `-` inline; `*` `/` through the runtime (rounded and reported); comparisons; `மற்றும்` `அல்லது` short-circuiting; `இல்லை` |
 | Printing | literal text, numbers and booleans joined by `&`, formatted as the VM formats them |
-| Hardware | `முனை_வெளியீடு`, `முனை_உள்ளீடு`, `முனை_மேலிழு_உள்ளீடு`, `முனை_எழுது`, `முனை_படி`, `முனை_மாற்று`, `ஒப்புமை_படி`, `மில்லி_நொடி` |
+| Hardware | `muZY_veLiyItu`, `muZY_uLLItu`, `muZY_mElizu_uLLItu`, `muZY_ezuqu`, `muZY_pati`, `muZY_mARRu`, `oppumY_pati`, `milli_noti` |
 | Checked | a name keeps one type, conditions are true or false, arguments match parameters, board functions get the right kinds |
 | Output | an object for the board, its IR (`.ll`) for reading, and the sketch folder; `arduino-cli` runs when it is on `PATH` |
 
 Rules a reader will meet:
 - **An undeclared parameter is a number.** Write `ஈர்ம` before a parameter that takes true or false.
 - **Falling off the end of a function that returns a number returns 0.** A board has no `இன்மை`.
-- **Serial starts at 115200 baud before the program's first statement.** `தொடர்_திற` arrives with
+- **Serial starts at 115200 baud before the program's first statement.** `qotar_qiRa` arrives with
   text in B3.
 - **Literal text lives in flash on AVR** (`.progmem.data`), read back by the runtime. On an Uno that
   moved the blink from 263 to 207 bytes of RAM, even though B2 added report sites.
@@ -431,12 +431,12 @@ B3 is built in three slices, each finished and tested before the next:
 
 | Area | B3.1 |
 |---|---|
-| Arrays | of numbers or booleans, up to 255 items. The length comes from a literal (`[180, 182]`) or from `அணி_நிரப்பு(value, count)` with the count written in the source |
+| Arrays | of numbers or booleans, up to 255 items. The length comes from a literal (`[180, 182]`) or from `aNi_nirappu(value, count)` with the count written in the source |
 | Array operations | indexing and assigning an element, both bounds-checked; `ஒவ்வொரு` over a snapshot, as the VM does; `நீளம்`; assigning copies; printed as the VM prints them, `[1, 2, 3]` |
 | Text | values and variables of up to 48 bytes of UTF-8; `&` with text, numbers and booleans; `==` and `!=`; `சொல்லாக்கு`; `சொல்` parameters (copied in) and text returned from a `செயல்` |
 | Reports | an index outside its array reads 0, or the write is skipped. Text that does not fit is cut at a character boundary, so no letter is split into bytes that are not text. Both are reported once per site |
 
-`அணி_நிரப்பு` is also new in `nUlakam/atippatY/aNi.qmz`, so the same program runs on the VM.
+`aNi_nirappu` is also new in `nUlakam/atippatY/aNi.qmz`, so the same program runs on the VM.
 
 Not in B3.1:
 - **`நீளம்` of text.** The VM counts letters as grapheme clusters (`வரி` is 2), which a board cannot do cheaply, so it is refused rather than answered differently.
@@ -465,13 +465,13 @@ letter, and an index outside its array). All four example programs link for the 
 |---|---|
 | Results | `சரி`, `தவறு`, `சரியா`, `தவறா`, `மதிப்பு`, `தவறு_மதிப்பு`, `இயல்பு`, and `?` in a `செயல்` that returns a result. Every result has one layout, `{ ok, payload }` (50 bytes): the value when `சரி`, the error text when `தவறு`. A board's `தவறு` always carries text. Printed as the VM prints them, `சரி(2.5)` / `தவறு(…)` |
 | Unwrapping | `மதிப்பு` of a `தவறு` gives the zero value and is reported (the VM stops); `தவறு_மதிப்பு` of a `சரி` gives empty text, likewise |
-| Serial ports | `தொடர்_திற`, `தொடர்_வரி_படி`, `தொடர்_எழுது`, `தொடர்_வரி_எழுது`, `தொடர்_மூடு` on ports 0–3: 0 is `Serial`, 1–3 the board's hardware ports where it has them (Mega 1–3, Pico 1–2, Uno none). A port the board lacks, or one that is closed, is a `தவறு` |
+| Serial ports | `qotar_qiRa`, `qotar_vari_pati`, `qotar_ezuqu`, `qotar_vari_ezuqu`, `qotar_mUtu` on ports 0–3: 0 is `Serial`, 1–3 the board's hardware ports where it has them (Mega 1–3, Pico 1–2, Uno none). A port the board lacks, or one that is closed, is a `தவறு` |
 | Reading a line | `\r` is dropped; a line longer than 48 bytes is cut and reported. **No whole line yet is `சரி("")`**, on the VM too: `vaZporuL.qmz` turns the host's `சரி(இன்மை)` into empty text, because a board has no `இன்மை` and one answer everywhere is what lets one program run on all of them |
 | Letters | `நீளம்` of text, indexing text, and `ஒவ்வொரு` over its letters, counted as the VM counts them for Latin and Tamil: a base character with the vowel signs, virama and combining marks after it, and `\r\n` as one. Any other script is counted one code point each, and reported |
 | The string library | With letters, `nUlakam/atippatY/col.qmz` compiles for a board as written: `துண்டு`, `தேடு`, `தொடங்குகிறதா`, `முடிகிறதா`, `ஒழுங்கு` … |
 | Rounding the author asked for | `தரை`, `மேல்`, `வட்டமிடு` (up to three places). A division or multiplication inside one goes straight to the rounded answer and is never reported. That is how a checksum like `ம - 97 * தரை(ம / 97)` runs exactly |
 | Parsing | `எண்ணாக்கு` gives `சரி(number)` or a `தவறு`. More than three decimals rounds and is reported |
-| `பலகை()` | the board's name, known when compiling: `uno`, `pico`, … |
+| `palakY()` | the board's name, known when compiling: `uno`, `pico`, … |
 | Parameters | an undeclared parameter now takes the type its callers pass, rather than defaulting to a number, because `col.qmz` declares none. A parameter keeps one type; callers that disagree are an error naming both |
 
 Differences a reader will meet:
@@ -558,7 +558,7 @@ function, and each stack access past 63 bytes cost extra instructions to reach.
 | Letters are letters | Indexing text, and a local that only a `ஒவ்வொரு` over text ever sets, get a 16-byte buffer (`ARTINO_LETTER_BYTES`), not a text's 49. A longer letter is cut and reported. |
 | Constants in flash | A `நிலை` text or array of literals is a constant global: in flash on AVR, copied out only where read. An element of a number array is read alone. |
 | Sites in flash | A report site is constant: its number, its line, its text. Whether it has been reported is a bit of `artino_said`. On an Uno or Nano the text is left out: a report gives the line and number, and the sketch's `artino_sites.txt` lists every number with its full text. |
-| `பலகை()` decided now | `பலகை() == "pico"` is a constant, so the other board's branch is not in the firmware. |
+| `palakY()` decided now | `palakY() == "pico"` is a constant, so the other board's branch is not in the firmware. |
 | Ports the board has | `artino_config.h` never builds a port the board lacks. A port chosen at run time counts as any, so this is what spares an Uno the buffers for ports 1–3. |
 | Runtime | No 56-byte powers-of-ten table in RAM. The line buffers are sized to the highest port built. |
 
@@ -659,7 +659,7 @@ has a host builtin under Tamil, romanised and `_english` names (`வன்_ம�
 
 | Board | Chosen by | Pins | Serial ports | Time |
 |---|---|---|---|---|
-| sim | `ETAMIL_BOARD=sim`, and always in the browser | what a test sets, `போலி_முனை` | `sim:<name>`, or a number as an Arduino numbers them, fed by `போலி_தொடர்_ஊட்டு` | moves only when told, or by `காத்திரு` |
+| sim | `ETAMIL_BOARD=sim`, and always in the browser | what a test sets, `pOli_muZY` | `sim:<name>`, or a number as an Arduino numbers them, fed by `pOli_qotar_Uttu` | moves only when told, or by `kAqqiru` |
 | pi | a `pinctrl-bcm2711`/`bcm2835`/`bcm2712`/`rp1` GPIO chip | BCM numbers, GPIO v2 ioctls | device paths | the clock |
 | host | anything else | none: an error naming the simulated board | device paths, Linux and macOS | the clock |
 
@@ -669,9 +669,9 @@ missing device, or an Arduino port number on a real machine, is a `தவறு`
 matches the kernel's structures (a 592-byte line request, ioctl `0xC250B407`) but has not yet run on
 a Pi.
 
-**Tone and the watchdog** were in the plan for `vaZporuL` and are there now. `ஒலி_எழுப்பு` and
-`ஒலி_நிறுத்து` drive a plain speaker; they are Arduino-only and simulated on the VM. `காவல்_தொடங்கு(ms)`
-and `காவல்_புதுப்பி()` use AVR's `wdt` (the longest period not longer than asked, so it never restarts
+**Tone and the watchdog** were in the plan for `vaZporuL` and are there now. `oli_ezuppu` and
+`oli_niRuqqu` drive a plain speaker; they are Arduino-only and simulated on the VM. `kAval_qotawku(ms)`
+and `kAval_puquppi()` use AVR's `wdt` (the longest period not longer than asked, so it never restarts
 late) or the RP2040's watchdog; on the VM they do nothing. Tone is built only into programs that make
 one. Otherwise the core's Tone, and its timer interrupt, would cost every AVR sketch.
 
@@ -748,7 +748,7 @@ alongside it.
 | **B0** | Toolchain spike: hand-written IR for AVR and Cortex-M → object → precompiled library → `arduino-cli` link → upload; a C call in each direction | Blink on an Uno and a Pico, from LLVM-emitted code | 1–2 |
 | B1 | `Static` lowering: numbers, booleans, `நிலை`, functions, control flow, `இடைவெளி`, `சுழற்சி`, target machines, `--artino-gaps` | Blink and analog read from `.qmz` on Uno and Pico | 4–5 |
 | B2 | artino-rt: fixed point with reports, printing, timers; vaZporuL shim | Conformance suite passes for numbers and printing | 2 |
-| B3 | Text, fixed arrays, `அணி_நிரப்பு`, shapes, results, serial read line, DWARF lines | **qIkkAppu node in eTamil** passes procedure stages 3–5 | 3–4 |
+| B3 | Text, fixed arrays, `aNi_nirappu`, shapes, results, serial read line, DWARF lines | **qIkkAppu node in eTamil** passes procedure stages 3–5 | 3–4 |
 | B4 | `artino.toml` and shims | Servo, NeoPixel, DS18B20 examples work | 2 |
 | B5 | Simulated vaZporuL on the VM, size reports, VS Code build/upload commands, editor grammars, docs | **qIkkAppu Mega panel in eTamil** passes all acceptance tests | 3 |
 | A1–A6 | As in Track A | Corpus 111 of 111 under `--llvm`; parity runs on the development machine | 8–11 |

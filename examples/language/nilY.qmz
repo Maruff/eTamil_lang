@@ -8,37 +8,37 @@
 // __Plain assignment is unchanged: a name without நிலை is as mutable as ever.__
 
 // __Regulatory figures: set once, read everywhere, changed nowhere__
-நிலை எண் அடிப்படை_விலக்கு = 300000;
-நிலை அடுக்குகள் = [
-    {மேல்: 700000, வீதம்: 5%},
-    {மேல்: 1000000, வீதம்: 10%},
-    {மேல்: 1200000, வீதம்: 15%}
+nilY eN atippatY_vilakku = 300000;
+நிலை atukkukaL = [
+    {mEl: 700000, vIqam: 5%},
+    {mEl: 1000000, vIqam: 10%},
+    {mEl: 1200000, vIqam: 15%}
 ];
 
 // __A parameter can be fixed too: this function cannot overwrite what it was__
 // __given, only compute from it__
-செயல் வரி_கணக்கிடு(நிலை எண் வருமானம்) எண் {
-    மொத்தம் = 0;
-    கீழ் = அடிப்படை_விலக்கு;
-    ஒவ்வொரு அடுக்கு இல் அடுக்குகள் {
-        (வருமானம் > கீழ்) எனில் {
-            மேல் = அடுக்கு.மேல்;
-            (வருமானம் < மேல்) எனில் { மேல் = வருமானம்; }
-            மொத்தம் = மொத்தம் + (மேல் - கீழ்) * அடுக்கு.வீதம்;
+செயல் vari_kaNakkitu(nilY eN varumAZam) எண் {
+    moqqam = 0;
+    kIz = atippatY_vilakku;
+    ஒவ்வொரு atukku இல் atukkukaL {
+        (varumAZam > kIz) எனில் {
+            mEl = atukku.mEl;
+            (varumAZam < mEl) எனில் { mEl = varumAZam; }
+            moqqam = moqqam + (mEl - kIz) * atukku.vIqam;
         }
-        கீழ் = அடுக்கு.மேல்;
+        kIz = atukku.mEl;
     }
-    திரும்பு மொத்தம்;
+    திரும்பு moqqam;
 }
 
-அச்சு "வருமானம் 900000 — வரி: " & வரி_கணக்கிடு(900000);
-அச்சு "வருமானம் 250000 — வரி: " & வரி_கணக்கிடு(250000);
+அச்சு "வருமானம் 900000 — வரி: " & vari_kaNakkitu(900000);
+அச்சு "வருமானம் 250000 — வரி: " & vari_kaNakkitu(250000);
 
 // __A copy is free to change; the fixed original is not touched__
-நகல் = அடுக்குகள்;
-நகல்[0] = {மேல்: 700000, வீதம்: 0%};
-அச்சு "நகலின் முதல் வீதம்: " & நகல்[0].வீதம்;
-அச்சு "அசலின் முதல் வீதம்: " & அடுக்குகள்[0].வீதம்;
+nakal = atukkukaL;
+nakal[0] = {mEl: 700000, vIqam: 0%};
+அச்சு "நகலின் முதல் வீதம்: " & nakal[0].vIqam;
+அச்சு "அசலின் முதல் வீதம்: " & atukkukaL[0].vIqam;
 
 // __These would each be refused before anything ran:__
 //   __அடிப்படை_விலக்கு = 250000;          cannot assign twice__

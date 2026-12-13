@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Mohammed Maruff (Esan Maruff) <esan@etamil.in>
-// __nUlakam/celavu/pawkaLippu.qmz — பங்களிப்பு (marginal costing and CVP)__
+// __nUlakam/celavu/pawkaLippu.qmz — pawkaLippu (marginal costing and CVP)__
 // பங்களிப்பும் விளிம்புச் செலவுக் கணக்கும்
 //
 // __Marginal costing asks one question the absorption cost sheet cannot: what__
@@ -10,7 +10,7 @@
 // __Every ratio on this page is a whole-number percentage, as everywhere else__
 // __in nUlakam: 40 means forty per cent. The language has a % literal and 40%__
 // __is 0.40, so passing 40% to these functions gives an answer a hundred times__
-// __too small and nothing complains. கணிதம்/சதவீதம் divides by 100 itself.__
+// __too small and nothing complains. கணிதம்/caqavIqam divides by 100 itself.__
 //
 // __Break-even divides by contribution, so a product that contributes nothing__
 // __has no break-even point rather than an infinite one. Those return தவறு.__
@@ -20,124 +20,124 @@
 // __--- Contribution -------------------------------------------------------__
 
 // __அலகு_பங்களிப்பு(விற்பனை_விலை, மாறும்_செலவு) — contribution per unit__
-// அலகு_பங்களிப்பு(விற்பனை_விலை, மாறும்_செலவு) — ஓர் அலகின் பங்களிப்பு
-செயல் அலகு_பங்களிப்பு(விற்பனை_விலை, மாறும்_செலவு) {
-    திரும்பு விற்பனை_விலை - மாறும்_செலவு;
+// __alaku_pawkaLippu(விற்பனை_விலை, மாறும்_செலவு) — ஓர் அலகின் pawkaLippu__
+செயல் alaku_pawkaLippu(viRpaZY_vilY, mARum_celavu) {
+    திரும்பு viRpaZY_vilY - mARum_celavu;
 }
 
-// மொத்த_பங்களிப்பு(விற்பனை_விலை, மாறும்_செலவு, அலகுகள்)
+// __moqqa_pawkaLippu(விற்பனை_விலை, மாறும்_செலவு, அலகுகள்)__
 // __மொத்த_பங்களிப்பு(விற்பனை_விலை, மாறும்_செலவு, அலகுகள்) — total contribution__
-// மொத்த_பங்களிப்பு(விற்பனை_விலை, மாறும்_செலவு, அலகுகள்) — மொத்தப் பங்களிப்பு
+// __moqqa_pawkaLippu(விற்பனை_விலை, மாறும்_செலவு, அலகுகள்) — மொத்தப் pawkaLippu__
 //
 // __Unit contribution times volume: what is left to cover fixed cost and then to be profit. Not gross profit — fixed production overhead is excluded here and included there, which is exactly why marginal and absorption statements disagree when stock moves.__
-செயல் மொத்த_பங்களிப்பு(விற்பனை_விலை, மாறும்_செலவு, அலகுகள்) {
-    திரும்பு அலகு_பங்களிப்பு(விற்பனை_விலை, மாறும்_செலவு) * அலகுகள்;
+செயல் moqqa_pawkaLippu(viRpaZY_vilY, mARum_celavu, alakukaL) {
+    திரும்பு alaku_pawkaLippu(viRpaZY_vilY, mARum_celavu) * alakukaL;
 }
 
-// லாபம்(விற்பனை_விலை, மாறும்_செலவு, அலகுகள், நிலையான_செலவு)
+// __lApam(விற்பனை_விலை, மாறும்_செலவு, அலகுகள், நிலையான_செலவு)__
 //
 // __Contribution less fixed cost. Stated as a function because the order is the__
 // __whole of marginal costing: fixed cost is deducted once, from the total, and__
 // __never spread across units.__
-// லாபம்(விற்பனை_விலை, மாறும்_செலவு, அலகுகள், நிலையான_செலவு) — நிலையான செலவு போக லாபம்
-செயல் லாபம்(விற்பனை_விலை, மாறும்_செலவு, அலகுகள், நிலையான_செலவு) {
-    திரும்பு மொத்த_பங்களிப்பு(விற்பனை_விலை, மாறும்_செலவு, அலகுகள்) - நிலையான_செலவு;
+// __lApam(விற்பனை_விலை, மாறும்_செலவு, அலகுகள், நிலையான_செலவு) — நிலையான செலவு போக lApam__
+செயல் lApam(viRpaZY_vilY, mARum_celavu, alakukaL, nilYyAZa_celavu) {
+    திரும்பு moqqa_pawkaLippu(viRpaZY_vilY, mARum_celavu, alakukaL) - nilYyAZa_celavu;
 }
 
 // __--- The P/V ratio ------------------------------------------------------__
 
 // __பங்களிப்பு_விகிதம்(விற்பனை_விலை, மாறும்_செலவு) — contribution as % of price__
-// பங்களிப்பு_விகிதம்(விற்பனை_விலை, மாறும்_செலவு) — விலையில் பங்களிப்பின் சதவீதம்
+// __pawkaLippu_vikiqam(விற்பனை_விலை, மாறும்_செலவு) — விலையில் பங்களிப்பின் caqavIqam__
 //
 // __The profit-volume ratio. Because it is a ratio of one unit's figures it is__
 // __also the ratio of any quantity of them, which is what lets break-even be__
 // __computed in rupees without knowing the unit count.__
-செயல் பங்களிப்பு_விகிதம்(விற்பனை_விலை, மாறும்_செலவு) {
-    (விற்பனை_விலை == 0) எனில் {
+செயல் pawkaLippu_vikiqam(viRpaZY_vilY, mARum_celavu) {
+    (viRpaZY_vilY == 0) எனில் {
         திரும்பு தவறு("விலை பூஜ்யம்: பங்களிப்பு விகிதம் இல்லை");
     }
-    திரும்பு சரி(அலகு_பங்களிப்பு(விற்பனை_விலை, மாறும்_செலவு) / விற்பனை_விலை * 100);
+    திரும்பு சரி(alaku_pawkaLippu(viRpaZY_vilY, mARum_celavu) / viRpaZY_vilY * 100);
 }
 
 // __--- Break-even ---------------------------------------------------------__
 
-// சமநிலை_அலகுகள்(நிலையான_செலவு, விற்பனை_விலை, மாறும்_செலவு)
+// __camanilY_alakukaL(நிலையான_செலவு, விற்பனை_விலை, மாறும்_செலவு)__
 // __சமநிலை_அலகுகள்(நிலையான_செலவு, விற்பனை_விலை, மாறும்_செலவு) — break-even, in units__
-// சமநிலை_அலகுகள்(நிலையான_செலவு, விற்பனை_விலை, மாறும்_செலவு) — நட்டமும் லாபமும் இல்லாத அலகுகள்
+// __camanilY_alakukaL(நிலையான_செலவு, விற்பனை_விலை, மாறும்_செலவு) — நட்டமும் லாபமும் இல்லாத அலகுகள்__
 //
 // __Fixed cost divided by unit contribution. தவறு when contribution is zero or negative, because there is then no volume at which the product pays for itself — selling more loses more, and a break-even figure would imply a target worth chasing.__
-செயல் சமநிலை_அலகுகள்(நிலையான_செலவு, விற்பனை_விலை, மாறும்_செலவு) {
-    பங்களிப்பு = அலகு_பங்களிப்பு(விற்பனை_விலை, மாறும்_செலவு);
-    (பங்களிப்பு <= 0) எனில் {
+செயல் camanilY_alakukaL(nilYyAZa_celavu, viRpaZY_vilY, mARum_celavu) {
+    pawkaLippu = alaku_pawkaLippu(viRpaZY_vilY, mARum_celavu);
+    (pawkaLippu <= 0) எனில் {
         திரும்பு தவறு("அலகு பங்களிப்பு பூஜ்யம் அல்லது எதிர்மறை: சமநிலை இல்லை");
     }
-    திரும்பு சரி(நிலையான_செலவு / பங்களிப்பு);
+    திரும்பு சரி(nilYyAZa_celavu / pawkaLippu);
 }
 
 // __சமநிலை_மதிப்பு(நிலையான_செலவு, விற்பனை_விலை, மாறும்_செலவு) — break-even in rupees__
-// சமநிலை_மதிப்பு(நிலையான_செலவு, விற்பனை_விலை, மாறும்_செலவு) — சமநிலை விற்பனை மதிப்பு
-செயல் சமநிலை_மதிப்பு(நிலையான_செலவு, விற்பனை_விலை, மாறும்_செலவு) {
-    விடை = சமநிலை_அலகுகள்(நிலையான_செலவு, விற்பனை_விலை, மாறும்_செலவு);
-    (தவறா(விடை)) எனில் { திரும்பு விடை; }
-    திரும்பு சரி(மதிப்பு(விடை) * விற்பனை_விலை);
+// __camanilY_maqippu(நிலையான_செலவு, விற்பனை_விலை, மாறும்_செலவு) — சமநிலை விற்பனை மதிப்பு__
+செயல் camanilY_maqippu(nilYyAZa_celavu, viRpaZY_vilY, mARum_celavu) {
+    vitY = camanilY_alakukaL(nilYyAZa_celavu, viRpaZY_vilY, mARum_celavu);
+    (தவறா(vitY)) எனில் { திரும்பு vitY; }
+    திரும்பு சரி(மதிப்பு(vitY) * viRpaZY_vilY);
 }
 
 // __--- Margin of safety ---------------------------------------------------__
 
-// பாதுகாப்பு_வரம்பு(அலகுகள், நிலையான_செலவு, விற்பனை_விலை, மாறும்_செலவு)
+// __pAqukAppu_varampu(அலகுகள், நிலையான_செலவு, விற்பனை_விலை, மாறும்_செலவு)__
 //
 // __How far sales can fall before the profit goes. Negative when the plan is__
 // __already below break-even, which is information rather than an error.__
-// பாதுகாப்பு_வரம்பு(அலகுகள், நிலையான_செலவு, விற்பனை_விலை, மாறும்_செலவு) — சமநிலைக்கு மேல் உள்ள இடைவெளி
-செயல் பாதுகாப்பு_வரம்பு(அலகுகள், நிலையான_செலவு, விற்பனை_விலை, மாறும்_செலவு) {
-    சமநிலை = சமநிலை_அலகுகள்(நிலையான_செலவு, விற்பனை_விலை, மாறும்_செலவு);
-    (தவறா(சமநிலை)) எனில் { திரும்பு சமநிலை; }
-    திரும்பு சரி(அலகுகள் - மதிப்பு(சமநிலை));
+// __pAqukAppu_varampu(அலகுகள், நிலையான_செலவு, விற்பனை_விலை, மாறும்_செலவு) — சமநிலைக்கு மேல் உள்ள இடைவெளி__
+செயல் pAqukAppu_varampu(alakukaL, nilYyAZa_celavu, viRpaZY_vilY, mARum_celavu) {
+    camanilY = camanilY_alakukaL(nilYyAZa_celavu, viRpaZY_vilY, mARum_celavu);
+    (தவறா(camanilY)) எனில் { திரும்பு camanilY; }
+    திரும்பு சரி(alakukaL - மதிப்பு(camanilY));
 }
 
-// பாதுகாப்பு_விகிதம்(அலகுகள், நிலையான_செலவு, விற்பனை_விலை, மாறும்_செலவு)
+// __pAqukAppu_vikiqam(அலகுகள், நிலையான_செலவு, விற்பனை_விலை, மாறும்_செலவு)__
 // __பாதுகாப்பு_விகிதம்(அலகுகள், நிலையான_செலவு, விற்பனை_விலை, மாறும்_செலவு) — margin of safety, as a percentage__
-// பாதுகாப்பு_விகிதம்(அலகுகள், நிலையான_செலவு, விற்பனை_விலை, மாறும்_செலவு) — பாதுகாப்பு வரம்பு, சதவீதமாக
+// __pAqukAppu_vikiqam(அலகுகள், நிலையான_செலவு, விற்பனை_விலை, மாறும்_செலவு) — பாதுகாப்பு வரம்பு, சதவீதமாக__
 //
 // __How far sales can fall before break-even, relative to current volume. The percentage travels better than the absolute margin: 2,000 units of headroom means nothing until you know whether sales are 3,000 or 300,000.__
-செயல் பாதுகாப்பு_விகிதம்(அலகுகள், நிலையான_செலவு, விற்பனை_விலை, மாறும்_செலவு) {
-    (அலகுகள் == 0) எனில் {
+செயல் pAqukAppu_vikiqam(alakukaL, nilYyAZa_celavu, viRpaZY_vilY, mARum_celavu) {
+    (alakukaL == 0) எனில் {
         திரும்பு தவறு("அலகுகள் பூஜ்யம்: பாதுகாப்பு விகிதம் இல்லை");
     }
-    பாதுகாப்பு = பாதுகாப்பு_வரம்பு(அலகுகள், நிலையான_செலவு, விற்பனை_விலை, மாறும்_செலவு);
-    (தவறா(பாதுகாப்பு)) எனில் { திரும்பு பாதுகாப்பு; }
-    திரும்பு சரி(மதிப்பு(பாதுகாப்பு) / அலகுகள் * 100);
+    pAqukAppu = pAqukAppu_varampu(alakukaL, nilYyAZa_celavu, viRpaZY_vilY, mARum_celavu);
+    (தவறா(pAqukAppu)) எனில் { திரும்பு pAqukAppu; }
+    திரும்பு சரி(மதிப்பு(pAqukAppu) / alakukaL * 100);
 }
 
 // __--- Planning backwards from a target -----------------------------------__
 
-// இலக்கு_அலகுகள்(இலக்கு_லாபம், நிலையான_செலவு, விற்பனை_விலை, மாறும்_செலவு)
+// __ilakku_alakukaL(இலக்கு_லாபம், நிலையான_செலவு, விற்பனை_விலை, மாறும்_செலவு)__
 //
 // __The question a costing department is actually asked: how many must we sell__
 // __to earn this? Fixed cost and target profit are recovered from the same__
 // __contribution, so they add.__
-// இலக்கு_அலகுகள்(இலக்கு_லாபம், நிலையான_செலவு, விற்பனை_விலை, மாறும்_செலவு) — இலக்கு லாபத்துக்குத் தேவையான அலகுகள்
-செயல் இலக்கு_அலகுகள்(இலக்கு_லாபம், நிலையான_செலவு, விற்பனை_விலை, மாறும்_செலவு) {
-    பங்களிப்பு = அலகு_பங்களிப்பு(விற்பனை_விலை, மாறும்_செலவு);
-    (பங்களிப்பு <= 0) எனில் {
+// __ilakku_alakukaL(இலக்கு_லாபம், நிலையான_செலவு, விற்பனை_விலை, மாறும்_செலவு) — இலக்கு லாபத்துக்குத் தேவையான அலகுகள்__
+செயல் ilakku_alakukaL(ilakku_lApam, nilYyAZa_celavu, viRpaZY_vilY, mARum_celavu) {
+    pawkaLippu = alaku_pawkaLippu(viRpaZY_vilY, mARum_celavu);
+    (pawkaLippu <= 0) எனில் {
         திரும்பு தவறு("அலகு பங்களிப்பு பூஜ்யம் அல்லது எதிர்மறை: இலக்கு எட்டாது");
     }
-    திரும்பு சரி((நிலையான_செலவு + இலக்கு_லாபம்) / பங்களிப்பு);
+    திரும்பு சரி((nilYyAZa_celavu + ilakku_lApam) / pawkaLippu);
 }
 
 // __--- Choosing between products under a limit ----------------------------__
 
-// அலகு_வளத்திற்கு_பங்களிப்பு(விற்பனை_விலை, மாறும்_செலவு, வள_அலகுகள்)
+// __alaku_vaLaqqiRku_pawkaLippu(விற்பனை_விலை, மாறும்_செலவு, வள_அலகுகள்)__
 //
 // __Contribution per unit of the scarce resource, which is the ranking rule when__
 // __something other than demand is the constraint — machine hours, a key__
 // __material, a licence. Ranking by contribution per *product* is the standard__
 // __mistake; it is right only when every product consumes the constraint__
 // __equally.__
-// அலகு_வளத்திற்கு_பங்களிப்பு(விற்பனை_விலை, மாறும்_செலவு, வள_அலகுகள்) — அரிய வளத்தின் ஒரு அலகுக்குப் பங்களிப்பு
-செயல் அலகு_வளத்திற்கு_பங்களிப்பு(விற்பனை_விலை, மாறும்_செலவு, வள_அலகுகள்) {
-    (வள_அலகுகள் <= 0) எனில் {
+// __alaku_vaLaqqiRku_pawkaLippu(விற்பனை_விலை, மாறும்_செலவு, வள_அலகுகள்) — அரிய வளத்தின் ஒரு அலகுக்குப் pawkaLippu__
+செயல் alaku_vaLaqqiRku_pawkaLippu(viRpaZY_vilY, mARum_celavu, vaLa_alakukaL) {
+    (vaLa_alakukaL <= 0) எனில் {
         திரும்பு தவறு("வள அலகுகள் பூஜ்யம்: தரவரிசை இல்லை");
     }
-    திரும்பு சரி(அலகு_பங்களிப்பு(விற்பனை_விலை, மாறும்_செலவு) / வள_அலகுகள்);
+    திரும்பு சரி(alaku_pawkaLippu(viRpaZY_vilY, mARum_celavu) / vaLa_alakukaL);
 }

@@ -20,9 +20,9 @@
 // __A heading and the sentence under it are two paragraphs and one idea.__
 // __Embedding them separately gives two weak vectors instead of one good one.__
 // தலைப்பும் அதன் கீழ் உள்ள வரியும் இரு பத்திகள், ஒரே கருத்து
-பத்திகள் = ["தலைப்பு", "அதன் கீழ் ஒரு சிறு வரி.", "வேறொரு நீண்ட பத்தி இங்கே."];
-அச்சு நீளம்(பத்திகளை_ஒன்றிணை(பத்திகள், 80));
+paqqikaL = ["தலைப்பு", "அதன் கீழ் ஒரு சிறு வரி.", "வேறொரு நீண்ட பத்தி இங்கே."];
+அச்சு நீளம்(paqqikaLY_oZRiNY(paqqikaL, 80));
 
 // __With a small enough limit nothing is merged.__
 // எல்லை சிறியதானால் ஒன்றும் இணைக்கப்படுவதில்லை
-அச்சு நீளம்(பத்திகளை_ஒன்றிணை(பத்திகள், 5));
+அச்சு நீளம்(paqqikaLY_oZRiNY(paqqikaL, 5));

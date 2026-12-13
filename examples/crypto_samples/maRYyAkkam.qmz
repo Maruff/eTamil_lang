@@ -18,56 +18,56 @@
 //
 // __A real program reads this from the environment or asks for it. It does not__
 // __keep it in the source, and it does not write it next to the file it protects.__
-என்_விசை = மறை_விசை();
+eZ_vicY = மறை_விசை();
 
 // __--- encrypt --------------------------------------------------------------__
-கணக்கு = "வாடகை,செலவு,25000
+kaNakku = "வாடகை,செலவு,25000
 விற்பனை,வரவு,184500";
 
-மறையீடு = மறை(கணக்கு, என்_விசை);
+maRYyItu = மறை(kaNakku, eZ_vicY);
 
-அச்சு "மூலம்    : " & நீளம்(கணக்கு) & " எழுத்து";
-அச்சு "மறையீடு  : " & நீளம்(மறையீடு) & " எழுத்து (base64)";
+அச்சு "மூலம்    : " & நீளம்(kaNakku) & " எழுத்து";
+அச்சு "மறையீடு  : " & நீளம்(maRYyItu) & " எழுத்து (base64)";
 அச்சு "";
 
 // __The same text encrypted twice is not the same ciphertext, because the salt__
 // __and nonce are fresh each time. Without that, a ledger full of repeated__
 // __amounts would leak which rows match.__
-அச்சு "இருமுறை வேறுபடுமா : " & (மறை(கணக்கு, என்_விசை) != மறை(கணக்கு, என்_விசை));
+அச்சு "இருமுறை வேறுபடுமா : " & (மறை(kaNakku, eZ_vicY) != மறை(kaNakku, eZ_vicY));
 அச்சு "";
 
 // __--- write it, read it back ----------------------------------------------__
 கோப்பு_திற "kaNakku.enc", "write";
-கோப்பு_எழுது "kaNakku.enc", மறையீடு;
+கோப்பு_எழுது "kaNakku.enc", maRYyItu;
 கோப்பு_மூடு "kaNakku.enc";
 
-கோப்பு_படி "kaNakku.enc", கோப்பிலிருந்து;
+கோப்பு_படி "kaNakku.enc", kOppilirunqu;
 
 // __--- decrypt --------------------------------------------------------------__
 //
 // __வெளிப்படு answers a *result*, not the text. A wrong passphrase and a__
 // __tampered file are things a program handles, so they are values — not errors__
 // __that stop it. `?` and `இயல்பு` work on this like on any other result.__
-விடை = வெளிப்படு(கோப்பிலிருந்து, என்_விசை);
+vitY = வெளிப்படு(kOppilirunqu, eZ_vicY);
 
-(சரியா(விடை)) எனில் {
+(சரியா(vitY)) எனில் {
     அச்சு "மறைநீக்கியது :";
-    அச்சு மதிப்பு(விடை);
+    அச்சு மதிப்பு(vitY);
 }
 இன்றேல் {
-    அச்சு "தோல்வி : " & தவறு_மதிப்பு(விடை);
+    அச்சு "தோல்வி : " & தவறு_மதிப்பு(vitY);
 }
 அச்சு "";
 
 // __--- the failures, which are the point -----------------------------------__
 
 // __A wrong passphrase is refused, and says only that. It does not say how wrong.__
-தவறான_விசை = வெளிப்படு(கோப்பிலிருந்து, "வேறு கடவுச்சொல்");
-அச்சு "தவறான கடவுச்சொல் : " & தவறா(தவறான_விசை);
+qavaRAZa_vicY = வெளிப்படு(kOppilirunqu, "வேறு கடவுச்சொல்");
+அச்சு "தவறான கடவுச்சொல் : " & தவறா(qavaRAZa_vicY);
 
 // __Text that was never encrypted is refused before any key is derived.__
-வேறு_உரை = வெளிப்படு("இது வெறும் வாக்கியம்", என்_விசை);
-அச்சு "மறையாக்கப்படாத உரை : " & தவறா(வேறு_உரை);
+vERu_urY = வெளிப்படு("இது வெறும் வாக்கியம்", eZ_vicY);
+அச்சு "மறையாக்கப்படாத உரை : " & தவறா(vERu_urY);
 
 // __The third failure is the one that matters most and is not shown here, because__
 // __demonstrating it needs a substring and this file deliberately imports nothing:__

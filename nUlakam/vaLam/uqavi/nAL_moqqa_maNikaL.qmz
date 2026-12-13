@@ -7,16 +7,16 @@
 இறக்கு "../nEraqqAL.qmz";
 இறக்கு "../paqivu.qmz";
 
-தாள் = [நேர_உள்ளீடு("E1", "2026-03-02", "S2a", 6, மெய்),
-         நேர_உள்ளீடு("E1", "2026-03-02", "S2b", 6, மெய்),
-         நேர_உள்ளீடு("E2", "2026-03-02", "S2a", 8, மெய்)];
+qAL = [nEra_uLLItu("E1", "2026-03-02", "S2a", 6, மெய்),
+         nEra_uLLItu("E1", "2026-03-02", "S2b", 6, மெய்),
+         nEra_uLLItu("E2", "2026-03-02", "S2a", 8, மெய்)];
 
 // __Six hours on one task and six on another is twelve hours in a day, and no__
 // __amount of checking either line on its own will say so.__
 // ஒரு பணியில் ஆறு, மற்றொன்றில் ஆறு — நாளில் பன்னிரண்டு
-அச்சு நாள்_மொத்த_மணிகள்(தாள், "E1", "2026-03-02");
+அச்சு nAL_moqqa_maNikaL(qAL, "E1", "2026-03-02");
 
 // __Only that person and only that day.__
 // அவரும், அந்த நாளும் மட்டுமே
-அச்சு நாள்_மொத்த_மணிகள்(தாள், "E2", "2026-03-02");
-அச்சு நாள்_மொத்த_மணிகள்(தாள், "E1", "2026-03-03");
+அச்சு nAL_moqqa_maNikaL(qAL, "E2", "2026-03-02");
+அச்சு nAL_moqqa_maNikaL(qAL, "E1", "2026-03-03");

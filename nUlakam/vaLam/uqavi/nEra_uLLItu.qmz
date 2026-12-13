@@ -7,18 +7,18 @@
 இறக்கு "../nEraqqAL.qmz";
 இறக்கு "../paqivu.qmz";
 
-உள்ளீடு = நேர_உள்ளீடு("E1", "2026-03-02", "S2a", 8, மெய்);
+uLLItu = nEra_uLLItu("E1", "2026-03-02", "S2a", 8, மெய்);
 
-அச்சு உள்ளீடு["மணிகள்"];
-அச்சு உள்ளீடு["பணிக்_குறி"];
+அச்சு uLLItu["maNikaL"];
+அச்சு uLLItu["paNik_kuRi"];
 
 // __A new entry starts as a draft. Nothing is costed until it has been through__
 // __submission and approval, so a sheet somebody is still typing cannot__
 // __appear in a project's actual cost.__
 // புதிய பதிவு வரைவாகவே தொடங்கும்
-அச்சு உள்ளீடு["நிலைமை"];
+அச்சு uLLItu["nilYmY"];
 
 // __Whether the time is chargeable is recorded on the entry, because the same__
 // __person on the same day may do both.__
 // கட்டணத்துக்கு உரியதா என்பது பதிவிலேயே; ஒரே நாளில் இரண்டும் இருக்கலாம்
-அச்சு உள்ளீடு["கட்டணத்துக்குரியதா"];
+அச்சு uLLItu["kattaNaqqukkuriyaqA"];

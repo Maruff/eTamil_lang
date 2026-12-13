@@ -16,5 +16,5 @@
 // __product has no reason to use anything else, and a factory making two has__
 // __every reason not to.__
 // ஒவ்வொரு அலகும் ஒரே உழைப்பை எடுத்தால் மட்டுமே இது சரி
-அச்சு அடிப்படை_அலகுகள்();
-அச்சு அடிப்படை_செல்லுபடியா(அடிப்படை_அலகுகள்());
+அச்சு atippatY_alakukaL();
+அச்சு atippatY_cellupatiyA(atippatY_alakukaL());

@@ -10,7 +10,7 @@
 // __The five that must be escaped, and everything else passing through as it__
 // __is — including Tamil, which JSON carries as itself.__
 // மறைக்க வேண்டிய ஐந்து; மற்றவை அப்படியே, தமிழ் உட்பட
-அச்சு எழுத்து_மறை("\"");
-அச்சு எழுத்து_மறை("\\");
-அச்சு எழுத்து_மறை("\n");
-அச்சு எழுத்து_மறை("அ");
+அச்சு ezuqqu_maRY("\"");
+அச்சு ezuqqu_maRY("\\");
+அச்சு ezuqqu_maRY("\n");
+அச்சு ezuqqu_maRY("அ");

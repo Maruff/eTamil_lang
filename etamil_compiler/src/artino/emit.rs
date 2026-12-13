@@ -135,7 +135,7 @@ pub fn compile(
         let layout = LLVMCreateTargetDataLayout(machine);
         LLVMSetModuleDataLayout(module, layout);
 
-        // host-small is the host, built another way: பலகை() answers "host" on both.
+        // host-small is the host, built another way: palakY() answers "host" on both.
         let name = if board.name == "host-small" {
             "host"
         } else {
@@ -261,7 +261,7 @@ struct Emitter {
     /// For each statement being lowered, innermost last: the block before it,
     /// where its temporaries' lifetimes start, and those temporaries.
     scopes: Vec<(LLVMBasicBlockRef, Vec<LLVMValueRef>)>,
-    /// What பலகை() answers.
+    /// What palakY() answers.
     board: &'static str,
     /// The program's வடிவங்கள், and the struct type each is.
     shapes: Vec<ShapeInfo>,
@@ -630,7 +630,7 @@ impl Emitter {
             && self.target(name).is_ok_and(|(_, ty)| ty == Ty::Text)
     }
 
-    /// Text known when compiling: a literal, or பலகை().
+    /// Text known when compiling: a literal, or palakY().
     fn known_text(&self, expr: &Expr) -> Option<String> {
         match expr {
             Expr::String(text) => Some(text.clone()),
@@ -1796,7 +1796,7 @@ impl Emitter {
                     Ok((self.call(runtime, &mut [a, b, site]), Ty::Num))
                 }
                 Expr::Comparison { op, left, right } => {
-                    // பலகை() == "pico" is decided now, so the other board's
+                    // palakY() == "pico" is decided now, so the other board's
                     // branch is not in the firmware at all.
                     if let (Some(a), Some(b), "==" | "!=") =
                         (self.known_text(left), self.known_text(right), op.as_str())

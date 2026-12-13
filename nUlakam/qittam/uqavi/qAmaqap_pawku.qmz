@@ -11,12 +11,12 @@
 இறக்கு "../Ittu_maqippu.qmz";
 இறக்கு "../oppanqa_vakY.qmz";
 
-தொடர்புகள் = [தொடர்பு_ஆக்கு("P", "Q", "முடிவு_தொடக்கம்", 7),
-               தொடர்பு_ஆக்கு("Q", "R", "முடிவு_தொடக்கம்", 3)];
+qotarpukaL = [qotarpu_Akku("P", "Q", "முடிவு_தொடக்கம்", 7),
+               qotarpu_Akku("Q", "R", "முடிவு_தொடக்கம்", 3)];
 
 // __A quarter of a schedule spent waiting is a schedule with a quarter of its__
 // __length available for nothing more than better sequencing.__
 // காத்திருப்பில் கழியும் பகுதி, சிறந்த வரிசையால் மீட்கக்கூடியது
-அச்சு வட்டமிடு(தாமதப்_பங்கு(தொடர்புகள், 40), 4);
-அச்சு தாமதப்_பங்கு([], 40);
-அச்சு தாமதப்_பங்கு(தொடர்புகள், 0);
+அச்சு வட்டமிடு(qAmaqap_pawku(qotarpukaL, 40), 4);
+அச்சு qAmaqap_pawku([], 40);
+அச்சு qAmaqap_pawku(qotarpukaL, 0);

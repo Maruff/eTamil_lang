@@ -13,19 +13,19 @@
 இறக்கு "nUlakam/vaZporuL/vaZporuL.qmz";
 
 // __What the library gives for a sensor that did not answer__
-நிலை எண் இணைப்பில்லை = 0 - 127;
+nilY eN iNYppillY = 0 - 127;
 
-உணரி_தொடங்கு();
-காத்திருக்காதே();
-அச்சு "உணரிகள்: " & உணரிகள்();
-வெப்பம்_கேள்();
+uNari_qotawku();
+kAqqirukkAqE();
+அச்சு "உணரிகள்: " & uNarikaL();
+veppam_kEL();
 
 இடைவெளி 1 {
-    வெப்பம் = வெப்பம்_படி(0);
-    (வெப்பம் == இணைப்பில்லை) எனில் {
+    veppam = veppam_pati(0);
+    (veppam == iNYppillY) எனில் {
         அச்சு "உணரி பதில் தரவில்லை";
     } இன்றேல் {
-        அச்சு "வெப்பம் " & வட்டமிடு(வெப்பம், 1) & " °C";
+        அச்சு "வெப்பம் " & வட்டமிடு(veppam, 1) & " °C";
     }
-    வெப்பம்_கேள்();
+    veppam_kEL();
 }
