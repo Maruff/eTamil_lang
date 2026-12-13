@@ -21,24 +21,24 @@ cpp = "OneWire onewire(2);"
 cpp = "DallasTemperature unarvi(&onewire);"
 
 [[function]]
-etamil = "உணரி_தொடங்கு"
+etamil = "uNari_qotawku"
 cpp = "unarvi.begin"
 
 [[function]]
-etamil = "காத்திருக்காதே"          # ask, and come back for the answer later
+etamil = "kAqqirukkAqE"          # ask, and come back for the answer later
 cpp = "unarvi.setWaitForConversion(false)"
 
 [[function]]
-etamil = "உணரிகள்"                # how many answered on the wire
+etamil = "uNarikaL"                # how many answered on the wire
 cpp = "unarvi.getDeviceCount"
 returns = "int"
 
 [[function]]
-etamil = "வெப்பம்_கேள்"
+etamil = "veppam_kEL"
 cpp = "unarvi.requestTemperatures"
 
 [[function]]
-etamil = "வெப்பம்_படி"             # °C of the n-th sensor; -127 if it did not answer
+etamil = "veppam_pati"             # °C of the n-th sensor; -127 if it did not answer
 cpp = "unarvi.getTempCByIndex"
 args = ["int"]
 returns = "num"

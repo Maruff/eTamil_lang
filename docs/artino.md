@@ -280,13 +280,13 @@ header = "Servo.h"
 cpp = "Servo kaqavu;"
 
 [[function]]                # an eTamil name for a C++ call
-etamil = "கதவு_திருப்பு"
+etamil = "kaqavu_qiruppu"
 cpp = "kaqavu.write"       # called with the arguments…
 args = ["int"]              # int | num | bool | text
 returns = "void"            # void | int | num | bool | text; void when left out
 
 [[function]]
-etamil = "விளக்கு_நிறம்"
+etamil = "viLakku_niRam"
 cpp = "valayam.setPixelColor({0}, valayam.Color({1}, {2}, {3}))"   # …or a template
 args = ["int", "int", "int", "int"]
 

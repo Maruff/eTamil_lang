@@ -14,16 +14,16 @@ header = "Servo.h"
 cpp = "Servo kaqavu;"
 
 [[function]]
-etamil = "கதவு_இணை"          # the pin its signal wire is on
+etamil = "kaqavu_iNY"          # the pin its signal wire is on
 cpp = "kaqavu.attach"
 args = ["int"]
 
 [[function]]
-etamil = "கதவு_திருப்பு"      # degrees, 0 to 180
+etamil = "kaqavu_qiruppu"      # degrees, 0 to 180
 cpp = "kaqavu.write"
 args = ["int"]
 
 [[function]]
-etamil = "கதவு_கோணம்"        # where it was last sent
+etamil = "kaqavu_kONam"        # where it was last sent
 cpp = "kaqavu.read"
 returns = "int"
