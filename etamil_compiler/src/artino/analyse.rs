@@ -224,73 +224,73 @@ pub struct Intrinsic {
 
 pub const INTRINSICS: &[Intrinsic] = &[
     Intrinsic {
-        name: "முனை_வெளியீடு",
+        name: "muZY_veLiyItu",
         shim: "artino_pin_output",
         args: &[Arg::Int],
         ret: Ret::Void,
     },
     Intrinsic {
-        name: "முனை_உள்ளீடு",
+        name: "muZY_uLLItu",
         shim: "artino_pin_input",
         args: &[Arg::Int],
         ret: Ret::Void,
     },
     Intrinsic {
-        name: "முனை_மேலிழு_உள்ளீடு",
+        name: "muZY_mElizu_uLLItu",
         shim: "artino_pin_input_pullup",
         args: &[Arg::Int],
         ret: Ret::Void,
     },
     Intrinsic {
-        name: "முனை_எழுது",
+        name: "muZY_ezuqu",
         shim: "artino_pin_write",
         args: &[Arg::Int, Arg::Flag],
         ret: Ret::Void,
     },
     Intrinsic {
-        name: "முனை_படி",
+        name: "muZY_pati",
         shim: "artino_pin_read",
         args: &[Arg::Int],
         ret: Ret::Flag,
     },
     Intrinsic {
-        name: "முனை_மாற்று",
+        name: "muZY_mARRu",
         shim: "artino_pin_toggle",
         args: &[Arg::Int],
         ret: Ret::Void,
     },
     Intrinsic {
-        name: "ஒப்புமை_படி",
+        name: "oppumY_pati",
         shim: "artino_analog_read",
         args: &[Arg::Int],
         ret: Ret::Int,
     },
     Intrinsic {
-        name: "மில்லி_நொடி",
+        name: "milli_noti",
         shim: "artino_millis",
         args: &[],
         ret: Ret::Millis,
     },
     Intrinsic {
-        name: "ஒலி_எழுப்பு",
+        name: "oli_ezuppu",
         shim: "artino_tone",
         args: &[Arg::Int, Arg::Int],
         ret: Ret::Void,
     },
     Intrinsic {
-        name: "ஒலி_நிறுத்து",
+        name: "oli_niRuqqu",
         shim: "artino_no_tone",
         args: &[Arg::Int],
         ret: Ret::Void,
     },
     Intrinsic {
-        name: "காவல்_தொடங்கு",
+        name: "kAval_qotawku",
         shim: "artino_watchdog_begin",
         args: &[Arg::Int],
         ret: Ret::Void,
     },
     Intrinsic {
-        name: "காவல்_புதுப்பி",
+        name: "kAval_puquppi",
         shim: "artino_watchdog_feed",
         args: &[],
         ret: Ret::Void,
@@ -300,27 +300,27 @@ pub const INTRINSICS: &[Intrinsic] = &[
 /// vaZporuL functions artino recognises and does not build, with why.
 const NOT_ON_A_BOARD: &[(&str, &str)] = &[
     (
-        "காத்திரு",
-        "a blocking pause (காத்திரு) — a paused board misses input; use இடைவெளி",
+        "kAqqiru",
+        "a blocking pause (kAqqiru) — a paused board misses input; use இடைவெளி",
     ),
     (
-        "போலி_முனை",
+        "pOli_muZY",
         "the simulated board (போலி_*) — it exists only under ETAMIL_BOARD=sim",
     ),
     (
-        "போலி_ஒப்புமை",
+        "pOli_oppumY",
         "the simulated board (போலி_*) — it exists only under ETAMIL_BOARD=sim",
     ),
     (
-        "போலி_நேரம்",
+        "pOli_nEram",
         "the simulated board (போலி_*) — it exists only under ETAMIL_BOARD=sim",
     ),
     (
-        "போலி_தொடர்_ஊட்டு",
+        "pOli_qotar_Uttu",
         "the simulated board (போலி_*) — it exists only under ETAMIL_BOARD=sim",
     ),
     (
-        "போலி_தொடர்_வெளியீடு",
+        "pOli_qotar_veLiyItu",
         "the simulated board (போலி_*) — it exists only under ETAMIL_BOARD=sim",
     ),
 ];
@@ -348,7 +348,7 @@ pub enum Builtin {
     Ceil,
     /// வட்டமிடு(n, places) — half away from zero; places written in the source.
     Round,
-    /// பலகை() — the board's name, known when compiling.
+    /// palakY() — the board's name, known when compiling.
     Board,
     SerialOpen,
     SerialReadLine,
@@ -376,12 +376,12 @@ pub fn builtin(name: &str) -> Option<Builtin> {
         "மேல்" | "mEl" | "_ceil" => Some(Builtin::Ceil),
         "வட்டமிடு" | "vattamitu" | "_round" => Some(Builtin::Round),
         // nUlakam/vaZporuL/vaZporuL.qmz, whose VM bodies are not compiled for a board.
-        "பலகை" => Some(Builtin::Board),
-        "தொடர்_திற" => Some(Builtin::SerialOpen),
-        "தொடர்_வரி_படி" => Some(Builtin::SerialReadLine),
-        "தொடர்_எழுது" => Some(Builtin::SerialWrite),
-        "தொடர்_வரி_எழுது" => Some(Builtin::SerialWriteLine),
-        "தொடர்_மூடு" => Some(Builtin::SerialClose),
+        "palakY" => Some(Builtin::Board),
+        "qotar_qiRa" => Some(Builtin::SerialOpen),
+        "qotar_vari_pati" => Some(Builtin::SerialReadLine),
+        "qotar_ezuqu" => Some(Builtin::SerialWrite),
+        "qotar_vari_ezuqu" => Some(Builtin::SerialWriteLine),
+        "qotar_mUtu" => Some(Builtin::SerialClose),
         _ => None,
     }
 }
@@ -2291,8 +2291,8 @@ mod tests {
         let program = analyse(&load(
             "இறக்கு \"nUlakam/vaZporuL/vaZporuL.qmz\";\n\
              நிலை எண் விளக்கு = 13;\n\
-             முனை_வெளியீடு(விளக்கு);\n\
-             இடைவெளி 0.5 { முனை_மாற்று(விளக்கு); }",
+             muZY_veLiyItu(விளக்கு);\n\
+             இடைவெளி 0.5 { muZY_mARRu(விளக்கு); }",
         ))
         .expect("builds");
         assert_eq!(program.schedules.len(), 1);
@@ -2408,9 +2408,9 @@ mod tests {
     #[test]
     fn a_board_never_pauses() {
         let found = refusals(&load(
-            "இறக்கு \"nUlakam/vaZporuL/vaZporuL.qmz\";\nகாத்திரு(100);",
+            "இறக்கு \"nUlakam/vaZporuL/vaZporuL.qmz\";\nkAqqiru(100);",
         ));
-        assert!(found.iter().any(|f| f.contains("காத்திரு")), "{:?}", found);
+        assert!(found.iter().any(|f| f.contains("kAqqiru")), "{:?}", found);
     }
 
     #[test]
@@ -2446,7 +2446,7 @@ mod tests {
             "{:?}",
             found
         );
-        let found = errors("இறக்கு \"nUlakam/vaZporuL/vaZporuL.qmz\";\nமுனை_எழுது(13, 1);");
+        let found = errors("இறக்கு \"nUlakam/vaZporuL/vaZporuL.qmz\";\nmuZY_ezuqu(13, 1);");
         assert!(
             found.iter().any(|e| e.contains("wants true or false")),
             "{:?}",

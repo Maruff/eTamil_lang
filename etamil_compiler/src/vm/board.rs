@@ -30,11 +30,11 @@ enum Mode {
 
 #[derive(Default)]
 struct SimPort {
-    /// Lines fed in by போலி_தொடர்_ஊட்டு, not yet read.
+    /// Lines fed in by pOli_qotar_Uttu, not yet read.
     incoming: VecDeque<String>,
     /// Written, not yet ended by a newline.
     partial: String,
-    /// Whole lines written since போலி_தொடர்_வெளியீடு last asked.
+    /// Whole lines written since pOli_qotar_veLiyItu last asked.
     lines: Vec<String>,
 }
 
@@ -159,7 +159,7 @@ pub fn pin_mode(pin: i64, mode: &str) -> Result<(), String> {
 fn mode_of(b: &Board, pin: i64) -> Result<Mode, String> {
     b.modes.get(&pin).copied().ok_or_else(|| {
         format!(
-            "முனை {} க்கு வகை இல்லை  (pin {} has no mode yet: call முனை_வெளியீடு or முனை_உள்ளீடு first)",
+            "முனை {} க்கு வகை இல்லை  (pin {} has no mode yet: call muZY_veLiyItu or muZY_uLLItu first)",
             pin, pin
         )
     })
@@ -226,7 +226,7 @@ pub fn tone(pin: i64, hz: Option<i64>) -> Result<(), String> {
             Ok(())
         }
         _ => Err(format!(
-            "இந்தப் பலகையில் ஒலி இல்லை  (this board makes no tones: on pin {}, drive an active buzzer with முனை_எழுது)",
+            "இந்தப் பலகையில் ஒலி இல்லை  (this board makes no tones: on pin {}, drive an active buzzer with muZY_ezuqu)",
             pin
         )),
     })
@@ -384,7 +384,7 @@ fn sim_board<T>(what: &str, f: impl FnOnce(&mut Board) -> T) -> Result<T, String
 }
 
 pub fn sim_set_pin(pin: i64, high: bool) -> Result<(), String> {
-    sim_board("போலி_முனை", |b| {
+    sim_board("pOli_muZY", |b| {
         b.levels.insert(pin, high);
     })
 }
@@ -396,17 +396,17 @@ pub fn sim_set_analog(pin: i64, value: i64) -> Result<(), String> {
             value
         ));
     }
-    sim_board("போலி_ஒப்புமை", |b| {
+    sim_board("pOli_oppumY", |b| {
         b.analogs.insert(pin, value);
     })
 }
 
 pub fn sim_advance_ms(ms: u64) -> Result<(), String> {
-    sim_board("போலி_நேரம்", |b| b.sim_ms += ms)
+    sim_board("pOli_nEram", |b| b.sim_ms += ms)
 }
 
 pub fn sim_feed(device: &str, line: &str) -> Result<(), String> {
-    sim_board("போலி_தொடர்_ஊட்டு", |b| {
+    sim_board("pOli_qotar_Uttu", |b| {
         let port = b.sim_ports.entry(sim_name(device)).or_default();
         for piece in line.split('\n') {
             port.incoming
@@ -416,10 +416,9 @@ pub fn sim_feed(device: &str, line: &str) -> Result<(), String> {
 }
 
 pub fn sim_output(device: &str) -> Result<Vec<String>, String> {
-    sim_board(
-        "போலி_தொடர்_வெளியீடு",
-        |b| std::mem::take(&mut b.sim_ports.entry(sim_name(device)).or_default().lines),
-    )
+    sim_board("pOli_qotar_veLiyItu", |b| {
+        std::mem::take(&mut b.sim_ports.entry(sim_name(device)).or_default().lines)
+    })
 }
 
 // --- a real serial port, on Linux and macOS ---------------------------------------------------
