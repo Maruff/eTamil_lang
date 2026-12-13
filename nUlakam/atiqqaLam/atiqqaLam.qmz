@@ -48,6 +48,17 @@
 // atiqqaLam_எண்ணா(மதிப்பு_) — a number (whole or not)
 செயல் atiqqaLam_எண்ணா(மதிப்பு_) { திரும்பு வகை(மதிப்பு_) == "a number"; }
 
+// atiqqaLam_உரையிலிருந்து_முழு_எண்(உரை_) — சரி(n) for text made only of digits (1 to 9 of them), else தவறு
+// __a URL query string is text; "1e2", " 5", "-3" and "" are not numbers a report should accept.__
+செயல் atiqqaLam_உரையிலிருந்து_முழு_எண்(உரை_) {
+    (இல்லை atiqqaLam_உரையா(உரை_)) எனில் { திரும்பு தவறு("எண் உரையாக வர வேண்டும்  (a number must arrive as text)"); }
+    (நீளம்(உரை_) < 1 அல்லது நீளம்(உரை_) > 9) எனில் { திரும்பு தவறு("எண்ணில் 1 முதல் 9 இலக்கங்கள்  (1 to 9 digits)"); }
+    ஒவ்வொரு எ_இடம் இல் [0, 1, 2, 3, 4, 5, 6, 7, 8] {
+        (எ_இடம் < நீளம்(உரை_)) எனில் { (இல்லை atiqqaLam_இலக்கமா(துண்டு(உரை_, எ_இடம், 1))) எனில் { திரும்பு தவறு("இலக்கங்கள் மட்டும்  (digits only)"); } }
+    }
+    திரும்பு எண்ணாக்கு(உரை_);
+}
+
 // --- naL: dates arrive as text and a bad one must be refused, not crash the request ---
 
 // atiqqaLam_இலக்கமா(எழுத்து) — one character, 0 to 9

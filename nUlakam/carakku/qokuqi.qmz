@@ -145,6 +145,30 @@
     திரும்பு carakku_காலாவதி_வரிசை(பட்டியல்);
 }
 
+// carakku_எல்லைகள்(நாட்கள்) — the expiry bands for a window of `நாட்கள்` days: 30, 60, 90 and 180 that fit inside it, then the window itself
+// __ascending, no repeats; a window of 45 gives [30, 45], a window of 90 gives [30, 60, 90]. The array is the argument carakku_காலாவதிப்_பிரிவு takes.__
+செயல் carakku_எல்லைகள்(நாட்கள்) {
+    முடிவு = [];
+    ஒவ்வொரு ஓர்_எல்லை இல் [30, 60, 90, 180] {
+        (ஓர்_எல்லை < நாட்கள்) எனில் { முடிவு = இணை(முடிவு, ஓர்_எல்லை); }
+    }
+    திரும்பு இணை(முடிவு, நாட்கள்);
+}
+
+// carakku_இருப்பு_கூட்டு(வரிகள்) — {அளவு, மதிப்பு}: the units and the value (paise) of rows that each carry அளவு and மதிப்பு
+செயல் carakku_இருப்பு_கூட்டு(வரிகள்) {
+    அ = 0; ம = 0;
+    ஒவ்வொரு ஒரு_வரி இல் வரிகள் { அ = அ + ஒரு_வரி.அளவு; ம = ம + ஒரு_வரி.மதிப்பு; }
+    திரும்பு { அளவு: அ, மதிப்பு: ம };
+}
+
+// carakku_மதிப்பீடு_ஒப்பீடு(சரக்கு_மதிப்பு, பேரேட்டு_இருப்பு) — {வேறுபாடு, ஒத்துப்போகிறது}
+// __the stock the warehouse says it holds, valued, against the stock ACCOUNT in the ledger. They are written by two separate paths, so a__
+// __difference means one of them missed a posting; it is reported, never hidden.__
+செயல் carakku_மதிப்பீடு_ஒப்பீடு(சரக்கு_மதிப்பு, பேரேட்டு_இருப்பு) {
+    திரும்பு { வேறுபாடு: சரக்கு_மதிப்பு - பேரேட்டு_இருப்பு, ஒத்துப்போகிறது: சரக்கு_மதிப்பு == பேரேட்டு_இருப்பு };
+}
+
 // carakku_மதிப்பு_எடு(அளவு, மொத்த_அளவு, மொத்த_மதிப்பு)
 // __weighted-average cost of `அளவு` units out of a stock of மொத்த_அளவு worth மொத்த_மதிப்பு__
 // __paise, rounded half up to the paisa once. The stock value is carried as a TOTAL, not as__

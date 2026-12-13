@@ -90,4 +90,20 @@ D = { குறி: "D", லாட்: "D1", காலாவதி: "2027-02-28"
 ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(carakku_மதிப்பு_எடு(3, 3, 100)), 100, "all of it takes the whole value, so nothing is left over");
 ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(carakku_மதிப்பு_எடு(4, 3, 100)), "more than the stock is refused");
 
+// __--- expiry bands, stock totals, stock against the ledger ---------------------------__
+ஓட்டம் = சமம்(ஓட்டம், carakku_எல்லைகள்(90), [30, 60, 90], "a 90-day window has bands 30, 60, 90");
+ஓட்டம் = சமம்(ஓட்டம், carakku_எல்லைகள்(45), [30, 45], "a 45-day window has bands 30 and 45");
+ஓட்டம் = சமம்(ஓட்டம், carakku_எல்லைகள்(30), [30], "a 30-day window is just 30 (no repeat)");
+ஓட்டம் = சமம்(ஓட்டம், carakku_எல்லைகள்(365), [30, 60, 90, 180, 365], "a year adds the window as the last band");
+ஓட்டம் = சமம்(ஓட்டம், carakku_எல்லைகள்(0), [0], "a 0-day window is only what has expired or expires today");
+கூ = carakku_இருப்பு_கூட்டு([{ அளவு: 3, மதிப்பு: 900 }, { அளவு: 2, மதிப்பு: 101 }]);
+ஓட்டம் = சமம்(ஓட்டம், கூ.அளவு, 5, "units add up");
+ஓட்டம் = சமம்(ஓட்டம், கூ.மதிப்பு, 1001, "values add up");
+ஓட்டம் = சமம்(ஓட்டம், carakku_இருப்பு_கூட்டு([]).மதிப்பு, 0, "no rows is zero, not an error");
+ஒ1 = carakku_மதிப்பீடு_ஒப்பீடு(1001, 1001);
+ஓட்டம் = உறுதிசெய்(ஓட்டம், ஒ1.ஒத்துப்போகிறது, "stock and ledger agree");
+ஒ2 = carakku_மதிப்பீடு_ஒப்பீடு(1001, 1000);
+ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை ஒ2.ஒத்துப்போகிறது, "a paisa apart is reported");
+ஓட்டம் = சமம்(ஓட்டம், ஒ2.வேறுபாடு, 1, "with the size and sign of the gap (stock above ledger is positive)");
+
 சோதனை_முடிவு(ஓட்டம்);

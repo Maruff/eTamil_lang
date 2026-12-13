@@ -89,4 +89,16 @@
 ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை atiqqaLam_நாள்_சரியா(""), "an empty string is refused");
 ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை atiqqaLam_நாள்_சரியா(12), "a number is refused");
 
+// __--- numbers that arrive as text (a URL query string) ------------------------------__
+ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(atiqqaLam_உரையிலிருந்து_முழு_எண்("90")), 90, "90 is read as 90");
+ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(atiqqaLam_உரையிலிருந்து_முழு_எண்("0")), 0, "0 is read as 0");
+ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(atiqqaLam_உரையிலிருந்து_முழு_எண்("007")), 7, "leading zeros are read as the number");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(atiqqaLam_உரையிலிருந்து_முழு_எண்("")), "empty text is refused");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(atiqqaLam_உரையிலிருந்து_முழு_எண்("-3")), "a negative is refused");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(atiqqaLam_உரையிலிருந்து_முழு_எண்("1e2")), "an exponent is refused");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(atiqqaLam_உரையிலிருந்து_முழு_எண்(" 5")), "a space is refused");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(atiqqaLam_உரையிலிருந்து_முழு_எண்("1.5")), "a fraction is refused");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(atiqqaLam_உரையிலிருந்து_முழு_எண்("1234567890")), "ten digits are refused");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(atiqqaLam_உரையிலிருந்து_முழு_எண்(5)), "a number that is not text is refused");
+
 சோதனை_முடிவு(ஓட்டம்);
