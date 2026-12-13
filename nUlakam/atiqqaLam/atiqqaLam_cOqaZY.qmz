@@ -60,4 +60,33 @@
 ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(atiqqaLam_வினா_ஆக்கு("product", நெ, [], "name", பொய், 1, 501, "t1", "c1")), "a page size above 500 is refused");
 ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(atiqqaLam_வினா_ஆக்கு("product", நெ, [], "name", பொய், 0, 20, "t1", "c1")), "page 0 is refused");
 
+// __--- types: a request can put anything in any field ---------------------------------__
+ஓட்டம் = உறுதிசெய்(ஓட்டம், atiqqaLam_முழு_எண்ணா(5), "5 is a whole number");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், atiqqaLam_முழு_எண்ணா(0), "0 is a whole number");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை atiqqaLam_முழு_எண்ணா(5.5), "5.5 is not");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை atiqqaLam_முழு_எண்ணா("5"), "the text 5 is not a number");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை atiqqaLam_முழு_எண்ணா(இன்மை), "null is not");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை atiqqaLam_முழு_எண்ணா([5]), "an array is not");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை atiqqaLam_முழு_எண்ணா(மெய்), "a boolean is not");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், atiqqaLam_உரையா("a"), "a string is a string");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை atiqqaLam_உரையா(1), "a number is not a string");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், atiqqaLam_எண்ணா(2.5), "2.5 is a number");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை atiqqaLam_எண்ணா("2.5"), "the text 2.5 is not");
+
+// __--- dates ---------------------------------------------------------------------__
+ஓட்டம் = உறுதிசெய்(ஓட்டம், atiqqaLam_நாள்_சரியா("2026-12-13"), "an ordinary date is valid");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், atiqqaLam_நாள்_சரியா("2028-02-29"), "29 February in a leap year is valid");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், atiqqaLam_நாள்_சரியா("2000-02-29"), "2000 is a leap year (divisible by 400)");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை atiqqaLam_நாள்_சரியா("2027-02-29"), "29 February in a common year is refused");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை atiqqaLam_நாள்_சரியா("1900-02-29"), "1900 is not a leap year (divisible by 100, not 400)");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை atiqqaLam_நாள்_சரியா("2026-13-01"), "month 13 is refused");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை atiqqaLam_நாள்_சரியா("2026-04-31"), "31 April is refused");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை atiqqaLam_நாள்_சரியா("2026-00-10"), "month 0 is refused");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை atiqqaLam_நாள்_சரியா("garbage"), "text is refused");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை atiqqaLam_நாள்_சரியா("2026-1-1"), "a short form is refused");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை atiqqaLam_நாள்_சரியா("2026/12/13"), "other separators are refused");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை atiqqaLam_நாள்_சரியா("2026-1e-13"), "letters in a number are refused");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை atiqqaLam_நாள்_சரியா(""), "an empty string is refused");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை atiqqaLam_நாள்_சரியா(12), "a number is refused");
+
 சோதனை_முடிவு(ஓட்டம்);

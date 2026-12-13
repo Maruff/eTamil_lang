@@ -69,4 +69,29 @@
 ஓட்டம் = சமம்(ஓட்டம், ஆ3.சுற்று_வேறுபாடு, 0, "no round-off on a whole-rupee total");
 ஓட்டம் = சமம்(ஓட்டம், நீளம்(ப3.வரிசைகள்), 5, "five lines: payment, revenue, IGST, cost, stock");
 
+// __--- purchases: tax is ADDED to a tax-exclusive base ------------------------------------__
+வ4 = மதிப்பு(vaNikam_வரி_சேர்(150000, 5));
+ஓட்டம் = சமம்(ஓட்டம், வ4.வரி, 7500, "5 percent of 1500.00 is 75.00");
+ஓட்டம் = சமம்(ஓட்டம், வ4.மொத்தம், 157500, "total is base plus tax");
+ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(vaNikam_வரி_சேர்(333, 5)).வரி, 17, "16.65 rounds half up to 17 paise");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(vaNikam_வரி_சேர்(100, 101)), "a rate above 100 is refused");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(vaNikam_வரி_சேர்(-1, 5)), "a negative base is refused");
+கொ1 = மதிப்பு(vaNikam_கொள்முதல்_வரி(150000, 5, மெய்));
+ஓட்டம் = சமம்(ஓட்டம், கொ1.மத்தி + கொ1.மாநிலம் + கொ1.ஒருங்கு, கொ1.வரி, "the split adds back to the tax");
+ஓட்டம் = சமம்(ஓட்டம், கொ1.மத்தி, 3750, "inside the state: half CGST");
+கொ2 = மதிப்பு(vaNikam_கொள்முதல்_வரி(150000, 5, பொய்));
+ஓட்டம் = சமம்(ஓட்டம், கொ2.ஒருங்கு, 7500, "across states: all IGST");
+கூ = vaNikam_கொள்முதல்_கூட்டு([கொ1, மதிப்பு(vaNikam_கொள்முதல்_வரி(1001, 12, மெய்))]);
+ஓட்டம் = சமம்(ஓட்டம், கூ.மொத்தம், கூ.அடிப்படை + கூ.வரி, "a purchase total is base plus tax");
+ஓட்டம் = சமம்(ஓட்டம், கூ.மத்தி + கூ.மாநிலம் + கூ.ஒருங்கு, கூ.வரி, "and its three taxes add to the tax");
+
+// __--- returns: shares of what REMAINS, so partial returns add up exactly ------------------__
+ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(vaNikam_விகிதப்_பங்கு(1000, 3, 3)), 1000, "returning everything that remains returns the whole amount");
+பங்கு_ஒன்று = மதிப்பு(vaNikam_விகிதப்_பங்கு(1000, 1, 3));
+பங்கு_இரண்டு = மதிப்பு(vaNikam_விகிதப்_பங்கு(1000 - பங்கு_ஒன்று, 1, 2));
+பங்கு_மூன்று = மதிப்பு(vaNikam_விகிதப்_பங்கு(1000 - பங்கு_ஒன்று - பங்கு_இரண்டு, 1, 1));
+ஓட்டம் = சமம்(ஓட்டம், பங்கு_ஒன்று + பங்கு_இரண்டு + பங்கு_மூன்று, 1000, "three single-unit returns add up to exactly the original 1000, not 999");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(vaNikam_விகிதப்_பங்கு(1000, 4, 3)), "returning more than remains is refused");
+ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(vaNikam_விகிதப்_பங்கு(1000, 0, 3)), "returning nothing is refused");
+
 சோதனை_முடிவு(ஓட்டம்);

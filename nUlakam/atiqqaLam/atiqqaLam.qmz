@@ -35,6 +35,45 @@
 // atiqqaLam_சரியா(சரிபார்ப்பு) — no errors
 செயல் atiqqaLam_சரியா(சரிபார்ப்பு) { திரும்பு நீளம்(சரிபார்ப்பு.பிழைகள்) == 0; }
 
+// atiqqaLam_முழு_எண்ணா(மதிப்பு_) — a NUMBER that is whole. A string, record, null or fraction is not.
+// __a request can put any JSON in any field; arithmetic on the wrong type stops the whole program, so the type is checked first.__
+செயல் atiqqaLam_முழு_எண்ணா(மதிப்பு_) {
+    (இல்லை (வகை(மதிப்பு_) == "a number")) எனில் { திரும்பு பொய்; }
+    திரும்பு தரை(மதிப்பு_) == மதிப்பு_;
+}
+
+// atiqqaLam_உரையா(மதிப்பு_) — a string
+செயல் atiqqaLam_உரையா(மதிப்பு_) { திரும்பு வகை(மதிப்பு_) == "a string"; }
+
+// atiqqaLam_எண்ணா(மதிப்பு_) — a number (whole or not)
+செயல் atiqqaLam_எண்ணா(மதிப்பு_) { திரும்பு வகை(மதிப்பு_) == "a number"; }
+
+// --- naL: dates arrive as text and a bad one must be refused, not crash the request ---
+
+// atiqqaLam_இலக்கமா(எழுத்து) — one character, 0 to 9
+செயல் atiqqaLam_இலக்கமா(எழுத்து) {
+    ஒவ்வொரு ஒன்று இல் ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"] { (ஒன்று == எழுத்து) எனில் { திரும்பு மெய்; } }
+    திரும்பு பொய்;
+}
+
+// atiqqaLam_நாள்_சரியா(உரை) — a real calendar date written YYYY-MM-DD (leap years included)
+// __eTamil stops the whole program on a date it cannot read, so every date that came from a request is checked here first.__
+செயல் atiqqaLam_நாள்_சரியா(நாள்_உரை) {
+    (நீளம்(சொல்லாக்கு(நாள்_உரை)) != 10) எனில் { திரும்பு பொய்; }
+    உ = சொல்லாக்கு(நாள்_உரை);
+    (துண்டு(உ, 4, 1) != "-" அல்லது துண்டு(உ, 7, 1) != "-") எனில் { திரும்பு பொய்; }
+    ஒவ்வொரு எழுத்து_இடம் இல் [0, 1, 2, 3, 5, 6, 8, 9] { (இல்லை atiqqaLam_இலக்கமா(துண்டு(உ, எழுத்து_இடம், 1))) எனில் { திரும்பு பொய்; } }
+    ஆ = மதிப்பு(எண்ணாக்கு(துண்டு(உ, 0, 4)));
+    மா = மதிப்பு(எண்ணாக்கு(துண்டு(உ, 5, 2)));
+    நா = மதிப்பு(எண்ணாக்கு(துண்டு(உ, 8, 2)));
+    (ஆ < 1 அல்லது மா < 1 அல்லது மா > 12 அல்லது நா < 1) எனில் { திரும்பு பொய்; }
+    நாட்கள் = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    எல்லை = நாட்கள்[மா - 1];
+    நெட்டை = (ஆ - தரை(ஆ / 4) * 4 == 0) மற்றும் (இல்லை (ஆ - தரை(ஆ / 100) * 100 == 0) அல்லது ஆ - தரை(ஆ / 400) * 400 == 0);
+    (மா == 2 மற்றும் நெட்டை) எனில் { எல்லை = 29; }
+    திரும்பு நா <= எல்லை;
+}
+
 // --- qotareN: document numbers ---
 
 // atiqqaLam_நிதியாண்டு(நாள், தொடக்க_மாதம்) — "2026-27" for 2026-12-13 with an April start; "2025-26" for 2026-02-01
