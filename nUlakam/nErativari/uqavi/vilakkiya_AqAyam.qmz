@@ -13,8 +13,8 @@
 // __The first slice of a long-term gain is exempt, and only the excess is__
 // __taxed.__
 // ஆதாயத்தின் முதல் பகுதி விலக்கப்படுகிறது
-அச்சு விலக்கிய_ஆதாயம்(250000, 125000);
+அச்சு vilakkiya_AqAyam(250000, 125000);
 
 // __A gain inside the exemption is taxed at nothing, not at a negative.__
 // விலக்குக்குள் உள்ள ஆதாயத்திற்கு வரி இல்லை
-அச்சு விலக்கிய_ஆதாயம்(100000, 125000);
+அச்சு vilakkiya_AqAyam(100000, 125000);

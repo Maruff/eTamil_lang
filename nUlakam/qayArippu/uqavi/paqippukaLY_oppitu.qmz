@@ -5,18 +5,18 @@
 
 இறக்கு "../paqippu.qmz";
 
-ஆறு_ஒன்பது = மதிப்பு(பதிப்பைப்_படி("6.9.4"));
-ஆறு_பத்து = மதிப்பு(பதிப்பைப்_படி("6.10.0"));
+ARu_oZpaqu = மதிப்பு(paqippYp_pati("6.9.4"));
+ARu_paqqu = மதிப்பு(paqippYp_pati("6.10.0"));
 
-அச்சு பதிப்புகளை_ஒப்பிடு(ஆறு_ஒன்பது, ஆறு_பத்து);
-அச்சு பதிப்புகளை_ஒப்பிடு(ஆறு_பத்து, ஆறு_ஒன்பது);
-அச்சு பதிப்புகளை_ஒப்பிடு(ஆறு_பத்து, மதிப்பு(பதிப்பைப்_படி("V6.10.0")));
+அச்சு paqippukaLY_oppitu(ARu_oZpaqu, ARu_paqqu);
+அச்சு paqippukaLY_oppitu(ARu_paqqu, ARu_oZpaqu);
+அச்சு paqippukaLY_oppitu(ARu_paqqu, மதிப்பு(paqippYp_pati("V6.10.0")));
 
 // __Comparing the text gets this backwards: as text, "6.10.0" sorts before__
 // __"6.9.4", because the character 1 is before the character 9.__
-// உரையாக ஒப்பிட்டால் தலைகீழ்: "6.10.0" முதலில் வரும்
+// __உரையாக ஒப்பிட்டால் qalYkIz: "6.10.0" முதலில் வரும்__
 அச்சு "6.10.0" < "6.9.4";
 
 // __The major decides first, however large the minor is.__
 // பெரும் எண்ணே முதலில் தீர்மானிக்கும்
-அச்சு பதிப்புகளை_ஒப்பிடு(மதிப்பு(பதிப்பைப்_படி("6.99.9")), மதிப்பு(பதிப்பைப்_படி("7.0.0")));
+அச்சு paqippukaLY_oppitu(மதிப்பு(paqippYp_pati("6.99.9")), மதிப்பு(paqippYp_pati("7.0.0")));

@@ -14,6 +14,6 @@
 // __dividend — so it creates no deferred tax at all and shows up only in the__
 // __effective rate.__
 // நிரந்தர வேறுபாடு ஒருபோதும் மாறாது; அதனால் ஒத்திவரி இல்லை
-அச்சு நிரந்தர_தாக்கம்(100000, 25);
-அச்சு நிரந்தர_தாக்கம்(0 - 100000, 25);
-அச்சு நிரந்தர_தாக்கம்(0, 25);
+அச்சு niranqara_qAkkam(100000, 25);
+அச்சு niranqara_qAkkam(0 - 100000, 25);
+அச்சு niranqara_qAkkam(0, 25);

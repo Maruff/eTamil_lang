@@ -12,12 +12,12 @@
 இறக்கு "../ceyalmuRY.qmz";
 இறக்கு "../niyamam.qmz";
 
-இருப்புகள் = [{"குறி": "P1", "தொகை": 50000},
-               {"குறி": "P2", "தொகை": 30000}];
+iruppukaL = [{"kuRi": "P1", "qokY": 50000},
+               {"kuRi": "P2", "qokY": 30000}];
 
-அச்சு நிலையத்_தொகையைப்_பெறு(இருப்புகள், "P1");
+அச்சு nilYyaq_qokYyYp_peRu(iruppukaL, "P1");
 
 // __A centre that is not there holds nothing, which is what lets the__
 // __re-apportionment start from an empty list.__
 // இல்லாத நிலையத்தில் ஒன்றுமில்லை; காலிப் பட்டியலிலிருந்தே தொடங்கலாம்
-அச்சு நிலையத்_தொகையைப்_பெறு(இருப்புகள், "S9");
+அச்சு nilYyaq_qokYyYp_peRu(iruppukaL, "S9");

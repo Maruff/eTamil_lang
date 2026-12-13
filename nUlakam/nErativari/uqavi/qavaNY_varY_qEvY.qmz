@@ -10,14 +10,14 @@
 இறக்கு "../muZvari.qmz";
 இறக்கு "../oqqivari.qmz";
 
-அட்டவணை = முன்வரித்_தவணைகள்();
+attavaNY = muZvariq_qavaNYkaL();
 
 // __Cumulative: by the third date, three quarters of the year's tax.__
 // திரட்டியது; மூன்றாம் நாளுக்குள் ஆண்டு வரியின் முக்கால் பங்கு
-அச்சு மதிப்பு(தவணை_வரை_தேவை(100000, அட்டவணை, 1));
-அச்சு மதிப்பு(தவணை_வரை_தேவை(100000, அட்டவணை, 3));
-அச்சு மதிப்பு(தவணை_வரை_தேவை(100000, அட்டவணை, 4));
+அச்சு மதிப்பு(qavaNY_varY_qEvY(100000, attavaNY, 1));
+அச்சு மதிப்பு(qavaNY_varY_qEvY(100000, attavaNY, 3));
+அச்சு மதிப்பு(qavaNY_varY_qEvY(100000, attavaNY, 4));
 
 // __An instalment the schedule does not have is a தவறு naming it.__
 // அட்டவணையில் இல்லாத தவணை தவறே
-அச்சு தவறா(தவணை_வரை_தேவை(100000, ஒற்றைத்_தவணை_அட்டவணை(), 1));
+அச்சு தவறா(qavaNY_varY_qEvY(100000, oRRYq_qavaNY_attavaNY(), 1));

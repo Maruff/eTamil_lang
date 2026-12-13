@@ -13,61 +13,61 @@
 // __between them is usually large enough to change what a steering committee__
 // __does.__
 
-// முடிவில்_மதிப்பீடு_மீதியால்(உண்மைச்_செலவு, மொத்த_நிதி, ஈட்டியது)
+// __mutivil_maqippItu_mIqiyAl(உண்மைச்_செலவு, moqqa_niqi, ஈட்டியது)__
 // __The overrun was a one-off; the rest goes to plan.__
-// முடிவில்_மதிப்பீடு_மீதியால்(உண்மைச்_செலவு, மொத்த_நிதி, ஈட்டியது) — மீதி திட்டப்படியே போகும் என்ற அனுமானத்தில் முடிவு மதிப்பீடு
-செயல் முடிவில்_மதிப்பீடு_மீதியால்(உண்மைச்_செலவு, மொத்த_நிதி, ஈட்டியது) {
-    திரும்பு உண்மைச்_செலவு + (மொத்த_நிதி - ஈட்டியது);
+// __mutivil_maqippItu_mIqiyAl(உண்மைச்_செலவு, moqqa_niqi, ஈட்டியது) — mIqi திட்டப்படியே போகும் என்ற அனுமானத்தில் முடிவு மதிப்பீடு__
+செயல் mutivil_maqippItu_mIqiyAl(uNmYc_celavu, moqqa_niqi, Ittiyaqu) {
+    திரும்பு uNmYc_celavu + (moqqa_niqi - Ittiyaqu);
 }
 
-// முடிவில்_மதிப்பீடு_திறனால்(மொத்த_நிதி, செலவுத்_திறன்)
+// __mutivil_maqippItu_qiRaZAl(moqqa_niqi, செலவுத்_திறன்)__
 // __Current cost efficiency persists. The default assumption, and usually right.__
-// முடிவில்_மதிப்பீடு_திறனால்(மொத்த_நிதி, செலவுத்_திறன்) — இதுவரையான செயல்திறன் தொடரும் என்ற அனுமானத்தில்
-செயல் முடிவில்_மதிப்பீடு_திறனால்(மொத்த_நிதி, செலவுத்_திறன்) {
-    (செலவுத்_திறன் == 0) எனில் { திரும்பு தவறு("செயல்திறன் பூஜ்யம்"); }
-    திரும்பு சரி(மொத்த_நிதி / செலவுத்_திறன்);
+// __mutivil_maqippItu_qiRaZAl(moqqa_niqi, செலவுத்_திறன்) — இதுவரையான செயல்திறன் தொடரும் என்ற அனுமானத்தில்__
+செயல் mutivil_maqippItu_qiRaZAl(moqqa_niqi, celavuq_qiRaZ) {
+    (celavuq_qiRaZ == 0) எனில் { திரும்பு தவறு("செயல்திறன் பூஜ்யம்"); }
+    திரும்பு சரி(moqqa_niqi / celavuq_qiRaZ);
 }
 
-// முடிவில்_மதிப்பீடு_இரண்டாலும்(உண்மைச்_செலவு, மொத்த_நிதி, ஈட்டியது,
-//                                செலவுத்_திறன், காலத்_திறன்)
+// __mutivil_maqippItu_iraNtAlum(உண்மைச்_செலவு, moqqa_niqi, ஈட்டியது,__
+// __செலவுத்_திறன், kAlaq_qiRaZ)__
 // __Both cost and schedule pressure persist — appropriate when a fixed end date__
 // __will force expediting.__
-// முடிவில்_மதிப்பீடு_இரண்டாலும்(உண்மைச்_செலவு, மொத்த_நிதி, ஈட்டியது, செலவுத்_திறன், காலத்_திறன்) — செலவும் காலமும் சேர்ந்து பாதிக்கும் என்ற அனுமானத்தில்
-செயல் முடிவில்_மதிப்பீடு_இரண்டாலும்(உண்மைச்_செலவு, மொத்த_நிதி, ஈட்டியது,
-                                    செலவுத்_திறன், காலத்_திறன்) {
-    கூட்டுத்_திறன் = செலவுத்_திறன் * காலத்_திறன்;
-    (கூட்டுத்_திறன் == 0) எனில் { திரும்பு தவறு("கூட்டுச் செயல்திறன் பூஜ்யம்"); }
-    திரும்பு சரி(உண்மைச்_செலவு + (மொத்த_நிதி - ஈட்டியது) / கூட்டுத்_திறன்);
+// __mutivil_maqippItu_iraNtAlum(உண்மைச்_செலவு, moqqa_niqi, ஈட்டியது, செலவுத்_திறன், kAlaq_qiRaZ) — செலவும் காலமும் சேர்ந்து பாதிக்கும் என்ற அனுமானத்தில்__
+செயல் mutivil_maqippItu_iraNtAlum(uNmYc_celavu, moqqa_niqi, Ittiyaqu,
+                                    celavuq_qiRaZ, kAlaq_qiRaZ) {
+    kUttuq_qiRaZ = celavuq_qiRaZ * kAlaq_qiRaZ;
+    (kUttuq_qiRaZ == 0) எனில் { திரும்பு தவறு("கூட்டுச் செயல்திறன் பூஜ்யம்"); }
+    திரும்பு சரி(uNmYc_celavu + (moqqa_niqi - Ittiyaqu) / kUttuq_qiRaZ);
 }
 
 // __முடிக்க_மீதி(முடிவில்_மதிப்பீடு, உண்மைச்_செலவு) — estimate to complete, ETC__
-// முடிக்க_மீதி(முடிவில்_மதிப்பீடு, உண்மைச்_செலவு) — முடிக்க இன்னும் தேவைப்படும் மதிப்பீடு
+// __mutikka_mIqi(முடிவில்_மதிப்பீடு, உண்மைச்_செலவு) — முடிக்க இன்னும் தேவைப்படும் மதிப்பீடு__
 //
 // __What the rest is now expected to cost: the forecast at completion less what has already gone. Derived from the forecast rather than from the remaining budget, so it inherits whatever efficiency assumption that forecast was built on.__
-செயல் முடிக்க_மீதி(முடிவில்_மதிப்பீடு, உண்மைச்_செலவு) {
-    திரும்பு முடிவில்_மதிப்பீடு - உண்மைச்_செலவு;
+செயல் mutikka_mIqi(mutivil_maqippItu, uNmYc_celavu) {
+    திரும்பு mutivil_maqippItu - uNmYc_celavu;
 }
 
-// __முடிவில்_வேறுபாடு(மொத்த_நிதி, முடிவில்_மதிப்பீடு) — variance at completion, VAC__
-// முடிவில்_வேறுபாடு(மொத்த_நிதி, முடிவில்_மதிப்பீடு) — முடிவில் எதிர்பார்க்கும் வேறுபாடு
+// __முடிவில்_வேறுபாடு(moqqa_niqi, முடிவில்_மதிப்பீடு) — variance at completion, VAC__
+// __mutivil_vERupAtu(moqqa_niqi, முடிவில்_மதிப்பீடு) — முடிவில் எதிர்பார்க்கும் வேறுபாடு__
 //
 // __The budget less the forecast: the overrun as it is expected to land, while there is still time to act on it. Negative is an overspend. This is the number a steering committee should be shown, because CV reports what has happened and VAC reports where it ends.__
-செயல் முடிவில்_வேறுபாடு(மொத்த_நிதி, முடிவில்_மதிப்பீடு) {
-    திரும்பு மொத்த_நிதி - முடிவில்_மதிப்பீடு;
+செயல் mutivil_vERupAtu(moqqa_niqi, mutivil_maqippItu) {
+    திரும்பு moqqa_niqi - mutivil_maqippItu;
 }
 
-// __முடிக்கத்_தேவையான_திறன்(மொத்த_நிதி, ஈட்டியது, உண்மைச்_செலவு) — TCPI__
-// முடிக்கத்_தேவையான_திறன்(மொத்த_நிதி, ஈட்டியது, உண்மைச்_செலவு) — நிதிக்குள் முடிக்கத் தேவையான செயல்திறன்
+// __முடிக்கத்_தேவையான_திறன்(moqqa_niqi, ஈட்டியது, உண்மைச்_செலவு) — TCPI__
+// __mutikkaq_qEvYyAZa_qiRaZ(moqqa_niqi, ஈட்டியது, உண்மைச்_செலவு) — நிதிக்குள் முடிக்கத் தேவையான செயல்திறன்__
 //
 // __The sharpest number on a status report: the efficiency now required to__
 // __finish within budget. A project running at 0.91 that must run at 1.07 is__
 // __being asked to improve by 18% immediately and hold it. Teams routinely__
 // __promise this; it essentially never happens, and the gap between achieved and__
 // __required is the quantitative form of that judgement.__
-செயல் முடிக்கத்_தேவையான_திறன்(மொத்த_நிதி, ஈட்டியது, உண்மைச்_செலவு) {
-    மீதி_நிதி = மொத்த_நிதி - உண்மைச்_செலவு;
-    (மீதி_நிதி == 0) எனில் {
+செயல் mutikkaq_qEvYyAZa_qiRaZ(moqqa_niqi, Ittiyaqu, uNmYc_celavu) {
+    mIqi_niqi = moqqa_niqi - uNmYc_celavu;
+    (mIqi_niqi == 0) எனில் {
         திரும்பு தவறு("நிதி தீர்ந்தது: எந்தச் செயல்திறனும் போதாது");
     }
-    திரும்பு சரி((மொத்த_நிதி - ஈட்டியது) / மீதி_நிதி);
+    திரும்பு சரி((moqqa_niqi - Ittiyaqu) / mIqi_niqi);
 }

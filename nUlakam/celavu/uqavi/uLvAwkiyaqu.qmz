@@ -12,10 +12,10 @@
 இறக்கு "../ceyalmuRY.qmz";
 இறக்கு "../niyamam.qmz";
 
-விகிதம் = மதிப்பு(உள்வாங்கல்_விகிதம்(600000, 30000, அடிப்படை_இயந்திர_நேரம்()));
+vikiqam = மதிப்பு(uLvAwkal_vikiqam(600000, 30000, atippatY_iyanqira_nEram()));
 
 // __At the estimated rate on the actual hours. Working fewer hours than planned__
 // __absorbs less overhead, and the overhead does not get smaller for it.__
 // மதிப்பிட்ட விகிதம், உண்மை நேரத்தின்மேல்
-அச்சு உள்வாங்கியது(விகிதம், 28000);
-அச்சு உள்வாங்கியது(விகிதம், 30000);
+அச்சு uLvAwkiyaqu(vikiqam, 28000);
+அச்சு uLvAwkiyaqu(vikiqam, 30000);

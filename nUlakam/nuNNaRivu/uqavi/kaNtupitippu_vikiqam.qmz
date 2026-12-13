@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Mohammed Maruff (Esan Maruff) <esan@etamil.in>
-// __கண்டுபிடிப்பு_விகிதம்(இடநிலைகள், ஆழம்) — the same count, as a fraction__
+// __கண்டுபிடிப்பு_விகிதம்(இடநிலைகள், Azam) — the same count, as a fraction__
 // அதே கணக்கு, பின்னமாக
 
 இறக்கு "../coRpiri.qmz";
@@ -17,10 +17,10 @@
 இறக்கு "../urYyAkkam.qmz";
 இறக்கு "../utpoqippu.qmz";
 
-இடநிலைகள் = [1, 1, 2, 5, 0 - 1];
+itanilYkaL = [1, 1, 2, 5, 0 - 1];
 
 // __Comparable between question sets of different sizes, which the count is__
 // __not.__
 // வெவ்வேறு அளவுள்ள கேள்வித் தொகுப்புகளை ஒப்பிட முடியும்
-அச்சு வட்டமிடு(கண்டுபிடிப்பு_விகிதம்(இடநிலைகள், 3), 4);
-அச்சு கண்டுபிடிப்பு_விகிதம்([], 3);
+அச்சு வட்டமிடு(kaNtupitippu_vikiqam(itanilYkaL, 3), 4);
+அச்சு kaNtupitippu_vikiqam([], 3);

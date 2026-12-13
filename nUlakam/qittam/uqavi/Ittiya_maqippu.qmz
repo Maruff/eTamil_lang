@@ -14,9 +14,9 @@
 // __Earned value is a budget figure, not a cost figure: it is what the work__
 // __done was supposed to cost, whatever it actually cost.__
 // இது நிதி எண்; செலவு எண் அல்ல
-அச்சு ஈட்டிய_மதிப்பு(400000, 0.5);
-அச்சு ஈட்டிய_மதிப்பு(400000, 1);
-அச்சு ஈட்டிய_மதிப்பு(400000, 0);
+அச்சு Ittiya_maqippu(400000, 0.5);
+அச்சு Ittiya_maqippu(400000, 1);
+அச்சு Ittiya_maqippu(400000, 0);
 
 // __Which is what makes it comparable both with the plan and with the actual__
 // __cost — and why those two comparisons mean different things.__

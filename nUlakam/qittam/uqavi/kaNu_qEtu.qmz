@@ -11,12 +11,12 @@
 இறக்கு "../Ittu_maqippu.qmz";
 இறக்கு "../oppanqa_vakY.qmz";
 
-கணுக்கள் = [கணு_ஆக்கு("1", "", "திட்டம்", 1000000),
-             கணு_ஆக்கு("1.1", "1", "வடிவமைப்பு", 400000)];
+kaNukkaL = [kaNu_Akku("1", "", "qittam", 1000000),
+             kaNu_Akku("1.1", "1", "வடிவமைப்பு", 400000)];
 
-அச்சு மதிப்பு(கணு_தேடு(கணுக்கள், "1.1"))["கணு_பெயர்"];
+அச்சு மதிப்பு(kaNu_qEtu(kaNukkaL, "1.1"))["kaNu_peyar"];
 
 // __A code nobody has is a தவறு naming it, so a typo in a structure of two__
 // __hundred nodes is found where it was made.__
 // இல்லாத குறி, குறியைப் பெயரிட்டுச் சொல்லும் தவறே
-அச்சு தவறா(கணு_தேடு(கணுக்கள், "9.9"));
+அச்சு தவறா(kaNu_qEtu(kaNukkaL, "9.9"));

@@ -11,11 +11,11 @@
 இறக்கு "../Ittu_maqippu.qmz";
 இறக்கு "../oppanqa_vakY.qmz";
 
-// __Unlike செயல்_ஆக்கு this carries no predecessors: in a precedence network__
+// __Unlike ceyal_Akku this carries no predecessors: in a precedence network__
 // __the links are separate objects, because each one has a type and a lag.__
 // முன்னோடிகள் இங்கே இல்லை; தொடர்புகள் தனிப் பொருட்கள்
-முனைகள் = [முனை_ஆக்கு("P", "தளம் தயார்", 4),
-            முனை_ஆக்கு("Q", "அடித்தளம்", 6)];
+muZYkaL = [muZY_Akku("P", "தளம் தயார்", 4),
+            muZY_Akku("Q", "அடித்தளம்", 6)];
 
-அச்சு முனைகள்[0]["விவரம்"];
-அச்சு முனைகள்[1]["கால_அளவு"];
+அச்சு muZYkaL[0]["vivaram"];
+அச்சு muZYkaL[1]["kAla_aLavu"];

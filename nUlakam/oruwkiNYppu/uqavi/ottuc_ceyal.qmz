@@ -7,15 +7,15 @@
 
 // __The three keys are Azure DevOps's and stay English: op, path, value.__
 // மூன்று விசைகளும் அஜூருடையவை; ஆங்கிலத்திலேயே இருக்கும்
-அச்சு ஜேசான்_ஆக்கு(ஒட்டுச்_செயல்("add", "/fields/System.Title", "வெளியீட்டுத் திட்டம்"));
+அச்சு ஜேசான்_ஆக்கு(ottuc_ceyal("add", "/fields/System.Title", "வெளியீட்டுத் திட்டம்"));
 
 // __Clearing a field is a remove, which carries no value. Pass இன்மை; it is__
 // __written as null, and Azure DevOps ignores a remove's value.__
 // புலத்தை அழிக்க நீக்கும் செயல்; மதிப்பாக இன்மை தருக, அது வெற்றாக எழுதப்படும்
-அச்சு ஜேசான்_ஆக்கு(ஒட்டுச்_செயல்("remove", "/fields/Microsoft.VSTS.Scheduling.DueDate", இன்மை));
+அச்சு ஜேசான்_ஆக்கு(ottuc_ceyal("remove", "/fields/Microsoft.VSTS.Scheduling.DueDate", இன்மை));
 
-// __It builds whatever it is given, typos included. The check is ஒட்டுகள்_சரியா,__
+// __It builds whatever it is given, typos included. The check is ottukaL_cariyA,__
 // __which the create and update calls run before sending, so the typo below is__
 // __refused here rather than as a 400 from Azure DevOps.__
-// இது எதையும் சரிபார்ப்பதில்லை; அனுப்பும் முன் ஒட்டுகள்_சரியா பிழையைப் பிடிக்கும்
-அச்சு ஒட்டுகள்_சரியா([ஒட்டுச்_செயல்("ad", "/fields/System.Title", "x")]);
+// __இது எதையும் சரிபார்ப்பதில்லை; அனுப்பும் முன் ottukaL_cariyA பிழையைப் பிடிக்கும்__
+அச்சு ottukaL_cariyA([ottuc_ceyal("ad", "/fields/System.Title", "x")]);

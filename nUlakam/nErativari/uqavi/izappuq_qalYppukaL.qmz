@@ -10,15 +10,15 @@
 இறக்கு "../muZvari.qmz";
 இறக்கு "../oqqivari.qmz";
 
-தலைப்புகள் = [தலைப்பு_ஆக்கு("சம்பளம்", 1200000),
-               தலைப்பு_ஆக்கு("வீட்டுச்_சொத்து", 0 - 200000),
-               தலைப்பு_ஆக்கு("தொழில்", 0 - 50000)];
+qalYppukaL = [qalYppu_Akku("சம்பளம்", 1200000),
+               qalYppu_Akku("வீட்டுச்_சொத்து", 0 - 200000),
+               qalYppu_Akku("தொழில்", 0 - 50000)];
 
 // __What is left to carry forward after every set-off has been applied. Each__
 // __carried loss has its own expiry and its own rules on the way back, so they__
 // __are listed rather than totalled.__
 // ஒவ்வொரு கொண்டு செல்லும் இழப்புக்கும் தனி விதிகள்; அதனால் பட்டியலாகவே
-ஒவ்வொரு ஒரு_தலைப்பு இல் இழப்புத்_தலைப்புகள்(தலைப்புகள்) {
-    அச்சு ஒரு_தலைப்பு["வருமான_வகை"];
+ஒவ்வொரு oru_qalYppu இல் izappuq_qalYppukaL(qalYppukaL) {
+    அச்சு oru_qalYppu["varumAZa_vakY"];
 }
-அச்சு நீளம்(இழப்புத்_தலைப்புகள்(தலைப்புகள்));
+அச்சு நீளம்(izappuq_qalYppukaL(qalYppukaL));

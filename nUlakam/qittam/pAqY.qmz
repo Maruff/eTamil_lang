@@ -21,7 +21,7 @@
 // __than run over a topological sort. The textbook algorithm needs the sort;__
 // __this does not, and for the sizes a human builds by hand the cost is__
 // __irrelevant. The benefit is that a cycle cannot produce a stack overflow or a__
-// __wrong answer — it produces a தவறு from சுழற்சி_உள்ளதா, which is checked__
+// __wrong answer — it produces a தவறு from cuzaRci_uLLaqA, which is checked__
 // __first. A cycle is the commonest structural error in a hand-built network and__
 // __it must fail loudly.__
 //
@@ -29,53 +29,53 @@
 // __which is what CPM proper is; start-to-start with a lag belongs to a richer__
 // __scheduler and would change every signature here.__
 
-// செயல்_ஆக்கு(செயல்_குறி, செயல்_காலம், முன்னோடிகள்)
+// __ceyal_Akku(செயல்_குறி, செயல்_காலம், முன்னோடிகள்)__
 //
 // __முன்னோடிகள் is a list of activity codes. An empty list starts the network.__
-// செயல்_ஆக்கு(செயல்_குறி, செயல்_காலம், முன்னோடிகள்) — வலையில் ஒரு செயலை உருவாக்கும்
-செயல் செயல்_ஆக்கு(செயல்_குறி, செயல்_காலம், முன்னோடிகள்) {
+// __ceyal_Akku(செயல்_குறி, செயல்_காலம், முன்னோடிகள்) — வலையில் ஒரு செயலை உருவாக்கும்__
+செயல் ceyal_Akku(ceyal_kuRi, ceyal_kAlam, muZZOtikaL) {
     திரும்பு {
-        செயல்_குறி: செயல்_குறி,
-        செயல்_காலம்: செயல்_காலம்,
-        முன்னோடிகள்: முன்னோடிகள்
+        ceyal_kuRi: ceyal_kuRi,
+        ceyal_kAlam: ceyal_kAlam,
+        muZZOtikaL: muZZOtikaL
     };
 }
 
 // __செயலைத்_தேடு(செயல்கள், செயல்_குறி) — find one activity by its code__
-// செயலைத்_தேடு(செயல்கள், செயல்_குறி) — குறியைக் கொண்டு ஒரு செயலைத் தேடும்
+// __ceyalYq_qEtu(செயல்கள், செயல்_குறி) — குறியைக் கொண்டு ஒரு செயலைத் தேடும்__
 //
 // __சரி with the activity, or தவறு naming the code. A dependency pointing at an activity that is not in the network would otherwise impose no constraint, and the schedule comes out shorter than reality rather than wrong in a visible way.__
-செயல் செயலைத்_தேடு(செயல்கள், செயல்_குறி) {
-    ஒவ்வொரு ஒரு_செயல் இல் செயல்கள் {
-        (ஒரு_செயல்.செயல்_குறி == செயல்_குறி) எனில் { திரும்பு சரி(ஒரு_செயல்); }
+செயல் ceyalYq_qEtu(ceyalkaL, ceyal_kuRi) {
+    ஒவ்வொரு oru_ceyal இல் ceyalkaL {
+        (oru_ceyal.ceyal_kuRi == ceyal_kuRi) எனில் { திரும்பு சரி(oru_ceyal); }
     }
-    திரும்பு தவறு("செயல் காணவில்லை: " & செயல்_குறி);
+    திரும்பு தவறு("செயல் காணவில்லை: " & ceyal_kuRi);
 }
 
 // __வழித்தோன்றல்கள்(செயல்கள், செயல்_குறி) — the successors of an activity__
-// வழித்தோன்றல்கள்(செயல்கள், செயல்_குறி) — ஒரு செயலைத் தொடரும் செயல்கள்
-செயல் வழித்தோன்றல்கள்(செயல்கள், செயல்_குறி) {
-    விடை_பட்டி = [];
-    ஒவ்வொரு ஒரு_செயல் இல் செயல்கள் {
-        ஒவ்வொரு ஒரு_முன்னோடி இல் ஒரு_செயல்.முன்னோடிகள் {
-            (ஒரு_முன்னோடி == செயல்_குறி) எனில் {
-                விடை_பட்டி = இணை(விடை_பட்டி, ஒரு_செயல்);
+// __vaziqqOZRalkaL(செயல்கள், செயல்_குறி) — ஒரு செயலைத் தொடரும் செயல்கள்__
+செயல் vaziqqOZRalkaL(ceyalkaL, ceyal_kuRi) {
+    vitY_patti = [];
+    ஒவ்வொரு oru_ceyal இல் ceyalkaL {
+        ஒவ்வொரு oru_muZZOti இல் oru_ceyal.muZZOtikaL {
+            (oru_muZZOti == ceyal_kuRi) எனில் {
+                vitY_patti = இணை(vitY_patti, oru_ceyal);
             }
         }
     }
-    திரும்பு விடை_பட்டி;
+    திரும்பு vitY_patti;
 }
 
 // __--- Structural checks --------------------------------------------------__
 
 // __முன்னோடிகள்_உள்ளனவா(செயல்கள்) — every named predecessor must exist__
-// முன்னோடிகள்_உள்ளனவா(செயல்கள்) — பெயரிடப்பட்ட ஒவ்வொரு முன்னோடியும் உண்மையில் உள்ளதா
-செயல் முன்னோடிகள்_உள்ளனவா(செயல்கள்) {
-    ஒவ்வொரு ஒரு_செயல் இல் செயல்கள் {
-        ஒவ்வொரு ஒரு_முன்னோடி இல் ஒரு_செயல்.முன்னோடிகள் {
-            (தவறா(செயலைத்_தேடு(செயல்கள், ஒரு_முன்னோடி))) எனில் {
-                திரும்பு தவறு(ஒரு_செயல்.செயல்_குறி & " குறிக்கும் முன்னோடி "
-                              & ஒரு_முன்னோடி & " இல்லை");
+// __muZZOtikaL_uLLaZavA(செயல்கள்) — பெயரிடப்பட்ட ஒவ்வொரு முன்னோடியும் உண்மையில் uLLaqA__
+செயல் muZZOtikaL_uLLaZavA(ceyalkaL) {
+    ஒவ்வொரு oru_ceyal இல் ceyalkaL {
+        ஒவ்வொரு oru_muZZOti இல் oru_ceyal.muZZOtikaL {
+            (தவறா(ceyalYq_qEtu(ceyalkaL, oru_muZZOti))) எனில் {
+                திரும்பு தவறு(oru_ceyal.ceyal_kuRi & " குறிக்கும் முன்னோடி "
+                              & oru_muZZOti & " இல்லை");
             }
         }
     }
@@ -83,191 +83,191 @@
 }
 
 // __சுழற்சி_உள்ளதா(செயல்கள்) — is there a cycle?__
-// சுழற்சி_உள்ளதா(செயல்கள்) — வலையில் சுழற்சி உள்ளதா
+// __cuzaRci_uLLaqA(செயல்கள்) — வலையில் சுழற்சி uLLaqA__
 //
 // __Repeatedly strip activities all of whose predecessors have already been__
 // __stripped. What cannot be stripped is in, or downstream of, a cycle. This is__
 // __Kahn's algorithm used only for its emptiness test.__
-செயல் சுழற்சி_உள்ளதா(செயல்கள்) {
-    தீர்ந்தவை = [];
-    மாற்றம்_உண்டு = மெய்;
-    (மாற்றம்_உண்டு) சுற்று {
-        மாற்றம்_உண்டு = பொய்;
-        ஒவ்வொரு ஒரு_செயல் இல் செயல்கள் {
-            (இல்லை குறி_உள்ளதா(தீர்ந்தவை, ஒரு_செயல்.செயல்_குறி)) எனில் {
-                அனைத்தும்_தீர்ந்தன = மெய்;
-                ஒவ்வொரு ஒரு_முன்னோடி இல் ஒரு_செயல்.முன்னோடிகள் {
-                    (இல்லை குறி_உள்ளதா(தீர்ந்தவை, ஒரு_முன்னோடி)) எனில் {
-                        அனைத்தும்_தீர்ந்தன = பொய்;
+செயல் cuzaRci_uLLaqA(ceyalkaL) {
+    qIrnqavY = [];
+    mARRam_uNtu = மெய்;
+    (mARRam_uNtu) சுற்று {
+        mARRam_uNtu = பொய்;
+        ஒவ்வொரு oru_ceyal இல் ceyalkaL {
+            (இல்லை kuRi_uLLaqA(qIrnqavY, oru_ceyal.ceyal_kuRi)) எனில் {
+                aZYqqum_qIrnqaZa = மெய்;
+                ஒவ்வொரு oru_muZZOti இல் oru_ceyal.muZZOtikaL {
+                    (இல்லை kuRi_uLLaqA(qIrnqavY, oru_muZZOti)) எனில் {
+                        aZYqqum_qIrnqaZa = பொய்;
                     }
                 }
-                (அனைத்தும்_தீர்ந்தன) எனில் {
-                    தீர்ந்தவை = இணை(தீர்ந்தவை, ஒரு_செயல்.செயல்_குறி);
-                    மாற்றம்_உண்டு = மெய்;
+                (aZYqqum_qIrnqaZa) எனில் {
+                    qIrnqavY = இணை(qIrnqavY, oru_ceyal.ceyal_kuRi);
+                    mARRam_uNtu = மெய்;
                 }
             }
         }
     }
-    திரும்பு நீளம்(தீர்ந்தவை) != நீளம்(செயல்கள்);
+    திரும்பு நீளம்(qIrnqavY) != நீளம்(ceyalkaL);
 }
 
 // __--- The two passes ------------------------------------------------------__
 
-// வலையைக்_கணக்கிடு(செயல்கள்)
+// __valYyYk_kaNakkitu(செயல்கள்)__
 //
 // __One call does both passes and returns the activities enriched with__
 // __முந்தைய_தொடக்கம் (ES), முந்தைய_முடிவு (EF), பிந்தைய_தொடக்கம் (LS),__
 // __பிந்தைய_முடிவு (LF) and மிதப்பு (float).__
-// வலையைக்_கணக்கிடு(செயல்கள்) — முன்னோக்கி, பின்னோக்கி இரு கடப்புகளையும் செய்யும்
-செயல் வலையைக்_கணக்கிடு(செயல்கள்) {
-    சரிபார்ப்பு = முன்னோடிகள்_உள்ளனவா(செயல்கள்);
-    (தவறா(சரிபார்ப்பு)) எனில் { திரும்பு சரிபார்ப்பு; }
-    (சுழற்சி_உள்ளதா(செயல்கள்)) எனில் {
+// __valYyYk_kaNakkitu(செயல்கள்) — முன்னோக்கி, பின்னோக்கி இரு கடப்புகளையும் செய்யும்__
+செயல் valYyYk_kaNakkitu(ceyalkaL) {
+    caripArppu = muZZOtikaL_uLLaZavA(ceyalkaL);
+    (தவறா(caripArppu)) எனில் { திரும்பு caripArppu; }
+    (cuzaRci_uLLaqA(ceyalkaL)) எனில் {
         திரும்பு தவறு("வலையில் சுழற்சி உள்ளது: முன்னோக்கு கணக்கிட முடியாது");
     }
 
     // __Forward pass, iterated to a fixed point.__
-    முந்தைய = [];
-    ஒவ்வொரு ஒரு_செயல் இல் செயல்கள் {
-        முந்தைய = இணை(முந்தைய, { செயல்_குறி: ஒரு_செயல்.செயல்_குறி,
-                                  தொடக்கம்: 0,
-                                  முடிவு: ஒரு_செயல்.செயல்_காலம் });
+    munqYya = [];
+    ஒவ்வொரு oru_ceyal இல் ceyalkaL {
+        munqYya = இணை(munqYya, { ceyal_kuRi: oru_ceyal.ceyal_kuRi,
+                                  qotakkam: 0,
+                                  mutivu: oru_ceyal.ceyal_kAlam });
     }
-    மாற்றம்_உண்டு = மெய்;
-    (மாற்றம்_உண்டு) சுற்று {
-        மாற்றம்_உண்டு = பொய்;
-        ஒவ்வொரு ஒரு_செயல் இல் செயல்கள் {
-            புதிய_தொடக்கம் = 0;
-            ஒவ்வொரு ஒரு_முன்னோடி இல் ஒரு_செயல்.முன்னோடிகள் {
-                முடிவு_மதிப்பு = பதிவைத்_தேடு(முந்தைய, ஒரு_முன்னோடி, "முடிவு");
-                (முடிவு_மதிப்பு > புதிய_தொடக்கம்) எனில் {
-                    புதிய_தொடக்கம் = முடிவு_மதிப்பு;
+    mARRam_uNtu = மெய்;
+    (mARRam_uNtu) சுற்று {
+        mARRam_uNtu = பொய்;
+        ஒவ்வொரு oru_ceyal இல் ceyalkaL {
+            puqiya_qotakkam = 0;
+            ஒவ்வொரு oru_muZZOti இல் oru_ceyal.muZZOtikaL {
+                mutivu_maqippu = paqivYq_qEtu(munqYya, oru_muZZOti, "mutivu");
+                (mutivu_maqippu > puqiya_qotakkam) எனில் {
+                    puqiya_qotakkam = mutivu_maqippu;
                 }
             }
-            பழைய_தொடக்கம் = பதிவைத்_தேடு(முந்தைய, ஒரு_செயல்.செயல்_குறி,
-                                           "தொடக்கம்");
-            (புதிய_தொடக்கம் != பழைய_தொடக்கம்) எனில் {
-                முந்தைய = பதிவை_மாற்று(முந்தைய, ஒரு_செயல்.செயல்_குறி,
-                                        புதிய_தொடக்கம்,
-                                        புதிய_தொடக்கம் + ஒரு_செயல்.செயல்_காலம்);
-                மாற்றம்_உண்டு = மெய்;
+            pazYya_qotakkam = paqivYq_qEtu(munqYya, oru_ceyal.ceyal_kuRi,
+                                           "qotakkam");
+            (puqiya_qotakkam != pazYya_qotakkam) எனில் {
+                munqYya = paqivY_mARRu(munqYya, oru_ceyal.ceyal_kuRi,
+                                        puqiya_qotakkam,
+                                        puqiya_qotakkam + oru_ceyal.ceyal_kAlam);
+                mARRam_uNtu = மெய்;
             }
         }
     }
 
-    திட்ட_காலம் = 0;
-    ஒவ்வொரு ஒரு_பதிவு இல் முந்தைய {
-        (ஒரு_பதிவு.முடிவு > திட்ட_காலம்) எனில் { திட்ட_காலம் = ஒரு_பதிவு.முடிவு; }
+    qitta_kAlam = 0;
+    ஒவ்வொரு oru_paqivu இல் munqYya {
+        (oru_paqivu.mutivu > qitta_kAlam) எனில் { qitta_kAlam = oru_paqivu.mutivu; }
     }
 
     // __Backward pass, likewise. Every activity starts at the project duration__
     // __and is pulled earlier by its successors.__
-    பிந்தைய = [];
-    ஒவ்வொரு ஒரு_செயல் இல் செயல்கள் {
-        பிந்தைய = இணை(பிந்தைய, { செயல்_குறி: ஒரு_செயல்.செயல்_குறி,
-                                  தொடக்கம்: திட்ட_காலம் - ஒரு_செயல்.செயல்_காலம்,
-                                  முடிவு: திட்ட_காலம் });
+    pinqYya = [];
+    ஒவ்வொரு oru_ceyal இல் ceyalkaL {
+        pinqYya = இணை(pinqYya, { ceyal_kuRi: oru_ceyal.ceyal_kuRi,
+                                  qotakkam: qitta_kAlam - oru_ceyal.ceyal_kAlam,
+                                  mutivu: qitta_kAlam });
     }
-    மாற்றம்_உண்டு = மெய்;
-    (மாற்றம்_உண்டு) சுற்று {
-        மாற்றம்_உண்டு = பொய்;
-        ஒவ்வொரு ஒரு_செயல் இல் செயல்கள் {
-            புதிய_முடிவு = திட்ட_காலம்;
-            ஒவ்வொரு ஒரு_பின் இல் வழித்தோன்றல்கள்(செயல்கள்,
-                                                  ஒரு_செயல்.செயல்_குறி) {
-                தொடக்க_மதிப்பு = பதிவைத்_தேடு(பிந்தைய, ஒரு_பின்.செயல்_குறி,
-                                                "தொடக்கம்");
-                (தொடக்க_மதிப்பு < புதிய_முடிவு) எனில் {
-                    புதிய_முடிவு = தொடக்க_மதிப்பு;
+    mARRam_uNtu = மெய்;
+    (mARRam_uNtu) சுற்று {
+        mARRam_uNtu = பொய்;
+        ஒவ்வொரு oru_ceyal இல் ceyalkaL {
+            puqiya_mutivu = qitta_kAlam;
+            ஒவ்வொரு oru_piZ இல் vaziqqOZRalkaL(ceyalkaL,
+                                                  oru_ceyal.ceyal_kuRi) {
+                qotakka_maqippu = paqivYq_qEtu(pinqYya, oru_piZ.ceyal_kuRi,
+                                                "qotakkam");
+                (qotakka_maqippu < puqiya_mutivu) எனில் {
+                    puqiya_mutivu = qotakka_maqippu;
                 }
             }
-            பழைய_முடிவு = பதிவைத்_தேடு(பிந்தைய, ஒரு_செயல்.செயல்_குறி, "முடிவு");
-            (புதிய_முடிவு != பழைய_முடிவு) எனில் {
-                பிந்தைய = பதிவை_மாற்று(பிந்தைய, ஒரு_செயல்.செயல்_குறி,
-                                        புதிய_முடிவு - ஒரு_செயல்.செயல்_காலம்,
-                                        புதிய_முடிவு);
-                மாற்றம்_உண்டு = மெய்;
+            pazYya_mutivu = paqivYq_qEtu(pinqYya, oru_ceyal.ceyal_kuRi, "mutivu");
+            (puqiya_mutivu != pazYya_mutivu) எனில் {
+                pinqYya = paqivY_mARRu(pinqYya, oru_ceyal.ceyal_kuRi,
+                                        puqiya_mutivu - oru_ceyal.ceyal_kAlam,
+                                        puqiya_mutivu);
+                mARRam_uNtu = மெய்;
             }
         }
     }
 
-    விடை_பட்டி = [];
-    ஒவ்வொரு ஒரு_செயல் இல் செயல்கள் {
-        முன்_தொ = பதிவைத்_தேடு(முந்தைய, ஒரு_செயல்.செயல்_குறி, "தொடக்கம்");
-        முன்_மு = பதிவைத்_தேடு(முந்தைய, ஒரு_செயல்.செயல்_குறி, "முடிவு");
-        பின்_தொ = பதிவைத்_தேடு(பிந்தைய, ஒரு_செயல்.செயல்_குறி, "தொடக்கம்");
-        பின்_மு = பதிவைத்_தேடு(பிந்தைய, ஒரு_செயல்.செயல்_குறி, "முடிவு");
-        விடை_பட்டி = இணை(விடை_பட்டி, {
-            செயல்_குறி: ஒரு_செயல்.செயல்_குறி,
-            செயல்_காலம்: ஒரு_செயல்.செயல்_காலம்,
-            முந்தைய_தொடக்கம்: முன்_தொ,
-            முந்தைய_முடிவு: முன்_மு,
-            பிந்தைய_தொடக்கம்: பின்_தொ,
-            பிந்தைய_முடிவு: பின்_மு,
-            மிதப்பு: பின்_தொ - முன்_தொ
+    vitY_patti = [];
+    ஒவ்வொரு oru_ceyal இல் ceyalkaL {
+        muZ_qo = paqivYq_qEtu(munqYya, oru_ceyal.ceyal_kuRi, "qotakkam");
+        muZ_mu = paqivYq_qEtu(munqYya, oru_ceyal.ceyal_kuRi, "mutivu");
+        piZ_qo = paqivYq_qEtu(pinqYya, oru_ceyal.ceyal_kuRi, "qotakkam");
+        piZ_mu = paqivYq_qEtu(pinqYya, oru_ceyal.ceyal_kuRi, "mutivu");
+        vitY_patti = இணை(vitY_patti, {
+            ceyal_kuRi: oru_ceyal.ceyal_kuRi,
+            ceyal_kAlam: oru_ceyal.ceyal_kAlam,
+            munqYya_qotakkam: muZ_qo,
+            munqYya_mutivu: muZ_mu,
+            pinqYya_qotakkam: piZ_qo,
+            pinqYya_mutivu: piZ_mu,
+            miqappu: piZ_qo - muZ_qo
         });
     }
-    திரும்பு சரி({ செயல்கள்: விடை_பட்டி, திட்ட_காலம்: திட்ட_காலம் });
+    திரும்பு சரி({ ceyalkaL: vitY_patti, qitta_kAlam: qitta_kAlam });
 }
 
 // __--- Reading the answer --------------------------------------------------__
 
 // __கடுமையானவை(கணக்கிட்டவை) — the zero-float activities__
-// கடுமையானவை(கணக்கிட்டவை) — இளைப்பே இல்லாத செயல்கள்
+// __katumYyAZavY(கணக்கிட்டவை) — இளைப்பே இல்லாத செயல்கள்__
 //
 // __Float belongs to the project, not to the activity's owner. Where it is__
 // __treated as a private buffer it is consumed first and unavailable when__
 // __genuinely needed, which is a governance point rather than a technical one.__
-செயல் கடுமையானவை(கணக்கிட்டவை) {
-    விடை_பட்டி = [];
-    ஒவ்வொரு ஒரு_செயல் இல் கணக்கிட்டவை.செயல்கள் {
-        (ஒரு_செயல்.மிதப்பு == 0) எனில் {
-            விடை_பட்டி = இணை(விடை_பட்டி, ஒரு_செயல்);
+செயல் katumYyAZavY(kaNakkittavY) {
+    vitY_patti = [];
+    ஒவ்வொரு oru_ceyal இல் kaNakkittavY.ceyalkaL {
+        (oru_ceyal.miqappu == 0) எனில் {
+            vitY_patti = இணை(vitY_patti, oru_ceyal);
         }
     }
-    திரும்பு விடை_பட்டி;
+    திரும்பு vitY_patti;
 }
 
 // __உணர்திறன்_வலையா(கணக்கிட்டவை) — is the network sensitive?__
-// உணர்திறன்_வலையா(கணக்கிட்டவை) — இவ்வலை உணர்திறன் மிக்கதா
+// __uNarqiRaZ_valYyA(கணக்கிட்டவை) — இவ்வலை உணர்திறன் மிக்கதா__
 //
 // __A network where most activities are critical absorbs no disturbance: a small__
 // __slip anywhere makes a new path critical. One with a single critical chain__
 // __and generous float elsewhere is insensitive. Half is the conventional line__
 // __and it is a judgement, not a law.__
-செயல் உணர்திறன்_வலையா(கணக்கிட்டவை) {
-    மொத்தம் = நீளம்(கணக்கிட்டவை.செயல்கள்);
-    (மொத்தம் == 0) எனில் { திரும்பு பொய்; }
-    திரும்பு நீளம்(கடுமையானவை(கணக்கிட்டவை)) * 2 >= மொத்தம்;
+செயல் uNarqiRaZ_valYyA(kaNakkittavY) {
+    moqqam = நீளம்(kaNakkittavY.ceyalkaL);
+    (moqqam == 0) எனில் { திரும்பு பொய்; }
+    திரும்பு நீளம்(katumYyAZavY(kaNakkittavY)) * 2 >= moqqam;
 }
 
-// பெறு_புலம்(கணக்கிட்ட_செயல்கள், செயல்_குறி, புலப்_பெயர்)
+// __peRu_pulam(கணக்கிட்ட_செயல்கள், செயல்_குறி, புலப்_பெயர்)__
 //
 // __One computed field of one activity, by name. Exists because the result of__
 // __வலையைக்_கணக்கிடு is a list and the caller almost always wants a single__
 // __figure out of it — "what is D's float?" — rather than the whole table.__
 // __Valid field names are முந்தைய_தொடக்கம், முந்தைய_முடிவு,__
 // __பிந்தைய_தொடக்கம், பிந்தைய_முடிவு, மிதப்பு and செயல்_காலம்.__
-// பெறு_புலம்(கணக்கிட்ட_செயல்கள், செயல்_குறி, புலப்_பெயர்) — கணக்கிட்ட செயலின் ஒரு புலத்தைப் படிக்கும்
-செயல் பெறு_புலம்(கணக்கிட்ட_செயல்கள், செயல்_குறி, புலப்_பெயர்) {
-    ஒவ்வொரு ஒரு_செயல் இல் கணக்கிட்ட_செயல்கள் {
-        (ஒரு_செயல்.செயல்_குறி == செயல்_குறி) எனில் {
-            (புலப்_பெயர் == "முந்தைய_தொடக்கம்") எனில் {
-                திரும்பு ஒரு_செயல்.முந்தைய_தொடக்கம்;
+// __peRu_pulam(கணக்கிட்ட_செயல்கள், செயல்_குறி, புலப்_பெயர்) — கணக்கிட்ட செயலின் ஒரு புலத்தைப் படிக்கும்__
+செயல் peRu_pulam(kaNakkitta_ceyalkaL, ceyal_kuRi, pulap_peyar) {
+    ஒவ்வொரு oru_ceyal இல் kaNakkitta_ceyalkaL {
+        (oru_ceyal.ceyal_kuRi == ceyal_kuRi) எனில் {
+            (pulap_peyar == "munqYya_qotakkam") எனில் {
+                திரும்பு oru_ceyal.munqYya_qotakkam;
             }
-            (புலப்_பெயர் == "முந்தைய_முடிவு") எனில் {
-                திரும்பு ஒரு_செயல்.முந்தைய_முடிவு;
+            (pulap_peyar == "munqYya_mutivu") எனில் {
+                திரும்பு oru_ceyal.munqYya_mutivu;
             }
-            (புலப்_பெயர் == "பிந்தைய_தொடக்கம்") எனில் {
-                திரும்பு ஒரு_செயல்.பிந்தைய_தொடக்கம்;
+            (pulap_peyar == "pinqYya_qotakkam") எனில் {
+                திரும்பு oru_ceyal.pinqYya_qotakkam;
             }
-            (புலப்_பெயர் == "பிந்தைய_முடிவு") எனில் {
-                திரும்பு ஒரு_செயல்.பிந்தைய_முடிவு;
+            (pulap_peyar == "pinqYya_mutivu") எனில் {
+                திரும்பு oru_ceyal.pinqYya_mutivu;
             }
-            (புலப்_பெயர் == "செயல்_காலம்") எனில் {
-                திரும்பு ஒரு_செயல்.செயல்_காலம்;
+            (pulap_peyar == "ceyal_kAlam") எனில் {
+                திரும்பு oru_ceyal.ceyal_kAlam;
             }
-            திரும்பு ஒரு_செயல்.மிதப்பு;
+            திரும்பு oru_ceyal.miqappu;
         }
     }
     திரும்பு 0;
@@ -276,44 +276,44 @@
 // __--- Small helpers the passes need --------------------------------------__
 
 // __குறி_உள்ளதா(பட்டியல், தேடும்_குறி) — is this code in the list?__
-// குறி_உள்ளதா(பட்டியல், தேடும்_குறி) — இக்குறி பட்டியலில் உள்ளதா
+// __kuRi_uLLaqA(பட்டியல், தேடும்_குறி) — இக்குறி பட்டியலில் uLLaqA__
 //
 // __Used on predecessor lists, which are short. Kept local so the scheduler carries no dependency on the collection helpers in col.qmz.__
-செயல் குறி_உள்ளதா(பட்டியல், தேடும்_குறி) {
-    ஒவ்வொரு ஒன்று இல் பட்டியல் {
-        (ஒன்று == தேடும்_குறி) எனில் { திரும்பு மெய்; }
+செயல் kuRi_uLLaqA(pattiyal, qEtum_kuRi) {
+    ஒவ்வொரு oZRu இல் pattiyal {
+        (oZRu == qEtum_kuRi) எனில் { திரும்பு மெய்; }
     }
     திரும்பு பொய்;
 }
 
 // __பதிவைத்_தேடு(பதிவுகள், செயல்_குறி, புலப்_பெயர்) — read a start or finish from a pass__
-// பதிவைத்_தேடு(பதிவுகள், செயல்_குறி, புலப்_பெயர்) — ஒரு கடப்பிலிருந்து தொடக்கம் அல்லது முடிவைப் படிக்கும்
+// __paqivYq_qEtu(பதிவுகள், செயல்_குறி, புலப்_பெயர்) — ஒரு கடப்பிலிருந்து தொடக்கம் அல்லது முடிவைப் படிக்கும்__
 //
-// __Answers 0 for an activity that has not been reached, which is what the forward pass needs: an unreached predecessor imposes no lower bound. Anything that should report a missing activity must use செயலைத்_தேடு instead.__
-செயல் பதிவைத்_தேடு(பதிவுகள், செயல்_குறி, புலப்_பெயர்) {
-    ஒவ்வொரு ஒரு_பதிவு இல் பதிவுகள் {
-        (ஒரு_பதிவு.செயல்_குறி == செயல்_குறி) எனில் {
-            (புலப்_பெயர் == "தொடக்கம்") எனில் { திரும்பு ஒரு_பதிவு.தொடக்கம்; }
-            திரும்பு ஒரு_பதிவு.முடிவு;
+// __Answers 0 for an activity that has not been reached, which is what the forward pass needs: an unreached predecessor imposes no lower bound. Anything that should report a missing activity must use ceyalYq_qEtu instead.__
+செயல் paqivYq_qEtu(paqivukaL, ceyal_kuRi, pulap_peyar) {
+    ஒவ்வொரு oru_paqivu இல் paqivukaL {
+        (oru_paqivu.ceyal_kuRi == ceyal_kuRi) எனில் {
+            (pulap_peyar == "qotakkam") எனில் { திரும்பு oru_paqivu.qotakkam; }
+            திரும்பு oru_paqivu.mutivu;
         }
     }
     திரும்பு 0;
 }
 
 // __பதிவை_மாற்று(பதிவுகள், செயல்_குறி, புது_தொடக்கம், புது_முடிவு) — rewrite one activity's dates in a pass__
-// பதிவை_மாற்று(பதிவுகள், செயல்_குறி, புது_தொடக்கம், புது_முடிவு) — ஒரு கடப்பில் ஒரு செயலின் நாள்களை மாற்றும்
+// __paqivY_mARRu(பதிவுகள், செயல்_குறி, புது_தொடக்கம், புது_முடிவு) — ஒரு கடப்பில் ஒரு செயலின் நாள்களை மாற்றும்__
 //
 // __Rebuilds the list rather than changing an entry in place, so each pass of the scheduler is a value the tests can hold and compare. Both dates are written together, because a start without its matching finish is a record that cannot be true.__
-செயல் பதிவை_மாற்று(பதிவுகள், செயல்_குறி, புது_தொடக்கம், புது_முடிவு) {
-    விடை_பட்டி = [];
-    ஒவ்வொரு ஒரு_பதிவு இல் பதிவுகள் {
-        (ஒரு_பதிவு.செயல்_குறி == செயல்_குறி) எனில் {
-            விடை_பட்டி = இணை(விடை_பட்டி, { செயல்_குறி: செயல்_குறி,
-                                            தொடக்கம்: புது_தொடக்கம்,
-                                            முடிவு: புது_முடிவு });
+செயல் paqivY_mARRu(paqivukaL, ceyal_kuRi, puqu_qotakkam, puqu_mutivu) {
+    vitY_patti = [];
+    ஒவ்வொரு oru_paqivu இல் paqivukaL {
+        (oru_paqivu.ceyal_kuRi == ceyal_kuRi) எனில் {
+            vitY_patti = இணை(vitY_patti, { ceyal_kuRi: ceyal_kuRi,
+                                            qotakkam: puqu_qotakkam,
+                                            mutivu: puqu_mutivu });
         } இன்றேல் {
-            விடை_பட்டி = இணை(விடை_பட்டி, ஒரு_பதிவு);
+            vitY_patti = இணை(vitY_patti, oru_paqivu);
         }
     }
-    திரும்பு விடை_பட்டி;
+    திரும்பு vitY_patti;
 }

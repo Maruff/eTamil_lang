@@ -20,7 +20,7 @@
 இறக்கு "../atippatY/poruL.qmz";
 இறக்கு "Uqiyam.qmz";
 
-// விகிதம்_தேடு(வரி_வகை, குறியீட்டெண், மாநிலக்_குறி, நாள்)
+// __vikiqam_qEtu(வரி_வகை, குறியீட்டெண், மாநிலக்_குறி, நாள்)__
 //
 // __The rate for one thing, in one place, on one day.__
 //
@@ -28,8 +28,8 @@
 // __is for. Nothing found is a தவறு rather than zero: a missing rate and a rate__
 // __of nothing are different, and returning zero for the first understates a__
 // __liability without saying so.__
-// விகிதம்_தேடு(வரி_வகை, குறியீட்டெண், மாநிலக்_குறி, நாள்) — அந்நாளில் அமலில் இருந்த விகிதம்
-செயல் விகிதம்_தேடு(வரி_வகை, குறியீட்டெண், மாநிலக்_குறி, நாள்) {
+// __vikiqam_qEtu(வரி_வகை, குறியீட்டெண், மாநிலக்_குறி, நாள்) — அந்நாளில் அமலில் இருந்த விகிதம்__
+செயல் vikiqam_qEtu(vari_vakY, kuRiyItteN, mAnilak_kuRi, nAL) {
     தளம்_வினா "SELECT vari_vakY, kuRi, mAnilam, vikiqam, nilYq_qokY,
                        varampu_muqal, varampu_varY, mUlam
                   FROM vari_vikiqam
@@ -40,22 +40,22 @@
                    AND (amal_mutivu IS NULL OR amal_mutivu > ?)
               ORDER BY CASE WHEN mAnilam = '' THEN 1 ELSE 0 END,
                        amal_qotakkam DESC",
-              [வரி_வகை, குறியீட்டெண், மாநிலக்_குறி, நாள், நாள்], கிடைத்தவை;
+              [vari_vakY, kuRiyItteN, mAnilak_kuRi, nAL, nAL], kitYqqavY;
 
-    (நீளம்(கிடைத்தவை) == 0) எனில் {
-        திரும்பு தவறு("விகிதம் இல்லை  (no rate found): " & வரி_வகை & " / "
-                       & குறியீட்டெண் & " / " & மாநிலக்_குறி & " on " & நாள்);
+    (நீளம்(kitYqqavY) == 0) எனில் {
+        திரும்பு தவறு("விகிதம் இல்லை  (no rate found): " & vari_vakY & " / "
+                       & kuRiyItteN & " / " & mAnilak_kuRi & " on " & nAL);
     }
-    திரும்பு சரி(கிடைத்தவை[0]);
+    திரும்பு சரி(kitYqqavY[0]);
 }
 
-// படிகளை_ஏற்று(வரி_வகை, மாநிலக்_குறி, நாள்)
+// __patikaLY_ERRu(வரி_வகை, மாநிலக்_குறி, நாள்)__
 //
 // __Every band of a slab tax, ordered by where it starts, in the shape__
 // __படிநிலை_வரி in Uqiyam.qmz takes. Income tax, professional tax and anything__
 // __else stated as bands go through the same two functions.__
-// படிகளை_ஏற்று(வரி_வகை, மாநிலக்_குறி, நாள்) — அந்நாளுக்கு உரிய வரிப் படிகள்
-செயல் படிகளை_ஏற்று(வரி_வகை, மாநிலக்_குறி, நாள்) {
+// __patikaLY_ERRu(வரி_வகை, மாநிலக்_குறி, நாள்) — அந்நாளுக்கு உரிய வரிப் படிகள்__
+செயல் patikaLY_ERRu(vari_vakY, mAnilak_kuRi, nAL) {
     தளம்_வினா "SELECT varampu_muqal, vikiqam, nilYq_qokY, mUlam
                   FROM vari_vikiqam
                  WHERE vari_vakY = ?
@@ -63,76 +63,76 @@
                    AND amal_qotakkam <= ?
                    AND (amal_mutivu IS NULL OR amal_mutivu > ?)
               ORDER BY varampu_muqal",
-              [வரி_வகை, மாநிலக்_குறி, நாள், நாள்], வரிசைகள்;
+              [vari_vakY, mAnilak_kuRi, nAL, nAL], varicYkaL;
 
-    படிகள் = [];
-    ஒவ்வொரு ஒரு_வரிசை இல் வரிசைகள் {
-        விகித_மதிப்பு = ஒரு_வரிசை["vikiqam"];
-        (வகை(விகித_மதிப்பு) == "nil") எனில் { விகித_மதிப்பு = 0; }
+    patikaL = [];
+    ஒவ்வொரு oru_varicY இல் varicYkaL {
+        vikiqa_maqippu = oru_varicY["vikiqam"];
+        (வகை(vikiqa_maqippu) == "nil") எனில் { vikiqa_maqippu = 0; }
 
-        நிலைத்தது = ஒரு_வரிசை["nilYq_qokY"];
-        (வகை(நிலைத்தது) == "nil") எனில் { நிலைத்தது = 0; }
+        nilYqqaqu = oru_varicY["nilYq_qokY"];
+        (வகை(nilYqqaqu) == "nil") எனில் { nilYqqaqu = 0; }
 
-        படிகள் = இணை(படிகள், {"முதல்": ஒரு_வரிசை["varampu_muqal"],
-                                "விகிதம்": விகித_மதிப்பு,
-                                "நிலைத்_தொகை": நிலைத்தது});
+        patikaL = இணை(patikaL, {"muqal": oru_varicY["varampu_muqal"],
+                                "vikiqam": vikiqa_maqippu,
+                                "nilYq_qokY": nilYqqaqu});
     }
-    திரும்பு படிகள்;
+    திரும்பு patikaL;
 }
 
-// படி_வரி_கணக்கிடு(வரி_வகை, மாநிலக்_குறி, நாள், வரிக்குரிய_தொகை)
+// __pati_vari_kaNakkitu(வரி_வகை, மாநிலக்_குறி, நாள், வரிக்குரிய_தொகை)__
 //
 // __The two steps together: load the bands in force that day, and apply them.__
 // __A tax kind with no bands loaded is a தவறு, not nil tax.__
-// படி_வரி_கணக்கிடு(வரி_வகை, மாநிலக்_குறி, நாள், வரிக்குரிய_தொகை) — படிகளைக் கொண்டு வரியைக் கணக்கிடும்
-செயல் படி_வரி_கணக்கிடு(வரி_வகை, மாநிலக்_குறி, நாள், வரிக்குரிய_தொகை) {
-    படிகள் = படிகளை_ஏற்று(வரி_வகை, மாநிலக்_குறி, நாள்);
-    (நீளம்(படிகள்) == 0) எனில் {
-        திரும்பு தவறு("படிகள் இல்லை  (no bands are loaded for): " & வரி_வகை
-                       & " / " & மாநிலக்_குறி & " on " & நாள்);
+// __pati_vari_kaNakkitu(வரி_வகை, மாநிலக்_குறி, நாள், வரிக்குரிய_தொகை) — படிகளைக் கொண்டு வரியைக் கணக்கிடும்__
+செயல் pati_vari_kaNakkitu(vari_vakY, mAnilak_kuRi, nAL, varikkuriya_qokY) {
+    patikaL = patikaLY_ERRu(vari_vakY, mAnilak_kuRi, nAL);
+    (நீளம்(patikaL) == 0) எனில் {
+        திரும்பு தவறு("படிகள் இல்லை  (no bands are loaded for): " & vari_vakY
+                       & " / " & mAnilak_kuRi & " on " & nAL);
     }
-    திரும்பு சரி(படிநிலை_வரி(வரிக்குரிய_தொகை, படிகள்));
+    திரும்பு சரி(patinilY_vari(varikkuriya_qokY, patikaL));
 }
 
 // __--- where a supply happened ----------------------------------------------__
 //
-// உள்_மாநிலமா(விற்பனையாளர்_மாநிலம், வாங்குபவர்_மாநிலம்)
+// __uL_mAnilamA(விற்பனையாளர்_மாநிலம், வாங்குபவர்_மாநிலம்)__
 //
 // __Within a state it is CGST and SGST; across states, IGST. vari.qmz's__
 // __மாநில_பிரிப்பு does the splitting and this answers the question it asks.__
-// உள்_மாநிலமா(விற்பனையாளர்_மாநிலம், வாங்குபவர்_மாநிலம்) — இது ஒரே மாநிலத்துக்குள்ளா
-செயல் உள்_மாநிலமா(விற்பனையாளர்_மாநிலம், வாங்குபவர்_மாநிலம்) {
-    திரும்பு விற்பனையாளர்_மாநிலம் == வாங்குபவர்_மாநிலம்;
+// __uL_mAnilamA(விற்பனையாளர்_மாநிலம், வாங்குபவர்_மாநிலம்) — இது ஒரே மாநிலத்துக்குள்ளா__
+செயல் uL_mAnilamA(viRpaZYyALar_mAnilam, vAwkupavar_mAnilam) {
+    திரும்பு viRpaZYyALar_mAnilam == vAwkupavar_mAnilam;
 }
 
 // __மாநிலப்_பெயர்(மாநிலக்_குறி) — the state a GST code names__
-// மாநிலப்_பெயர்(மாநிலக்_குறி) — வரிக் குறி குறிக்கும் மாநிலம்
-செயல் மாநிலப்_பெயர்(மாநிலக்_குறி) {
-    தளம்_வினா "SELECT peyar FROM mAnilawkaL WHERE kuRi = ?", [மாநிலக்_குறி], கிடைத்தவை;
-    (நீளம்(கிடைத்தவை) == 0) எனில் { திரும்பு ""; }
-    திரும்பு கிடைத்தவை[0]["peyar"];
+// __mAnilap_peyar(மாநிலக்_குறி) — வரிக் குறி குறிக்கும் மாநிலம்__
+செயல் mAnilap_peyar(mAnilak_kuRi) {
+    தளம்_வினா "SELECT peyar FROM mAnilawkaL WHERE kuRi = ?", [mAnilak_kuRi], kitYqqavY;
+    (நீளம்(kitYqqavY) == 0) எனில் { திரும்பு ""; }
+    திரும்பு kitYqqavY[0]["peyar"];
 }
 
 // __மாநிலங்கள்() — every state and union territory on record__
-// மாநிலங்கள்() — பதிவில் உள்ள எல்லா மாநிலங்களும் ஒன்றியப் பகுதிகளும்
-செயல் மாநிலங்கள்() {
-    தளம்_வினா "SELECT kuRi, peyar, vakY FROM mAnilawkaL ORDER BY kuRi", [], கிடைத்தவை;
-    திரும்பு கிடைத்தவை;
+// __mAnilawkaL() — பதிவில் உள்ள எல்லா மாநிலங்களும் ஒன்றியப் பகுதிகளும்__
+செயல் mAnilawkaL() {
+    தளம்_வினா "SELECT kuRi, peyar, vakY FROM mAnilawkaL ORDER BY kuRi", [], kitYqqavY;
+    திரும்பு kitYqqavY;
 }
 
 // __--- what nobody has vouched for ------------------------------------------__
 //
 // __சரிபார்க்கப்படாத_விகிதங்கள்(நாள்) — rates whose source still says otherwise__
-// சரிபார்க்கப்படாத_விகிதங்கள்(நாள்) — மூலம் வேறு சொல்லும் விகிதங்கள்
+// __caripArkkappatAqa_vikiqawkaL(நாள்) — மூலம் வேறு சொல்லும் விகிதங்கள்__
 //
 // __A rate marked PLACEHOLDER or CHECK in a filed return is worse than no__
 // __return. This lists them so a program can stop rather than file.__
-செயல் சரிபார்க்கப்படாத_விகிதங்கள்(நாள்) {
+செயல் caripArkkappatAqa_vikiqawkaL(nAL) {
     தளம்_வினா "SELECT vari_vakY, kuRi, mAnilam, mUlam
                   FROM vari_vikiqam
                  WHERE (mUlam LIKE 'PLACEHOLDER%' OR mUlam LIKE 'CHECK%')
                    AND amal_qotakkam <= ?
                    AND (amal_mutivu IS NULL OR amal_mutivu > ?)",
-              [நாள், நாள்], கிடைத்தவை;
-    திரும்பு கிடைத்தவை;
+              [nAL, nAL], kitYqqavY;
+    திரும்பு kitYqqavY;
 }

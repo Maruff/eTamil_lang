@@ -14,18 +14,18 @@
 // __One overrun, three answers. This is the argument for choosing a contract__
 // __type deliberately, made in numbers rather than in principle.__
 // ஒரே மிகை, மூன்று விடைகள்; ஒப்பந்த வகையைத் தேர்ந்தெடுப்பதன் காரணம் இதுவே
-விளைவு = மிகைச்_செலவின்_விளைவு(1000000, 100000, 1250000, 0.5, 1300000);
+viLYvu = mikYc_celaviZ_viLYvu(1000000, 100000, 1250000, 0.5, 1300000);
 
 // __Fixed price: the seller bears all of it.__
 // உறுதி விலை: முழுவதும் விற்பவர்மீது
-அச்சு விளைவு["உறுதி_நிலை_விலை"];
+அச்சு viLYvu["uRuqi_nilY_vilY"];
 
 // __Fixed-price incentive: shared up to the ceiling, then the seller's.__
 // நிலை விலை ஊக்கம்: உச்சம் வரை பகிர்வு, பின் விற்பவர்மீது
-அச்சு விளைவு["நிலை_விலை_ஊக்கம்"];
+அச்சு viLYvu["nilY_vilY_Ukkam"];
 
 // __Cost plus fixed fee: the seller's fee is untouched and the buyer pays the__
 // __whole overrun.__
 // செலவுடன் நிலைக் கட்டணம்: கட்டணம் மாறாது; மிகை முழுவதும் வாங்குபவர்மீது
-அச்சு விளைவு["செலவுடன்_நிலைக்_கட்டணம்"];
-அச்சு விளைவு["உண்மைச்_செலவு"];
+அச்சு viLYvu["celavutaZ_nilYk_kattaNam"];
+அச்சு viLYvu["uNmYc_celavu"];

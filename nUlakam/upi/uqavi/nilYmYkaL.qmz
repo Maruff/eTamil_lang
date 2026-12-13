@@ -10,6 +10,6 @@
 // __to handle every state — a report, a switch, a reconciliation — can be__
 // __checked against it rather than against someone's memory.__
 // ஐந்து; அவ்வளவே. ஒவ்வொரு நிலைமையையும் கையாள வேண்டியவை இதனுடன் ஒப்பிடலாம்
-ஒவ்வொரு ஒரு_நிலைமை இல் நிலைமைகள்() { அச்சு ஒரு_நிலைமை; }
+ஒவ்வொரு oru_nilYmY இல் nilYmYkaL() { அச்சு oru_nilYmY; }
 
-அச்சு நீளம்(நிலைமைகள்());
+அச்சு நீளம்(nilYmYkaL());

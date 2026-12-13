@@ -15,8 +15,8 @@
 // __The old way, for comparison. One rate over one base, so a product's__
 // __overhead depends only on how much of that base it used.__
 // பழைய முறை; ஒரே அடிப்படையில் ஒரே விகிதம்
-அச்சு மதிப்பு(பாரம்பரிய_மேல்நிலை(350000, 10000, 2000));
+அச்சு மதிப்பு(pArampariya_mElnilY(350000, 10000, 2000));
 
 // __With no base there is nothing to apportion on.__
 // அடிப்படையே இல்லையெனில் பகிர வழியில்லை
-அச்சு தவறா(பாரம்பரிய_மேல்நிலை(350000, 0, 2000));
+அச்சு தவறா(pArampariya_mElnilY(350000, 0, 2000));

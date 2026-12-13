@@ -2,16 +2,16 @@
 
 Redis, in words rather than command strings.
 
-Each function names what it does — `சேமி`, `எடு`, `நீக்கு`, `ஒன்று_கூட்டு` — instead of asking the caller to remember SET, GET, DEL and INCR and to quote them correctly.
+Each function names what it does — `cEmi`, `etu`, `nIkku`, `oZRu_kUttu` — instead of asking the caller to remember SET, GET, DEL and INCR and to quote them correctly.
 
-`எடு` answers `சரி(இன்மை)` for a key that is not there rather than a `தவறு`: a missing key is an ordinary answer to a cache lookup, not a failure.
+`etu` answers `சரி(இன்மை)` for a key that is not there rather than a `தவறு`: a missing key is an ordinary answer to a cache lookup, not a failure.
 
 ## Files
 
 | File | What it holds | Functions |
 |---|---|---|
-| `retis.qmz` | Redis, in words rather than command strings | `சேமி` `காலத்துடன்_சேமி` `எடு` `இருக்கிறதா` `நீக்கு` `ஒன்று_கூட்டு` `முன்_சேர்` `வரிசைப்_பகுதி` `உயிர்ப்பா` `இல்லையெனில்_இயல்பு` |
-| `retis_cOqaZY.qmz` | tests for the client, against a server | `கொண்டுள்ளதா_எளிது` |
+| `retis.qmz` | Redis, in words rather than command strings | `cEmi` `kAlaqqutaZ_cEmi` `etu` `irukkiRaqA` `nIkku` `oZRu_kUttu` `muZ_cEr` `varicYp_pakuqi` `uyirppA` `illYyeZil_iyalpu` |
+| `retis_cOqaZY.qmz` | tests for the client, against a server | `koNtuLLaqA_eLiqu` |
 
 ## uqavi — உதவி (worked examples)
 

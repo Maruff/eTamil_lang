@@ -11,9 +11,9 @@
 // __right answer. Money markets count 360 days and bank loans count 365, and__
 // __on a crore for ninety days the two differ by about thirty thousand rupees.__
 // ஆண்டின் நீளம் அளபுருவே; ஒரே சரியான விடை இல்லை
-அச்சு ஆண்டுப்_பங்கு(90, உண்மை_365);
-அச்சு ஆண்டுப்_பங்கு(90, உண்மை_360);
+அச்சு ANtup_pawku(90, uNmY_365);
+அச்சு ANtup_pawku(90, uNmY_360);
 
 // __A full year is one, on whichever convention it was counted.__
 // முழு ஆண்டு என்பது ஒன்று
-அச்சு ஆண்டுப்_பங்கு(365, உண்மை_365);
+அச்சு ANtup_pawku(365, uNmY_365);

@@ -11,6 +11,6 @@
 // __A project's chart of accounts that has to be maintained by hand is a chart__
 // __that is out of date by the second control account.__
 // ஒரு கட்டுப்பாட்டுக் கணக்குக்கு ஒரு கணக்கு; வடிவத்தின்படியே கட்டப்படுகிறது
-அச்சு நடப்புக்_கணக்குக்_குறி("SNG", "S2");
-அச்சு நடப்புக்_கணக்குக்_குறி("SNG", "S1");
-அச்சு நடப்புக்_கணக்குக்_குறி("CHN", "S2");
+அச்சு natappuk_kaNakkuk_kuRi("SNG", "S2");
+அச்சு natappuk_kaNakkuk_kuRi("SNG", "S1");
+அச்சு natappuk_kaNakkuk_kuRi("CHN", "S2");

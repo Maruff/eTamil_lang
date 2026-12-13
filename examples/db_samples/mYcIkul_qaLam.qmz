@@ -39,31 +39,31 @@
           ["ஆலோசனை", "வரவு", 62000, "2026-04-05"];
 
 தளம்_வினா "SELECT peyar, qokY, nAL FROM pativukaL
-           WHERE vakY = ? ORDER BY qokY DESC", ["வரவு"], வரவுகள்;
+           WHERE vakY = ? ORDER BY qokY DESC", ["வரவு"], varavukaL;
 
 அச்சு "வரவுகள்";
 அச்சு "---------------------------------";
-ஒவ்வொரு ஒரு_பதிவு இல் வரவுகள் {
-    அச்சு "  " & ஒரு_பதிவு.nAL & "  " & ஒரு_பதிவு.peyar & " — " & ரூபாய்(ஒரு_பதிவு.qokY);
+ஒவ்வொரு oru_paqivu இல் varavukaL {
+    அச்சு "  " & oru_paqivu.nAL & "  " & oru_paqivu.peyar & " — " & rUpAy(oru_paqivu.qokY);
 }
 
-தளம்_வினா "SELECT peyar, qokY FROM pativukaL WHERE vakY = ?", ["செலவு"], செலவுகள்;
+தளம்_வினா "SELECT peyar, qokY FROM pativukaL WHERE vakY = ?", ["செலவு"], celavukaL;
 
 அச்சு "";
 அச்சு "செலவுகள்";
 அச்சு "---------------------------------";
-ஒவ்வொரு ஒரு_பதிவு இல் செலவுகள் {
-    அச்சு "  " & ஒரு_பதிவு.peyar & " — " & ரூபாய்(ஒரு_பதிவு.qokY);
+ஒவ்வொரு oru_paqivu இல் celavukaL {
+    அச்சு "  " & oru_paqivu.peyar & " — " & rUpAy(oru_paqivu.qokY);
 }
 
-மொத்த_வரவு = கூட்டு(புலம்_எடு(வரவுகள், "qokY"));
-மொத்த_செலவு = கூட்டு(புலம்_எடு(செலவுகள், "qokY"));
+moqqa_varavu = kUttu(pulam_etu(varavukaL, "qokY"));
+moqqa_celavu = kUttu(pulam_etu(celavukaL, "qokY"));
 
 அச்சு "";
 அச்சு "=================================";
-அச்சு "மொத்த வரவு : " & ரூபாய்(மொத்த_வரவு);
-அச்சு "மொத்த செலவு: " & ரூபாய்(மொத்த_செலவு);
-அச்சு "நிகர இருப்பு: " & ரூபாய்(மொத்த_வரவு - மொத்த_செலவு);
+அச்சு "மொத்த வரவு : " & rUpAy(moqqa_varavu);
+அச்சு "மொத்த செலவு: " & rUpAy(moqqa_celavu);
+அச்சு "நிகர இருப்பு: " & rUpAy(moqqa_varavu - moqqa_celavu);
 
 // __--- The things worth checking on a real server -------------------------__
 
@@ -75,35 +75,35 @@
 தளம்_செய் "CREATE TABLE qacamam (மதிப்பு DECIMAL(20,4))", [];
 தளம்_செய் "INSERT INTO qacamam VALUES (?)", [0.1];
 தளம்_செய் "INSERT INTO qacamam VALUES (?)", [0.2];
-தளம்_வினா "SELECT SUM(மதிப்பு) AS மொத்தம் FROM qacamam", [], கூட்டல்;
-அச்சு "0.1 + 0.2 = " & கூட்டல்[0].மொத்தம்
-      & " — exactly 0.3? " & (கூட்டல்[0].மொத்தம் == 0.3);
+தளம்_வினா "SELECT SUM(மதிப்பு) AS moqqam FROM qacamam", [], kUttal;
+அச்சு "0.1 + 0.2 = " & kUttal[0].moqqam
+      & " — exactly 0.3? " & (kUttal[0].moqqam == 0.3);
 
 // __A number bound to an INT key: MySQL coerces the text, so this must find it.__
-தளம்_வினா "SELECT peyar FROM pativukaL WHERE id = ?", [1], முதலாவது;
-அச்சு "int key by number: " & நீளம்(முதலாவது) & " row(s)";
+தளம்_வினா "SELECT peyar FROM pativukaL WHERE id = ?", [1], muqalAvaqu;
+அச்சு "int key by number: " & நீளம்(muqalAvaqu) & " row(s)";
 
 // __A VARCHAR holding digits stays a string; a DECIMAL comes back a number.__
-தளம்_வினா "SELECT CAST('1500' AS CHAR) AS உரையானது,
-                  CAST(1500 AS DECIMAL(10,2)) AS எண்ணானது", [], வகைகள்;
-அச்சு "varchar -> " & வகை(வகைகள்[0].உரையானது)
-      & ", decimal -> " & வகை(வகைகள்[0].எண்ணானது);
+தளம்_வினா "SELECT CAST('1500' AS CHAR) AS urYyAZaqu,
+                  CAST(1500 AS DECIMAL(10,2)) AS eNNAZaqu", [], vakYkaL;
+அச்சு "varchar -> " & வகை(vakYkaL[0].urYyAZaqu)
+      & ", decimal -> " & வகை(vakYkaL[0].eNNAZaqu);
 
 // __NULL round trips as இன்மை rather than as an empty string.__
-தளம்_வினா "SELECT NULL AS ஒன்றுமில்லை", [], காலி;
-அச்சு "null -> " & வகை(காலி[0].ஒன்றுமில்லை);
+தளம்_வினா "SELECT NULL AS oZRumillY", [], kAli;
+அச்சு "null -> " & வகை(kAli[0].oZRumillY);
 
 // __A DATE column arrives as ISO text, which sorts chronologically.__
-தளம்_வினா "SELECT nAL FROM pativukaL WHERE id = ?", [1], நாளது;
-அச்சு "date -> " & நாளது[0].nAL & " (" & வகை(நாளது[0].nAL) & ")";
+தளம்_வினா "SELECT nAL FROM pativukaL WHERE id = ?", [1], nALaqu;
+அச்சு "date -> " & nALaqu[0].nAL & " (" & வகை(nALaqu[0].nAL) & ")";
 
 // __The injection payload reaches the driver bound, so it matches nothing and__
 // __the table is still there afterwards.__
 தளம்_வினா "SELECT peyar FROM pativukaL WHERE peyar = ?",
-          ["'; DROP TABLE pativukaL; --"], தாக்குதல்;
-தளம்_வினா "SELECT COUNT(*) AS எண்ணிக்கை FROM pativukaL", [], எஞ்சியது;
-அச்சு "injection matched " & நீளம்(தாக்குதல்) & " row(s); table still holds "
-      & எஞ்சியது[0].எண்ணிக்கை;
+          ["'; DROP TABLE pativukaL; --"], qAkkuqal;
+தளம்_வினா "SELECT COUNT(*) AS eNNikkY FROM pativukaL", [], eWciyaqu;
+அச்சு "injection matched " & நீளம்(qAkkuqal) & " row(s); table still holds "
+      & eWciyaqu[0].eNNikkY;
 
 தளம்_பிரி மைசீகுல்;
 அச்சு "";

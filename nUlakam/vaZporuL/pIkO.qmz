@@ -19,23 +19,23 @@
 இறக்கு "vaZporuL.qmz";
 
 // __The boards this file describes. artino checks it against --board.__
-நிலை சொல் பலகைக்_கோப்பு = "pico,pico2";
+nilY col palakYk_kOppu = "pico,pico2";
 
-நிலை எண் விளக்கு_முனை = 25;          // __the on-board LED, GP25 (not on a Pico W)__
+nilY eN viLakku_muZY = 25;          // __the on-board LED, GP25 (not on a Pico W)__
 
 // __Analog inputs, as pin numbers. A3 is not on the header: it reads VSYS / 3.__
-நிலை எண் ஒப்புமை_0 = 26;
-நிலை எண் ஒப்புமை_1 = 27;
-நிலை எண் ஒப்புமை_2 = 28;
-நிலை எண் ஒப்புமை_3 = 29;
-நிலை எண் ஒப்புமை_உச்சம் = 1023;       // __ஒப்புமை_படி's largest reading…__
-நிலை எண் ஒப்புமை_மில்லிவோல்ட் = 3300;  // __…and the voltage it stands for, in mV__
+nilY eN oppumY_0 = 26;
+nilY eN oppumY_1 = 27;
+nilY eN oppumY_2 = 28;
+nilY eN oppumY_3 = 29;
+nilY eN oppumY_uccam = 1023;       // __ஒப்புமை_படி's largest reading…__
+nilY eN oppumY_millivOlt = 3300;  // __…and the voltage it stands for, in mV__
 
 // __Serial: the USB port and two hardware ports, on the core's default pins__
-நிலை எண் USB_துறை = 0;
-நிலை எண் தொடர்1_துறை = 1;
-நிலை எண் தொடர்1_அனுப்பு_முனை = 0;    // __GP0, TX__
-நிலை எண் தொடர்1_பெறு_முனை = 1;       // __GP1, RX__
-நிலை எண் தொடர்2_துறை = 2;
-நிலை எண் தொடர்2_அனுப்பு_முனை = 8;    // __GP8, TX__
-நிலை எண் தொடர்2_பெறு_முனை = 9;       // __GP9, RX__
+nilY eN USB_quRY = 0;
+nilY eN qotar1_quRY = 1;
+nilY eN qotar1_aZuppu_muZY = 0;    // __GP0, TX__
+nilY eN qotar1_peRu_muZY = 1;       // __GP1, RX__
+nilY eN qotar2_quRY = 2;
+nilY eN qotar2_aZuppu_muZY = 8;    // __GP8, TX__
+nilY eN qotar2_peRu_muZY = 9;       // __GP9, RX__

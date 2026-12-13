@@ -16,10 +16,10 @@
 // __depends on the other's, so the two are solved together rather than in some__
 // __order that would favour whichever went first.__
 // ஒவ்வொன்றின் மொத்தமும் மற்றொன்றைச் சார்ந்தது; எனவே இரண்டையும் ஒன்றாகத் தீர்க்க வேண்டும்
-விடை = மதிப்பு(இரு_சேவை_ஒரேசமயம்(100000, 60000, 0.2, 0.1));
-அச்சு விடை["அ_மொத்தம்"];
-அச்சு விடை["ஆ_மொத்தம்"];
+vitY = மதிப்பு(iru_cEvY_orEcamayam(100000, 60000, 0.2, 0.1));
+அச்சு vitY["a_moqqam"];
+அச்சு vitY["A_moqqam"];
 
 // __Two centres that send everything to each other have no solution.__
 // அனைத்தையும் ஒன்றுக்கொன்று அனுப்பினால் விடையே இல்லை
-அச்சு தவறா(இரு_சேவை_ஒரேசமயம்(100000, 60000, 1, 1));
+அச்சு தவறா(iru_cEvY_orEcamayam(100000, 60000, 1, 1));

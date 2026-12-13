@@ -24,8 +24,8 @@
 // __A constant rather than a computation: it is needed on every call to fold__
 // __the exponent back in, and deriving it each time would be the slowest part__
 // __of the function.__
-// இரண்டின்_மடக்கை() — இரண்டின் இயற்கை மடக்கை, மாறிலியாக
-செயல் இரண்டின்_மடக்கை() {
+// __iraNtiZ_matakkY() — இரண்டின் இயற்கை மடக்கை, மாறிலியாக__
+செயல் iraNtiZ_matakkY() {
     திரும்பு 0.693147180559945309417232121458;
 }
 
@@ -48,9 +48,9 @@
 // __a base-10 logarithm of its own, which answers 3.__
 
 // __இரண்டின்_அடிப்படை_மடக்கை(மதிப்பு) — base 2__
-// இரண்டின்_அடிப்படை_மடக்கை(மதிப்பு) — இரண்டை அடிப்படையாகக் கொண்ட மடக்கை
-செயல் இரண்டின்_அடிப்படை_மடக்கை(மதிப்பு) {
-    இயற்கை = இயற்கை_மடக்கை(மதிப்பு);
-    (தவறா(இயற்கை)) எனில் { திரும்பு இயற்கை; }
-    திரும்பு சரி(மதிப்பு(இயற்கை) / இரண்டின்_மடக்கை());
+// __iraNtiZ_atippatY_matakkY(மதிப்பு) — இரண்டை அடிப்படையாகக் கொண்ட மடக்கை__
+செயல் iraNtiZ_atippatY_matakkY(maqippu) {
+    iyaRkY = இயற்கை_மடக்கை(maqippu);
+    (தவறா(iyaRkY)) எனில் { திரும்பு iyaRkY; }
+    திரும்பு சரி(maqippu(iyaRkY) / iraNtiZ_matakkY());
 }

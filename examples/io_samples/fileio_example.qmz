@@ -13,11 +13,11 @@
 கோப்பு_மூடு "transactions.csv";
 
 // __Count the data rows__
-எண் எத்தனை;
-தரவுரை_படி "transactions.csv", எத்தனை;
-அச்சு "பரிவர்த்தனைகள்: " & எத்தனை;
+எண் eqqaZY;
+தரவுரை_படி "transactions.csv", eqqaZY;
+அச்சு "பரிவர்த்தனைகள்: " & eqqaZY;
 
 // __Read the whole file back as text__
-கோப்பு_படி "transactions.csv", உள்ளடக்கம்;
+கோப்பு_படி "transactions.csv", uLLatakkam;
 அச்சு "";
-அச்சு உள்ளடக்கம்;
+அச்சு uLLatakkam;

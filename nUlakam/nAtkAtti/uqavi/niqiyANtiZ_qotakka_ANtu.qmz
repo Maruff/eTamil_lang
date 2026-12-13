@@ -11,9 +11,9 @@
 // __assumed, because a subsidiary reporting to a parent elsewhere does not get__
 // __to choose its parent's year end.__
 // தொடக்க மாதம் அளபுருவே; ஏப்ரல் ஊகிக்கப்படுவதில்லை
-அச்சு நிதியாண்டின்_தொடக்க_ஆண்டு("2026-03-31", 4);
-அச்சு நிதியாண்டின்_தொடக்க_ஆண்டு("2026-04-01", 4);
+அச்சு niqiyANtiZ_qotakka_ANtu("2026-03-31", 4);
+அச்சு niqiyANtiZ_qotakka_ANtu("2026-04-01", 4);
 
 // __A January start makes the financial year the calendar year.__
 // ஜனவரியில் தொடங்கினால் நிதியாண்டும் நாட்காட்டி ஆண்டும் ஒன்றே
-அச்சு நிதியாண்டின்_தொடக்க_ஆண்டு("2026-03-31", 1);
+அச்சு niqiyANtiZ_qotakka_ANtu("2026-03-31", 1);

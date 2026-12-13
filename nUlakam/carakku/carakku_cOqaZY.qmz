@@ -8,102 +8,102 @@
 இறக்கு "alavu.qmz";
 இறக்கு "qokuqi.qmz";
 
-ஓட்டம் = சோதனை_தொடக்கம்("carakku — அளவு, தொகுதி, FEFO");
+Ottam = cOqaZY_qotakkam("carakku — அளவு, தொகுதி, FEFO");
 
 // __--- quantities --------------------------------------------------------__
-பொதி_அலகு = மதிப்பு(carakku_அலகு_ஆக்கு("strip", 10));
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(carakku_அடிப்படையாக(3, பொதி_அலகு)), 30, "3 strips of 10 is 30 tablets");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(carakku_அலகு_ஆக்கு("strip", 0)), "a factor of 0 is refused");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(carakku_அலகு_ஆக்கு("strip", 2.5)), "a fractional factor is refused");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(carakku_அடிப்படையாக(0.15, பொதி_அலகு)), "1.5 tablets is refused, not rounded");
-பிரிவு = மதிப்பு(carakku_பொதியாகப்_பிரி(45, பொதி_அலகு));
-ஓட்டம் = சமம்(ஓட்டம், பிரிவு.முழு, 4, "45 tablets is 4 full strips");
-ஓட்டம் = சமம்(ஓட்டம், பிரிவு.தளர்வு, 5, "and 5 loose");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், carakku_முழுப்_பொதியா(40, பொதி_அலகு), "40 is whole strips");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை carakku_முழுப்_பொதியா(45, பொதி_அலகு), "45 is not");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை carakku_அளவு_சரியா(-1), "a negative quantity is invalid");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை carakku_அளவு_சரியா(1.5), "a fractional quantity is invalid");
+poqi_alaku = மதிப்பு(carakku_alaku_Akku("strip", 10));
+Ottam = camam(Ottam, மதிப்பு(carakku_atippatYyAka(3, poqi_alaku)), 30, "3 strips of 10 is 30 tablets");
+Ottam = uRuqicey(Ottam, தவறா(carakku_alaku_Akku("strip", 0)), "a factor of 0 is refused");
+Ottam = uRuqicey(Ottam, தவறா(carakku_alaku_Akku("strip", 2.5)), "a fractional factor is refused");
+Ottam = uRuqicey(Ottam, தவறா(carakku_atippatYyAka(0.15, poqi_alaku)), "1.5 tablets is refused, not rounded");
+pirivu = மதிப்பு(carakku_poqiyAkap_piri(45, poqi_alaku));
+Ottam = camam(Ottam, pirivu.muzu, 4, "45 tablets is 4 full strips");
+Ottam = camam(Ottam, pirivu.qaLarvu, 5, "and 5 loose");
+Ottam = uRuqicey(Ottam, carakku_muzup_poqiyA(40, poqi_alaku), "40 is whole strips");
+Ottam = uRuqicey(Ottam, இல்லை carakku_muzup_poqiyA(45, poqi_alaku), "45 is not");
+Ottam = uRuqicey(Ottam, இல்லை carakku_aLavu_cariyA(-1), "a negative quantity is invalid");
+Ottam = uRuqicey(Ottam, இல்லை carakku_aLavu_cariyA(1.5), "a fractional quantity is invalid");
 
 // __--- batch construction ----------------------------------------------__
-இன்று_நாள் = "2026-12-13";
-ஓட்டம் = உறுதிசெய்(ஓட்டம், சரியா(carakku_தொகுதி_ஆக்கு("b1", "L1", "2027-06-30", 100, 5000, 3000, இன்று_நாள்)), "a valid batch");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(carakku_தொகுதி_ஆக்கு("b1", "", "2027-06-30", 100, 5000, 3000, இன்று_நாள்)), "no lot number is refused");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(carakku_தொகுதி_ஆக்கு("b1", "L1", "2026-12-13", 100, 5000, 3000, இன்று_நாள்)), "expiry on the receipt day is refused");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(carakku_தொகுதி_ஆக்கு("b1", "L1", "2027-06-30", 0, 5000, 3000, இன்று_நாள்)), "zero quantity is refused");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(carakku_தொகுதி_ஆக்கு("b1", "L1", "2027-06-30", 5, 2000, 3000, இன்று_நாள்)), "MRP below the purchase rate is refused");
+iZRu_nAL = "2026-12-13";
+Ottam = uRuqicey(Ottam, சரியா(carakku_qokuqi_Akku("b1", "L1", "2027-06-30", 100, 5000, 3000, iZRu_nAL)), "a valid batch");
+Ottam = uRuqicey(Ottam, தவறா(carakku_qokuqi_Akku("b1", "", "2027-06-30", 100, 5000, 3000, iZRu_nAL)), "no lot number is refused");
+Ottam = uRuqicey(Ottam, தவறா(carakku_qokuqi_Akku("b1", "L1", "2026-12-13", 100, 5000, 3000, iZRu_nAL)), "expiry on the receipt day is refused");
+Ottam = uRuqicey(Ottam, தவறா(carakku_qokuqi_Akku("b1", "L1", "2027-06-30", 0, 5000, 3000, iZRu_nAL)), "zero quantity is refused");
+Ottam = uRuqicey(Ottam, தவறா(carakku_qokuqi_Akku("b1", "L1", "2027-06-30", 5, 2000, 3000, iZRu_nAL)), "MRP below the purchase rate is refused");
 
 // __--- expiry --------------------------------------------------------------__
 // __Usable THROUGH the expiry date: on the date it is not expired, the day after it is.__
-ப = { குறி: "b", லாட்: "L", காலாவதி: "2026-12-13", அளவு: 10, எம்ஆர்பி: 100, வாங்கு_விலை: 50 };
-ஓட்டம் = சமம்(ஓட்டம், carakku_மீதி_நாட்கள்(ப, "2026-12-13"), 0, "0 days left on the expiry date");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை carakku_காலாவதி_ஆனதா(ப, "2026-12-13"), "not expired on the expiry date");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், carakku_காலாவதி_ஆனதா(ப, "2026-12-14"), "expired the day after");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், carakku_விற்கத்தக்கதா(ப, "2026-12-13", 0), "sellable with a minimum of 0 days");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை carakku_விற்கத்தக்கதா(ப, "2026-12-13", 1), "not sellable with a minimum of 1 day");
+pa = { kuRi: "b", lAt: "L", kAlAvaqi: "2026-12-13", aLavu: 10, emArpi: 100, vAwku_vilY: 50 };
+Ottam = camam(Ottam, carakku_mIqi_nAtkaL(pa, "2026-12-13"), 0, "0 days left on the expiry date");
+Ottam = uRuqicey(Ottam, இல்லை carakku_kAlAvaqi_AZaqA(pa, "2026-12-13"), "not expired on the expiry date");
+Ottam = uRuqicey(Ottam, carakku_kAlAvaqi_AZaqA(pa, "2026-12-14"), "expired the day after");
+Ottam = uRuqicey(Ottam, carakku_viRkaqqakkaqA(pa, "2026-12-13", 0), "sellable with a minimum of 0 days");
+Ottam = uRuqicey(Ottam, இல்லை carakku_viRkaqqakkaqA(pa, "2026-12-13", 1), "not sellable with a minimum of 1 day");
 
 // __--- FEFO ----------------------------------------------------------------__
-// __Three batches: A expires first, B next, C is already expired; D is empty.__
-A = { குறி: "A", லாட்: "A1", காலாவதி: "2027-01-31", அளவு: 30, எம்ஆர்பி: 100, வாங்கு_விலை: 60 };
-B = { குறி: "B", லாட்: "B1", காலாவதி: "2027-03-31", அளவு: 50, எம்ஆர்பி: 100, வாங்கு_விலை: 60 };
-C = { குறி: "C", லாட்: "C1", காலாவதி: "2026-11-30", அளவு: 99, எம்ஆர்பி: 100, வாங்கு_விலை: 60 };
-D = { குறி: "D", லாட்: "D1", காலாவதி: "2027-02-28", அளவு: 0, எம்ஆர்பி: 100, வாங்கு_விலை: 60 };
-எல்லாம் = [B, C, D, A];
+// __Three batches: qokuqi_mutal expires first, qokuqi_iraNtu next, qokuqi_mUnRu is already expired; qokuqi_nAnku is empty.__
+qokuqi_mutal = { kuRi: "A", lAt: "A1", kAlAvaqi: "2027-01-31", aLavu: 30, emArpi: 100, vAwku_vilY: 60 };
+qokuqi_iraNtu = { kuRi: "B", lAt: "B1", kAlAvaqi: "2027-03-31", aLavu: 50, emArpi: 100, vAwku_vilY: 60 };
+qokuqi_mUnRu = { kuRi: "C", lAt: "C1", kAlAvaqi: "2026-11-30", aLavu: 99, emArpi: 100, vAwku_vilY: 60 };
+qokuqi_nAnku = { kuRi: "D", lAt: "D1", kAlAvaqi: "2027-02-28", aLavu: 0, emArpi: 100, vAwku_vilY: 60 };
+ellAm = [qokuqi_iraNtu, qokuqi_mUnRu, qokuqi_nAnku, qokuqi_mutal];
 
-ஓட்டம் = சமம்(ஓட்டம், carakku_கிடைக்கும்_அளவு(எல்லாம், இன்று_நாள், 0), 80, "available: A and B only (C expired, D empty)");
+Ottam = camam(Ottam, carakku_kitYkkum_aLavu(ellAm, iZRu_nAL, 0), 80, "available: qokuqi_mutal and qokuqi_iraNtu only (qokuqi_mUnRu expired, qokuqi_nAnku empty)");
 
-ஒன்று = மதிப்பு(carakku_முதலில்_காலாவதி_எடு(எல்லாம், 20, இன்று_நாள், 0));
-ஓட்டம் = சமம்(ஓட்டம், நீளம்(ஒன்று), 1, "20 comes from one batch");
-ஓட்டம் = சமம்(ஓட்டம், ஒன்று[0].குறி, "A", "the earliest-expiring batch is used first");
+oZRu = மதிப்பு(carakku_muqalil_kAlAvaqi_etu(ellAm, 20, iZRu_nAL, 0));
+Ottam = camam(Ottam, நீளம்(oZRu), 1, "20 comes from one batch");
+Ottam = camam(Ottam, oZRu[0].kuRi, "A", "the earliest-expiring batch is used first");
 
-இரண்டு = மதிப்பு(carakku_முதலில்_காலாவதி_எடு(எல்லாம், 45, இன்று_நாள், 0));
-ஓட்டம் = சமம்(ஓட்டம், நீளம்(இரண்டு), 2, "45 spans two batches");
-ஓட்டம் = சமம்(ஓட்டம், இரண்டு[0].அளவு, 30, "all of A is taken first");
-ஓட்டம் = சமம்(ஓட்டம், இரண்டு[1].அளவு, 15, "then the rest from B");
-ஓட்டம் = சமம்(ஓட்டம், இரண்டு[0].அளவு + இரண்டு[1].அளவு, 45, "the parts add to exactly the request");
+iraNtu = மதிப்பு(carakku_muqalil_kAlAvaqi_etu(ellAm, 45, iZRu_nAL, 0));
+Ottam = camam(Ottam, நீளம்(iraNtu), 2, "45 spans two batches");
+Ottam = camam(Ottam, iraNtu[0].aLavu, 30, "all of qokuqi_mutal is taken first");
+Ottam = camam(Ottam, iraNtu[1].aLavu, 15, "then the rest from B");
+Ottam = camam(Ottam, iraNtu[0].aLavu + iraNtu[1].aLavu, 45, "the parts add to exactly the request");
 
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(carakku_முதலில்_காலாவதி_எடு(எல்லாம், 81, இன்று_நாள், 0)), "81 is more than is sellable, so it is refused");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(carakku_முதலில்_காலாவதி_எடு(எல்லாம், 0, இன்று_நாள், 0)), "a request of 0 is refused");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(carakku_முதலில்_காலாவதி_எடு(எல்லாம், 5, இன்று_நாள், 400)), "a minimum that excludes every batch refuses the sale");
+Ottam = uRuqicey(Ottam, தவறா(carakku_muqalil_kAlAvaqi_etu(ellAm, 81, iZRu_nAL, 0)), "81 is more than is sellable, so it is refused");
+Ottam = uRuqicey(Ottam, தவறா(carakku_muqalil_kAlAvaqi_etu(ellAm, 0, iZRu_nAL, 0)), "a request of 0 is refused");
+Ottam = uRuqicey(Ottam, தவறா(carakku_muqalil_kAlAvaqi_etu(ellAm, 5, iZRu_nAL, 400)), "a minimum that excludes every batch refuses the sale");
 
-// __The expired batch C (99 units) is never picked even when it would fill the shortfall.__
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(carakku_முதலில்_காலாவதி_எடு([C], 1, இன்று_நாள், 0)), "an expired batch is never picked");
+// __The expired batch qokuqi_mUnRu (99 units) is never picked even when it would fill the shortfall.__
+Ottam = uRuqicey(Ottam, தவறா(carakku_muqalil_kAlAvaqi_etu([qokuqi_mUnRu], 1, iZRu_nAL, 0)), "an expired batch is never picked");
 
 // __Equal expiry: the lot that sorts first wins, so the answer is deterministic.__
-இ1 = { குறி: "x", லாட்: "Z9", காலாவதி: "2027-05-31", அளவு: 5, எம்ஆர்பி: 1, வாங்கு_விலை: 1 };
-இ2 = { குறி: "y", லாட்: "A1", காலாவதி: "2027-05-31", அளவு: 5, எம்ஆர்பி: 1, வாங்கு_விலை: 1 };
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(carakku_முதலில்_காலாவதி_எடு([இ1, இ2], 3, இன்று_நாள், 0))[0].குறி, "y", "ties on expiry go to the lot that sorts first");
+i1 = { kuRi: "x", lAt: "Z9", kAlAvaqi: "2027-05-31", aLavu: 5, emArpi: 1, vAwku_vilY: 1 };
+i2 = { kuRi: "y", lAt: "A1", kAlAvaqi: "2027-05-31", aLavu: 5, emArpi: 1, vAwku_vilY: 1 };
+Ottam = camam(Ottam, மதிப்பு(carakku_muqalil_kAlAvaqi_etu([i1, i2], 3, iZRu_nAL, 0))[0].kuRi, "y", "ties on expiry go to the lot that sorts first");
 
 // __Picking must not change the stock it was given (no side effects on its input).__
-ஓட்டம் = சமம்(ஓட்டம், A.அளவு, 30, "the input batch is untouched");
+Ottam = camam(Ottam, qokuqi_mutal.aLavu, 30, "the input batch is untouched");
 
 // __--- near-expiry and bands -------------------------------------------__
-ஓட்டம் = சமம்(ஓட்டம், carakku_காலாவதிப்_பிரிவு(C, இன்று_நாள், [30, 60, 90]), "expired", "C is expired");
-ஓட்டம் = சமம்(ஓட்டம், carakku_காலாவதிப்_பிரிவு(A, இன்று_நாள், [30, 60, 90]), "60", "A has 49 days left: the 60 band");
-ஓட்டம் = சமம்(ஓட்டம், carakku_காலாவதிப்_பிரிவு(B, இன்று_நாள், [30, 60, 90]), "ok", "B has 108 days: past every band");
-ஓட்டம் = சமம்(ஓட்டம், carakku_காலாவதிப்_பிரிவு(ப, இன்று_நாள், [30, 60, 90]), "30", "on the expiry day it is in the 30 band");
-ஓட்டம் = சமம்(ஓட்டம், நீளம்(carakku_அருகில்_காலாவதி(எல்லாம், இன்று_நாள், 60)), 2, "within 60 days or expired, with stock: C and A (D is empty)");
-ஓட்டம் = சமம்(ஓட்டம், carakku_அருகில்_காலாவதி(எல்லாம், இன்று_நாள், 60)[0].குறி, "C", "and the expired one is listed first");
+Ottam = camam(Ottam, carakku_kAlAvaqip_pirivu(qokuqi_mUnRu, iZRu_nAL, [30, 60, 90]), "expired", "C is expired");
+Ottam = camam(Ottam, carakku_kAlAvaqip_pirivu(qokuqi_mutal, iZRu_nAL, [30, 60, 90]), "60", "A has 49 days left: the 60 band");
+Ottam = camam(Ottam, carakku_kAlAvaqip_pirivu(qokuqi_iraNtu, iZRu_nAL, [30, 60, 90]), "ok", "B has 108 days: past every band");
+Ottam = camam(Ottam, carakku_kAlAvaqip_pirivu(pa, iZRu_nAL, [30, 60, 90]), "30", "on the expiry day it is in the 30 band");
+Ottam = camam(Ottam, நீளம்(carakku_arukil_kAlAvaqi(ellAm, iZRu_nAL, 60)), 2, "within 60 days or expired, with stock: qokuqi_mUnRu and qokuqi_mutal (qokuqi_nAnku is empty)");
+Ottam = camam(Ottam, carakku_arukil_kAlAvaqi(ellAm, iZRu_nAL, 60)[0].kuRi, "C", "and the expired one is listed first");
 
 // __--- weighted-average value -------------------------------------------__
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(carakku_மதிப்பு_எடு(1, 3, 100)), 33, "1 of 3 worth 100 paise is 33, rounded half up");
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(carakku_மதிப்பு_எடு(2, 3, 100)), 67, "2 of 3 is 67");
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(carakku_மதிப்பு_எடு(3, 3, 100)), 100, "all of it takes the whole value, so nothing is left over");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(carakku_மதிப்பு_எடு(4, 3, 100)), "more than the stock is refused");
+Ottam = camam(Ottam, மதிப்பு(carakku_maqippu_etu(1, 3, 100)), 33, "1 of 3 worth 100 paise is 33, rounded half up");
+Ottam = camam(Ottam, மதிப்பு(carakku_maqippu_etu(2, 3, 100)), 67, "2 of 3 is 67");
+Ottam = camam(Ottam, மதிப்பு(carakku_maqippu_etu(3, 3, 100)), 100, "all of it takes the whole value, so nothing is left over");
+Ottam = uRuqicey(Ottam, தவறா(carakku_maqippu_etu(4, 3, 100)), "more than the stock is refused");
 
 // __--- expiry bands, stock totals, stock against the ledger ---------------------------__
-ஓட்டம் = சமம்(ஓட்டம், carakku_எல்லைகள்(90), [30, 60, 90], "a 90-day window has bands 30, 60, 90");
-ஓட்டம் = சமம்(ஓட்டம், carakku_எல்லைகள்(45), [30, 45], "a 45-day window has bands 30 and 45");
-ஓட்டம் = சமம்(ஓட்டம், carakku_எல்லைகள்(30), [30], "a 30-day window is just 30 (no repeat)");
-ஓட்டம் = சமம்(ஓட்டம், carakku_எல்லைகள்(365), [30, 60, 90, 180, 365], "a year adds the window as the last band");
-ஓட்டம் = சமம்(ஓட்டம், carakku_எல்லைகள்(0), [0], "a 0-day window is only what has expired or expires today");
-கூ = carakku_இருப்பு_கூட்டு([{ அளவு: 3, மதிப்பு: 900 }, { அளவு: 2, மதிப்பு: 101 }]);
-ஓட்டம் = சமம்(ஓட்டம், கூ.அளவு, 5, "units add up");
-ஓட்டம் = சமம்(ஓட்டம், கூ.மதிப்பு, 1001, "values add up");
-ஓட்டம் = சமம்(ஓட்டம், carakku_இருப்பு_கூட்டு([]).மதிப்பு, 0, "no rows is zero, not an error");
-ஒ1 = carakku_மதிப்பீடு_ஒப்பீடு(1001, 1001);
-ஓட்டம் = உறுதிசெய்(ஓட்டம், ஒ1.ஒத்துப்போகிறது, "stock and ledger agree");
-ஒ2 = carakku_மதிப்பீடு_ஒப்பீடு(1001, 1000);
-ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை ஒ2.ஒத்துப்போகிறது, "a paisa apart is reported");
-ஓட்டம் = சமம்(ஓட்டம், ஒ2.வேறுபாடு, 1, "with the size and sign of the gap (stock above ledger is positive)");
+Ottam = camam(Ottam, carakku_ellYkaL(90), [30, 60, 90], "a 90-day window has bands 30, 60, 90");
+Ottam = camam(Ottam, carakku_ellYkaL(45), [30, 45], "a 45-day window has bands 30 and 45");
+Ottam = camam(Ottam, carakku_ellYkaL(30), [30], "a 30-day window is just 30 (no repeat)");
+Ottam = camam(Ottam, carakku_ellYkaL(365), [30, 60, 90, 180, 365], "a year adds the window as the last band");
+Ottam = camam(Ottam, carakku_ellYkaL(0), [0], "a 0-day window is only what has expired or expires today");
+kU = carakku_iruppu_kUttu([{ aLavu: 3, maqippu: 900 }, { aLavu: 2, maqippu: 101 }]);
+Ottam = camam(Ottam, kU.aLavu, 5, "units add up");
+Ottam = camam(Ottam, kU.maqippu, 1001, "values add up");
+Ottam = camam(Ottam, carakku_iruppu_kUttu([]).maqippu, 0, "no rows is zero, not an error");
+o1 = carakku_maqippItu_oppItu(1001, 1001);
+Ottam = uRuqicey(Ottam, o1.oqquppOkiRaqu, "stock and ledger agree");
+o2 = carakku_maqippItu_oppItu(1001, 1000);
+Ottam = uRuqicey(Ottam, இல்லை o2.oqquppOkiRaqu, "a paisa apart is reported");
+Ottam = camam(Ottam, o2.vERupAtu, 1, "with the size and sign of the gap (stock above ledger is positive)");
 
-சோதனை_முடிவு(ஓட்டம்);
+cOqaZY_mutivu(Ottam);

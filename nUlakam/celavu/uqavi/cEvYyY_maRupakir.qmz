@@ -15,5 +15,5 @@
 // __The simple case: one service centre serving production only, with no__
 // __service centre serving another. mILpakirvu is for when that is not true.__
 // எளிய நிலை; சேவை நிலையங்கள் ஒன்றுக்கொன்று சேவை செய்யாதபோது
-பங்குகள் = சேவையை_மறுபகிர்(20000000, [60, 40]);
-ஒவ்வொரு ஒரு_பங்கு இல் பங்குகள் { அச்சு ஒரு_பங்கு; }
+pawkukaL = cEvYyY_maRupakir(20000000, [60, 40]);
+ஒவ்வொரு oru_pawku இல் pawkukaL { அச்சு oru_pawku; }

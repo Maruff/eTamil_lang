@@ -9,9 +9,9 @@
 // __A unit price and a quantity. Whole paise times a whole count stays whole,__
 // __so nothing needs rounding here and nothing is lost.__
 // அலகு விலையும் எண்ணிக்கையும்; வட்டமிடல் தேவையில்லை
-அச்சு காசு_உரை(காசு_மடங்கு(ரூபாயும்_பைசாவும்(12, 50), 8));
+அச்சு kAcu_urY(kAcu_matawku(rUpAyum_pYcAvum(12, 50), 8));
 
 // __A count of nothing is nothing, not an error: an order line with no items__
 // __is a line worth nothing.__
 // எண்ணிக்கை பூஜ்ஜியம் என்றால் தொகையும் பூஜ்ஜியமே
-அச்சு காசு_உரை(காசு_மடங்கு(ரூபாயாக(99), 0));
+அச்சு kAcu_urY(kAcu_matawku(rUpAyAka(99), 0));

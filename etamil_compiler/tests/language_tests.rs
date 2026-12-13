@@ -1228,16 +1228,16 @@ fn run_with_stdlib(source: &str) -> Result<VM, String> {
 fn stdlib_trim_handles_empty_and_all_space_strings() {
     let vm = run_with_stdlib(
         r#"இறக்கு "atippatY/col.qmz";
-           காலி = நீளம்(ஒழுங்கு(""));
-           வெளிகள் = நீளம்(ஒழுங்கு("   "));
-           ஒன்று = ஒழுங்கு("  வரி  ");
-           விளிம்பில்லை = ஒழுங்கு("வரவு");"#,
+           kAli = நீளம்(ozuwku(""));
+           வெளிகள் = நீளம்(ozuwku("   "));
+           oZRu = ozuwku("  வரி  ");
+           விளிம்பில்லை = ozuwku("வரவு");"#,
     )
     .unwrap();
 
-    assert_eq!(num(&vm, "காலி"), dec(0));
+    assert_eq!(num(&vm, "kAli"), dec(0));
     assert_eq!(num(&vm, "வெளிகள்"), dec(0));
-    assert_eq!(text(&vm, "ஒன்று"), "வரி");
+    assert_eq!(text(&vm, "oZRu"), "வரி");
     assert_eq!(text(&vm, "விளிம்பில்லை"), "வரவு");
 }
 
@@ -1248,11 +1248,11 @@ fn stdlib_trim_handles_empty_and_all_space_strings() {
 fn an_import_from_before_the_library_grew_folders_still_resolves() {
     let vm = run_with_stdlib(
         r#"இறக்கு "col.qmz";
-           ஒன்று = ஒழுங்கு("  வரி  ");"#,
+           oZRu = ozuwku("  வரி  ");"#,
     )
     .expect("the flat name should still find the file");
 
-    assert_eq!(text(&vm, "ஒன்று"), "வரி");
+    assert_eq!(text(&vm, "oZRu"), "வரி");
 }
 
 // ..and a path that climbs out of the library is not a name to look harder for.
@@ -1272,15 +1272,15 @@ fn the_deeper_search_does_not_follow_a_path_out_of_the_library() {
 fn stdlib_character_access_is_bounds_safe() {
     let vm = run_with_stdlib(
         r#"இறக்கு "atippatY/col.qmz";
-           முதல் = எழுத்து("வரவு", 0);
-           தாண்டியது = எழுத்து("வரவு", 99);
-           எதிர்மறை = எழுத்து("வரவு", 0 - 1);"#,
+           muqal = ezuqqu("வரவு", 0);
+           தாண்டியது = ezuqqu("வரவு", 99);
+           eqirmaRY = ezuqqu("வரவு", 0 - 1);"#,
     )
     .unwrap();
 
-    assert_eq!(text(&vm, "முதல்"), "வ");
+    assert_eq!(text(&vm, "muqal"), "வ");
     assert_eq!(text(&vm, "தாண்டியது"), "");
-    assert_eq!(text(&vm, "எதிர்மறை"), "");
+    assert_eq!(text(&vm, "eqirmaRY"), "");
 }
 
 // --- JSON (nUlakam/vativam/jEcAZ.qmz) ---------------------------------------------
@@ -1291,19 +1291,19 @@ fn stdlib_character_access_is_bounds_safe() {
 fn json_serializes_each_kind_of_value() {
     let vm = run_with_stdlib(
         r#"இறக்கு "vativam/jEcAZ.qmz";
-           எண்ணானது = ஜேசான்_ஆக்கு(1500.5);
+           eNNAZaqu = ஜேசான்_ஆக்கு(1500.5);
            சரமானது = ஜேசான்_ஆக்கு("வரவு");
            ஈர்மம் = ஜேசான்_ஆக்கு(மெய்);
-           இல்லாதது = ஜேசான்_ஆக்கு(இன்மை);
+           illAqaqu = ஜேசான்_ஆக்கு(இன்மை);
            அணியானது = ஜேசான்_ஆக்கு([1, 2, 3]);"#,
     )
     .unwrap();
 
-    assert_eq!(text(&vm, "எண்ணானது"), "1500.5");
+    assert_eq!(text(&vm, "eNNAZaqu"), "1500.5");
     assert_eq!(text(&vm, "சரமானது"), r#""வரவு""#);
     assert_eq!(text(&vm, "ஈர்மம்"), "true");
     // இன்மை prints as "nil" for people; JSON needs the word null.
-    assert_eq!(text(&vm, "இல்லாதது"), "null");
+    assert_eq!(text(&vm, "illAqaqu"), "null");
     assert_eq!(text(&vm, "அணியானது"), "[1,2,3]");
 }
 
@@ -1311,11 +1311,11 @@ fn json_serializes_each_kind_of_value() {
 fn json_escapes_quotes_and_newlines() {
     let vm = run_with_stdlib(
         r#"இறக்கு "vativam/jEcAZ.qmz";
-           விடை = ஜேசான்_ஆக்கு("he said \"hi\"\nnext");"#,
+           vitY = ஜேசான்_ஆக்கு("he said \"hi\"\nnext");"#,
     )
     .unwrap();
 
-    assert_eq!(text(&vm, "விடை"), r#""he said \"hi\"\nnext""#);
+    assert_eq!(text(&vm, "vitY"), r#""he said \"hi\"\nnext""#);
 }
 
 // Record fields come out sorted, because that is the order ஒவ்வொரு walks a
@@ -1324,12 +1324,12 @@ fn json_escapes_quotes_and_newlines() {
 fn json_writes_record_fields_in_a_stable_order() {
     let vm = run_with_stdlib(
         r#"இறக்கு "vativam/jEcAZ.qmz";
-           விடை = ஜேசான்_ஆக்கு({vakY: "செலவு", qokY: 250, active: பொய்});"#,
+           vitY = ஜேசான்_ஆக்கு({vakY: "செலவு", qokY: 250, active: பொய்});"#,
     )
     .unwrap();
 
     assert_eq!(
-        text(&vm, "விடை"),
+        text(&vm, "vitY"),
         r#"{"active":false,"qokY":250,"vakY":"செலவு"}"#
     );
 }
@@ -1338,26 +1338,26 @@ fn json_writes_record_fields_in_a_stable_order() {
 fn json_parses_an_object_into_a_usable_record() {
     let vm = run_with_stdlib(
         r#"இறக்கு "vativam/jEcAZ.qmz";
-           விளைவு = ஜேசான்_படி("{\"vakY\":\"செலவு\",\"qokY\":1500,\"lines\":[1,2,3]}");
-           சரியா_இருந்ததா = சரியா(விளைவு);
-           ப = மதிப்பு(விளைவு);
-           வகைப்_பெயர் = ப["vakY"];
+           viLYvu = ஜேசான்_படி("{\"vakY\":\"செலவு\",\"qokY\":1500,\"lines\":[1,2,3]}");
+           சரியா_இருந்ததா = சரியா(viLYvu);
+           pa = மதிப்பு(viLYvu);
+           vakYp_peyar = pa["vakY"];
            // Numbers parse as numbers, not text, so they still add up.
-           கூட்டல் = ப["qokY"] + ப["lines"][2];"#,
+           kUttal = pa["qokY"] + pa["lines"][2];"#,
     )
     .unwrap();
 
     assert_eq!(vm.variables.get("சரியா_இருந்ததா"), Some(&Value::Boolean(true)));
-    assert_eq!(text(&vm, "வகைப்_பெயர்"), "செலவு");
-    assert_eq!(num(&vm, "கூட்டல்"), dec(1503));
+    assert_eq!(text(&vm, "vakYp_peyar"), "செலவு");
+    assert_eq!(num(&vm, "kUttal"), dec(1503));
 }
 
 #[test]
 fn json_survives_a_round_trip() {
     let vm = run_with_stdlib(
         r#"இறக்கு "vativam/jEcAZ.qmz";
-           மூலம் = "{\"a\":[1,2],\"b\":{\"c\":\"வரி\"},\"d\":null,\"e\":true}";
-           மறுபடி = ஜேசான்_ஆக்கு(மதிப்பு(ஜேசான்_படி(மூலம்)));"#,
+           mUlam = "{\"a\":[1,2],\"b\":{\"c\":\"வரி\"},\"d\":null,\"e\":true}";
+           மறுபடி = ஜேசான்_ஆக்கு(மதிப்பு(ஜேசான்_படி(mUlam)));"#,
     )
     .unwrap();
 
@@ -1374,21 +1374,21 @@ fn json_survives_a_round_trip() {
 fn json_reads_numbers_exactly() {
     let vm = run_with_stdlib(
         r#"இறக்கு "jEcAZ.qmz";
-           ப = மதிப்பு(ஜேசான்_படி("{\"a\": 12345678901234567.891, \"b\": 1.0000000000000000001, \"c\": 0.1, \"d\": 1e3, \"e\": -2.5E-2}"));
-           அ = ப["a"];
-           ஆ = ப["b"];
-           இ = ப["c"];
-           ஈ = ப["d"];
-           உ = ப["e"];
+           pa = மதிப்பு(ஜேசான்_படி("{\"a\": 12345678901234567.891, \"b\": 1.0000000000000000001, \"c\": 0.1, \"d\": 1e3, \"e\": -2.5E-2}"));
+           a = pa["a"];
+           A = pa["b"];
+           i = pa["c"];
+           I = pa["d"];
+           u = pa["e"];
            மறுபடி = ஜேசான்_ஆக்கு(மதிப்பு(ஜேசான்_படி("[12345678901234567.891]")));"#,
     )
     .unwrap();
 
-    assert_eq!(num(&vm, "அ"), "12345678901234567.891".parse().unwrap());
-    assert_eq!(num(&vm, "ஆ"), "1.0000000000000000001".parse().unwrap());
-    assert_eq!(num(&vm, "இ"), "0.1".parse().unwrap());
-    assert_eq!(num(&vm, "ஈ"), dec(1000));
-    assert_eq!(num(&vm, "உ"), "-0.025".parse().unwrap());
+    assert_eq!(num(&vm, "a"), "12345678901234567.891".parse().unwrap());
+    assert_eq!(num(&vm, "A"), "1.0000000000000000001".parse().unwrap());
+    assert_eq!(num(&vm, "i"), "0.1".parse().unwrap());
+    assert_eq!(num(&vm, "I"), dec(1000));
+    assert_eq!(num(&vm, "u"), "-0.025".parse().unwrap());
     assert_eq!(text(&vm, "மறுபடி"), "[12345678901234567.891]");
 }
 
@@ -1443,10 +1443,10 @@ fn json_reads_an_empty_object_and_array() {
 fn json_reads_a_document_with_windows_line_endings() {
     let vm = run_with_stdlib(
         r#"இறக்கு "vativam/jEcAZ.qmz";
-           மூலம் = "{\r\n  \"keys\": [\r\n    {\r\n      \"kty\": \"RSA\",\r\n      \"e\": \"AQAB\"\r\n    }\r\n  ]\r\n}\r\n";
-           விளைவு = ஜேசான்_படி(மூலம்);
-           சரியா_இருந்ததா = சரியா(விளைவு);
-           மறுபடி = ஜேசான்_ஆக்கு(மதிப்பு(விளைவு));"#,
+           mUlam = "{\r\n  \"keys\": [\r\n    {\r\n      \"kty\": \"RSA\",\r\n      \"e\": \"AQAB\"\r\n    }\r\n  ]\r\n}\r\n";
+           viLYvu = ஜேசான்_படி(mUlam);
+           சரியா_இருந்ததா = சரியா(viLYvu);
+           மறுபடி = ஜேசான்_ஆக்கு(மதிப்பு(viLYvu));"#,
     )
     .unwrap();
 
@@ -1464,12 +1464,12 @@ fn json_reads_a_document_with_windows_line_endings() {
 fn json_escapes_a_windows_line_ending() {
     let vm = run_with_stdlib(
         r#"இறக்கு "vativam/jEcAZ.qmz";
-           விடை = ஜேசான்_ஆக்கு({a: "one\r\ntwo"});
-           மறுபடி = ஜேசான்_ஆக்கு(மதிப்பு(ஜேசான்_படி(விடை)));"#,
+           vitY = ஜேசான்_ஆக்கு({a: "one\r\ntwo"});
+           மறுபடி = ஜேசான்_ஆக்கு(மதிப்பு(ஜேசான்_படி(vitY)));"#,
     )
     .unwrap();
 
-    assert_eq!(text(&vm, "விடை"), r#"{"a":"one\r\ntwo"}"#);
+    assert_eq!(text(&vm, "vitY"), r#"{"a":"one\r\ntwo"}"#);
     // And it survives being read back, so the escape means what it says.
     assert_eq!(text(&vm, "மறுபடி"), r#"{"a":"one\r\ntwo"}"#);
 }
@@ -1586,18 +1586,18 @@ fn a_byte_must_be_a_whole_number_in_range() {
 fn base64_matches_the_published_vectors() {
     let vm = run_with_stdlib(
         r#"இறக்கு "vativam/kuRiyAkkam.qmz";
-           காலி = அறுபத்துநான்கு_ஆக்கு("");
-           ஒன்று = அறுபத்துநான்கு_ஆக்கு("f");
-           இரண்டு = அறுபத்துநான்கு_ஆக்கு("fo");
-           மூன்று = அறுபத்துநான்கு_ஆக்கு("foo");
-           ஆறு = அறுபத்துநான்கு_ஆக்கு("foobar");"#,
+           kAli = aRupaqqunAZku_Akku("");
+           oZRu = aRupaqqunAZku_Akku("f");
+           iraNtu = aRupaqqunAZku_Akku("fo");
+           mUZRu = aRupaqqunAZku_Akku("foo");
+           ஆறு = aRupaqqunAZku_Akku("foobar");"#,
     )
     .unwrap();
 
-    assert_eq!(text(&vm, "காலி"), "");
-    assert_eq!(text(&vm, "ஒன்று"), "Zg==");
-    assert_eq!(text(&vm, "இரண்டு"), "Zm8=");
-    assert_eq!(text(&vm, "மூன்று"), "Zm9v");
+    assert_eq!(text(&vm, "kAli"), "");
+    assert_eq!(text(&vm, "oZRu"), "Zg==");
+    assert_eq!(text(&vm, "iraNtu"), "Zm8=");
+    assert_eq!(text(&vm, "mUZRu"), "Zm9v");
     assert_eq!(text(&vm, "ஆறு"), "Zm9vYmFy");
 }
 
@@ -1605,9 +1605,9 @@ fn base64_matches_the_published_vectors() {
 fn base64_round_trips_tamil() {
     let vm = run_with_stdlib(
         r#"இறக்கு "vativam/kuRiyAkkam.qmz";
-           மூலம் = "வணக்கம் உலகம் — ₹1,23,456.78";
-           மறுபடி = மதிப்பு(அறுபத்துநான்கு_படி(அறுபத்துநான்கு_ஆக்கு(மூலம்)));
-           ஒன்றா = மறுபடி == மூலம்;"#,
+           mUlam = "வணக்கம் உலகம் — ₹1,23,456.78";
+           மறுபடி = மதிப்பு(aRupaqqunAZku_pati(aRupaqqunAZku_Akku(mUlam)));
+           ஒன்றா = மறுபடி == mUlam;"#,
     )
     .unwrap();
 
@@ -1618,13 +1618,13 @@ fn base64_round_trips_tamil() {
 fn base64_refuses_what_is_not_base64() {
     let vm = run_with_stdlib(
         r#"இறக்கு "vativam/kuRiyAkkam.qmz";
-           குப்பை = தவறா(அறுபத்துநான்கு_படி("!!!"));
-           நல்லது = சரியா(அறுபத்துநான்கு_படி("Zm9v"));"#,
+           குப்பை = தவறா(aRupaqqunAZku_pati("!!!"));
+           nallaqu = சரியா(aRupaqqunAZku_pati("Zm9v"));"#,
     )
     .unwrap();
 
     assert_eq!(vm.variables.get("குப்பை"), Some(&Value::Boolean(true)));
-    assert_eq!(vm.variables.get("நல்லது"), Some(&Value::Boolean(true)));
+    assert_eq!(vm.variables.get("nallaqu"), Some(&Value::Boolean(true)));
 }
 
 // Regression: the encoded text is read letter by letter, and "\r\n" is one
@@ -1637,10 +1637,10 @@ fn base64_refuses_what_is_not_base64() {
 fn base64_decodes_across_windows_line_endings() {
     let vm = run_with_stdlib(
         r#"இறக்கு "vativam/kuRiyAkkam.qmz";
-           விளைவு = அறுபத்துநான்கு_படி("aGVsbG8g\r\nd29ybGQ=");
-           சரியா_இருந்ததா = சரியா(விளைவு);
-           மறுபடி = மதிப்பு(விளைவு);
-           ஒற்றை_வரி = மதிப்பு(அறுபத்துநான்கு_படி("aGVsbG8gd29ybGQ="));"#,
+           viLYvu = aRupaqqunAZku_pati("aGVsbG8g\r\nd29ybGQ=");
+           சரியா_இருந்ததா = சரியா(viLYvu);
+           மறுபடி = மதிப்பு(viLYvu);
+           ஒற்றை_வரி = மதிப்பு(aRupaqqunAZku_pati("aGVsbG8gd29ybGQ="));"#,
     )
     .unwrap();
 
@@ -1653,14 +1653,14 @@ fn base64_decodes_across_windows_line_endings() {
 fn hex_encodes_and_decodes() {
     let vm = run_with_stdlib(
         r#"இறக்கு "vativam/kuRiyAkkam.qmz";
-           அ = பதினாறு_ஆக்கு("abc");
-           தமிழ் = பதினாறு_ஆக்கு("வ");
-           மறுபடி = மதிப்பு(பதினாறு_படி("616263"));
-           பெரிய = மதிப்பு(பதினாறு_படி("616263"));"#,
+           a = paqiZARu_Akku("abc");
+           தமிழ் = paqiZARu_Akku("வ");
+           மறுபடி = மதிப்பு(paqiZARu_pati("616263"));
+           பெரிய = மதிப்பு(paqiZARu_pati("616263"));"#,
     )
     .unwrap();
 
-    assert_eq!(text(&vm, "அ"), "616263");
+    assert_eq!(text(&vm, "a"), "616263");
     assert_eq!(text(&vm, "தமிழ்"), "e0aeb5");
     assert_eq!(text(&vm, "மறுபடி"), "abc");
     assert_eq!(text(&vm, "பெரிய"), "abc");
@@ -1670,13 +1670,13 @@ fn hex_encodes_and_decodes() {
 fn hex_refuses_bad_input() {
     let vm = run_with_stdlib(
         r#"இறக்கு "vativam/kuRiyAkkam.qmz";
-           ஒற்றை = தவறா(பதினாறு_படி("abc"));
-           எழுத்து = தவறா(பதினாறு_படி("zz"));"#,
+           oRRY = தவறா(paqiZARu_pati("abc"));
+           ezuqqu = தவறா(paqiZARu_pati("zz"));"#,
     )
     .unwrap();
 
-    assert_eq!(vm.variables.get("ஒற்றை"), Some(&Value::Boolean(true)));
-    assert_eq!(vm.variables.get("எழுத்து"), Some(&Value::Boolean(true)));
+    assert_eq!(vm.variables.get("oRRY"), Some(&Value::Boolean(true)));
+    assert_eq!(vm.variables.get("ezuqqu"), Some(&Value::Boolean(true)));
 }
 
 // மீதி follows from தரை and the arithmetic already present, so it belongs in
@@ -1686,18 +1686,18 @@ fn hex_refuses_bad_input() {
 fn stdlib_remainder() {
     let vm = run_with_stdlib(
         r#"இறக்கு "atippatY/kaNiqam.qmz";
-           அ = மீதி(17, 5);
-           ஆ = மீதி(64, 64);
-           இ = மீதி(3, 5);
-           ஈ = மீதி(5, 0);"#,
+           a = mIqi(17, 5);
+           A = mIqi(64, 64);
+           i = mIqi(3, 5);
+           I = mIqi(5, 0);"#,
     )
     .unwrap();
 
-    assert_eq!(num(&vm, "அ"), dec(2));
-    assert_eq!(num(&vm, "ஆ"), dec(0));
-    assert_eq!(num(&vm, "இ"), dec(3));
+    assert_eq!(num(&vm, "a"), dec(2));
+    assert_eq!(num(&vm, "A"), dec(0));
+    assert_eq!(num(&vm, "i"), dec(3));
     // Dividing by zero would otherwise be a runtime error; 0 is the safe answer.
-    assert_eq!(num(&vm, "ஈ"), dec(0));
+    assert_eq!(num(&vm, "I"), dec(0));
 }
 
 // --- Signing (HMAC) -------------------------------------------------------
@@ -1824,20 +1824,20 @@ fn a_token_round_trips_its_claims() {
     let vm = run_with_stdlib(
         r#"இறக்கு "vativam/jEcAZ.qmz";
            சுமை = ஜேசான்_ஆக்கு({sub: "user-1", roles: ["kaNakkar"]});
-           சீட்டு = சீட்டு_ஆக்கு(சுமை, 3600);
-           பகுதிகள் = நீளம்(பிரி(சீட்டு, "."));
-           விளைவு = சீட்டு_சரிபார்(சீட்டு);
-           ஏற்கப்பட்டது = சரியா(விளைவு);
-           கூற்றுகள் = மதிப்பு(ஜேசான்_படி(மதிப்பு(விளைவு)));
-           யார் = கூற்றுகள்["sub"];
+           cIttu = சீட்டு_ஆக்கு(சுமை, 3600);
+           pakuqikaL = நீளம்(பிரி(cIttu, "."));
+           viLYvu = சீட்டு_சரிபார்(cIttu);
+           ஏற்கப்பட்டது = சரியா(viLYvu);
+           கூற்றுகள் = மதிப்பு(ஜேசான்_படி(மதிப்பு(viLYvu)));
+           yAr = கூற்றுகள்["sub"];
            பங்கு_பெயர் = கூற்றுகள்["roles"][0];
            காலாவதி_உள்ளதா = கூற்றுகள்["exp"] > 0;"#,
     )
     .unwrap();
 
-    assert_eq!(num(&vm, "பகுதிகள்"), dec(3));
+    assert_eq!(num(&vm, "pakuqikaL"), dec(3));
     assert_eq!(vm.variables.get("ஏற்கப்பட்டது"), Some(&Value::Boolean(true)));
-    assert_eq!(text(&vm, "யார்"), "user-1");
+    assert_eq!(text(&vm, "yAr"), "user-1");
     assert_eq!(text(&vm, "பங்கு_பெயர்"), "kaNakkar");
     assert_eq!(vm.variables.get("காலாவதி_உள்ளதா"), Some(&Value::Boolean(true)));
 }
@@ -1849,8 +1849,8 @@ fn a_tampered_or_expired_token_is_refused() {
     let vm = run_with_stdlib(
         r#"இறக்கு "vativam/jEcAZ.qmz";
            சுமை = ஜேசான்_ஆக்கு({sub: "user-1"});
-           நல்லது = சீட்டு_ஆக்கு(சுமை, 3600);
-           திருத்தப்பட்டது = தவறா(சீட்டு_சரிபார்(நல்லது & "x"));
+           nallaqu = சீட்டு_ஆக்கு(சுமை, 3600);
+           திருத்தப்பட்டது = தவறா(சீட்டு_சரிபார்(nallaqu & "x"));
            குப்பை = தவறா(சீட்டு_சரிபார்("not.a.token"));
            காலியானது = தவறா(சீட்டு_சரிபார்(""));
            // Past its expiry, and beyond the five seconds of clock skew the
@@ -1904,11 +1904,11 @@ fn stdlib_files_all_parse() {
 #[test]
 fn stdlib_substring_and_search() {
     let src = r#"இறக்கு "atippatY/col.qmz";
-                 a = துண்டு("வணக்கம் உலகம்", 0, 5);
-                 b = தேடு("abcdef", "cd");
-                 c = தேடு("abcdef", "zz");
-                 d = தொடங்குகிறதா("GSTIN123", "GST");
-                 e = முடிகிறதா("invoice.pdf", ".pdf");"#;
+                 a = quNtu("வணக்கம் உலகம்", 0, 5);
+                 b = qEtu("abcdef", "cd");
+                 c = qEtu("abcdef", "zz");
+                 d = qotawkukiRaqA("GSTIN123", "GST");
+                 e = mutikiRaqA("invoice.pdf", ".pdf");"#;
     let vm = run_with_stdlib(src).unwrap();
     assert_eq!(text(&vm, "a"), "வணக்கம்");
     assert_eq!(num(&vm, "b"), dec(2));
@@ -1920,7 +1920,7 @@ fn stdlib_substring_and_search() {
 #[test]
 fn stdlib_trim_split_and_join() {
     let src = r#"இறக்கு "atippatY/col.qmz";
-                 a = ஒழுங்கு("   ravi   ");
+                 a = ozuwku("   ravi   ");
                  parts = பிரி("1,2,3", ",");
                  n = நீளம்(parts);
                  first = parts[0];
@@ -1935,12 +1935,12 @@ fn stdlib_trim_split_and_join() {
 #[test]
 fn stdlib_math() {
     let src = r#"இறக்கு "atippatY/kaNiqam.qmz";
-                 a = முழுமதிப்பு(0 - 5);
-                 b = சிறியது(3, 7);
-                 c = பெரியது(3, 7);
-                 d = கூட்டு([1, 2, 3, 4]);
-                 e = மதிப்பு(சராசரி([2, 4, 6]));
-                 f = சதவீதம்(1000, 18);"#;
+                 a = muzumaqippu(0 - 5);
+                 b = ciRiyaqu(3, 7);
+                 c = periyaqu(3, 7);
+                 d = kUttu([1, 2, 3, 4]);
+                 e = மதிப்பு(carAcari([2, 4, 6]));
+                 f = caqavIqam(1000, 18);"#;
     let vm = run_with_stdlib(src).unwrap();
     assert_eq!(num(&vm, "a"), dec(5));
     assert_eq!(num(&vm, "b"), dec(3));
@@ -1952,7 +1952,7 @@ fn stdlib_math() {
 
 #[test]
 fn stdlib_average_of_an_empty_array_is_an_error() {
-    let src = r#"இறக்கு "atippatY/kaNiqam.qmz"; r = சராசரி([]); failed = தவறா(r);"#;
+    let src = r#"இறக்கு "atippatY/kaNiqam.qmz"; r = carAcari([]); failed = தவறா(r);"#;
     let vm = run_with_stdlib(src).unwrap();
     assert_eq!(vm.variables.get("failed"), Some(&Value::Boolean(true)));
 }
@@ -1960,10 +1960,10 @@ fn stdlib_average_of_an_empty_array_is_an_error() {
 #[test]
 fn stdlib_array_helpers() {
     let src = r#"இறக்கு "atippatY/aNi.qmz";
-                 a = உள்ளதா([1, 2, 3], 2);
-                 b = இடம்_காண்(["x", "y"], "y");
-                 c = தலைகீழ்([1, 2, 3]);
-                 d = வெட்டு([1, 2, 3, 4, 5], 1, 3);"#;
+                 a = uLLaqA([1, 2, 3], 2);
+                 b = itam_kAN(["x", "y"], "y");
+                 c = qalYkIz([1, 2, 3]);
+                 d = vettu([1, 2, 3, 4, 5], 1, 3);"#;
     let vm = run_with_stdlib(src).unwrap();
     assert_eq!(vm.variables.get("a"), Some(&Value::Boolean(true)));
     assert_eq!(num(&vm, "b"), dec(1));
@@ -1979,22 +1979,22 @@ fn stdlib_plucks_a_column_from_rows() {
                  // token name — {vari: ...} would become the field "Tax", so
                  // that Tamil and romanized spellings agree. Plain names like
                  // these are stored verbatim.
-                 வரிசைகள் = [{peyar: "Ravi", amount_due: 1000},
+                 varicYkaL = [{peyar: "Ravi", amount_due: 1000},
                               {peyar: "Priya", amount_due: 2500}];
-                 வரிகள் = புலம்_எடு(வரிசைகள், "amount_due");
-                 மொத்தம் = கூட்டு(வரிகள்);"#;
+                 varikaL = pulam_etu(varicYkaL, "amount_due");
+                 moqqam = kUttu(varikaL);"#;
     let vm = run_with_stdlib(src).unwrap();
-    assert_eq!(num(&vm, "மொத்தம்"), dec(3500));
+    assert_eq!(num(&vm, "moqqam"), dec(3500));
 }
 
 #[test]
 fn stdlib_formats_money_with_indian_grouping() {
     let src = r#"இறக்கு "paNam/paNam.qmz";
-                 a = காசு_வடிவம்(12345678.5);
-                 b = காசு_வடிவம்(1000);
-                 c = காசு_வடிவம்(999.99);
-                 d = காசு_வடிவம்(0 - 4500.5);
-                 e = ரூபாய்(100000);"#;
+                 a = kAcu_vativam(12345678.5);
+                 b = kAcu_vativam(1000);
+                 c = kAcu_vativam(999.99);
+                 d = kAcu_vativam(0 - 4500.5);
+                 e = rUpAy(100000);"#;
     let vm = run_with_stdlib(src).unwrap();
     assert_eq!(text(&vm, "a"), "1,23,45,678.50");
     assert_eq!(text(&vm, "b"), "1,000.00");
@@ -2005,7 +2005,7 @@ fn stdlib_formats_money_with_indian_grouping() {
 
 #[test]
 fn stdlib_lakhs_and_crores() {
-    let src = r#"இறக்கு "paNam/paNam.qmz"; a = லட்சம்(2500000); b = கோடி(35000000);"#;
+    let src = r#"இறக்கு "paNam/paNam.qmz"; a = latcam(2500000); b = kOti(35000000);"#;
     let vm = run_with_stdlib(src).unwrap();
     assert_eq!(num(&vm, "a"), dec(25));
     assert_eq!(text(&vm, "b"), "3.5");
@@ -2322,15 +2322,15 @@ const KANAKKIYAL_PRELUDE: &str = r#"
 இறக்கு "kaNakkiyal/vari.qmz";
 இறக்கு "kaNakkiyal/aRikkYkaL.qmz";
 
-கணக்குகள் = [
-    மதிப்பு(கணக்கு_ஆக்கு("1000", "வங்கி",       வகை_சொத்து(),   "நடப்பு")),
-    மதிப்பு(கணக்கு_ஆக்கு("1100", "வாங்குநர்",    வகை_சொத்து(),   "நடப்பு")),
-    மதிப்பு(கணக்கு_ஆக்கு("2100", "வரி",          வகை_பொறுப்பு(), "நடப்பு")),
-    மதிப்பு(கணக்கு_ஆக்கு("3000", "மூலதனம்",     வகை_பங்கு(),    "பங்கு")),
-    மதிப்பு(கணக்கு_ஆக்கு("4000", "விற்பனை",     வகை_வருவாய்(),  "இயக்கம்")),
-    மதிப்பு(கணக்கு_ஆக்கு("5000", "வாடகை",       வகை_செலவு(),    "இயக்கம்"))
+kaNakkukaL = [
+    மதிப்பு(kaNakku_Akku("1000", "வங்கி",       vakY_coqqu(),   "நடப்பு")),
+    மதிப்பு(kaNakku_Akku("1100", "வாங்குநர்",    vakY_coqqu(),   "நடப்பு")),
+    மதிப்பு(kaNakku_Akku("2100", "வரி",          vakY_poRuppu(), "நடப்பு")),
+    மதிப்பு(kaNakku_Akku("3000", "மூலதனம்",     vakY_pawku(),    "பங்கு")),
+    மதிப்பு(kaNakku_Akku("4000", "விற்பனை",     vakY_varuvAy(),  "இயக்கம்")),
+    மதிப்பு(kaNakku_Akku("5000", "வாடகை",       vakY_celavu(),    "இயக்கம்"))
 ];
-பேரேடு = [];
+pErEtu = [];
 "#;
 
 fn run_kanakkiyal(body: &str) -> Result<VM, String> {
@@ -2345,24 +2345,24 @@ fn run_kanakkiyal(body: &str) -> Result<VM, String> {
 #[test]
 fn accounting_posts_a_balanced_entry() {
     let vm = run_kanakkiyal(
-        r#"த = பரிவர்த்தனை_ஆக்கு("JV1", "2026-04-01", "மூலதனம்",
-               [பற்று_வரிசை("1000", 500000), வரவு_வரிசை("3000", 500000)]);
-           பேரேடு = மதிப்பு(பதிவிடு(பேரேடு, த));
-           எத்தனை = நீளம்(பேரேடு);
-           வங்கி_இருப்பு = கணக்கு_இருப்பு(பேரேடு, "1000", "சொத்து");"#,
+        r#"qa = parivarqqaZY_Akku("JV1", "2026-04-01", "மூலதனம்",
+               [paRRu_varicY("1000", 500000), varavu_varicY("3000", 500000)]);
+           pErEtu = மதிப்பு(paqivitu(pErEtu, qa));
+           eqqaZY = நீளம்(pErEtu);
+           வங்கி_இருப்பு = kaNakku_iruppu(pErEtu, "1000", "சொத்து");"#,
     )
     .unwrap();
-    assert_eq!(num(&vm, "எத்தனை"), dec(2)); // one ledger line per side
+    assert_eq!(num(&vm, "eqqaZY"), dec(2)); // one ledger line per side
     assert_eq!(num(&vm, "வங்கி_இருப்பு"), dec(500000));
 }
 
 #[test]
 fn accounting_refuses_an_unbalanced_entry() {
     let vm = run_kanakkiyal(
-        r#"த = பரிவர்த்தனை_ஆக்கு("JV9", "2026-04-01", "தவறு",
-               [பற்று_வரிசை("5000", 1000), வரவு_வரிசை("1000", 900)]);
-           விளைவு = பதிவிடு(பேரேடு, த);
-           மறுக்கப்பட்டதா = தவறா(விளைவு);"#,
+        r#"qa = parivarqqaZY_Akku("JV9", "2026-04-01", "தவறு",
+               [paRRu_varicY("5000", 1000), varavu_varicY("1000", 900)]);
+           viLYvu = paqivitu(pErEtu, qa);
+           மறுக்கப்பட்டதா = தவறா(viLYvu);"#,
     )
     .unwrap();
     assert_eq!(vm.variables.get("மறுக்கப்பட்டதா"), Some(&Value::Boolean(true)));
@@ -2373,11 +2373,11 @@ fn accounting_balances_by_normal_side() {
     // A liability with more credits than debits reads positive, like an
     // asset with more debits than credits.
     let vm = run_kanakkiyal(
-        r#"த = பரிவர்த்தனை_ஆக்கு("JV1", "2026-04-01", "மூலதனம்",
-               [பற்று_வரிசை("1000", 500000), வரவு_வரிசை("3000", 500000)]);
-           பேரேடு = மதிப்பு(பதிவிடு(பேரேடு, த));
-           சொத்து_இருப்பு = கணக்கு_இருப்பு(பேரேடு, "1000", "சொத்து");
-           பங்கு_இருப்பு = கணக்கு_இருப்பு(பேரேடு, "3000", "பங்கு");"#,
+        r#"qa = parivarqqaZY_Akku("JV1", "2026-04-01", "மூலதனம்",
+               [paRRu_varicY("1000", 500000), varavu_varicY("3000", 500000)]);
+           pErEtu = மதிப்பு(paqivitu(pErEtu, qa));
+           சொத்து_இருப்பு = kaNakku_iruppu(pErEtu, "1000", "சொத்து");
+           பங்கு_இருப்பு = kaNakku_iruppu(pErEtu, "3000", "பங்கு");"#,
     )
     .unwrap();
     assert_eq!(num(&vm, "சொத்து_இருப்பு"), dec(500000));
@@ -2389,12 +2389,12 @@ fn gst_sale_splits_net_and_tax() {
     // A ₹2,00,000 sale at 18% posts 2,36,000 receivable, 2,00,000 revenue
     // and 36,000 to the tax control account.
     let vm = run_kanakkiyal(
-        r#"வி = விற்பனை_பரிவர்த்தனை("INV1", "2026-04-05", "சேவை",
+        r#"vi = viRpaZY_parivarqqaZY("INV1", "2026-04-05", "சேவை",
                  "1100", "4000", "2100", 200000, 18);
-           பேரேடு = மதிப்பு(பதிவிடு(பேரேடு, வி));
-           வாங்குநர்_இருப்பு = கணக்கு_இருப்பு(பேரேடு, "1100", "சொத்து");
-           வருவாய்_இருப்பு = கணக்கு_இருப்பு(பேரேடு, "4000", "வருவாய்");
-           வரி_இருப்பு = கணக்கு_இருப்பு(பேரேடு, "2100", "பொறுப்பு");"#,
+           pErEtu = மதிப்பு(paqivitu(pErEtu, vi));
+           வாங்குநர்_இருப்பு = kaNakku_iruppu(pErEtu, "1100", "சொத்து");
+           வருவாய்_இருப்பு = kaNakku_iruppu(pErEtu, "4000", "வருவாய்");
+           வரி_இருப்பு = kaNakku_iruppu(pErEtu, "2100", "பொறுப்பு");"#,
     )
     .unwrap();
     assert_eq!(num(&vm, "வாங்குநர்_இருப்பு"), dec(236000));
@@ -2406,46 +2406,46 @@ fn gst_sale_splits_net_and_tax() {
 fn cgst_and_sgst_always_sum_to_the_whole_tax() {
     // An odd number of paise must not go missing in the halving.
     let vm = run_kanakkiyal(
-        r#"ப = மாநில_பிரிப்பு(29699.47, மெய்);
-           மொத்தம் = ப.cgst + ப.sgst;
-           igst_மதிப்பு = மாநில_பிரிப்பு(29699.47, பொய்).igst;"#,
+        r#"pa = mAnila_pirippu(29699.47, மெய்);
+           moqqam = pa.cijiesti + pa.esjiesti;
+           igst_மதிப்பு = mAnila_pirippu(29699.47, பொய்).Yjiesti;"#,
     )
     .unwrap();
-    assert_eq!(text(&vm, "மொத்தம்"), "29699.47");
+    assert_eq!(text(&vm, "moqqam"), "29699.47");
     assert_eq!(text(&vm, "igst_மதிப்பு"), "29699.47");
 }
 
 #[test]
 fn trial_balance_agrees_and_the_sheet_balances() {
     let vm = run_kanakkiyal(
-        r#"த1 = பரிவர்த்தனை_ஆக்கு("JV1", "2026-04-01", "மூலதனம்",
-                [பற்று_வரிசை("1000", 500000), வரவு_வரிசை("3000", 500000)]);
-           பேரேடு = மதிப்பு(பதிவிடு(பேரேடு, த1));
+        r#"த1 = parivarqqaZY_Akku("JV1", "2026-04-01", "மூலதனம்",
+                [paRRu_varicY("1000", 500000), varavu_varicY("3000", 500000)]);
+           pErEtu = மதிப்பு(paqivitu(pErEtu, த1));
 
-           வி = விற்பனை_பரிவர்த்தனை("INV1", "2026-04-05", "சேவை",
+           vi = viRpaZY_parivarqqaZY("INV1", "2026-04-05", "சேவை",
                  "1100", "4000", "2100", 200000, 18);
-           பேரேடு = மதிப்பு(பதிவிடு(பேரேடு, வி));
+           pErEtu = மதிப்பு(paqivitu(pErEtu, vi));
 
-           த2 = பரிவர்த்தனை_ஆக்கு("JV2", "2026-04-10", "வாடகை",
-                [பற்று_வரிசை("5000", 45000), வரவு_வரிசை("1000", 45000)]);
-           பேரேடு = மதிப்பு(பதிவிடு(பேரேடு, த2));
+           த2 = parivarqqaZY_Akku("JV2", "2026-04-10", "வாடகை",
+                [paRRu_varicY("5000", 45000), varavu_varicY("1000", 45000)]);
+           pErEtu = மதிப்பு(paqivitu(pErEtu, த2));
 
-           ஆய்வு = இருப்பாய்வு(பேரேடு, கணக்குகள்);
-           ஆய்வு_சரியா = ஆய்வு.சமநிலையா;
+           Ayvu = இருப்பாய்வு(pErEtu, kaNakkukaL);
+           ஆய்வு_சரியா = Ayvu.camanilYyA;
 
-           வரு = வருமான_அறிக்கை(பேரேடு, கணக்குகள்);
-           லாபம் = வரு.நிகர_லாபம்;
+           varu = வருமான_அறிக்கை(pErEtu, kaNakkukaL);
+           lApam = varu.nikara_lApam;
 
-           நிலை = இருப்புநிலை(பேரேடு, கணக்குகள்);
-           நிலை_சரியா = நிலை.சமநிலையா;
-           மொத்த_சொத்து = நிலை.மொத்த_சொத்து;"#,
+           நிலை = இருப்புநிலை(pErEtu, kaNakkukaL);
+           நிலை_சரியா = நிலை.camanilYyA;
+           moqqa_coqqu = நிலை.moqqa_coqqu;"#,
     )
     .unwrap();
     assert_eq!(vm.variables.get("ஆய்வு_சரியா"), Some(&Value::Boolean(true)));
     // 200,000 revenue less 45,000 rent
-    assert_eq!(num(&vm, "லாபம்"), dec(155000));
+    assert_eq!(num(&vm, "lApam"), dec(155000));
     // bank 455,000 + receivable 236,000
-    assert_eq!(num(&vm, "மொத்த_சொத்து"), dec(691000));
+    assert_eq!(num(&vm, "moqqa_coqqu"), dec(691000));
     assert_eq!(vm.variables.get("நிலை_சரியா"), Some(&Value::Boolean(true)));
 }
 
@@ -2510,22 +2510,22 @@ const NILUVY_PRELUDE: &str = r#"
 இறக்கு "kaNakkiyal/oqukkItu.qmz";
 இறக்கு "kaNakkiyal/aRikkYkaL.qmz";
 
-கணக்குகள் = [
-    மதிப்பு(கணக்கு_ஆக்கு("1000", "வங்கி",       வகை_சொத்து(),   "நடப்பு")),
-    மதிப்பு(கணக்கு_ஆக்கு("1100", "வாங்குநர்",   வகை_சொத்து(),   "நடப்பு")),
-    மதிப்பு(கணக்கு_ஆக்கு("2100", "வணிகவரி",    வகை_பொறுப்பு(), "நடப்பு")),
-    மதிப்பு(கணக்கு_ஆக்கு("4000", "விற்பனை",    வகை_வருவாய்(),  "இயக்கம்"))
+kaNakkukaL = [
+    மதிப்பு(kaNakku_Akku("1000", "வங்கி",       vakY_coqqu(),   "நடப்பு")),
+    மதிப்பு(kaNakku_Akku("1100", "வாங்குநர்",   vakY_coqqu(),   "நடப்பு")),
+    மதிப்பு(kaNakku_Akku("2100", "வணிகவரி",    vakY_poRuppu(), "நடப்பு")),
+    மதிப்பு(kaNakku_Akku("4000", "விற்பனை",    vakY_varuvAy(),  "இயக்கம்"))
 ];
-பேரேடு = [];
-ஒதுக்கீடுகள் = [];
+pErEtu = [];
+oqukkItukaL = [];
 
-பேரேடு = மதிப்பு(பதிவிடு(பேரேடு, விற்பனை_பரிவர்த்தனை(
+pErEtu = மதிப்பு(paqivitu(pErEtu, viRpaZY_parivarqqaZY(
     "INV001", "2026-01-10", "ஜனவரி", "1100", "4000", "2100", 100000, 18)));
-பேரேடு = மதிப்பு(பதிவிடு(பேரேடு, விற்பனை_பரிவர்த்தனை(
+pErEtu = மதிப்பு(paqivitu(pErEtu, viRpaZY_parivarqqaZY(
     "INV002", "2026-03-05", "மார்ச்", "1100", "4000", "2100", 50000, 18)));
-பேரேடு = மதிப்பு(பதிவிடு(பேரேடு, விற்பனை_பரிவர்த்தனை(
+pErEtu = மதிப்பு(paqivitu(pErEtu, viRpaZY_parivarqqaZY(
     "INV003", "2026-04-12", "ஏப்ரல்", "1100", "4000", "2100", 75000, 18)));
-பேரேடு = மதிப்பு(பதிவிடு(பேரேடு, பணம்_பெறு(
+pErEtu = மதிப்பு(paqivitu(pErEtu, paNam_peRu(
     "RCT001", "2026-04-20", "பணம்", "1000", "1100", 118000)));
 "#;
 
@@ -2541,27 +2541,27 @@ fn run_niluvy(body: &str) -> Result<VM, String> {
 #[test]
 fn an_unassigned_invoice_is_outstanding_in_full() {
     let vm =
-        run_niluvy(r#"மீதம் = நிலுவைத்_தொகை(பேரேடு, ஒதுக்கீடுகள், "INV001", "1100", "சொத்து");"#).unwrap();
-    assert_eq!(num(&vm, "மீதம்"), dec(118000)); // 100,000 + 18%
+        run_niluvy(r#"mIqam = niluvYq_qokY(pErEtu, oqukkItukaL, "INV001", "1100", "சொத்து");"#).unwrap();
+    assert_eq!(num(&vm, "mIqam"), dec(118000)); // 100,000 + 18%
 }
 
 #[test]
 fn assigning_a_receipt_clears_the_invoice() {
     let vm = run_niluvy(
-        r#"ஒதுக்கீடுகள் = மதிப்பு(ஒதுக்கு(ஒதுக்கீடுகள், பேரேடு,
+        r#"oqukkItukaL = மதிப்பு(oqukku(oqukkItukaL, pErEtu,
                "RCT001", "INV001", 118000, "1100", "சொத்து"));
-           மீதம் = நிலுவைத்_தொகை(பேரேடு, ஒதுக்கீடுகள், "INV001", "1100", "சொத்து");"#,
+           mIqam = niluvYq_qokY(pErEtu, oqukkItukaL, "INV001", "1100", "சொத்து");"#,
     )
     .unwrap();
-    assert_eq!(num(&vm, "மீதம்"), dec(0));
+    assert_eq!(num(&vm, "mIqam"), dec(0));
 }
 
 #[test]
 fn clearing_more_than_the_invoice_is_refused() {
     let vm = run_niluvy(
-        r#"விளைவு = ஒதுக்கு(ஒதுக்கீடுகள், பேரேடு,
+        r#"viLYvu = oqukku(oqukkItukaL, pErEtu,
                "RCT001", "INV002", 999999, "1100", "சொத்து");
-           மறுக்கப்பட்டதா = தவறா(விளைவு);"#,
+           மறுக்கப்பட்டதா = தவறா(viLYvu);"#,
     )
     .unwrap();
     assert_eq!(vm.variables.get("மறுக்கப்பட்டதா"), Some(&Value::Boolean(true)));
@@ -2570,11 +2570,11 @@ fn clearing_more_than_the_invoice_is_refused() {
 #[test]
 fn spreading_a_receipt_beyond_its_own_value_is_refused() {
     let vm = run_niluvy(
-        r#"ஒதுக்கீடுகள் = மதிப்பு(ஒதுக்கு(ஒதுக்கீடுகள், பேரேடு,
+        r#"oqukkItukaL = மதிப்பு(oqukku(oqukkItukaL, pErEtu,
                "RCT001", "INV001", 118000, "1100", "சொத்து"));
-           விளைவு = ஒதுக்கு(ஒதுக்கீடுகள், பேரேடு,
+           viLYvu = oqukku(oqukkItukaL, pErEtu,
                "RCT001", "INV002", 1, "1100", "சொத்து");
-           மறுக்கப்பட்டதா = தவறா(விளைவு);"#,
+           மறுக்கப்பட்டதா = தவறா(viLYvu);"#,
     )
     .unwrap();
     assert_eq!(vm.variables.get("மறுக்கப்பட்டதா"), Some(&Value::Boolean(true)));
@@ -2584,28 +2584,28 @@ fn spreading_a_receipt_beyond_its_own_value_is_refused() {
 fn ageing_buckets_by_invoice_date() {
     // As at 30 April: INV003 is 18 days old, INV002 is 56.
     let vm = run_niluvy(
-        r#"ஒதுக்கீடுகள் = மதிப்பு(ஒதுக்கு(ஒதுக்கீடுகள், பேரேடு,
+        r#"oqukkItukaL = மதிப்பு(oqukku(oqukkItukaL, pErEtu,
                "RCT001", "INV001", 118000, "1100", "சொத்து"));
-           அ = வயது_அட்டவணை(பேரேடு, ஒதுக்கீடுகள், "1100", "சொத்து", "2026-04-30");
-           நடப்பு_தொகை = அ.நடப்பு;
-           முப்பது = அ.முப்பது;
-           மொத்தம் = அ.மொத்தம்;"#,
+           a = vayaqu_attavaNY(pErEtu, oqukkItukaL, "1100", "சொத்து", "2026-04-30");
+           நடப்பு_தொகை = a.natappu;
+           muppaqu = a.muppaqu;
+           moqqam = a.moqqam;"#,
     )
     .unwrap();
     assert_eq!(num(&vm, "நடப்பு_தொகை"), dec(88500)); // INV003
-    assert_eq!(num(&vm, "முப்பது"), dec(59000)); // INV002
-    assert_eq!(num(&vm, "மொத்தம்"), dec(147500));
+    assert_eq!(num(&vm, "muppaqu"), dec(59000)); // INV002
+    assert_eq!(num(&vm, "moqqam"), dec(147500));
 }
 
 #[test]
 fn an_income_statement_covers_only_its_period() {
     // FY 2026-27 starts 1 April, so only INV003 falls inside it.
     let vm = run_niluvy(
-        r#"ஆண்டு = இந்திய_ஆண்டு(2026);
-           வரு = கால_வருமான_அறிக்கை(பேரேடு, கணக்குகள், ஆண்டு);
-           கால_வருவாய் = வரு.மொத்த_வருவாய்;
-           முழு = வருமான_அறிக்கை(பேரேடு, கணக்குகள்);
-           மொத்த_வருவாய்_எல்லாம் = முழு.மொத்த_வருவாய்;"#,
+        r#"ANtu = inqiya_ANtu(2026);
+           varu = kAla_varumAZa_aRikkY(pErEtu, kaNakkukaL, ANtu);
+           கால_வருவாய் = varu.moqqa_varuvAy;
+           muzu = வருமான_அறிக்கை(pErEtu, kaNakkukaL);
+           மொத்த_வருவாய்_எல்லாம் = muzu.moqqa_varuvAy;"#,
     )
     .unwrap();
     assert_eq!(num(&vm, "கால_வருவாய்"), dec(75000));
@@ -2615,11 +2615,11 @@ fn an_income_statement_covers_only_its_period() {
 #[test]
 fn a_balance_sheet_is_cumulative_to_its_date() {
     let vm = run_niluvy(
-        r#"நிலை = நாள்_இருப்புநிலை(பேரேடு, கணக்குகள், "2026-04-30");
-           சொத்து_மொத்தம் = நிலை.மொத்த_சொத்து;
-           சமமா = நிலை.சமநிலையா;
-           முன்பு = நாள்_இருப்புநிலை(பேரேடு, கணக்குகள், "2026-02-01");
-           முன்பு_சொத்து = முன்பு.மொத்த_சொத்து;"#,
+        r#"நிலை = nAL_iruppunilY(pErEtu, kaNakkukaL, "2026-04-30");
+           சொத்து_மொத்தம் = நிலை.moqqa_coqqu;
+           சமமா = நிலை.camanilYyA;
+           muZpu = nAL_iruppunilY(pErEtu, kaNakkukaL, "2026-02-01");
+           முன்பு_சொத்து = muZpu.moqqa_coqqu;"#,
     )
     .unwrap();
     // bank 118,000 + receivables 147,500
@@ -2632,28 +2632,28 @@ fn a_balance_sheet_is_cumulative_to_its_date() {
 #[test]
 fn an_account_statement_carries_a_running_balance() {
     let vm = run_niluvy(
-        r#"அ = கணக்கு_அறிக்கை(பேரேடு, "1100", "சொத்து");
-           எத்தனை = நீளம்(அ.வரிகள்);
-           இறுதி = அ.இறுதி_இருப்பு;
-           முதல் = அ.வரிகள்[0].ஓட்ட_இருப்பு;"#,
+        r#"a = kaNakku_aRikkY(pErEtu, "1100", "சொத்து");
+           eqqaZY = நீளம்(a.varikaL);
+           இறுதி = a.iRuqi_iruppu;
+           muqal = a.varikaL[0].Otta_iruppu;"#,
     )
     .unwrap();
-    assert_eq!(num(&vm, "எத்தனை"), dec(4));
-    assert_eq!(num(&vm, "முதல்"), dec(118000));
+    assert_eq!(num(&vm, "eqqaZY"), dec(4));
+    assert_eq!(num(&vm, "muqal"), dec(118000));
     assert_eq!(num(&vm, "இறுதி"), dec(147500));
 }
 
 #[test]
 fn cash_flow_over_a_period() {
     let vm = run_niluvy(
-        r#"ஆண்டு = இந்திய_ஆண்டு(2026);
-           ப = பணப்புழக்க_அறிக்கை(பேரேடு, ["1000"], ஆண்டு);
-           உள்வரவு = ப.உள்வரவு;
-           இறுதி = ப.இறுதி_இருப்பு;"#,
+        r#"ANtu = inqiya_ANtu(2026);
+           pa = paNappuzakka_aRikkY(pErEtu, ["1000"], ANtu);
+           uLvaravu = pa.uLvaravu;
+           இறுதி = pa.iRuqi_iruppu;"#,
     )
     .unwrap();
     // the only cash movement is the 118,000 receipt on 20 April
-    assert_eq!(num(&vm, "உள்வரவு"), dec(118000));
+    assert_eq!(num(&vm, "uLvaravu"), dec(118000));
     assert_eq!(num(&vm, "இறுதி"), dec(118000));
 }
 
@@ -2663,18 +2663,18 @@ fn cash_flow_over_a_period() {
 fn entities_partition_one_ledger() {
     let vm = run_niluvy(
         r#"இறக்கு "kaNakkiyal/niRuvaZam.qmz";
-           ப2 = [];
-           ப2 = மதிப்பு(நிறுவனத்துடன்_பதிவிடு(ப2, பரிவர்த்தனை_ஆக்கு(
+           pa2 = [];
+           pa2 = மதிப்பு(niRuvaZaqqutaZ_paqivitu(pa2, parivarqqaZY_Akku(
                  "A1", "2026-04-01", "அ நிறுவனம்",
-                 [பற்று_வரிசை("1000", 1000), வரவு_வரிசை("4000", 1000)]), "AAA"));
-           ப2 = மதிப்பு(நிறுவனத்துடன்_பதிவிடு(ப2, பரிவர்த்தனை_ஆக்கு(
+                 [paRRu_varicY("1000", 1000), varavu_varicY("4000", 1000)]), "AAA"));
+           pa2 = மதிப்பு(niRuvaZaqqutaZ_paqivitu(pa2, parivarqqaZY_Akku(
                  "B1", "2026-04-01", "ஆ நிறுவனம்",
-                 [பற்று_வரிசை("1000", 2500), வரவு_வரிசை("4000", 2500)]), "BBB"));
+                 [paRRu_varicY("1000", 2500), varavu_varicY("4000", 2500)]), "BBB"));
 
-           அ_மட்டும் = நிறுவன_வடிகட்டு(ப2, "AAA");
-           அ_வங்கி = கணக்கு_இருப்பு(அ_மட்டும், "1000", "சொத்து");
-           ஆ_வங்கி = கணக்கு_இருப்பு(நிறுவன_வடிகட்டு(ப2, "BBB"), "1000", "சொத்து");
-           ஒருங்கிணைந்த = கணக்கு_இருப்பு(ப2, "1000", "சொத்து");"#,
+           அ_மட்டும் = niRuvaZa_vatikattu(pa2, "AAA");
+           அ_வங்கி = kaNakku_iruppu(அ_மட்டும், "1000", "சொத்து");
+           ஆ_வங்கி = kaNakku_iruppu(niRuvaZa_vatikattu(pa2, "BBB"), "1000", "சொத்து");
+           ஒருங்கிணைந்த = kaNakku_iruppu(pa2, "1000", "சொத்து");"#,
     )
     .unwrap();
     assert_eq!(num(&vm, "அ_வங்கி"), dec(1000));
@@ -2687,23 +2687,23 @@ fn entities_partition_one_ledger() {
 fn foreign_amounts_convert_at_a_rate() {
     let vm = run_niluvy(
         r#"இறக்கு "kaNakkiyal/niRuvaZam.qmz";
-           அடிப்படை = அடிப்படைக்கு_மாற்று(1200, 83.45);
-           வேறு = வேறுபாட்டுத்_தொகை(1200, 83.45, 84.10);"#,
+           atippatY = atippatYkku_mARRu(1200, 83.45);
+           vERu = vERupAttuq_qokY(1200, 83.45, 84.10);"#,
     )
     .unwrap();
-    assert_eq!(text(&vm, "அடிப்படை"), "100140");
+    assert_eq!(text(&vm, "atippatY"), "100140");
     // 1200 * 0.65 = 780 gain
-    assert_eq!(num(&vm, "வேறு"), dec(780));
+    assert_eq!(num(&vm, "vERu"), dec(780));
 }
 
 #[test]
 fn an_exchange_gain_posts_to_the_customer_and_gain_account() {
     let vm = run_niluvy(
         r#"இறக்கு "kaNakkiyal/niRuvaZam.qmz";
-           த = மதிப்பு(அன்னிய_வேறுபாடு("FX1", "2026-04-30", "மாற்று வேறுபாடு",
+           qa = மதிப்பு(aZZiya_vERupAtu("FX1", "2026-04-30", "மாற்று வேறுபாடு",
                  "1100", "4000", "4000", 780));
-           பற்றுத்_தொகை = மொத்த_பற்று(த.வரிசைகள்);
-           வரவுத்_தொகை = மொத்த_வரவு(த.வரிசைகள்);"#,
+           பற்றுத்_தொகை = moqqa_paRRu(qa.varicYkaL);
+           வரவுத்_தொகை = moqqa_varavu(qa.varicYkaL);"#,
     )
     .unwrap();
     assert_eq!(num(&vm, "பற்றுத்_தொகை"), dec(780));
@@ -2714,33 +2714,33 @@ fn an_exchange_gain_posts_to_the_customer_and_gain_account() {
 fn closing_a_year_empties_income_into_retained_earnings() {
     let vm = run_niluvy(
         r#"இறக்கு "kaNakkiyal/mutippu.qmz";
-           கணக்குகள் = இணை(கணக்குகள்,
-               மதிப்பு(கணக்கு_ஆக்கு("3100", "தேக்கிய வருவாய்", வகை_பங்கு(), "பங்கு")));
+           kaNakkukaL = இணை(kaNakkukaL,
+               மதிப்பு(kaNakku_Akku("3100", "தேக்கிய வருவாய்", vakY_pawku(), "பங்கு")));
 
-           ஆண்டு = இந்திய_ஆண்டு(2025);          // covers Jan and Mar invoices
-           முன்பு = கால_வருமான_அறிக்கை(பேரேடு, கணக்குகள், ஆண்டு).நிகர_லாபம்;
+           ANtu = inqiya_ANtu(2025);          // covers Jan and Mar invoices
+           muZpu = kAla_varumAZa_aRikkY(pErEtu, kaNakkukaL, ANtu).nikara_lApam;
 
-           பேரேடு = மதிப்பு(ஆண்டை_முடி(பேரேடு, கணக்குகள், ஆண்டு, "3100", "CLOSE2025"));
+           pErEtu = மதிப்பு(ANtY_muti(pErEtu, kaNakkukaL, ANtu, "3100", "CLOSE2025"));
 
-           பின்பு = கால_வருமான_அறிக்கை(பேரேடு, கணக்குகள், ஆண்டு).நிகர_லாபம்;
-           தேக்கியது = கணக்கு_இருப்பு(பேரேடு, "3100", "பங்கு");
-           முடிந்ததா = முடிக்கப்பட்டதா(பேரேடு, கணக்குகள், ஆண்டு);"#,
+           piZpu = kAla_varumAZa_aRikkY(pErEtu, kaNakkukaL, ANtu).nikara_lApam;
+           தேக்கியது = kaNakku_iruppu(pErEtu, "3100", "பங்கு");
+           mutinqaqA = mutikkappattaqA(pErEtu, kaNakkukaL, ANtu);"#,
     )
     .unwrap();
     // January 100,000 + March 50,000 of revenue, no expenses
-    assert_eq!(num(&vm, "முன்பு"), dec(150000));
-    assert_eq!(num(&vm, "பின்பு"), dec(0));
+    assert_eq!(num(&vm, "muZpu"), dec(150000));
+    assert_eq!(num(&vm, "piZpu"), dec(0));
     assert_eq!(num(&vm, "தேக்கியது"), dec(150000));
-    assert_eq!(vm.variables.get("முடிந்ததா"), Some(&Value::Boolean(true)));
+    assert_eq!(vm.variables.get("mutinqaqA"), Some(&Value::Boolean(true)));
 }
 
 #[test]
 fn closing_an_empty_period_is_an_error() {
     let vm = run_niluvy(
         r#"இறக்கு "kaNakkiyal/mutippu.qmz";
-           காலி = இந்திய_ஆண்டு(2030);
-           விளைவு = முடிப்பு_பரிவர்த்தனை("X", பேரேடு, கணக்குகள், காலி, "3100");
-           மறுக்கப்பட்டதா = தவறா(விளைவு);"#,
+           kAli = inqiya_ANtu(2030);
+           viLYvu = mutippu_parivarqqaZY("X", pErEtu, kaNakkukaL, kAli, "3100");
+           மறுக்கப்பட்டதா = தவறா(viLYvu);"#,
     )
     .unwrap();
     assert_eq!(vm.variables.get("மறுக்கப்பட்டதா"), Some(&Value::Boolean(true)));
@@ -3447,8 +3447,8 @@ fn a_token_signed_by_a_different_key_is_refused() {
     wrong.replace_range(0..1, if TEST_N.starts_with('a') { "b" } else { "a" });
 
     let vm = run(&format!(
-        r#"விடை = சீட்டு_பொதுச்_சரிபார்("{}", "{}", "{}", "{}", "{}");
-           தவறுதானா = தவறா(விடை);"#,
+        r#"vitY = சீட்டு_பொதுச்_சரிபார்("{}", "{}", "{}", "{}", "{}");
+           தவறுதானா = தவறா(vitY);"#,
         GOOD_TOKEN, wrong, TEST_E, TEST_ISSUER, TEST_AUDIENCE
     ))
     .unwrap();
@@ -3479,8 +3479,8 @@ const TEMPLATE: &str = concat!(
 fn render(values: &str, groups: &str) -> Result<VM, String> {
     run_with_stdlib(&format!(
         r#"இறக்கு "vativam/AvaNam.qmz";
-           மூலம் = "{}";
-           விளைவு = ஆவணம்_நிரப்பு(மூலம், _ODT_வடிவம், {}, {});"#,
+           mUlam = "{}";
+           viLYvu = AvaNam_nirappu(mUlam, Otiti_vativam, {}, {});"#,
         TEMPLATE.replace('"', "\\\""),
         values,
         groups
@@ -3491,14 +3491,14 @@ fn render(values: &str, groups: &str) -> Result<VM, String> {
 fn a_row_group_repeats_once_per_item() {
     let vm = render(
         r#"[]"#,
-        r#"[{"பெயர்": "o", "புலங்கள்": ["no", "what"], "வரிசைகள்": [
+        r#"[{"peyar": "o", "pulawkaL": ["no", "what"], "varicYkaL": [
                {"no": "1", "what": "first"},
                {"no": "2", "what": "second"}
            ]}]"#,
     )
     .unwrap();
 
-    let out = text(&vm, "விளைவு");
+    let out = text(&vm, "viLYvu");
     assert!(
         out.contains("<text:p>1</text:p><text:p>first</text:p>"),
         "{}",
@@ -3525,11 +3525,11 @@ fn the_tag_after_a_row_group_is_not_swallowed_with_it() {
     // Dropping the piece rather than the row lost the end of the table.
     let vm = render(
         r#"[]"#,
-        r#"[{"பெயர்": "o", "புலங்கள்": ["no", "what"], "வரிசைகள்": [{"no": "1", "what": "x"}]}]"#,
+        r#"[{"peyar": "o", "pulawkaL": ["no", "what"], "varicYkaL": [{"no": "1", "what": "x"}]}]"#,
     )
     .unwrap();
 
-    let out = text(&vm, "விளைவு");
+    let out = text(&vm, "viLYvu");
     assert!(
         out.contains("</table:table>"),
         "the table still closes: {}",
@@ -3545,12 +3545,12 @@ fn the_tag_after_a_row_group_is_not_swallowed_with_it() {
 #[test]
 fn a_scalar_is_substituted_by_its_dotted_name() {
     let vm = render(
-        r#"[{"குறி": "project.name", "மதிப்பு": "Beak PMO"}]"#,
-        r#"[{"பெயர்": "o", "புலங்கள்": ["no", "what"], "வரிசைகள்": []}]"#,
+        r#"[{"kuRi": "project.name", "maqippu": "Beak PMO"}]"#,
+        r#"[{"peyar": "o", "pulawkaL": ["no", "what"], "varicYkaL": []}]"#,
     )
     .unwrap();
 
-    assert!(text(&vm, "விளைவு").contains("<text:p>Beak PMO</text:p>"));
+    assert!(text(&vm, "viLYvu").contains("<text:p>Beak PMO</text:p>"));
 }
 
 #[test]
@@ -3559,12 +3559,12 @@ fn a_value_that_looks_like_markup_is_escaped() {
     // stops being well-formed XML — which LibreOffice reports as a corrupt
     // file rather than as the value someone typed.
     let vm = render(
-        r#"[{"குறி": "project.name", "மதிப்பு": "a <b> & c"}]"#,
-        r#"[{"பெயர்": "o", "புலங்கள்": ["no", "what"], "வரிசைகள்": []}]"#,
+        r#"[{"kuRi": "project.name", "maqippu": "a <b> & c"}]"#,
+        r#"[{"peyar": "o", "pulawkaL": ["no", "what"], "varicYkaL": []}]"#,
     )
     .unwrap();
 
-    let out = text(&vm, "விளைவு");
+    let out = text(&vm, "viLYvu");
     assert!(out.contains("a &lt;b&gt; &amp; c"), "{}", out);
 }
 
@@ -3572,11 +3572,11 @@ fn a_value_that_looks_like_markup_is_escaped() {
 fn an_empty_group_leaves_no_rows_and_no_tags() {
     let vm = render(
         r#"[]"#,
-        r#"[{"பெயர்": "o", "புலங்கள்": ["no", "what"], "வரிசைகள்": []}]"#,
+        r#"[{"peyar": "o", "pulawkaL": ["no", "what"], "varicYkaL": []}]"#,
     )
     .unwrap();
 
-    let out = text(&vm, "விளைவு");
+    let out = text(&vm, "viLYvu");
     assert_eq!(
         out.matches("<table:table-row").count(),
         1,
@@ -3606,44 +3606,44 @@ fn a_missing_field_is_still_an_error_when_indexed_directly() {
 fn a_field_that_is_there_is_returned() {
     let vm = run_with_stdlib(
         r#"இறக்கு "atippatY/poruL.qmz";
-           ப = {a: "one", b: "two"};
-           விடை = புலம்_அல்லது(ப, "b", "fallback");
-           உள்ளதா = புலம்_உள்ளதா(ப, "a");"#,
+           pa = {a: "one", b: "two"};
+           vitY = புலம்_அல்லது(pa, "b", "fallback");
+           uLLaqA = புலம்_உள்ளதா(pa, "a");"#,
     )
     .unwrap();
 
-    assert_eq!(text(&vm, "விடை"), "two");
-    assert_eq!(vm.variables.get("உள்ளதா"), Some(&Value::Boolean(true)));
+    assert_eq!(text(&vm, "vitY"), "two");
+    assert_eq!(vm.variables.get("uLLaqA"), Some(&Value::Boolean(true)));
 }
 
 #[test]
 fn a_field_that_is_not_there_gives_the_fallback() {
     let vm = run_with_stdlib(
         r#"இறக்கு "atippatY/poruL.qmz";
-           ப = {a: "one"};
-           விடை = புலம்_அல்லது(ப, "status", "");
-           உள்ளதா = புலம்_உள்ளதா(ப, "status");"#,
+           pa = {a: "one"};
+           vitY = புலம்_அல்லது(pa, "status", "");
+           uLLaqA = புலம்_உள்ளதா(pa, "status");"#,
     )
     .unwrap();
 
-    assert_eq!(text(&vm, "விடை"), "");
-    assert_eq!(vm.variables.get("உள்ளதா"), Some(&Value::Boolean(false)));
+    assert_eq!(text(&vm, "vitY"), "");
+    assert_eq!(vm.variables.get("uLLaqA"), Some(&Value::Boolean(false)));
 }
 
 #[test]
 fn names_and_values_come_back_in_the_same_order() {
     let vm = run_with_stdlib(
         r#"இறக்கு "atippatY/poruL.qmz";
-           ப = {a: 1, b: 2, c: 3};
-           பெயர்கள் = புலங்கள்(ப);
-           மதிப்புகள்_பட்டி = மதிப்பீடுகள்(ப);
-           எத்தனை = நீளம்(பெயர்கள்);
-           முதல்_பெயர் = பெயர்கள்[0];
+           pa = {a: 1, b: 2, c: 3};
+           peyarkaL = pulawkaL(pa);
+           மதிப்புகள்_பட்டி = maqippItukaL(pa);
+           eqqaZY = நீளம்(peyarkaL);
+           முதல்_பெயர் = peyarkaL[0];
            முதல்_மதிப்பு = மதிப்புகள்_பட்டி[0];"#,
     )
     .unwrap();
 
-    assert_eq!(num(&vm, "எத்தனை"), dec(3));
+    assert_eq!(num(&vm, "eqqaZY"), dec(3));
     // Fields are held in sorted order, which is what makes a response body
     // stable enough to assert on — the same reason jEcAZ serializes sorted.
     assert_eq!(text(&vm, "முதல்_பெயர்"), "a");
@@ -3654,12 +3654,12 @@ fn names_and_values_come_back_in_the_same_order() {
 fn an_empty_record_is_recognised_as_empty() {
     let vm = run_with_stdlib(
         r#"இறக்கு "atippatY/poruL.qmz";
-           காலியா = காலியா_பதிவேடு({});
-           காலியில்லை = காலியா_பதிவேடு({a: 1});"#,
+           kAliyA = kAliyA_paqivEtu({});
+           காலியில்லை = kAliyA_paqivEtu({a: 1});"#,
     )
     .unwrap();
 
-    assert_eq!(vm.variables.get("காலியா"), Some(&Value::Boolean(true)));
+    assert_eq!(vm.variables.get("kAliyA"), Some(&Value::Boolean(true)));
     assert_eq!(vm.variables.get("காலியில்லை"), Some(&Value::Boolean(false)));
 }
 

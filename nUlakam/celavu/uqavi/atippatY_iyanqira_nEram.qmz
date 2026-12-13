@@ -15,5 +15,5 @@
 // __For a mechanised shop, where most of the overhead is power, depreciation__
 // __and maintenance — all of which follow the machine rather than the worker.__
 // இயந்திரமயமான பட்டறைக்கு; மேல்நிலை இயந்திரத்தையே பின்தொடர்கிறது
-அச்சு அடிப்படை_இயந்திர_நேரம்();
-அச்சு அடிப்படை_செல்லுபடியா(அடிப்படை_இயந்திர_நேரம்());
+அச்சு atippatY_iyanqira_nEram();
+அச்சு atippatY_cellupatiyA(atippatY_iyanqira_nEram());

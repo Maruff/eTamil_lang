@@ -7,17 +7,17 @@
 இறக்கு "../nEraqqAL.qmz";
 இறக்கு "../paqivu.qmz";
 
-விகிதங்கள் = [விகிதப்_பதிவு("E1", 500, "2025-04-01", "2026-03-31"),
-               விகிதப்_பதிவு("E1", 600, "2026-04-01", "")];
+vikiqawkaL = [vikiqap_paqivu("E1", 500, "2025-04-01", "2026-03-31"),
+               vikiqap_paqivu("E1", 600, "2026-04-01", "")];
 
-தாள் = [நேர_உள்ளீடு("E1", "2026-03-30", "S2a", 8, மெய்),
-         நேர_உள்ளீடு("E1", "2026-03-31", "S2a", 8, மெய்),
-         நேர_உள்ளீடு("E1", "2026-04-01", "S2a", 8, மெய்),
-         நேர_உள்ளீடு("E1", "2026-04-02", "S2b", 8, பொய்)];
+qAL = [nEra_uLLItu("E1", "2026-03-30", "S2a", 8, மெய்),
+         nEra_uLLItu("E1", "2026-03-31", "S2a", 8, மெய்),
+         nEra_uLLItu("E1", "2026-04-01", "S2a", 8, மெய்),
+         nEra_uLLItu("E1", "2026-04-02", "S2b", 8, பொய்)];
 
-கணக்கிட்டது = மதிப்பு(தாளைக்_கணக்கிடு(தாள், விகிதங்கள்));
-அச்சு கணக்கிட்டது["மொத்த_மணிகள்"];
-அச்சு கணக்கிட்டது["மொத்தத்_தொகை"];
+kaNakkittaqu = மதிப்பு(qALYk_kaNakkitu(qAL, vikiqawkaL));
+அச்சு kaNakkittaqu["moqqa_maNikaL"];
+அச்சு kaNakkittaqu["moqqaq_qokY"];
 
 // __Costing the whole sheet at the current rate would give 19,200, and at the__
 // __old one 16,000. Both reconcile perfectly to the wrong number.__
@@ -28,5 +28,5 @@
 // __A sheet with one uncostable entry fails whole, rather than returning a__
 // __plausible total that is short by one line.__
 // ஒரு பதிவைக் கணக்கிட முடியவில்லையென்றால் தாள் முழுவதும் தோல்வியே
-அச்சு தவறா(தாளைக்_கணக்கிடு(
-    [நேர_உள்ளீடு("E9", "2026-04-01", "S2a", 8, மெய்)], விகிதங்கள்));
+அச்சு தவறா(qALYk_kaNakkitu(
+    [nEra_uLLItu("E9", "2026-04-01", "S2a", 8, மெய்)], vikiqawkaL));

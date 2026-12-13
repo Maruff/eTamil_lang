@@ -18,9 +18,9 @@
 // __The engine behind both professional tax and income tax: each band at its__
 // __own rate, or a flat amount where the band names one.__
 // தொழில் வரிக்கும் வருமான வரிக்கும் பொதுவான கணக்கு
-படிகள் = [{"முதல்": 0, "விகிதம்": 0},
-           {"முதல்": 250000, "விகிதம்": 5},
-           {"முதல்": 500000, "விகிதம்": 20}];
-அச்சு படிநிலை_வரி(600000, படிகள்);
-அச்சு படிநிலை_வரி(250000, படிகள்);
-அச்சு படிநிலை_வரி(0, படிகள்);
+patikaL = [{"muqal": 0, "vikiqam": 0},
+           {"muqal": 250000, "vikiqam": 5},
+           {"muqal": 500000, "vikiqam": 20}];
+அச்சு patinilY_vari(600000, patikaL);
+அச்சு patinilY_vari(250000, patikaL);
+அச்சு patinilY_vari(0, patikaL);

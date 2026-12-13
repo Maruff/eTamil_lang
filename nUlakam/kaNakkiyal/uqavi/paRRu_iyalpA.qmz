@@ -18,8 +18,8 @@
 // __Assets and expenses, yes. Liabilities, equity and revenue, no. Everything__
 // __else in this folder rests on this one line.__
 // சொத்தும் செலவும் ஆம்; பொறுப்பு, பங்கு, வருவாய் இல்லை
-அச்சு பற்று_இயல்பா(வகை_சொத்து());
-அச்சு பற்று_இயல்பா(வகை_செலவு());
-அச்சு பற்று_இயல்பா(வகை_பொறுப்பு());
-அச்சு பற்று_இயல்பா(வகை_பங்கு());
-அச்சு பற்று_இயல்பா(வகை_வருவாய்());
+அச்சு paRRu_iyalpA(vakY_coqqu());
+அச்சு paRRu_iyalpA(vakY_celavu());
+அச்சு paRRu_iyalpA(vakY_poRuppu());
+அச்சு paRRu_iyalpA(vakY_pawku());
+அச்சு paRRu_iyalpA(vakY_varuvAy());

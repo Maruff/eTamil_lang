@@ -10,11 +10,11 @@
 // __தவறு rather than hanging, and it is classed வலை rather than blamed on the__
 // __chaincode.__
 // நுழைவாயில் இல்லாத துறை; தொங்குவதில்லை, தவறாகவே திரும்பும்
-எங்கும்_இல்லை = நுழைவு("http://127.0.0.1:1", "mychannel", "basic", {});
+ewkum_illY = nuzYvu("http://127.0.0.1:1", "mychannel", "basic", {});
 
-விளைவு = மதிப்பிடு(எங்கும்_இல்லை, "ReadAsset", ["asset1"]);
-அச்சு தவறா(விளைவு);
-அச்சு தவறு_மதிப்பு(விளைவு)["வகைப்பாடு"];
+viLYvu = maqippitu(ewkum_illY, "ReadAsset", ["asset1"]);
+அச்சு தவறா(viLYvu);
+அச்சு தவறு_மதிப்பு(viLYvu)["vakYppAtu"];
 
 // __Against a real gateway the same call answers சரி with the chaincode's__
 // __body. A query is safe to repeat: it writes nothing and orders nothing.__

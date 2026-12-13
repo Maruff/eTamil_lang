@@ -15,12 +15,12 @@
 இறக்கு "../vari.qmz";
 இறக்கு "../vari_vikiqam.qmz";
 
-கணக்குகள் = [மதிப்பு(கணக்கு_ஆக்கு("1000", "வங்கி", வகை_சொத்து(), "நடப்பு")),
-              மதிப்பு(கணக்கு_ஆக்கு("4000", "விற்பனை", வகை_வருவாய்(), "இயக்கம்"))];
-ஏடு = மதிப்பு(பதிவிடு([], பரிவர்த்தனை_ஆக்கு(1, "2026-04-01", "விற்பனை",
-    [பற்று_வரிசை("1000", 50000), வரவு_வரிசை("4000", 50000)])));
+kaNakkukaL = [மதிப்பு(kaNakku_Akku("1000", "வங்கி", vakY_coqqu(), "நடப்பு")),
+              மதிப்பு(kaNakku_Akku("4000", "விற்பனை", vakY_varuvAy(), "இயக்கம்"))];
+Etu = மதிப்பு(paqivitu([], parivarqqaZY_Akku(1, "2026-04-01", "விற்பனை",
+    [paRRu_varicY("1000", 50000), varavu_varicY("4000", 50000)])));
 
 // __The formatting is separate from the arithmetic, so the figures can go into__
 // __a spreadsheet, a document or a web page without being reformatted first.__
 // வடிவமைப்பும் கணக்கும் தனித்தனியே
-இருப்பாய்வு_அச்சிடு(இருப்பாய்வு(ஏடு, கணக்குகள்));
+iruppAyvu_accitu(இருப்பாய்வு(Etu, kaNakkukaL));

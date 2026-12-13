@@ -15,6 +15,6 @@
 // __Above the normal loss is abnormal and is somebody's problem; below it is an__
 // __abnormal gain and is somebody's good month.__
 // இயல்புக்கு மேல் அசாதாரண இழப்பு; கீழே அசாதாரண ஆதாயம்
-அச்சு அசாதாரண_வேறுபாடு(500, 700);
-அச்சு அசாதாரண_வேறுபாடு(500, 300);
-அச்சு அசாதாரண_வேறுபாடு(500, 500);
+அச்சு acAqAraNa_vERupAtu(500, 700);
+அச்சு acAqAraNa_vERupAtu(500, 300);
+அச்சு acAqAraNa_vERupAtu(500, 500);

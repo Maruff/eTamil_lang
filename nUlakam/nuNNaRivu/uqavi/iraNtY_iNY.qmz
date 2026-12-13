@@ -20,9 +20,9 @@
 // __The common case, named so the equal weights do not have to be written out__
 // __at every call site.__
 // வழக்கமான நிலை; சம எடைகளை ஒவ்வொரு இடத்திலும் எழுத வேண்டியதில்லை
-அச்சு நீளம்(இரண்டை_இணை([{"குறி": "a", "மதிப்பெண்": 9.1}],
-                        [{"குறி": "b", "மதிப்பெண்": 0.82}]));
+அச்சு நீளம்(iraNtY_iNY([{"kuRi": "a", "maqippeN": 9.1}],
+                        [{"kuRi": "b", "maqippeN": 0.82}]));
 
 // __Fusing a ranking with nothing leaves it as it was.__
 // ஒன்றுமில்லாததுடன் இணைத்தால் அதுவே
-அச்சு நீளம்(இரண்டை_இணை([{"குறி": "a", "மதிப்பெண்": 9.1}], []));
+அச்சு நீளம்(iraNtY_iNY([{"kuRi": "a", "maqippeN": 9.1}], []));

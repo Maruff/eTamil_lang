@@ -7,39 +7,39 @@
 
 இறக்கு "pErEtu.qmz";
 
-// kaNakkiyal_கொள்முதல்_பதிவு(ஆவண_எண், நாள், அடிப்படை, மத்தி, மாநிலம், ஒருங்கு, கணக்குகள்)
+// __kaNakkiyal_koLmuqal_paqivu(ஆவண_எண், நாள், அடிப்படை, மத்தி, மாநிலம், ஒருங்கு, கணக்குகள்)__
 // __a vendor bill: stock at its tax-exclusive cost and the input tax debited, the vendor credited the whole.__
 // __கணக்குகள் names: சரக்கு, உள்ளீட்டு_மத்தி, உள்ளீட்டு_மாநிலம், உள்ளீட்டு_ஒருங்கு, கொடுக்க_வேண்டியது.__
-செயல் kaNakkiyal_கொள்முதல்_பதிவு(ஆவண_எண், நாள், அடிப்படை, மத்தி, மாநிலம், ஒருங்கு, கணக்குகள்) {
-    வரிசைகள் = [பற்று_வரிசை(கணக்குகள்.சரக்கு, அடிப்படை)];
-    (மத்தி > 0) எனில் { வரிசைகள் = இணை(வரிசைகள், பற்று_வரிசை(கணக்குகள்.உள்ளீட்டு_மத்தி, மத்தி)); }
-    (மாநிலம் > 0) எனில் { வரிசைகள் = இணை(வரிசைகள், பற்று_வரிசை(கணக்குகள்.உள்ளீட்டு_மாநிலம், மாநிலம்)); }
-    (ஒருங்கு > 0) எனில் { வரிசைகள் = இணை(வரிசைகள், பற்று_வரிசை(கணக்குகள்.உள்ளீட்டு_ஒருங்கு, ஒருங்கு)); }
-    வரிசைகள் = இணை(வரிசைகள், வரவு_வரிசை(கணக்குகள்.கொடுக்க_வேண்டியது, அடிப்படை + மத்தி + மாநிலம் + ஒருங்கு));
-    ப = பரிவர்த்தனை_ஆக்கு(ஆவண_எண், நாள், "கொள்முதல்  (purchase)", வரிசைகள்);
-    (இல்லை சமநிலையா(ப)) எனில் { திரும்பு தவறு("பதிவு சமநிலையில் இல்லை  (the entry does not balance)"); }
-    திரும்பு சரி(ப);
+செயல் kaNakkiyal_koLmuqal_paqivu(AvaNa_eN, nAL, atippatY, maqqi, mAnilam, oruwku, kaNakkukaL) {
+    varicYkaL = [paRRu_varicY(kaNakkukaL.carakku, atippatY)];
+    (maqqi > 0) எனில் { varicYkaL = இணை(varicYkaL, paRRu_varicY(kaNakkukaL.uLLIttu_maqqi, maqqi)); }
+    (mAnilam > 0) எனில் { varicYkaL = இணை(varicYkaL, paRRu_varicY(kaNakkukaL.uLLIttu_mAnilam, mAnilam)); }
+    (oruwku > 0) எனில் { varicYkaL = இணை(varicYkaL, paRRu_varicY(kaNakkukaL.uLLIttu_oruwku, oruwku)); }
+    varicYkaL = இணை(varicYkaL, varavu_varicY(kaNakkukaL.kotukka_vENtiyaqu, atippatY + maqqi + mAnilam + oruwku));
+    pa = parivarqqaZY_Akku(AvaNa_eN, nAL, "கொள்முதல்  (purchase)", varicYkaL);
+    (இல்லை camanilYyA(pa)) எனில் { திரும்பு தவறு("பதிவு சமநிலையில் இல்லை  (the entry does not balance)"); }
+    திரும்பு சரி(pa);
 }
 
-// kaNakkiyal_காலாவதி_இழப்பு_பதிவு(ஆவண_எண், நாள், மதிப்பு_தொகை, கணக்குகள்)
+// __kaNakkiyal_kAlAvaqi_izappu_paqivu(ஆவண_எண், நாள், மதிப்பு_தொகை, கணக்குகள்)__
 // __expired stock written off at its carrying value: the loss is debited, stock is credited.__
 // __கணக்குகள் names: காலாவதி_இழப்பு, சரக்கு. A value of 0 or less is refused: nothing was lost.__
-செயல் kaNakkiyal_காலாவதி_இழப்பு_பதிவு(ஆவண_எண், நாள், மதிப்பு_தொகை, கணக்குகள்) {
-    (மதிப்பு_தொகை <= 0) எனில் { திரும்பு தவறு("இழப்புத் தொகை பூஜ்யத்துக்கு மேல் இருக்க வேண்டும்  (the loss must be above zero)"); }
-    ப = பரிவர்த்தனை_ஆக்கு(ஆவண_எண், நாள், "காலாவதி இழப்பு  (expiry write-off)",
-                           [பற்று_வரிசை(கணக்குகள்.காலாவதி_இழப்பு, மதிப்பு_தொகை), வரவு_வரிசை(கணக்குகள்.சரக்கு, மதிப்பு_தொகை)]);
-    திரும்பு சரி(ப);
+செயல் kaNakkiyal_kAlAvaqi_izappu_paqivu(AvaNa_eN, nAL, maqippu_qokY, kaNakkukaL) {
+    (maqippu_qokY <= 0) எனில் { திரும்பு தவறு("இழப்புத் தொகை பூஜ்யத்துக்கு மேல் இருக்க வேண்டும்  (the loss must be above zero)"); }
+    pa = parivarqqaZY_Akku(AvaNa_eN, nAL, "காலாவதி இழப்பு  (expiry write-off)",
+                           [paRRu_varicY(kaNakkukaL.kAlAvaqi_izappu, maqippu_qokY), varavu_varicY(kaNakkukaL.carakku, maqippu_qokY)]);
+    திரும்பு சரி(pa);
 }
 
-// kaNakkiyal_திருப்புப்_பதிவு(முதல், ஆவண_எண், நாள், காரணம்)
+// __kaNakkiyal_qiruppup_paqivu(முதல், ஆவண_எண், நாள், காரணம்)__
 // __a REVERSING entry for a posted transaction: every line with debit and credit swapped, a reason, and a link__
 // __to the original. The original is never edited (decision: the journal is immutable).__
-செயல் kaNakkiyal_திருப்புப்_பதிவு(முதல், ஆவண_எண், நாள், காரணம்) {
-    (காரணம் == "") எனில் { திரும்பு தவறு("காரணம் வேண்டும்  (a reason is required)"); }
-    வரிசைகள் = [];
-    ஒவ்வொரு ஒரு_வரிசை இல் முதல்.வரிசைகள் {
-        வரிசைகள் = இணை(வரிசைகள், வரிசை_ஆக்கு(ஒரு_வரிசை.கணக்கு_குறி, ஒரு_வரிசை.வரவு_தொகை, ஒரு_வரிசை.பற்று_தொகை));
+செயல் kaNakkiyal_qiruppup_paqivu(muqal, AvaNa_eN, nAL, kAraNam) {
+    (kAraNam == "") எனில் { திரும்பு தவறு("காரணம் வேண்டும்  (a reason is required)"); }
+    varicYkaL = [];
+    ஒவ்வொரு oru_varicY இல் muqal.varicYkaL {
+        varicYkaL = இணை(varicYkaL, varicY_Akku(oru_varicY.kaNakku_kuRi, oru_varicY.varavu_qokY, oru_varicY.paRRu_qokY));
     }
-    ப = பரிவர்த்தனை_ஆக்கு(ஆவண_எண், நாள், "திருப்பம்: " & காரணம் & " (reversal of " & முதல்.பரிவர்த்தனை_எண் & ")", வரிசைகள்);
-    திரும்பு சரி(ப);
+    pa = parivarqqaZY_Akku(AvaNa_eN, nAL, "திருப்பம்: " & kAraNam & " (reversal of " & muqal.parivarqqaZY_eN & ")", varicYkaL);
+    திரும்பு சரி(pa);
 }

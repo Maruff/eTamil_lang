@@ -15,13 +15,13 @@
 // __The difference is exactly the work already done on the opening stock, which__
 // __is the whole of what separates the two methods.__
 // வேறுபாடு என்பது தொடக்க இருப்பில் ஏற்கெனவே செய்த வேலையே
-விடை = முறைகளின்_வேறுபாடு(500, 40, 9000, 400, 50);
-அச்சு விடை["சராசரி"];
-அச்சு விடை["fifo"];
-அச்சு விடை["வேறுபாடு"];
-அச்சு விடை["முந்தைய_கால_வேலை"];
+vitY = muRYkaLiZ_vERupAtu(500, 40, 9000, 400, 50);
+அச்சு vitY["carAcari"];
+அச்சு vitY["fifo"];
+அச்சு vitY["vERupAtu"];
+அச்சு vitY["munqYya_kAla_vElY"];
 
 // __With no opening stock the two agree, which is why the choice only matters__
 // __in a process that never stops.__
 // தொடக்க இருப்பு இல்லையெனில் இரு முறைகளும் ஒன்றே
-அச்சு முறைகளின்_வேறுபாடு(0, 0, 9000, 400, 50)["வேறுபாடு"];
+அச்சு muRYkaLiZ_vERupAtu(0, 0, 9000, 400, 50)["vERupAtu"];

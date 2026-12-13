@@ -16,6 +16,6 @@
 // __count is what a cost per unit is divided by, and naming it here stops it__
 // __being guessed later.__
 // தயாரிப்பு, தொகுதி, வேலை, வாடிக்கையாளர் — எதுவும் செலவுப் பொருளாகலாம்
-ஒரு_பொருள் = மதிப்பு(செலவுப்_பொருள்_ஆக்கு("J1", "வேலை 1", 500));
-அச்சு ஒரு_பொருள்["பொருள்_பெயர்"];
-அச்சு ஒரு_பொருள்["அலகுகள்"];
+oru_poruL = மதிப்பு(celavup_poruL_Akku("J1", "வேலை 1", 500));
+அச்சு oru_poruL["poruL_peyar"];
+அச்சு oru_poruL["alakukaL"];

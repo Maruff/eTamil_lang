@@ -11,16 +11,16 @@
 இறக்கு "../Ittu_maqippu.qmz";
 இறக்கு "../oppanqa_vakY.qmz";
 
-கணுக்கள் = [கணு_ஆக்கு("1", "", "திட்டம்", 1000000),
-             கணு_ஆக்கு("1.1", "1", "வடிவமைப்பு", 400000),
-             கணு_ஆக்கு("1.2", "1", "கட்டுமானம்", 600000)];
+kaNukkaL = [kaNu_Akku("1", "", "qittam", 1000000),
+             kaNu_Akku("1.1", "1", "வடிவமைப்பு", 400000),
+             kaNu_Akku("1.2", "1", "கட்டுமானம்", 600000)];
 
-நல்லது = [கட்டுப்பாட்டுக்_கணக்கு_ஆக்கு("CA-1", "1.1", "பா"),
-           கட்டுப்பாட்டுக்_கணக்கு_ஆக்கு("CA-2", "1.2", "நி")];
-அச்சு சரியா(கட்டமைப்பை_சரிபார்(நல்லது, கணுக்கள்));
+nallaqu = [kattuppAttuk_kaNakku_Akku("CA-1", "1.1", "பா"),
+           kattuppAttuk_kaNakku_Akku("CA-2", "1.2", "நி")];
+அச்சு சரியா(kattamYppY_caripAr(nallaqu, kaNukkaL));
 
 // __Run before a baseline is set. A work package with no control account is__
 // __work that will be done and not reported, and it is found at the month end.__
 // அடிப்படை நிர்ணயிக்குமுன் இதைச் செய்ய வேண்டும்
-அச்சு தவறு_மதிப்பு(கட்டமைப்பை_சரிபார்(
-    [கட்டுப்பாட்டுக்_கணக்கு_ஆக்கு("CA-1", "1.1", "பா")], கணுக்கள்));
+அச்சு தவறு_மதிப்பு(kattamYppY_caripAr(
+    [kattuppAttuk_kaNakku_Akku("CA-1", "1.1", "பா")], kaNukkaL));

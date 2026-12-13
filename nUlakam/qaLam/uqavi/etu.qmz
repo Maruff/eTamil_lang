@@ -5,21 +5,21 @@
 
 இறக்கு "../retis.qmz";
 
-முகவரி = சூழல்("ETAMIL_REDIS", "");
-(முகவரி != "") எனில் { ரெடிஸ்_இணை(முகவரி); }
+mukavari = சூழல்("ETAMIL_REDIS", "");
+(mukavari != "") எனில் { ரெடிஸ்_இணை(mukavari); }
 
-சேமி("மாதிரி:வாடிக்கையாளர்:1", "குமார்");
-விளைவு = எடு("மாதிரி:வாடிக்கையாளர்:1");
+cEmi("மாதிரி:வாடிக்கையாளர்:1", "குமார்");
+viLYvu = etu("மாதிரி:வாடிக்கையாளர்:1");
 
 // __A key that was never written comes back as nil inside a சரி, not as a__
 // __தவறு. The distinction matters: a cache miss is the ordinary case and a__
 // __broken connection is not, and code that treats them alike either retries__
 // __every miss or ignores every outage.__
 // எழுதப்படாத சாவி, இன்மையைச் சுமந்த சரி ஆகவே திரும்பும்; தவறாக அல்ல
-இல்லாதது = எடு("மாதிரி:இல்லாத_சாவி");
+illAqaqu = etu("மாதிரி:இல்லாத_சாவி");
 
-(சரியா(விளைவு)) எனில் {
-    அச்சு சொல்லாக்கு(மதிப்பு(விளைவு));
-    அச்சு வகை(மதிப்பு(இல்லாதது));
+(சரியா(viLYvu)) எனில் {
+    அச்சு சொல்லாக்கு(மதிப்பு(viLYvu));
+    அச்சு வகை(மதிப்பு(illAqaqu));
 }
 இன்றேல் { அச்சு "இணைப்பு இல்லை — தவறாகத் திரும்பியது"; }

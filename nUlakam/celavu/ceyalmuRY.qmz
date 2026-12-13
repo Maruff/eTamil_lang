@@ -37,16 +37,16 @@
 // __இழப்புகள் — expected and unexpected__
 // =========================================================================
 //
-// இயல்பு_இழப்பு_அலகுகள்(உள்ளீட்டு_அலகுகள், இயல்பு_விகிதம்)
+// __iyalpu_izappu_alakukaL(உள்ளீட்டு_அலகுகள், இயல்பு_விகிதம்)__
 //
 // __What the process is expected to destroy. A percentage of input, not of__
 // __output — the loss happens to what went in.__
-// இயல்பு_இழப்பு_அலகுகள்(உள்ளீட்டு_அலகுகள், இயல்பு_விகிதம்) — எதிர்பார்க்கப்படும் இயல்பான இழப்பு
-செயல் இயல்பு_இழப்பு_அலகுகள்(உள்ளீட்டு_அலகுகள், இயல்பு_விகிதம்) {
-    திரும்பு வட்டமிடு(உள்ளீட்டு_அலகுகள் * இயல்பு_விகிதம் / 100, 4);
+// __iyalpu_izappu_alakukaL(உள்ளீட்டு_அலகுகள், இயல்பு_விகிதம்) — எதிர்பார்க்கப்படும் இயல்பான இழப்பு__
+செயல் iyalpu_izappu_alakukaL(uLLIttu_alakukaL, iyalpu_vikiqam) {
+    திரும்பு வட்டமிடு(uLLIttu_alakukaL * iyalpu_vikiqam / 100, 4);
 }
 
-// அசாதாரண_வேறுபாடு(இயல்பு_இழப்பு, உண்மை_இழப்பு)
+// __acAqAraNa_vERupAtu(இயல்பு_இழப்பு, உண்மை_இழப்பு)__
 //
 // __Signed, and the sign is the whole story:__
 //
@@ -57,34 +57,34 @@
 // __normal loss percentage is wrong, or was set loosely enough to flatter the__
 // __process, and a run of abnormal gains is evidence that the standard needs__
 // __revising rather than that the plant is excelling.__
-// அசாதாரண_வேறுபாடு(இயல்பு_இழப்பு, உண்மை_இழப்பு) — இயல்புக்கு மேல் இழப்பா, குறைவா
-செயல் அசாதாரண_வேறுபாடு(இயல்பு_இழப்பு, உண்மை_இழப்பு) {
-    திரும்பு வட்டமிடு(உண்மை_இழப்பு - இயல்பு_இழப்பு, 4);
+// __acAqAraNa_vERupAtu(இயல்பு_இழப்பு, உண்மை_இழப்பு) — இயல்புக்கு மேல் இழப்பா, குறைவா__
+செயல் acAqAraNa_vERupAtu(iyalpu_izappu, uNmY_izappu) {
+    திரும்பு வட்டமிடு(uNmY_izappu - iyalpu_izappu, 4);
 }
 
 // __நல்ல_வெளியீடு(உள்ளீட்டு_அலகுகள், உண்மை_இழப்பு) — good output, input less actual loss__
-// நல்ல_வெளியீடு(உள்ளீட்டு_அலகுகள், உண்மை_இழப்பு) — உள்ளீட்டில் உண்மை இழப்பு போக மிஞ்சுவது
+// __nalla_veLiyItu(உள்ளீட்டு_அலகுகள், உண்மை_இழப்பு) — உள்ளீட்டில் உண்மை இழப்பு போக மிஞ்சுவது__
 //
 // __The denominator every per-unit figure in process costing needs. Uses actual loss, not normal loss: normal loss is absorbed by the good units and carries no cost of its own, which is what makes the surviving units cost more than the input did.__
-செயல் நல்ல_வெளியீடு(உள்ளீட்டு_அலகுகள், உண்மை_இழப்பு) {
-    திரும்பு வட்டமிடு(உள்ளீட்டு_அலகுகள் - உண்மை_இழப்பு, 4);
+செயல் nalla_veLiyItu(uLLIttu_alakukaL, uNmY_izappu) {
+    திரும்பு வட்டமிடு(uLLIttu_alakukaL - uNmY_izappu, 4);
 }
 
 // =========================================================================
 // __அலகுக்குச் செலவு — and the denominator that does the work__
 // =========================================================================
 //
-// உறிஞ்ச_வேண்டிய_செலவு(மொத்தச்_செலவு, இயல்பு_இழப்பின்_கழிவு_மதிப்பு)
+// __uRiWca_vENtiya_celavu(moqqac_celavu, இயல்பு_இழப்பின்_கழிவு_மதிப்பு)__
 //
 // __Scrap recovered from the normal loss reduces what has to be absorbed. It is__
 // __a credit to the process, not income: the material was paid for once and part__
 // __of it came back.__
-// உறிஞ்ச_வேண்டிய_செலவு(மொத்தச்_செலவு, இயல்பு_இழப்பின்_கழிவு_மதிப்பு) — நல்ல அலகுகள் உறிஞ்ச வேண்டிய செலவு
-செயல் உறிஞ்ச_வேண்டிய_செலவு(மொத்தச்_செலவு, இயல்பு_இழப்பின்_கழிவு_மதிப்பு) {
-    திரும்பு வட்டக்_கழி(மொத்தச்_செலவு, இயல்பு_இழப்பின்_கழிவு_மதிப்பு);
+// __uRiWca_vENtiya_celavu(moqqac_celavu, இயல்பு_இழப்பின்_கழிவு_மதிப்பு) — நல்ல அலகுகள் உறிஞ்ச வேண்டிய செலவு__
+செயல் uRiWca_vENtiya_celavu(moqqac_celavu, iyalpu_izappiZ_kazivu_maqippu) {
+    திரும்பு vattak_kazi(moqqac_celavu, iyalpu_izappiZ_kazivu_maqippu);
 }
 
-// அலகுக்கான_செலவு(உறிஞ்ச_வேண்டியது, உள்ளீட்டு_அலகுகள், இயல்பு_இழப்பு)
+// __alakukkAZa_celavu(உறிஞ்ச_வேண்டியது, உள்ளீட்டு_அலகுகள், இயல்பு_இழப்பு)__
 //
 // __**Input less normal loss** is the denominator, and that single choice is how__
 // __the normal loss gets absorbed. The units that survive divide a cost that__
@@ -92,33 +92,33 @@
 //
 // __Dividing by *good output* instead looks more natural and is wrong whenever__
 // __any abnormal loss occurred, because the abnormal loss then quietly inflates__
-// __every good unit. அலகுக்கான_செலவு_தவறாக exists to price that.__
-// அலகுக்கான_செலவு(உறிஞ்ச_வேண்டியது, உள்ளீட்டு_அலகுகள், இயல்பு_இழப்பு) — ஓர் அலகுக்கான சரியான செலவு
-செயல் அலகுக்கான_செலவு(உறிஞ்ச_வேண்டியது, உள்ளீட்டு_அலகுகள், இயல்பு_இழப்பு) {
-    பயனுள்ள_அலகுகள் = உள்ளீட்டு_அலகுகள் - இயல்பு_இழப்பு;
-    (பயனுள்ள_அலகுகள் <= 0) எனில் {
+// __every good unit. alakukkAZa_celavu_qavaRAka exists to price that.__
+// __alakukkAZa_celavu(உறிஞ்ச_வேண்டியது, உள்ளீட்டு_அலகுகள், இயல்பு_இழப்பு) — ஓர் அலகுக்கான சரியான செலவு__
+செயல் alakukkAZa_celavu(uRiWca_vENtiyaqu, uLLIttu_alakukaL, iyalpu_izappu) {
+    payaZuLLa_alakukaL = uLLIttu_alakukaL - iyalpu_izappu;
+    (payaZuLLa_alakukaL <= 0) எனில் {
         திரும்பு தவறு("இயல்பு இழப்புக்குப் பின் அலகுகள் இல்லை  "
                        & "(no units survive the normal loss, so there is "
                        & "nothing to absorb the cost)");
     }
-    திரும்பு சரி(வட்டமிடு(உறிஞ்ச_வேண்டியது / பயனுள்ள_அலகுகள், 4));
+    திரும்பு சரி(வட்டமிடு(uRiWca_vENtiyaqu / payaZuLLa_alakukaL, 4));
 }
 
-// அலகுக்கான_செலவு_தவறாக(உறிஞ்ச_வேண்டியது, நல்ல_வெளியீடு)
+// __alakukkAZa_celavu_qavaRAka(உறிஞ்ச_வேண்டியது, nalla_veLiyItu)__
 //
 // __The natural-looking mistake: dividing by good output. Offered only so the__
 // __overstatement can be measured, and it is always an overstatement.__
-// அலகுக்கான_செலவு_தவறாக(உறிஞ்ச_வேண்டியது, நல்ல_வெளியீடு) — உண்மை வெளியீட்டால் வகுக்கும் தவறு என்ன விளைவைத் தரும்
-செயல் அலகுக்கான_செலவு_தவறாக(உறிஞ்ச_வேண்டியது, நல்ல_அலகுகள்) {
-    (நல்ல_அலகுகள் <= 0) எனில் { திரும்பு 0; }
-    திரும்பு வட்டமிடு(உறிஞ்ச_வேண்டியது / நல்ல_அலகுகள், 4);
+// __alakukkAZa_celavu_qavaRAka(உறிஞ்ச_வேண்டியது, nalla_veLiyItu) — உண்மை வெளியீட்டால் வகுக்கும் தவறு என்ன விளைவைத் தரும்__
+செயல் alakukkAZa_celavu_qavaRAka(uRiWca_vENtiyaqu, nalla_alakukaL) {
+    (nalla_alakukaL <= 0) எனில் { திரும்பு 0; }
+    திரும்பு வட்டமிடு(uRiWca_vENtiyaqu / nalla_alakukaL, 4);
 }
 
 // =========================================================================
 // __அசாதாரணத்தின் மதிப்பு — valuing what should not have happened__
 // =========================================================================
 //
-// அசாதாரண_இழப்பின்_மதிப்பு(அசாதாரண_அலகுகள், அலகுச்_செலவு, அலகுக்_கழிவு_மதிப்பு)
+// __acAqAraNa_izappiZ_maqippu(அசாதாரண_அலகுகள், அலகுச்_செலவு, அலகுக்_கழிவு_மதிப்பு)__
 //
 // __An abnormal loss is valued at the **same rate as good output** — it consumed__
 // __the same material and the same conversion — and then written off to the__
@@ -127,17 +127,17 @@
 // __It never touches the product cost. That is the point: the cost of good units__
 // __is what the process costs when it behaves, and the cost of misbehaving is__
 // __reported separately where somebody has to answer for it.__
-// அசாதாரண_இழப்பின்_மதிப்பு(அசாதாரண_அலகுகள், அலகுச்_செலவு, அலகுக்_கழிவு_மதிப்பு) — அசாதாரண இழப்பின் மதிப்பு
-செயல் அசாதாரண_இழப்பின்_மதிப்பு(அசாதாரண_அலகுகள், அலகுச்_செலவு,
-                                 அலகுக்_கழிவு_மதிப்பு) {
-    மொத்த_மதிப்பு = வட்டமிடு(அசாதாரண_அலகுகள் * அலகுச்_செலவு, 2);
-    கழிவு = வட்டமிடு(அசாதாரண_அலகுகள் * அலகுக்_கழிவு_மதிப்பு, 2);
-    திரும்பு {"மொத்த_மதிப்பு": மொத்த_மதிப்பு,
-              "கழிவு_மதிப்பு": கழிவு,
-              "எழுதித்_தள்ளுவது": வட்டமிடு(மொத்த_மதிப்பு - கழிவு, 2)};
+// __acAqAraNa_izappiZ_maqippu(அசாதாரண_அலகுகள், அலகுச்_செலவு, அலகுக்_கழிவு_மதிப்பு) — அசாதாரண இழப்பின் மதிப்பு__
+செயல் acAqAraNa_izappiZ_maqippu(acAqAraNa_alakukaL, alakuc_celavu,
+                                 alakuk_kazivu_maqippu) {
+    moqqa_maqippu = வட்டமிடு(acAqAraNa_alakukaL * alakuc_celavu, 2);
+    kazivu = வட்டமிடு(acAqAraNa_alakukaL * alakuk_kazivu_maqippu, 2);
+    திரும்பு {"moqqa_maqippu": moqqa_maqippu,
+              "kazivu_maqippu": kazivu,
+              "ezuqiq_qaLLuvaqu": வட்டமிடு(moqqa_maqippu - kazivu, 2)};
 }
 
-// அசாதாரண_ஆதாயத்தின்_மதிப்பு(ஆதாய_அலகுகள், அலகுச்_செலவு, அலகுக்_கழிவு_மதிப்பு)
+// __acAqAraNa_AqAyaqqiZ_maqippu(ஆதாய_அலகுகள், அலகுச்_செலவு, அலகுக்_கழிவு_மதிப்பு)__
 //
 // __An abnormal gain is valued the same way and credited — but the scrap that__
 // __the *un-lost* units would have fetched is lost with them, so the gain__
@@ -147,21 +147,21 @@
 // __rupees is not worth two hundred if the twenty units would have sold as scrap__
 // __for five rupees each; it is worth a hundred, because the process gave up a__
 // __hundred rupees of scrap revenue to produce them.__
-// அசாதாரண_ஆதாயத்தின்_மதிப்பு(ஆதாய_அலகுகள், அலகுச்_செலவு, அலகுக்_கழிவு_மதிப்பு) — அசாதாரண ஆதாயத்தின் மதிப்பு
-செயல் அசாதாரண_ஆதாயத்தின்_மதிப்பு(ஆதாய_அலகுகள், அலகுச்_செலவு,
-                                    அலகுக்_கழிவு_மதிப்பு) {
-    மொத்த_மதிப்பு = வட்டமிடு(ஆதாய_அலகுகள் * அலகுச்_செலவு, 2);
-    இழந்த_கழிவு = வட்டமிடு(ஆதாய_அலகுகள் * அலகுக்_கழிவு_மதிப்பு, 2);
-    திரும்பு {"மொத்த_மதிப்பு": மொத்த_மதிப்பு,
-              "இழந்த_கழிவு": இழந்த_கழிவு,
-              "நிகர_ஆதாயம்": வட்டமிடு(மொத்த_மதிப்பு - இழந்த_கழிவு, 2)};
+// __acAqAraNa_AqAyaqqiZ_maqippu(ஆதாய_அலகுகள், அலகுச்_செலவு, அலகுக்_கழிவு_மதிப்பு) — அசாதாரண ஆதாயத்தின் மதிப்பு__
+செயல் acAqAraNa_AqAyaqqiZ_maqippu(AqAya_alakukaL, alakuc_celavu,
+                                    alakuk_kazivu_maqippu) {
+    moqqa_maqippu = வட்டமிடு(AqAya_alakukaL * alakuc_celavu, 2);
+    izanqa_kazivu = வட்டமிடு(AqAya_alakukaL * alakuk_kazivu_maqippu, 2);
+    திரும்பு {"moqqa_maqippu": moqqa_maqippu,
+              "izanqa_kazivu": izanqa_kazivu,
+              "nikara_AqAyam": வட்டமிடு(moqqa_maqippu - izanqa_kazivu, 2)};
 }
 
 // =========================================================================
 // __முழுச் செயல்முறை — the process account, in one call__
 // =========================================================================
 //
-// செயல்முறையைக்_கணக்கிடு(உள்ளீட்டு_அலகுகள், மொத்தச்_செலவு, இயல்பு_விகிதம்,
+// __ceyalmuRYyYk_kaNakkitu(உள்ளீட்டு_அலகுகள், moqqac_celavu, இயல்பு_விகிதம்,__
 //                          உண்மை_வெளியீடு, அலகுக்_கழிவு_மதிப்பு)
 //
 // __Everything above, in the order a process account is prepared, with each__
@@ -171,28 +171,28 @@
 // __plus abnormal loss, valued at the unit cost, equals the cost to be absorbed.__
 // __A process account that does not close is a process account that has lost__
 // __track of either units or money, and it is usually units.__
-// செயல்முறையைக்_கணக்கிடு(உள்ளீட்டு_அலகுகள், மொத்தச்_செலவு, இயல்பு_விகிதம், உண்மை_இழப்பு, அலகுக்_கழிவு_மதிப்பு) — செயல்முறைக் கணக்கு முழுவதும்
-செயல் செயல்முறையைக்_கணக்கிடு(உள்ளீட்டு_அலகுகள், மொத்தச்_செலவு, இயல்பு_விகிதம்,
-                               உண்மை_வெளியீடு, அலகுக்_கழிவு_மதிப்பு) {
-    இயல்பு = இயல்பு_இழப்பு_அலகுகள்(உள்ளீட்டு_அலகுகள், இயல்பு_விகிதம்);
-    உண்மை_இழப்பு = வட்டமிடு(உள்ளீட்டு_அலகுகள் - உண்மை_வெளியீடு, 4);
-    வேறுபாடு = அசாதாரண_வேறுபாடு(இயல்பு, உண்மை_இழப்பு);
+// __ceyalmuRYyYk_kaNakkitu(உள்ளீட்டு_அலகுகள், moqqac_celavu, இயல்பு_விகிதம், உண்மை_இழப்பு, அலகுக்_கழிவு_மதிப்பு) — செயல்முறைக் கணக்கு முழுவதும்__
+செயல் ceyalmuRYyYk_kaNakkitu(uLLIttu_alakukaL, moqqac_celavu, iyalpu_vikiqam,
+                               uNmY_veLiyItu, alakuk_kazivu_maqippu) {
+    iyalpu = iyalpu_izappu_alakukaL(uLLIttu_alakukaL, iyalpu_vikiqam);
+    uNmY_izappu = வட்டமிடு(uLLIttu_alakukaL - uNmY_veLiyItu, 4);
+    vERupAtu = acAqAraNa_vERupAtu(iyalpu, uNmY_izappu);
 
-    கழிவு_வரவு = வட்டமிடு(இயல்பு * அலகுக்_கழிவு_மதிப்பு, 2);
-    உறிஞ்சுவது = உறிஞ்ச_வேண்டிய_செலவு(மொத்தச்_செலவு, கழிவு_வரவு);
+    kazivu_varavu = வட்டமிடு(iyalpu * alakuk_kazivu_maqippu, 2);
+    uRiWcuvaqu = uRiWca_vENtiya_celavu(moqqac_celavu, kazivu_varavu);
 
-    செலவு_விடை = அலகுக்கான_செலவு(உறிஞ்சுவது, உள்ளீட்டு_அலகுகள், இயல்பு);
-    (தவறா(செலவு_விடை)) எனில் { திரும்பு செலவு_விடை; }
-    அலகுச்_செலவு = மதிப்பு(செலவு_விடை);
+    celavu_vitY = alakukkAZa_celavu(uRiWcuvaqu, uLLIttu_alakukaL, iyalpu);
+    (தவறா(celavu_vitY)) எனில் { திரும்பு celavu_vitY; }
+    alakuc_celavu = மதிப்பு(celavu_vitY);
 
-    திரும்பு சரி({"இயல்பு_இழப்பு": இயல்பு,
-                  "உண்மை_இழப்பு": உண்மை_இழப்பு,
-                  "அசாதாரண_வேறுபாடு": வேறுபாடு,
-                  "நல்ல_வெளியீடு": வட்டமிடு(உண்மை_வெளியீடு, 4),
-                  "கழிவு_வரவு": கழிவு_வரவு,
-                  "உறிஞ்ச_வேண்டியது": உறிஞ்சுவது,
-                  "அலகுச்_செலவு": அலகுச்_செலவு,
-                  "நல்லதன்_மதிப்பு": வட்டமிடு(உண்மை_வெளியீடு * அலகுச்_செலவு, 2)});
+    திரும்பு சரி({"iyalpu_izappu": iyalpu,
+                  "uNmY_izappu": uNmY_izappu,
+                  "acAqAraNa_vERupAtu": vERupAtu,
+                  "nalla_veLiyItu": வட்டமிடு(uNmY_veLiyItu, 4),
+                  "kazivu_varavu": kazivu_varavu,
+                  "uRiWca_vENtiyaqu": uRiWcuvaqu,
+                  "alakuc_celavu": alakuc_celavu,
+                  "nallaqaZ_maqippu": வட்டமிடு(uNmY_veLiyItu * alakuc_celavu, 2)});
 }
 
 // =========================================================================
@@ -209,17 +209,17 @@
 // __for conversion — and equivalent units have to be computed per element, which__
 // __is why these take one percentage rather than assuming one.__
 
-// சராசரி_சமமான_அலகுகள்(முடிந்த_அலகுகள், இறுதி_நிலை_அலகுகள், இறுதி_நிறைவு)
+// __carAcari_camamAZa_alakukaL(முடிந்த_அலகுகள், இறுதி_நிலை_அலகுகள், இறுதி_நிறைவு)__
 //
 // __Weighted average: everything finished this period counts in full, whatever__
 // __period its work was done in, plus the closing stock's completed fraction.__
 //
 // __It blends the opening stock's earlier cost into this period's average, which__
 // __makes the unit cost easier to compute and harder to hold anybody to.__
-// சராசரி_சமமான_அலகுகள்(முடிந்த_அலகுகள், இறுதி_நிலை_அலகுகள், இறுதி_நிறைவு) — எடையிட்ட சராசரி முறையில் சமமான அலகுகள்
-செயல் சராசரி_சமமான_அலகுகள்(முடிந்த_அலகுகள், இறுதி_நிலை_அலகுகள், இறுதி_நிறைவு) {
-    திரும்பு வட்டமிடு(முடிந்த_அலகுகள்
-                       + இறுதி_நிலை_அலகுகள் * இறுதி_நிறைவு / 100, 4);
+// __carAcari_camamAZa_alakukaL(முடிந்த_அலகுகள், இறுதி_நிலை_அலகுகள், இறுதி_நிறைவு) — எடையிட்ட carAcari முறையில் சமமான அலகுகள்__
+செயல் carAcari_camamAZa_alakukaL(mutinqa_alakukaL, iRuqi_nilY_alakukaL, iRuqi_niRYvu) {
+    திரும்பு வட்டமிடு(mutinqa_alakukaL
+                       + iRuqi_nilY_alakukaL * iRuqi_niRYvu / 100, 4);
 }
 
 // __fifo_சமமான_அலகுகள்(தொடக்க_நிலை_அலகுகள், தொடக்க_நிறைவு, முடிந்த_அலகுகள்,__
@@ -234,28 +234,28 @@
 // __period's performance and can be compared with last period's, while the__
 // __weighted average's cannot because it contains last period's.__
 // முதலில் வந்தது முதலில் போகும் முறையில் சமமான அலகுகள்
-செயல் fifo_சமமான_அலகுகள்(தொடக்க_நிலை_அலகுகள், தொடக்க_நிறைவு, முடிந்த_அலகுகள்,
-                          இறுதி_நிலை_அலகுகள், இறுதி_நிறைவு) {
-    தொடக்கத்தை_முடிக்க = தொடக்க_நிலை_அலகுகள் * (100 - தொடக்க_நிறைவு) / 100;
-    தொடங்கி_முடித்தது = முடிந்த_அலகுகள் - தொடக்க_நிலை_அலகுகள்;
-    (தொடங்கி_முடித்தது < 0) எனில் { தொடங்கி_முடித்தது = 0; }
-    திரும்பு வட்டமிடு(தொடக்கத்தை_முடிக்க + தொடங்கி_முடித்தது
-                       + இறுதி_நிலை_அலகுகள் * இறுதி_நிறைவு / 100, 4);
+செயல் hpihpO_camamAZa_alakukaL(qotakka_nilY_alakukaL, qotakka_niRYvu, mutinqa_alakukaL,
+                          iRuqi_nilY_alakukaL, iRuqi_niRYvu) {
+    qotakkaqqY_mutikka = qotakka_nilY_alakukaL * (100 - qotakka_niRYvu) / 100;
+    qotawki_mutiqqaqu = mutinqa_alakukaL - qotakka_nilY_alakukaL;
+    (qotawki_mutiqqaqu < 0) எனில் { qotawki_mutiqqaqu = 0; }
+    திரும்பு வட்டமிடு(qotakkaqqY_mutikka + qotawki_mutiqqaqu
+                       + iRuqi_nilY_alakukaL * iRuqi_niRYvu / 100, 4);
 }
 
-// சமமான_அலகின்_செலவு(காலத்தின்_செலவு, சமமான_அலகுகள்)
+// __camamAZa_alakiZ_celavu(காலத்தின்_செலவு, சமமான_அலகுகள்)__
 // __சமமான_அலகின்_செலவு(காலத்தின்_செலவு, சமமான_அலகுகள்) — cost per equivalent unit__
-// சமமான_அலகின்_செலவு(காலத்தின்_செலவு, சமமான_அலகுகள்) — ஒரு சமமான அலகுக்கான செலவு
+// __camamAZa_alakiZ_celavu(காலத்தின்_செலவு, சமமான_அலகுகள்) — ஒரு சமமான அலகுக்கான செலவு__
 //
 // __தவறு when there are no equivalent units, since a period with no work done has no unit cost — zero would be a figure that reads as free production. Rounded to four places because this number is multiplied back out over thousands of units.__
-செயல் சமமான_அலகின்_செலவு(காலத்தின்_செலவு, சமமான_அலகுகள்) {
-    (சமமான_அலகுகள் <= 0) எனில் {
+செயல் camamAZa_alakiZ_celavu(kAlaqqiZ_celavu, camamAZa_alakukaL) {
+    (camamAZa_alakukaL <= 0) எனில் {
         திரும்பு தவறு("சமமான அலகுகள் இல்லை  (no equivalent units)");
     }
-    திரும்பு சரி(வட்டமிடு(காலத்தின்_செலவு / சமமான_அலகுகள், 4));
+    திரும்பு சரி(வட்டமிடு(kAlaqqiZ_celavu / camamAZa_alakukaL, 4));
 }
 
-// முறைகளின்_வேறுபாடு(தொடக்க_நிலை_அலகுகள், தொடக்க_நிறைவு, முடிந்த_அலகுகள்,
+// __muRYkaLiZ_vERupAtu(தொடக்க_நிலை_அலகுகள், தொடக்க_நிறைவு, முடிந்த_அலகுகள்,__
 //                     இறுதி_நிலை_அலகுகள், இறுதி_நிறைவு)
 //
 // __What the two methods disagree by, and why.__
@@ -264,17 +264,17 @@
 // __showing it as such is more use than showing two unit costs and leaving the__
 // __reader to wonder which is right. Both are right; they answer different__
 // __questions.__
-// முறைகளின்_வேறுபாடு(தொடக்க_நிலை_அலகுகள், தொடக்க_நிறைவு, முடிந்த_அலகுகள், இறுதி_நிலை_அலகுகள், இறுதி_நிறைவு) — இரு முறைகளுக்கும் இடையிலான வேறுபாடு
-செயல் முறைகளின்_வேறுபாடு(தொடக்க_நிலை_அலகுகள், தொடக்க_நிறைவு, முடிந்த_அலகுகள்,
-                          இறுதி_நிலை_அலகுகள், இறுதி_நிறைவு) {
-    சராசரி_விடை = சராசரி_சமமான_அலகுகள்(முடிந்த_அலகுகள், இறுதி_நிலை_அலகுகள்,
-                                    இறுதி_நிறைவு);
-    முதலில்_வந்தது = fifo_சமமான_அலகுகள்(தொடக்க_நிலை_அலகுகள், தொடக்க_நிறைவு,
-                                          முடிந்த_அலகுகள், இறுதி_நிலை_அலகுகள்,
-                                          இறுதி_நிறைவு);
-    திரும்பு {"சராசரி": சராசரி_விடை,
-              "fifo": முதலில்_வந்தது,
-              "வேறுபாடு": வட்டமிடு(சராசரி_விடை - முதலில்_வந்தது, 4),
-              "முந்தைய_கால_வேலை": வட்டமிடு(தொடக்க_நிலை_அலகுகள்
-                                             * தொடக்க_நிறைவு / 100, 4)};
+// __muRYkaLiZ_vERupAtu(தொடக்க_நிலை_அலகுகள், தொடக்க_நிறைவு, முடிந்த_அலகுகள், இறுதி_நிலை_அலகுகள், இறுதி_நிறைவு) — இரு முறைகளுக்கும் இடையிலான வேறுபாடு__
+செயல் muRYkaLiZ_vERupAtu(qotakka_nilY_alakukaL, qotakka_niRYvu, mutinqa_alakukaL,
+                          iRuqi_nilY_alakukaL, iRuqi_niRYvu) {
+    carAcari_vitY = carAcari_camamAZa_alakukaL(mutinqa_alakukaL, iRuqi_nilY_alakukaL,
+                                    iRuqi_niRYvu);
+    muqalil_vanqaqu = hpihpO_camamAZa_alakukaL(qotakka_nilY_alakukaL, qotakka_niRYvu,
+                                          mutinqa_alakukaL, iRuqi_nilY_alakukaL,
+                                          iRuqi_niRYvu);
+    திரும்பு {"carAcari": carAcari_vitY,
+              "fifo": muqalil_vanqaqu,
+              "vERupAtu": வட்டமிடு(carAcari_vitY - muqalil_vanqaqu, 4),
+              "munqYya_kAla_vElY": வட்டமிடு(qotakka_nilY_alakukaL
+                                             * qotakka_niRYvu / 100, 4)};
 }

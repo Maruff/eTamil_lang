@@ -10,16 +10,16 @@
 இறக்கு "../muZvari.qmz";
 இறக்கு "../oqqivari.qmz";
 
-கழிவுகள் = [கழிவு_ஆக்கு("80C", 200000, 150000, மெய்),
-             கழிவு_ஆக்கு("80CCD1B", 50000, 50000, பொய்)];
+kazivukaL = [kazivu_Akku("80C", 200000, 150000, மெய்),
+             kazivu_Akku("80CCD1B", 50000, 50000, பொய்)];
 
-விளைவு = மொத்த_வரிக்குரிய_வருமானம்(1250000, 0, கழிவுகள், 150000, 25000);
-அச்சு விளைவு["கோரிய_கழிவு"];
-அச்சு விளைவு["அனுமதித்த_கழிவு"];
-அச்சு விளைவு["வரிக்குரிய_வருமானம்"];
+viLYvu = moqqa_varikkuriya_varumAZam(1250000, 0, kazivukaL, 150000, 25000);
+அச்சு viLYvu["kOriya_kazivu"];
+அச்சு viLYvu["aZumaqiqqa_kazivu"];
+அச்சு viLYvu["varikkuriya_varumAZam"];
 
 // __The lost deduction is reported alongside, so a computation says what was__
 // __wasted rather than only what was allowed.__
 // இழந்த கழிவும் சேர்ந்தே அறிவிக்கப்படுகிறது
-அச்சு விளைவு["இழந்த_கழிவு"];
-அச்சு மொத்த_வரிக்குரிய_வருமானம்(300000, 0, கழிவுகள், 150000, 25000)["இழந்த_கழிவு"];
+அச்சு viLYvu["izanqa_kazivu"];
+அச்சு moqqa_varikkuriya_varumAZam(300000, 0, kazivukaL, 150000, 25000)["izanqa_kazivu"];

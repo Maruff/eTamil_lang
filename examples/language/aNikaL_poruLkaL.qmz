@@ -8,12 +8,12 @@
 இறக்கு "../../nUlakam/atippatY/kaNiqam.qmz";
 
 // __அணி — a column of values__
-விலைகள் = [1200, 450, 8900, 3300, 75];
-அச்சு "விலைகள்      : " & விலைகள்;
-அச்சு "எத்தனை       : " & நீளம்(விலைகள்);
-அச்சு "மொத்தம்      : " & கூட்டு(விலைகள்);
-அச்சு "மிகப்பெரியது : " & மதிப்பு(மிகப்பெரியது(விலைகள்));
-அச்சு "தலைகீழ்      : " & தலைகீழ்(விலைகள்);
+vilYkaL = [1200, 450, 8900, 3300, 75];
+அச்சு "விலைகள்      : " & vilYkaL;
+அச்சு "எத்தனை       : " & நீளம்(vilYkaL);
+அச்சு "மொத்தம்      : " & kUttu(vilYkaL);
+அச்சு "மிகப்பெரியது : " & மதிப்பு(mikapperiyaqu(vilYkaL));
+அச்சு "தலைகீழ்      : " & qalYkIz(vilYkaL);
 அச்சு "";
 
 // __பொருள் — a row__
@@ -23,39 +23,39 @@
 // __keywords, 89 may be used as names this way — the domain nouns a program is__
 // __written about. The other 113 may not, and using one as a field name is a__
 // __parse error rather than a surprise.__
-வாடிக்கையாளர் = {பெயர்: "ராஜா", ஊர்: "சென்னை", கடன்_வரம்பு: 50000};
-அச்சு "வாடிக்கையாளர்: " & வாடிக்கையாளர்.பெயர் & ", " & வாடிக்கையாளர்.ஊர்;
+vAtikkYyALar = {peyar: "ராஜா", Ur: "சென்னை", kataZ_varampu: 50000};
+அச்சு "வாடிக்கையாளர்: " & vAtikkYyALar.peyar & ", " & vAtikkYyALar.Ur;
 
 // __Fields can be updated, and new ones added__
-வாடிக்கையாளர்.கடன்_வரம்பு = 75000;
-வாடிக்கையாளர்.நிலுவைத்_தொகை = 12500;
-அச்சு "வரம்பு: " & வாடிக்கையாளர்.கடன்_வரம்பு
-      & ", நிலுவை: " & வாடிக்கையாளர்.நிலுவைத்_தொகை;
+vAtikkYyALar.kataZ_varampu = 75000;
+vAtikkYyALar.niluvYq_qokY = 12500;
+அச்சு "வரம்பு: " & vAtikkYyALar.kataZ_varampu
+      & ", நிலுவை: " & vAtikkYyALar.niluvYq_qokY;
 அச்சு "";
 
 // __An array of records is a table__
-கணக்குகள் = [
-    {பெயர்: "ராஜா",   நிலுவைத்_தொகை: 12500},
-    {பெயர்: "தேவி",   நிலுவைத்_தொகை: 0},
-    {பெயர்: "குமார்", நிலுவைத்_தொகை: 47300}
+kaNakkukaL = [
+    {peyar: "ராஜா",   niluvYq_qokY: 12500},
+    {peyar: "தேவி",   niluvYq_qokY: 0},
+    {peyar: "குமார்", niluvYq_qokY: 47300}
 ];
 
 அச்சு "நிலுவை உள்ளவர்கள்:";
-ஒவ்வொரு கணக்கு இல் கணக்குகள் {
-    (கணக்கு.நிலுவைத்_தொகை > 0) எனில் {
-        அச்சு "  " & கணக்கு.பெயர் & " — " & கணக்கு.நிலுவைத்_தொகை;
+ஒவ்வொரு kaNakku இல் kaNakkukaL {
+    (kaNakku.niluvYq_qokY > 0) எனில் {
+        அச்சு "  " & kaNakku.peyar & " — " & kaNakku.niluvYq_qokY;
     }
 }
 
 // __புலம்_எடு pulls one column out of the rows__
-நிலுவைகள் = புலம்_எடு(கணக்குகள், "நிலுவைத்_தொகை");
+niluvYkaL = pulam_etu(kaNakkukaL, "niluvYq_qokY");
 அச்சு "";
-அச்சு "நிலுவைத் தொகுப்பு: " & நிலுவைகள்;
-அச்சு "மொத்த நிலுவை    : " & கூட்டு(நிலுவைகள்);
+அச்சு "நிலுவைத் தொகுப்பு: " & niluvYkaL;
+அச்சு "மொத்த நிலுவை    : " & kUttu(niluvYkaL);
 
 // __Iterating a record yields its field names__
 அச்சு "";
 அச்சு "வாடிக்கையாளர் புலங்கள்:";
-ஒவ்வொரு புலம் இல் வாடிக்கையாளர் {
-    அச்சு "  " & புலம் & " = " & வாடிக்கையாளர்[புலம்];
+ஒவ்வொரு pulam இல் vAtikkYyALar {
+    அச்சு "  " & pulam & " = " & vAtikkYyALar[pulam];
 }

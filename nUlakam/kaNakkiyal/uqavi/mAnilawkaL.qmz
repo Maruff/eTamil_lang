@@ -20,11 +20,11 @@
              kuRi TEXT NOT NULL, peyar TEXT NOT NULL, vakY TEXT NOT NULL,
              mUlam TEXT NOT NULL)", [];
 தளம்_செய் "INSERT INTO mAnilawkaL (kuRi, peyar, vakY, mUlam)
-             VALUES (?,?,?,?)", ["33", "தமிழ்நாடு", "மாநிலம்", "எ"];
+             VALUES (?,?,?,?)", ["33", "தமிழ்நாடு", "mAnilam", "எ"];
 தளம்_செய் "INSERT INTO mAnilawkaL (kuRi, peyar, vakY, mUlam)
              VALUES (?,?,?,?)", ["34", "புதுச்சேரி", "ஒன்றியப் பகுதி", "எ"];
 
 // __For a dropdown, and for validating a code before an invoice is raised.__
 // பட்டியலுக்கும், குறியைச் சரிபார்க்கவும்
-அச்சு நீளம்(மாநிலங்கள்());
-ஒவ்வொரு ஒரு_மாநிலம் இல் மாநிலங்கள்() { அச்சு ஒரு_மாநிலம்["peyar"]; }
+அச்சு நீளம்(mAnilawkaL());
+ஒவ்வொரு oru_mAnilam இல் mAnilawkaL() { அச்சு oru_mAnilam["peyar"]; }

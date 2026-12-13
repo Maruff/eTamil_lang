@@ -17,19 +17,19 @@
 இறக்கு "../urYyAkkam.qmz";
 இறக்கு "../utpoqippu.qmz";
 
-இடநிலைகள் = [1, 1, 2, 5, 0 - 1];
-தொகுப்பு_விடை = முடிவுகளைத்_தொகு(இடநிலைகள்);
+itanilYkaL = [1, 1, 2, 5, 0 - 1];
+qokuppu_vitY = mutivukaLYq_qoku(itanilYkaL);
 
 // __Every measure at once, because they disagree and the disagreement is the__
 // __information: a change that raises the top-ten figure and lowers the top-one__
 // __has made the search worse for anything quoting a few passages.__
 // அளவீடுகள் வேறுபடுவதே தகவல்
-அச்சு தொகுப்பு_விடை["கேள்விகள்"];
-அச்சு தொகுப்பு_விடை["முதலில்"];
-அச்சு தொகுப்பு_விடை["மூன்றில்"];
-அச்சு தொகுப்பு_விடை["பத்தில்"];
+அச்சு qokuppu_vitY["kELvikaL"];
+அச்சு qokuppu_vitY["muqalil"];
+அச்சு qokuppu_vitY["mUZRil"];
+அச்சு qokuppu_vitY["paqqil"];
 
 // __And the questions nothing was found for at all, which no average shows.__
-// ஒன்றுமே கிடைக்காத கேள்விகள்; சராசரி அதைக் காட்டாது
-அச்சு தொகுப்பு_விடை["கிடைக்காதவை"];
-அச்சு வட்டமிடு(தொகுப்பு_விடை["சராசரி_தலைகீழ்"], 4);
+// __ஒன்றுமே கிடைக்காத கேள்விகள்; carAcari அதைக் காட்டாது__
+அச்சு qokuppu_vitY["kitYkkAqavY"];
+அச்சு வட்டமிடு(qokuppu_vitY["carAcari_qalYkIz"], 4);

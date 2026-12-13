@@ -6,16 +6,16 @@
 இறக்கு "../vaZporuL.qmz";
 இறக்கு "../rAspY.qmz";
 
-முனை_வெளியீடு(13);
+muZY_veLiyItu(13);
 
 // __மெய் is high and பொய் is low, so the call reads as on and off rather than__
 // __as 1 and 0 — which board documentation writes both ways round.__
 // மெய் உயரம், பொய் தாழ்வு; 1, 0 அல்ல
-முனை_எழுது(13, மெய்);
-அச்சு முனை_படி(13);
+muZY_ezuqu(13, மெய்);
+அச்சு muZY_pati(13);
 
-முனை_எழுது(13, பொய்);
-அச்சு முனை_படி(13);
+muZY_ezuqu(13, பொய்);
+அச்சு muZY_pati(13);
 
 // __Whether high means the lamp is lit depends on how it is wired. A lamp__
 // __between the pin and the supply lights when the pin goes low.__

@@ -15,10 +15,10 @@
 இறக்கு "../vari.qmz";
 இறக்கு "../vari_vikiqam.qmz";
 
-ஒதுக்கீடுகள் = [ஒதுக்கீடு_ஆக்கு(2, 1, 3000),
-                ஒதுக்கீடு_ஆக்கு(3, 1, 1000)];
+oqukkItukaL = [oqukkItu_Akku(2, 1, 3000),
+                oqukkItu_Akku(3, 1, 1000)];
 
 // __An invoice can be settled by several receipts, and this is the sum of them.__
 // ஒரு விலைப்பட்டியலைப் பல வரவுகள் தீர்க்கலாம்
-அச்சு ஒதுக்கப்பட்ட_மொத்தம்(ஒதுக்கீடுகள், 1);
-அச்சு ஒதுக்கப்பட்ட_மொத்தம்(ஒதுக்கீடுகள், 9);
+அச்சு oqukkappatta_moqqam(oqukkItukaL, 1);
+அச்சு oqukkappatta_moqqam(oqukkItukaL, 9);

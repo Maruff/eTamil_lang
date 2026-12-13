@@ -15,11 +15,11 @@
 இறக்கு "../vari.qmz";
 இறக்கு "../vari_vikiqam.qmz";
 
-அச்சு செல்லுபடியா(வகை_சொத்து());
-அச்சு செல்லுபடியா("சொத்து");
+அச்சு cellupatiyA(vakY_coqqu());
+அச்சு cellupatiyA("சொத்து");
 
 // __Anything else is refused. A chart of accounts imported from a spreadsheet__
 // __is where this earns its keep.__
 // வேறு எதுவும் மறுக்கப்படும்; விரிதாளிலிருந்து இறக்குமதி செய்யும்போது இது பயன்படும்
-அச்சு செல்லுபடியா("asset");
-அச்சு செல்லுபடியா("");
+அச்சு cellupatiyA("asset");
+அச்சு cellupatiyA("");

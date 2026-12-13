@@ -17,101 +17,101 @@
 //   __- both are read as they stood on a given date, because a review is done__
 //     __against the rules in force then, not the rules in force now__
 //
-// __விதிமுறைகளை_ஏற்று reads them. வகைப்படுத்து and ஒதுக்கீடு apply them.__
+// __விதிமுறைகளை_ஏற்று reads them. vakYppatuqqu and oqukkItu apply them.__
 
 இறக்கு "../atippatY/poruL.qmz";
 இறக்கு "../atippatY/kaNiqam.qmz";
 
 // __விதிமுறைகளை_ஏற்று(நாள்) — the rules in force on that date__
-// விதிமுறைகளை_ஏற்று(நாள்) — அந்த நாளில் அமலில் இருந்த விதிமுறைகள்
+// __viqimuRYkaLY_ERRu(நாள்) — அந்த நாளில் அமலில் இருந்த விதிமுறைகள்__
 //
 // __Requires a database to be connected already, which is the caller's business:__
 // __a library that opens its own connection decides for the program where its__
 // __data lives.__
-செயல் விதிமுறைகளை_ஏற்று(நாள்) {
+செயல் viqimuRYkaLY_ERRu(nAL) {
     தளம்_வினா "SELECT vakY, nAtkaL_muqal, nAtkaL_varY, oqukkItu_vikiqam, mUlam
                  FROM coqqu_viqimuRY
                 WHERE amal_qotakkam <= ?
                   AND (amal_mutivu IS NULL OR amal_mutivu > ?)
              ORDER BY nAtkaL_muqal",
-              [நாள், நாள்], கிடைத்தவை;
-    திரும்பு கிடைத்தவை;
+              [nAL, nAL], kitYqqavY;
+    திரும்பு kitYqqavY;
 }
 
 // __வகைப்படுத்து(விதிமுறைகள், தாமத_நாட்கள்) — the class this account is in__
-// வகைப்படுத்து(விதிமுறைகள், தாமத_நாட்கள்) — இக்கணக்கு சேரும் வகை
+// __vakYppatuqqu(விதிமுறைகள், தாமத_நாட்கள்) — இக்கணக்கு சேரும் வகை__
 //
 // __The rules are ordered by the day they start at, so the last one whose start__
 // __this account has reached is the one that applies. An account with no rule__
 // __matching it is not silently called standard: that would be the most__
 // __dangerous possible default, since standard is the class that provisions__
 // __least. It answers a தவறு instead.__
-செயல் வகைப்படுத்து(விதிமுறைகள், தாமத_நாட்கள்) {
-    பொருத்தம் = 0;
-    கிடைத்ததா = பொய்;
+செயல் vakYppatuqqu(viqimuRYkaL, qAmaqa_nAtkaL) {
+    poruqqam = 0;
+    kitYqqaqA = பொய்;
 
-    ஒவ்வொரு விதிமுறை இல் விதிமுறைகள் {
-        முடிவு = விதிமுறை["nAtkaL_varY"];
+    ஒவ்வொரு viqimuRY இல் viqimuRYkaL {
+        mutivu = viqimuRY["nAtkaL_varY"];
         // __The last class has no upper bound, written NULL in the table. A SQL__
         // __NULL arrives as nil, and nil compares equal to nothing — including__
         // __to a number — so it has to be recognised by வகை rather than by__
         // __testing the value. Comparing it against 0 or "" looked right and__
         // __quietly put every very old account outside every rule.__
-        மேல்_எல்லை_உள்ளதா = வகை(முடிவு) != "nil";
+        mEl_ellY_uLLaqA = வகை(mutivu) != "nil";
 
-        (தாமத_நாட்கள் >= விதிமுறை["nAtkaL_muqal"]) எனில் {
-            (மேல்_எல்லை_உள்ளதா == பொய் அல்லது தாமத_நாட்கள் <= முடிவு) எனில் {
-                பொருத்தம் = விதிமுறை;
-                கிடைத்ததா = மெய்;
+        (qAmaqa_nAtkaL >= viqimuRY["nAtkaL_muqal"]) எனில் {
+            (mEl_ellY_uLLaqA == பொய் அல்லது qAmaqa_nAtkaL <= mutivu) எனில் {
+                poruqqam = viqimuRY;
+                kitYqqaqA = மெய்;
             }
         }
     }
 
-    (கிடைத்ததா == பொய்) எனில் {
+    (kitYqqaqA == பொய்) எனில் {
         திரும்பு தவறு("இந்தத் தாமதத்திற்கு விதிமுறை இல்லை  "
-                       & "(no rule covers " & தாமத_நாட்கள் & " days overdue)");
+                       & "(no rule covers " & qAmaqa_nAtkaL & " days overdue)");
     }
-    திரும்பு சரி(பொருத்தம்);
+    திரும்பு சரி(poruqqam);
 }
 
-// ஒதுக்கீடு(விதிமுறைகள், தாமத_நாட்கள், நிலுவைத்_தொகை)
+// __oqukkItu(விதிமுறைகள், தாமத_நாட்கள், niluvYq_qokY)__
 //
 // __What must be set aside against this account: the outstanding amount times__
-// __the percentage its class carries. Answers {வகை, விழுக்காடு, ஒதுக்கீடு}, so__
+// __the percentage its class carries. Answers {வகை, விழுக்காடு, oqukkItu}, so__
 // __a report can show why the figure is what it is rather than only the figure.__
-// ஒதுக்கீடு(விதிமுறைகள், தாமத_நாட்கள், நிலுவைத்_தொகை) — வகைக்கு ஏற்ப ஒதுக்க வேண்டிய தொகை
-செயல் ஒதுக்கீடு(விதிமுறைகள், தாமத_நாட்கள், நிலுவைத்_தொகை) {
-    வகைப்பாடு = வகைப்படுத்து(விதிமுறைகள், தாமத_நாட்கள்);
-    (தவறா(வகைப்பாடு)) எனில் { திரும்பு வகைப்பாடு; }
+// __oqukkItu(விதிமுறைகள், தாமத_நாட்கள், niluvYq_qokY) — வகைக்கு ஏற்ப ஒதுக்க வேண்டிய தொகை__
+செயல் oqukkItu(viqimuRYkaL, qAmaqa_nAtkaL, niluvYq_qokY) {
+    vakYppAtu = vakYppatuqqu(viqimuRYkaL, qAmaqa_nAtkaL);
+    (தவறா(vakYppAtu)) எனில் { திரும்பு vakYppAtu; }
 
-    விதிமுறை = மதிப்பு(வகைப்பாடு);
-    விழுக்காடு = விதிமுறை["oqukkItu_vikiqam"];
-    திரும்பு சரி({"வகைப்பாடு": விதிமுறை["vakY"],
-                  "விழுக்காடு": விழுக்காடு,
-                  "ஒதுக்கீடு": சதவீதம்(நிலுவைத்_தொகை, விழுக்காடு)});
+    viqimuRY = மதிப்பு(vakYppAtu);
+    vizukkAtu = viqimuRY["oqukkItu_vikiqam"];
+    திரும்பு சரி({"vakYppAtu": viqimuRY["vakY"],
+                  "vizukkAtu": vizukkAtu,
+                  "oqukkItu": caqavIqam(niluvYq_qokY, vizukkAtu)});
 }
 
 // __சரிபார்க்கப்படாதவை(விதிமுறைகள்) — the rows nobody has vouched for yet__
-// சரிபார்க்கப்படாதவை(விதிமுறைகள்) — இன்னும் யாரும் உறுதி செய்யாத வரிசைகள்
+// __caripArkkappatAqavY(விதிமுறைகள்) — இன்னும் யாரும் உறுதி செய்யாத வரிசைகள்__
 //
 // __The table ships with placeholder figures so that the shape can be tested,__
 // __and a placeholder provisioning percentage in a live return is worse than no__
 // __figure at all. This lists what is still marked as one, so a program can__
 // __refuse to run rather than report a number it should not.__
-செயல் சரிபார்க்கப்படாதவை(விதிமுறைகள்) {
-    விடை = [];
-    ஒவ்வொரு விதிமுறை இல் விதிமுறைகள் {
-        (தொடங்குகிறதா_எளிது(விதிமுறை["mUlam"], "PLACEHOLDER")) எனில் {
-            விடை = இணை(விடை, விதிமுறை["vakY"]);
+செயல் caripArkkappatAqavY(viqimuRYkaL) {
+    vitY = [];
+    ஒவ்வொரு viqimuRY இல் viqimuRYkaL {
+        (qotawkukiRaqA_eLiqu(viqimuRY["mUlam"], "PLACEHOLDER")) எனில் {
+            vitY = இணை(vitY, viqimuRY["vakY"]);
         }
     }
-    திரும்பு விடை;
+    திரும்பு vitY;
 }
 
 // __A local prefix test, so this module needs nothing from col.qmz.__
-// தொடங்குகிறதா_எளிது(பாடம், முன்னொட்டு) — இந்த முன்னொட்டுடன் பாடம் தொடங்குகிறதா
-செயல் தொடங்குகிறதா_எளிது(பாடம், முன்னொட்டு) {
-    கூறுகள் = பிரி(பாடம், முன்னொட்டு);
-    (நீளம்(கூறுகள்) < 2) எனில் { திரும்பு பொய்; }
-    திரும்பு கூறுகள்[0] == "";
+// __qotawkukiRaqA_eLiqu(பாடம், முன்னொட்டு) — இந்த முன்னொட்டுடன் பாடம் qotawkukiRaqA__
+செயல் qotawkukiRaqA_eLiqu(pAtam, muZZottu) {
+    kURukaL = பிரி(pAtam, muZZottu);
+    (நீளம்(kURukaL) < 2) எனில் { திரும்பு பொய்; }
+    திரும்பு kURukaL[0] == "";
 }

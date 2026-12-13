@@ -12,10 +12,10 @@
 
 // __Whether it falls inside the combined ceiling is part of the claim rather__
 // __than something worked out later: it is a property of the section.__
-// கூட்டு வரம்புக்குள் வருமா என்பது பிரிவின் பண்பே
-கழிவுகள் = [கழிவு_ஆக்கு("80C", 200000, 150000, மெய்),
-             கழிவு_ஆக்கு("80CCD1B", 50000, 50000, பொய்)];
+// __kUttu வரம்புக்குள் வருமா என்பது பிரிவின் பண்பே__
+kazivukaL = [kazivu_Akku("80C", 200000, 150000, மெய்),
+             kazivu_Akku("80CCD1B", 50000, 50000, பொய்)];
 
-அச்சு கழிவுகள்[0]["கோரியது"];
-அச்சு கழிவுகள்[0]["உச்ச_வரம்பு"];
-அச்சு கழிவுகள்[1]["கூட்டுக்குள்ளா"];
+அச்சு kazivukaL[0]["kOriyaqu"];
+அச்சு kazivukaL[0]["ucca_varampu"];
+அச்சு kazivukaL[1]["kUttukkuLLA"];

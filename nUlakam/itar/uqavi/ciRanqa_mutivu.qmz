@@ -6,22 +6,22 @@
 இறக்கு "../itar.qmz";
 இறக்கு "../mUZRuppuLLi.qmz";
 
-தேர்வு = மதிப்பு(சிறந்த_முடிவு([
-    {"பெயர்": "கட்டு", "எதிர்பார்ப்பு": 520000, "செலவு": 300000},
-    {"பெயர்": "வாங்கு", "எதிர்பார்ப்பு": 400000, "செலவு": 100000}
+qErvu = மதிப்பு(ciRanqa_mutivu([
+    {"peyar": "கட்டு", "eqirpArppu": 520000, "celavu": 300000},
+    {"peyar": "வாங்கு", "eqirpArppu": 400000, "celavu": 100000}
 ]));
 
 // __The option with the lower expected value wins once the price of entry is__
 // __counted. Comparing expected values alone picks the other one.__
 // நுழைவுச் செலவைச் சேர்த்ததும் குறைந்த எதிர்பார்ப்புள்ளதே வெல்கிறது
-அச்சு தேர்வு["சிறந்தது"];
-அச்சு தேர்வு["நிகரம்"];
+அச்சு qErvu["ciRanqaqu"];
+அச்சு qErvu["nikaram"];
 
 // __The whole ranking comes back, so a close call is visible rather than being__
 // __presented as a decision.__
 // முழுத் தரவரிசையும் திரும்பும்; நெருக்கமான தேர்வு மறைக்கப்படுவதில்லை
-அச்சு நீளம்(தேர்வு["தரவரிசை"]);
+அச்சு நீளம்(qErvu["qaravaricY"]);
 
 // __With no options there is no decision.__
 // வாய்ப்புகளே இல்லையெனில் முடிவும் இல்லை
-அச்சு தவறா(சிறந்த_முடிவு([]));
+அச்சு தவறா(ciRanqa_mutivu([]));

@@ -18,6 +18,6 @@
 // __For a subsidiary reporting to a parent on a calendar year, and for anything__
 // __outside India.__
 // நாட்காட்டி ஆண்டில் அறிக்கையிடும் நிறுவனங்களுக்கு
-காலம் = நாட்காட்டி_ஆண்டு(2026);
-அச்சு காலம்["தொடக்கம்"];
-அச்சு காலம்["முடிவு"];
+kAlam = nAtkAtti_ANtu(2026);
+அச்சு kAlam["qotakkam"];
+அச்சு kAlam["mutivu"];

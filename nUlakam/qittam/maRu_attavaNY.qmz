@@ -37,27 +37,27 @@
 இறக்கு "attavaNY.qmz";
 
 // __அட்டவணைக்கு_அமை(ஒரு_பணி, கால_அளவு, முன்னோடிகள்) — give a task what the scheduler needs__
-// அட்டவணைக்கு_அமை(ஒரு_பணி, கால_அளவு, முன்னோடிகள்) — பணிக்குக் கால அளவும் முன்னோடிகளும் தரும்
+// __attavaNYkku_amY(ஒரு_பணி, கால_அளவு, முன்னோடிகள்) — பணிக்குக் கால அளவும் முன்னோடிகளும் தரும்__
 //
 // __கால_அளவு is working days (0 for a milestone); முன்னோடிகள் a list of task__
 // __codes. The optional dates the scheduler reads are added empty if missing:__
 // __உண்மைத்_தொடக்கம் (actual start), முடிந்த_நாள் (actual finish) and__
 // __முந்தாத_நாள் (not before). Set them on the returned record as they become known.__
-செயல் அட்டவணைக்கு_அமை(ஒரு_பணி, கால_அளவு, முன்னோடிகள்) {
-    புதியது = ஒரு_பணி;
-    புதியது["கால_அளவு"] = கால_அளவு;
-    புதியது["முன்னோடிகள்"] = முன்னோடிகள்;
-    ஒவ்வொரு புலப்_பெயர் இல் ["உண்மைத்_தொடக்கம்", "முடிந்த_நாள்", "முந்தாத_நாள்"] {
-        (இல்லை புலம்_உள்ளதா(புதியது, புலப்_பெயர்)) எனில் { புதியது[புலப்_பெயர்] = ""; }
+செயல் attavaNYkku_amY(oru_paNi, kAla_aLavu, muZZOtikaL) {
+    puqiyaqu = oru_paNi;
+    puqiyaqu["kAla_aLavu"] = kAla_aLavu;
+    puqiyaqu["muZZOtikaL"] = muZZOtikaL;
+    ஒவ்வொரு pulap_peyar இல் ["uNmYq_qotakkam", "mutinqa_nAL", "munqAqa_nAL"] {
+        (இல்லை புலம்_உள்ளதா(puqiyaqu, pulap_peyar)) எனில் { puqiyaqu[pulap_peyar] = ""; }
     }
-    திரும்பு புதியது;
+    திரும்பு puqiyaqu;
 }
 
 // __மறு_அட்டவணையிடு(பணிகள், திட்டத்_தொடக்கம், இன்றைய_நாள், ஒரு_நாட்காட்டி) — the schedule as of today__
-// மறு_அட்டவணையிடு(பணிகள், திட்டத்_தொடக்கம், இன்றைய_நாள், ஒரு_நாட்காட்டி) — இன்றைய நிலையில் அட்டவணை
+// __maRu_attavaNYyitu(பணிகள், திட்டத்_தொடக்கம், இன்றைய_நாள், ஒரு_நாட்காட்டி) — இன்றைய நிலையில் அட்டவணை__
 //
 // __சரி({பணிகள், திட்டத்_தொடக்க_நாள், திட்ட_முடிவு_நாள்}). Each task comes back,__
-// __in the order given, with தொடக்க_நாள், முடிவு_நாள், பிந்தைய_முடிவு_நாள் (late__
+// __in the order given, with தொடக்க_நாள், mutivu_nAL, பிந்தைய_முடிவு_நாள் (late__
 // __finish), மிதப்பு (float, working days), கடும்_பாதையா (float ≤ 0 and not done)__
 // __and நங்கூரம் — what fixed it: "உண்மை" (actual dates), "நடப்பில்" (actual__
 // __start, remaining work), "திட்டம்" (planned) or "கைவிட்டது" (left out, dates "").__
@@ -67,166 +67,166 @@
 //
 // __A done task with no actual start is placed from its predecessors like planned__
 // __work but without today's floor — it happened, and only when is unknown.__
-செயல் மறு_அட்டவணையிடு(பணிகள், திட்டத்_தொடக்கம், இன்றைய_நாள், ஒரு_நாட்காட்டி) {
-    குறியால் = {};
-    ஒவ்வொரு ஒரு_பணி இல் பணிகள் { குறியால்[ஒரு_பணி.பணி_குறி] = ஒரு_பணி; }
-    பின்வருபவை = {};
-    ஒவ்வொரு ஒரு_பணி இல் பணிகள் { பின்வருபவை[ஒரு_பணி.பணி_குறி] = []; }
-    ஒவ்வொரு ஒரு_பணி இல் பணிகள் {
-        ஒவ்வொரு முன் இல் ஒரு_பணி.முன்னோடிகள் {
-            (இல்லை புலம்_உள்ளதா(குறியால், முன்)) எனில் {
-                திரும்பு தவறு(ஒரு_பணி.பணி_குறி & " இன் முன்னோடி " & முன் & " பட்டியலில் இல்லை  (predecessor "
-                               & முன் & " of " & ஒரு_பணி.பணி_குறி & " is not in the list)");
+செயல் maRu_attavaNYyitu(paNikaL, qittaq_qotakkam, iZRYya_nAL, oru_nAtkAtti) {
+    kuRiyAl = {};
+    ஒவ்வொரு oru_paNi இல் paNikaL { kuRiyAl[oru_paNi.paNi_kuRi] = oru_paNi; }
+    piZvarupavY = {};
+    ஒவ்வொரு oru_paNi இல் paNikaL { piZvarupavY[oru_paNi.paNi_kuRi] = []; }
+    ஒவ்வொரு oru_paNi இல் paNikaL {
+        ஒவ்வொரு muZ இல் oru_paNi.muZZOtikaL {
+            (இல்லை புலம்_உள்ளதா(kuRiyAl, muZ)) எனில் {
+                திரும்பு தவறு(oru_paNi.paNi_kuRi & " இன் முன்னோடி " & muZ & " பட்டியலில் இல்லை  (predecessor "
+                               & muZ & " of " & oru_paNi.paNi_kuRi & " is not in the list)");
             }
-            பின்வருபவை[முன்] = இணை(பின்வருபவை[முன்], ஒரு_பணி.பணி_குறி);
+            piZvarupavY[muZ] = இணை(piZvarupavY[muZ], oru_paNi.paNi_kuRi);
         }
     }
 
-    // __Predecessors first. Swept to a fixed point, like பெற்றோர்_முன்_வரிசை; what__
+    // __Predecessors first. Swept to a fixed point, like peRROr_muZ_varicY; what__
     // __is left unplaced is on a cycle.__
-    இட்ட_வரிசை = [];
-    வைத்தவை = {};
-    முன்னேற்றம் = மெய்;
-    (முன்னேற்றம்) சுற்று {
-        முன்னேற்றம் = பொய்;
-        ஒவ்வொரு ஒரு_பணி இல் பணிகள் {
-            (இல்லை புலம்_உள்ளதா(வைத்தவை, ஒரு_பணி.பணி_குறி)) எனில் {
-                தயார் = மெய்;
-                ஒவ்வொரு முன் இல் ஒரு_பணி.முன்னோடிகள் {
-                    (இல்லை புலம்_உள்ளதா(வைத்தவை, முன்)) எனில் { தயார் = பொய்; }
+    itta_varicY = [];
+    vYqqavY = {};
+    muZZERRam = மெய்;
+    (muZZERRam) சுற்று {
+        muZZERRam = பொய்;
+        ஒவ்வொரு oru_paNi இல் paNikaL {
+            (இல்லை புலம்_உள்ளதா(vYqqavY, oru_paNi.paNi_kuRi)) எனில் {
+                qayAr = மெய்;
+                ஒவ்வொரு muZ இல் oru_paNi.muZZOtikaL {
+                    (இல்லை புலம்_உள்ளதா(vYqqavY, muZ)) எனில் { qayAr = பொய்; }
                 }
-                (தயார்) எனில் {
-                    இட்ட_வரிசை = இணை(இட்ட_வரிசை, ஒரு_பணி);
-                    வைத்தவை[ஒரு_பணி.பணி_குறி] = மெய்;
-                    முன்னேற்றம் = மெய்;
+                (qayAr) எனில் {
+                    itta_varicY = இணை(itta_varicY, oru_paNi);
+                    vYqqavY[oru_paNi.paNi_kuRi] = மெய்;
+                    muZZERRam = மெய்;
                 }
             }
         }
     }
-    (நீளம்(இட்ட_வரிசை) < நீளம்(பணிகள்)) எனில் {
+    (நீளம்(itta_varicY) < நீளம்(paNikaL)) எனில் {
         திரும்பு தவறு("முன்னோடிகளில் சுழற்சி உள்ளது  (the predecessors form a cycle)");
     }
 
-    தொடக்க_எல்லை = மதிப்பு(நகர்த்தி_வேலை_நாள்(திட்டத்_தொடக்கம், ஒரு_நாட்காட்டி));
-    இன்று_வேலை = மதிப்பு(நகர்த்தி_வேலை_நாள்(இன்றைய_நாள், ஒரு_நாட்காட்டி));
+    qotakka_ellY = மதிப்பு(nakarqqi_vElY_nAL(qittaq_qotakkam, oru_nAtkAtti));
+    iZRu_vElY = மதிப்பு(nakarqqi_vElY_nAL(iZRYya_nAL, oru_nAtkAtti));
 
     // __Forward: the earliest each task can be, given what has already happened.__
-    தொடக்கங்கள் = {};
-    முடிவுகள் = {};
-    நங்கூரங்கள் = {};
-    ஒவ்வொரு ஒரு_பணி இல் இட்ட_வரிசை {
-        குறி = ஒரு_பணி.பணி_குறி;
-        நாட்கள் = ஒரு_பணி.கால_அளவு;
-        பணி_நிலை = ஒரு_பணி.நடப்பு_நிலை;
-        உண்மை = புலம்_அல்லது(ஒரு_பணி, "உண்மைத்_தொடக்கம்", "");
-        முன்_முடிவு = "";
-        ஒவ்வொரு முன் இல் ஒரு_பணி.முன்னோடிகள் { முன்_முடிவு = பிந்தையது(முன்_முடிவு, முடிவுகள்[முன்]); }
+    qotakkawkaL = {};
+    mutivukaL = {};
+    nawkUrawkaL = {};
+    ஒவ்வொரு oru_paNi இல் itta_varicY {
+        kuRi = oru_paNi.paNi_kuRi;
+        nAtkaL = oru_paNi.kAla_aLavu;
+        paNi_nilY = oru_paNi.natappu_nilY;
+        uNmY = புலம்_அல்லது(oru_paNi, "uNmYq_qotakkam", "");
+        muZ_mutivu = "";
+        ஒவ்வொரு muZ இல் oru_paNi.muZZOtikaL { muZ_mutivu = pinqYyaqu(muZ_mutivu, mutivukaL[muZ]); }
 
-        (பணி_நிலை == "கைவிட்டது") எனில் {
-            தொடக்கங்கள்[குறி] = "";
-            முடிவுகள்[குறி] = "";
-            நங்கூரங்கள்[குறி] = "கைவிட்டது";
+        (paNi_nilY == "கைவிட்டது") எனில் {
+            qotakkawkaL[kuRi] = "";
+            mutivukaL[kuRi] = "";
+            nawkUrawkaL[kuRi] = "கைவிட்டது";
         } இன்றேல் {
-            (பணி_முடிந்ததா(பணி_நிலை) மற்றும் உண்மை != "") எனில் {
-                தொடக்கம் = உண்மை;
-                முடிவு = புலம்_அல்லது(ஒரு_பணி, "முடிந்த_நாள்", "");
-                (முடிவு == "") எனில் {
-                    முடிவு = மதிப்பு(வேலை_நாட்களைக்_கூட்டு(தொடக்கம், பெரியது(0, நாட்கள் - 1), ஒரு_நாட்காட்டி));
+            (paNi_mutinqaqA(paNi_nilY) மற்றும் uNmY != "") எனில் {
+                qotakkam = uNmY;
+                mutivu = புலம்_அல்லது(oru_paNi, "mutinqa_nAL", "");
+                (mutivu == "") எனில் {
+                    mutivu = மதிப்பு(vElY_nAtkaLYk_kUttu(qotakkam, periyaqu(0, nAtkaL - 1), oru_nAtkAtti));
                 }
-                நங்கூரங்கள்[குறி] = "உண்மை";
+                nawkUrawkaL[kuRi] = "உண்மை";
             } இன்றேல் {
-                (பணி_நிலை == "நடப்பில்" மற்றும் உண்மை != "") எனில் {
-                    தொடக்கம் = உண்மை;
-                    மீதி_நாள்_எண் = மீதி_நாட்கள்(நாட்கள், ஒரு_பணி.நிறைவு);
-                    அடி = பிந்தையது(தொடக்கம், இன்று_வேலை);
-                    முடிவு = அடி;
-                    (மீதி_நாள்_எண் > 0) எனில் {
-                        முடிவு = மதிப்பு(வேலை_நாட்களைக்_கூட்டு(அடி, மீதி_நாள்_எண் - 1, ஒரு_நாட்காட்டி));
+                (paNi_nilY == "நடப்பில்" மற்றும் uNmY != "") எனில் {
+                    qotakkam = uNmY;
+                    mIqi_nAL_eN = mIqi_nAtkaL(nAtkaL, oru_paNi.niRYvu);
+                    ati = pinqYyaqu(qotakkam, iZRu_vElY);
+                    mutivu = ati;
+                    (mIqi_nAL_eN > 0) எனில் {
+                        mutivu = மதிப்பு(vElY_nAtkaLYk_kUttu(ati, mIqi_nAL_eN - 1, oru_nAtkAtti));
                     }
-                    நங்கூரங்கள்[குறி] = "நடப்பில்";
+                    nawkUrawkaL[kuRi] = "நடப்பில்";
                 } இன்றேல் {
-                    எல்லை = தொடக்க_எல்லை;
-                    முந்தாதது = புலம்_அல்லது(ஒரு_பணி, "முந்தாத_நாள்", "");
-                    (முந்தாதது != "") எனில் {
-                        எல்லை = பிந்தையது(எல்லை, மதிப்பு(நகர்த்தி_வேலை_நாள்(முந்தாதது, ஒரு_நாட்காட்டி)));
+                    ellY = qotakka_ellY;
+                    munqAqaqu = புலம்_அல்லது(oru_paNi, "munqAqa_nAL", "");
+                    (munqAqaqu != "") எனில் {
+                        ellY = pinqYyaqu(ellY, மதிப்பு(nakarqqi_vElY_nAL(munqAqaqu, oru_nAtkAtti)));
                     }
-                    (இல்லை பணி_முடிந்ததா(பணி_நிலை)) எனில் { எல்லை = பிந்தையது(எல்லை, இன்று_வேலை); }
-                    (நாட்கள் == 0) எனில் {
-                        தொடக்கம் = பிந்தையது(எல்லை, முன்_முடிவு);
-                        முடிவு = தொடக்கம்;
+                    (இல்லை paNi_mutinqaqA(paNi_nilY)) எனில் { ellY = pinqYyaqu(ellY, iZRu_vElY); }
+                    (nAtkaL == 0) எனில் {
+                        qotakkam = pinqYyaqu(ellY, muZ_mutivu);
+                        mutivu = qotakkam;
                     } இன்றேல் {
-                        (முன்_முடிவு != "") எனில் {
-                            எல்லை = பிந்தையது(எல்லை, மதிப்பு(அடுத்த_வேலை_நாள்(முன்_முடிவு, ஒரு_நாட்காட்டி)));
+                        (muZ_mutivu != "") எனில் {
+                            ellY = pinqYyaqu(ellY, மதிப்பு(atuqqa_vElY_nAL(muZ_mutivu, oru_nAtkAtti)));
                         }
-                        தொடக்கம் = எல்லை;
-                        முடிவு = மதிப்பு(வேலை_நாட்களைக்_கூட்டு(தொடக்கம், நாட்கள் - 1, ஒரு_நாட்காட்டி));
+                        qotakkam = ellY;
+                        mutivu = மதிப்பு(vElY_nAtkaLYk_kUttu(qotakkam, nAtkaL - 1, oru_nAtkAtti));
                     }
-                    நங்கூரங்கள்[குறி] = "திட்டம்";
+                    nawkUrawkaL[kuRi] = "qittam";
                 }
             }
-            தொடக்கங்கள்[குறி] = தொடக்கம்;
-            முடிவுகள்[குறி] = முடிவு;
+            qotakkawkaL[kuRi] = qotakkam;
+            mutivukaL[kuRi] = mutivu;
         }
     }
 
-    திட்ட_முடிவு = "";
-    ஒவ்வொரு ஒரு_பணி இல் பணிகள் { திட்ட_முடிவு = பிந்தையது(திட்ட_முடிவு, முடிவுகள்[ஒரு_பணி.பணி_குறி]); }
+    qitta_mutivu = "";
+    ஒவ்வொரு oru_paNi இல் paNikaL { qitta_mutivu = pinqYyaqu(qitta_mutivu, mutivukaL[oru_paNi.paNi_kuRi]); }
 
     // __Backward: the latest each task can finish without moving the project's end.__
-    பிந்தைய_முடிவுகள் = {};
-    பிந்தைய_தொடக்கங்கள் = {};
-    ஒவ்வொரு ஒரு_பணி இல் தலைகீழ்(இட்ட_வரிசை) {
-        குறி = ஒரு_பணி.பணி_குறி;
-        (நங்கூரங்கள்[குறி] != "கைவிட்டது") எனில் {
-            பிந்தியது = திட்ட_முடிவு;
-            ஒவ்வொரு பின் இல் பின்வருபவை[குறி] {
-                (நங்கூரங்கள்[பின்] != "கைவிட்டது") எனில் {
-                    வேட்பு = பிந்தைய_தொடக்கங்கள்[பின்];
-                    (குறியால்[பின்].கால_அளவு > 0) எனில் {
-                        வேட்பு = மதிப்பு(வேலை_நாட்களைக்_கூட்டு(வேட்பு, 0 - 1, ஒரு_நாட்காட்டி));
+    pinqYya_mutivukaL = {};
+    pinqYya_qotakkawkaL = {};
+    ஒவ்வொரு oru_paNi இல் qalYkIz(itta_varicY) {
+        kuRi = oru_paNi.paNi_kuRi;
+        (nawkUrawkaL[kuRi] != "கைவிட்டது") எனில் {
+            pinqiyaqu = qitta_mutivu;
+            ஒவ்வொரு piZ இல் piZvarupavY[kuRi] {
+                (nawkUrawkaL[piZ] != "கைவிட்டது") எனில் {
+                    vEtpu = pinqYya_qotakkawkaL[piZ];
+                    (kuRiyAl[piZ].kAla_aLavu > 0) எனில் {
+                        vEtpu = மதிப்பு(vElY_nAtkaLYk_kUttu(vEtpu, 0 - 1, oru_nAtkAtti));
                     }
-                    (வேட்பு < பிந்தியது) எனில் { பிந்தியது = வேட்பு; }
+                    (vEtpu < pinqiyaqu) எனில் { pinqiyaqu = vEtpu; }
                 }
             }
-            பிந்தைய_முடிவுகள்[குறி] = பிந்தியது;
-            பிந்தைய_தொடக்கங்கள்[குறி] = பிந்தியது;
-            (ஒரு_பணி.கால_அளவு > 0) எனில் {
-                பிந்தைய_தொடக்கங்கள்[குறி] = மதிப்பு(வேலை_நாட்களைக்_கூட்டு(பிந்தியது,
-                    0 - (ஒரு_பணி.கால_அளவு - 1), ஒரு_நாட்காட்டி));
+            pinqYya_mutivukaL[kuRi] = pinqiyaqu;
+            pinqYya_qotakkawkaL[kuRi] = pinqiyaqu;
+            (oru_paNi.kAla_aLavu > 0) எனில் {
+                pinqYya_qotakkawkaL[kuRi] = மதிப்பு(vElY_nAtkaLYk_kUttu(pinqiyaqu,
+                    0 - (oru_paNi.kAla_aLavu - 1), oru_nAtkAtti));
             }
         }
     }
 
-    விடை_பட்டி = [];
-    ஒவ்வொரு ஒரு_பணி இல் பணிகள் {
-        குறி = ஒரு_பணி.பணி_குறி;
-        புதியது = ஒரு_பணி;
-        புதியது["தொடக்க_நாள்"] = தொடக்கங்கள்[குறி];
-        புதியது["முடிவு_நாள்"] = முடிவுகள்[குறி];
-        புதியது["நங்கூரம்"] = நங்கூரங்கள்[குறி];
-        (நங்கூரங்கள்[குறி] == "கைவிட்டது") எனில் {
-            புதியது["பிந்தைய_முடிவு_நாள்"] = "";
-            புதியது["மிதப்பு"] = 0;
-            புதியது["கடும்_பாதையா"] = பொய்;
+    vitY_patti = [];
+    ஒவ்வொரு oru_paNi இல் paNikaL {
+        kuRi = oru_paNi.paNi_kuRi;
+        puqiyaqu = oru_paNi;
+        puqiyaqu["qotakka_nAL"] = qotakkawkaL[kuRi];
+        puqiyaqu["mutivu_nAL"] = mutivukaL[kuRi];
+        puqiyaqu["nawkUram"] = nawkUrawkaL[kuRi];
+        (nawkUrawkaL[kuRi] == "கைவிட்டது") எனில் {
+            puqiyaqu["pinqYya_mutivu_nAL"] = "";
+            puqiyaqu["miqappu"] = 0;
+            puqiyaqu["katum_pAqYyA"] = பொய்;
         } இன்றேல் {
-            முடிவு = முடிவுகள்[குறி];
-            பிந்தியது = பிந்தைய_முடிவுகள்[குறி];
-            மிதப்பு = வேலை_நாட்களை_எண்ணு(முடிவு, பிந்தியது, ஒரு_நாட்காட்டி) - 1;
-            (பிந்தியது < முடிவு) எனில் {
-                மிதப்பு = 0 - (வேலை_நாட்களை_எண்ணு(பிந்தியது, முடிவு, ஒரு_நாட்காட்டி) - 1);
+            mutivu = mutivukaL[kuRi];
+            pinqiyaqu = pinqYya_mutivukaL[kuRi];
+            miqappu = vElY_nAtkaLY_eNNu(mutivu, pinqiyaqu, oru_nAtkAtti) - 1;
+            (pinqiyaqu < mutivu) எனில் {
+                miqappu = 0 - (vElY_nAtkaLY_eNNu(pinqiyaqu, mutivu, oru_nAtkAtti) - 1);
             }
-            புதியது["பிந்தைய_முடிவு_நாள்"] = பிந்தியது;
-            புதியது["மிதப்பு"] = மிதப்பு;
-            புதியது["கடும்_பாதையா"] = மிதப்பு <= 0 மற்றும் நங்கூரங்கள்[குறி] != "உண்மை";
+            puqiyaqu["pinqYya_mutivu_nAL"] = pinqiyaqu;
+            puqiyaqu["miqappu"] = miqappu;
+            puqiyaqu["katum_pAqYyA"] = miqappu <= 0 மற்றும் nawkUrawkaL[kuRi] != "உண்மை";
         }
-        விடை_பட்டி = இணை(விடை_பட்டி, புதியது);
+        vitY_patti = இணை(vitY_patti, puqiyaqu);
     }
-    திரும்பு சரி({ பணிகள்: விடை_பட்டி, திட்டத்_தொடக்க_நாள்: தொடக்க_எல்லை,
-                  திட்ட_முடிவு_நாள்: திட்ட_முடிவு });
+    திரும்பு சரி({ paNikaL: vitY_patti, qittaq_qotakka_nAL: qotakka_ellY,
+                  qitta_mutivu_nAL: qitta_mutivu });
 }
 
-// __துணைச்_சாளரங்கள்(தொடக்க_நாள், முடிவு_நாள், எண்ணிக்கை, ஒரு_நாட்காட்டி) — split a parent's window across its sub-tasks__
-// துணைச்_சாளரங்கள்(தொடக்க_நாள், முடிவு_நாள், எண்ணிக்கை, ஒரு_நாட்காட்டி) — பெற்றோரின் காலத்தைத் துணைப் பணிகளுக்குப் பகிரும்
+// __துணைச்_சாளரங்கள்(தொடக்க_நாள், mutivu_nAL, எண்ணிக்கை, ஒரு_நாட்காட்டி) — split a parent's window across its sub-tasks__
+// __quNYc_cALarawkaL(தொடக்க_நாள், mutivu_nAL, எண்ணிக்கை, ஒரு_நாட்காட்டி) — பெற்றோரின் காலத்தைத் துணைப் பணிகளுக்குப் பகிரும்__
 //
 // __Sub-tasks with no dates of their own share their parent's window in order,__
 // __each taking an equal run of working days; the last also takes whatever the__
@@ -234,24 +234,24 @@
 // __window shorter than the sub-tasks gives each one day, and the later ones sit__
 // __on the parent's last day rather than past it. சரி with the list of__
 // __{தொடக்கம், முடிவு}, or தவறு for a count below one.__
-செயல் துணைச்_சாளரங்கள்(தொடக்க_நாள், முடிவு_நாள், எண்ணிக்கை, ஒரு_நாட்காட்டி) {
-    (எண்ணிக்கை < 1) எனில் {
+செயல் quNYc_cALarawkaL(qotakka_nAL, mutivu_nAL, eNNikkY, oru_nAtkAtti) {
+    (eNNikkY < 1) எனில் {
         திரும்பு தவறு("துணைப் பணிகள் ஒன்றாவது வேண்டும்  (there must be at least one sub-task)");
     }
-    முதல் = மதிப்பு(நகர்த்தி_வேலை_நாள்(தொடக்க_நாள், ஒரு_நாட்காட்டி));
-    சாளர_நாட்கள் = வேலை_நாட்களை_எண்ணு(முதல், முடிவு_நாள், ஒரு_நாட்காட்டி);
-    ஒவ்வொன்றும் = பெரியது(1, தரை(சாளர_நாட்கள் / எண்ணிக்கை));
-    கடைசி_நாள் = மதிப்பு(வேலை_நாட்களைக்_கூட்டு(முதல், பெரியது(0, சாளர_நாட்கள் - 1), ஒரு_நாட்காட்டி));
-    விடை_பட்டி = [];
-    வரிசை_இடம் = 0;
-    (வரிசை_இடம் < எண்ணிக்கை) சுற்று {
-        தொடக்கம் = மதிப்பு(வேலை_நாட்களைக்_கூட்டு(முதல், வரிசை_இடம் * ஒவ்வொன்றும், ஒரு_நாட்காட்டி));
-        முடிவு = மதிப்பு(வேலை_நாட்களைக்_கூட்டு(முதல், (வரிசை_இடம் + 1) * ஒவ்வொன்றும் - 1, ஒரு_நாட்காட்டி));
-        (வரிசை_இடம் == எண்ணிக்கை - 1) எனில் { முடிவு = கடைசி_நாள்; }
-        (தொடக்கம் > கடைசி_நாள்) எனில் { தொடக்கம் = கடைசி_நாள்; }
-        (முடிவு > கடைசி_நாள்) எனில் { முடிவு = கடைசி_நாள்; }
-        விடை_பட்டி = இணை(விடை_பட்டி, { தொடக்கம்: தொடக்கம், முடிவு: முடிவு });
-        வரிசை_இடம் = வரிசை_இடம் + 1;
+    muqal = மதிப்பு(nakarqqi_vElY_nAL(qotakka_nAL, oru_nAtkAtti));
+    cALara_nAtkaL = vElY_nAtkaLY_eNNu(muqal, mutivu_nAL, oru_nAtkAtti);
+    ovvoZRum = periyaqu(1, தரை(cALara_nAtkaL / eNNikkY));
+    katYci_nAL = மதிப்பு(vElY_nAtkaLYk_kUttu(muqal, periyaqu(0, cALara_nAtkaL - 1), oru_nAtkAtti));
+    vitY_patti = [];
+    varicY_itam = 0;
+    (varicY_itam < eNNikkY) சுற்று {
+        qotakkam = மதிப்பு(vElY_nAtkaLYk_kUttu(muqal, varicY_itam * ovvoZRum, oru_nAtkAtti));
+        mutivu = மதிப்பு(vElY_nAtkaLYk_kUttu(muqal, (varicY_itam + 1) * ovvoZRum - 1, oru_nAtkAtti));
+        (varicY_itam == eNNikkY - 1) எனில் { mutivu = katYci_nAL; }
+        (qotakkam > katYci_nAL) எனில் { qotakkam = katYci_nAL; }
+        (mutivu > katYci_nAL) எனில் { mutivu = katYci_nAL; }
+        vitY_patti = இணை(vitY_patti, { qotakkam: qotakkam, mutivu: mutivu });
+        varicY_itam = varicY_itam + 1;
     }
-    திரும்பு சரி(விடை_பட்டி);
+    திரும்பு சரி(vitY_patti);
 }

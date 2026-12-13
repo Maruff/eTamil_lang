@@ -13,68 +13,68 @@
 // __figure carried to twenty-eight and rounded at the end disagrees with a__
 // __ledger that rounded as it went.__
 //
-// __The domain names stay where they are. `தற்காலிக_வேறுபாடு` and__
-// __`இந்தக்_காலத்து_வருவாய்` are not the same idea and should not share a name;__
+// __The domain names stay where they are. `qaRkAlika_vERupAtu` and__
+// __`inqak_kAlaqqu_varuvAy` are not the same idea and should not share a name;__
 // __what they share is arithmetic, and that is what lives here.__
 
 // __சதவீதம்(தொகை, விகிதம்) — விகிதம் percent of தொகை, rounded to paise__
-// சதவீதம்(தொகை, விகிதம்) — தொகையின் விகிதச் சதவீதம், பைசா வரை வட்டமிட்டு
-செயல் சதவீதம்(தொகை, விகிதம்) {
-    திரும்பு வட்டமிடு(தொகை * விகிதம் / 100, 2);
+// __caqavIqam(தொகை, விகிதம்) — தொகையின் விகிதச் caqavIqam, பைசா வரை வட்டமிட்டு__
+செயல் caqavIqam(qokY, vikiqam) {
+    திரும்பு வட்டமிடு(qokY * vikiqam / 100, 2);
 }
 
 // __வட்டக்_கழி(அ, ஆ) — அ less ஆ, to the paisa__
-// வட்டக்_கழி(அ, ஆ) — அ இல் ஆ கழித்து, பைசா வரை வட்டமிட்டு
-செயல் வட்டக்_கழி(அ, ஆ) {
-    திரும்பு வட்டமிடு(அ - ஆ, 2);
+// __vattak_kazi(அ, ஆ) — அ இல் ஆ கழித்து, பைசா வரை வட்டமிட்டு__
+செயல் vattak_kazi(a, A) {
+    திரும்பு வட்டமிடு(a - A, 2);
 }
 
 // __குறையாக்_கழி(அ, ஆ) — அ less ஆ, floored at zero__
-// குறையாக்_கழி(அ, ஆ) — அ இல் ஆ கழித்து, பூஜ்ஜியத்திற்குக் கீழே இறங்காமல்
+// __kuRYyAk_kazi(அ, ஆ) — அ இல் ஆ கழித்து, பூஜ்ஜியத்திற்குக் கீழே இறங்காமல்__
 //
 // __A deduction larger than the income it is set against does not make the__
 // __income negative; it exhausts it. Chapter VI-A says so, and so does every__
 // __other place this is used.__
-செயல் குறையாக்_கழி(அ, ஆ) {
-    விடை = அ - ஆ;
-    (விடை < 0) எனில் { திரும்பு 0; }
-    திரும்பு வட்டமிடு(விடை, 2);
+செயல் kuRYyAk_kazi(a, A) {
+    vitY = a - A;
+    (vitY < 0) எனில் { திரும்பு 0; }
+    திரும்பு வட்டமிடு(vitY, 2);
 }
 
 // __வட்டப்_பங்கு(தொகை, வீதம்) — வீதம் per cent of தொகை, to the paisa__
-// வட்டப்_பங்கு(தொகை, வீதம்) — தொகையின் வீதச் சதவீதம், பைசா வரை
-செயல் வட்டப்_பங்கு(தொகை, வீதம்) {
-    திரும்பு வட்டமிடு(சதவீதம்(தொகை, வீதம்), 2);
+// __vattap_pawku(தொகை, வீதம்) — தொகையின் வீதச் caqavIqam, பைசா வரை__
+செயல் vattap_pawku(qokY, vIqam) {
+    திரும்பு வட்டமிடு(caqavIqam(qokY, vIqam), 2);
 }
 
 // __வட்டப்_பெருக்கு(அ, ஆ) — a rate times a quantity, to the paisa__
-// வட்டப்_பெருக்கு(அ, ஆ) — வீதத்தை அளவால் பெருக்கி, பைசா வரை
-செயல் வட்டப்_பெருக்கு(அ, ஆ) {
-    திரும்பு வட்டமிடு(அ * ஆ, 2);
+// __vattap_perukku(அ, ஆ) — வீதத்தை அளவால் பெருக்கி, பைசா வரை__
+செயல் vattap_perukku(a, A) {
+    திரும்பு வட்டமிடு(a * A, 2);
 }
 
-// __நாள்_விகிதம்(தொகை, நாட்கள், மொத்த_நாட்கள்) — a period's share of an amount__
-// நாள்_விகிதம்(தொகை, நாட்கள், மொத்த_நாட்கள்) — ஒரு காலத்திற்கு உரிய தொகையின் பங்கு
+// __நாள்_விகிதம்(தொகை, nAtkaL, மொத்த_நாட்கள்) — a period's share of an amount__
+// __nAL_vikiqam(தொகை, nAtkaL, மொத்த_நாட்கள்) — ஒரு காலத்திற்கு உரிய தொகையின் பங்கு__
 //
 // __A premium for part of a year, a salary for part of a month, a rent for part__
 // __of a quarter. Three guards, and each of them is a real case: no period at__
 // __all is zero rather than a division by zero; a period at least as long as the__
 // __whole is the whole amount and not an amount scaled slightly past it; and a__
 // __negative number of days is nothing, not a refund.__
-செயல் நாள்_விகிதம்(தொகை, நாட்கள், மொத்த_நாட்கள்) {
-    (மொத்த_நாட்கள் <= 0) எனில் { திரும்பு 0; }
-    (நாட்கள் >= மொத்த_நாட்கள்) எனில் { திரும்பு வட்டமிடு(தொகை, 2); }
-    (நாட்கள் <= 0) எனில் { திரும்பு 0; }
-    திரும்பு வட்டமிடு(தொகை * நாட்கள் / மொத்த_நாட்கள், 2);
+செயல் nAL_vikiqam(qokY, nAtkaL, moqqa_nAtkaL) {
+    (moqqa_nAtkaL <= 0) எனில் { திரும்பு 0; }
+    (nAtkaL >= moqqa_nAtkaL) எனில் { திரும்பு வட்டமிடு(qokY, 2); }
+    (nAtkaL <= 0) எனில் { திரும்பு 0; }
+    திரும்பு வட்டமிடு(qokY * nAtkaL / moqqa_nAtkaL, 2);
 }
 
-// __வட்ட_மாதங்கள்(நாட்கள்) — days as whole months, any part month counting as one__
-// வட்ட_மாதங்கள்(நாட்கள்) — நாட்களை முழு மாதங்களாக; பகுதி மாதமும் ஒன்றாகக் கணக்கு
+// __வட்ட_மாதங்கள்(nAtkaL) — days as whole months, any part month counting as one__
+// __vatta_mAqawkaL(nAtkaL) — நாட்களை முழு mAqawkaLAka; பகுதி மாதமும் ஒன்றாகக் கணக்கு__
 //
 // __The convention the Income-tax Act uses for interest: a month begun is a__
 // __month owed. Thirty days to the month, so a caller holding real dates should__
 // __count calendar months itself — February will disagree with this by a day.__
-செயல் வட்ட_மாதங்கள்(நாட்கள்) {
-    (நாட்கள் <= 0) எனில் { திரும்பு 0; }
-    திரும்பு மேல்(நாட்கள் / 30);
+செயல் vatta_mAqawkaL(nAtkaL) {
+    (nAtkaL <= 0) எனில் { திரும்பு 0; }
+    திரும்பு மேல்(nAtkaL / 30);
 }

@@ -19,9 +19,9 @@
 // __Dividing by 1.18 and rounding is the step that is most often done by hand__
 // __and most often done wrong.__
 // சில்லறை விலையில் வரி உள்ளடக்கம்; கணக்கில் இரண்டும் தனித்தனியே வேண்டும்
-அச்சு அடிப்படையை_பிரி(11800, 18);
+அச்சு atippatYyY_piri(11800, 18);
 
 // __And it round-trips: the base plus its tax comes back to the total.__
 // அடிப்படையும் அதன் வரியும் மொத்தத்திற்கே திரும்பும்
-அச்சு வரியுடன்_மொத்தம்(அடிப்படையை_பிரி(11800, 18), 18);
-அச்சு அடிப்படையை_பிரி(11800, 0);
+அச்சு variyutaZ_moqqam(atippatYyY_piri(11800, 18), 18);
+அச்சு atippatYyY_piri(11800, 0);

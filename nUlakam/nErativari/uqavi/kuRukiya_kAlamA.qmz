@@ -14,11 +14,11 @@
 // __unlisted shares, immovable property and everything else are each counted__
 // __differently, and the rules change from year to year.__
 // எல்லை அளபுருவே; ஒவ்வொரு சொத்துக்கும் வேறு
-அச்சு குறுகிய_காலமா(300, 365);
-அச்சு குறுகிய_காலமா(400, 365);
+அச்சு kuRukiya_kAlamA(300, 365);
+அச்சு kuRukiya_kAlamA(400, 365);
 
 // __Exactly the threshold is still short term: it is \"more than\", not__
 // __\"at least\", and a sale on the anniversary is a day early.__
 // சரியாக எல்லையில் இருப்பதும் குறுகிய காலமே
-அச்சு குறுகிய_காலமா(365, 365);
-அச்சு குறுகிய_காலமா(366, 365);
+அச்சு kuRukiya_kAlamA(365, 365);
+அச்சு kuRukiya_kAlamA(366, 365);

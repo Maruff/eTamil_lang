@@ -25,7 +25,7 @@
 //
 // __**It is not automatically better.** Where products consume activities in the__
 // __same proportions as the volume base, activity-based costing gives the same__
-// __answer at more expense. `பயனளிக்குமா` says when that is the case.__
+// __answer at more expense. `payaZaLikkumA` says when that is the case.__
 
 இறக்கு "../atippatY/kaNiqam.qmz";
 இறக்கு "../atippatY/poruL.qmz";
@@ -34,7 +34,7 @@
 // __செயல்பாடு — a cost pool and its driver__
 // =========================================================================
 //
-// செயல்பாடு_ஆக்கு(செயல்பாட்டுக்_குறி, விவரம், தொகுப்புச்_செலவு, இயக்கிப்_பெயர்,
+// __ceyalpAtu_Akku(செயல்பாட்டுக்_குறி, விவரம், தொகுப்புச்_செலவு, இயக்கிப்_பெயர்,__
 //                  மொத்த_இயக்கி_அளவு)
 //
 // __A pool of cost, and the thing that causes it. The driver must be what__
@@ -43,96 +43,96 @@
 //
 // __மொத்த_இயக்கி_அளவு is the total across all products, which is what makes the__
 // __rate. A driver volume that omits some products charges the rest too much.__
-// செயல்பாடு_ஆக்கு(செயல்பாட்டுக்_குறி, விவரம், தொகுப்புச்_செலவு, இயக்கிப்_பெயர், இயக்கி_அளவு) — ஒரு செயல்பாட்டை உருவாக்கும்
-செயல் செயல்பாடு_ஆக்கு(செயல்பாட்டுக்_குறி, விவரம், தொகுப்புச்_செலவு,
-                        இயக்கிப்_பெயர், மொத்த_இயக்கி_அளவு) {
-    திரும்பு {"குறி": செயல்பாட்டுக்_குறி,
-              "விவரம்": விவரம்,
-              "தொகுப்புச்_செலவு": தொகுப்புச்_செலவு,
-              "இயக்கி": இயக்கிப்_பெயர்,
-              "மொத்த_அளவு": மொத்த_இயக்கி_அளவு};
+// __ceyalpAtu_Akku(செயல்பாட்டுக்_குறி, விவரம், தொகுப்புச்_செலவு, இயக்கிப்_பெயர், இயக்கி_அளவு) — ஒரு செயல்பாட்டை உருவாக்கும்__
+செயல் ceyalpAtu_Akku(ceyalpAttuk_kuRi, vivaram, qokuppuc_celavu,
+                        iyakkip_peyar, moqqa_iyakki_aLavu) {
+    திரும்பு {"kuRi": ceyalpAttuk_kuRi,
+              "vivaram": vivaram,
+              "qokuppuc_celavu": qokuppuc_celavu,
+              "iyakki": iyakkip_peyar,
+              "moqqa_aLavu": moqqa_iyakki_aLavu};
 }
 
 // __இயக்கி_விகிதம்(ஒரு_செயல்பாடு) — cost per unit of driver__
-// இயக்கி_விகிதம்(ஒரு_செயல்பாடு) — இயக்கியின் ஓர் அலகுக்குச் செலவு
+// __iyakki_vikiqam(ஒரு_செயல்பாடு) — இயக்கியின் ஓர் அலகுக்குச் செலவு__
 //
 // __A driver volume of nothing is a தவறு rather than an infinite rate. An__
 // __activity that happened no times and cost money is a pool that belongs__
 // __somewhere else, and dividing by zero would hide that behind an error far__
 // __from the data.__
-செயல் இயக்கி_விகிதம்(ஒரு_செயல்பாடு) {
-    (ஒரு_செயல்பாடு["மொத்த_அளவு"] <= 0) எனில் {
+செயல் iyakki_vikiqam(oru_ceyalpAtu) {
+    (oru_ceyalpAtu["moqqa_aLavu"] <= 0) எனில் {
         திரும்பு தவறு("இயக்கி அளவு இல்லை  (the driver volume for "
-                       & ஒரு_செயல்பாடு["குறி"] & " is nothing, so it has no rate)");
+                       & oru_ceyalpAtu["kuRi"] & " is nothing, so it has no rate)");
     }
-    திரும்பு சரி(வட்டமிடு(ஒரு_செயல்பாடு["தொகுப்புச்_செலவு"]
-                           / ஒரு_செயல்பாடு["மொத்த_அளவு"], 4));
+    திரும்பு சரி(வட்டமிடு(oru_ceyalpAtu["qokuppuc_celavu"]
+                           / oru_ceyalpAtu["moqqa_aLavu"], 4));
 }
 
 // __நுகர்வு_ஆக்கு(செயல்பாட்டுக்_குறி, நுகர்ந்த_அளவு) — one product's consumption of one activity__
-// நுகர்வு_ஆக்கு(செயல்பாட்டுக்_குறி, நுகர்ந்த_அளவு) — ஒரு தயாரிப்பு ஒரு செயல்பாட்டை எவ்வளவு நுகர்ந்தது
+// __nukarvu_Akku(செயல்பாட்டுக்_குறி, நுகர்ந்த_அளவு) — ஒரு தயாரிப்பு ஒரு செயல்பாட்டை எவ்வளவு நுகர்ந்தது__
 //
 // __How many setups, inspections or orders this product actually caused. The whole of activity-based costing is that this number differs between products in a way machine hours do not capture.__
-செயல் நுகர்வு_ஆக்கு(செயல்பாட்டுக்_குறி, நுகர்ந்த_அளவு) {
-    திரும்பு {"செயல்பாடு": செயல்பாட்டுக்_குறி, "அளவு": நுகர்ந்த_அளவு};
+செயல் nukarvu_Akku(ceyalpAttuk_kuRi, nukarnqa_aLavu) {
+    திரும்பு {"ceyalpAtu": ceyalpAttuk_kuRi, "aLavu": nukarnqa_aLavu};
 }
 
 // =========================================================================
 // __ஒதுக்கீடு — charging a product__
 // =========================================================================
 //
-// தயாரிப்பின்_மேல்நிலை(செயல்பாடுகள், நுகர்வுகள்)
+// __qayArippiZ_mElnilY(செயல்பாடுகள், நுகர்வுகள்)__
 //
 // __What one product costs in overhead: its consumption of each activity at that__
 // __activity's rate.__
 //
 // __An activity the product consumes nothing of charges it nothing, which is the__
 // __whole idea and the thing a blanket rate cannot do.__
-// தயாரிப்பின்_மேல்நிலை(செயல்பாடுகள், நுகர்வுகள்) — ஒரு தயாரிப்புக்கு ஏற்றப்படும் மேல்நிலை
-செயல் தயாரிப்பின்_மேல்நிலை(செயல்பாடுகள், நுகர்வுகள்) {
-    கூட்டல் = 0;
-    ஒவ்வொரு ஒரு_நுகர்வு இல் நுகர்வுகள் {
-        ஒவ்வொரு ஒரு_செயல்பாடு இல் செயல்பாடுகள் {
-            (ஒரு_செயல்பாடு["குறி"] == ஒரு_நுகர்வு["செயல்பாடு"]) எனில் {
-                விகித_விடை = இயக்கி_விகிதம்(ஒரு_செயல்பாடு);
-                (தவறா(விகித_விடை)) எனில் { திரும்பு விகித_விடை; }
-                கூட்டல் = கூட்டல் + ஒரு_நுகர்வு["அளவு"] * மதிப்பு(விகித_விடை);
+// __qayArippiZ_mElnilY(செயல்பாடுகள், நுகர்வுகள்) — ஒரு தயாரிப்புக்கு ஏற்றப்படும் மேல்நிலை__
+செயல் qayArippiZ_mElnilY(ceyalpAtukaL, nukarvukaL) {
+    kUttal = 0;
+    ஒவ்வொரு oru_nukarvu இல் nukarvukaL {
+        ஒவ்வொரு oru_ceyalpAtu இல் ceyalpAtukaL {
+            (oru_ceyalpAtu["kuRi"] == oru_nukarvu["ceyalpAtu"]) எனில் {
+                vikiqa_vitY = iyakki_vikiqam(oru_ceyalpAtu);
+                (தவறா(vikiqa_vitY)) எனில் { திரும்பு vikiqa_vitY; }
+                kUttal = kUttal + oru_nukarvu["aLavu"] * மதிப்பு(vikiqa_vitY);
             }
         }
     }
-    திரும்பு சரி(வட்டமிடு(கூட்டல், 2));
+    திரும்பு சரி(வட்டமிடு(kUttal, 2));
 }
 
-// பாரம்பரிய_மேல்நிலை(மொத்த_மேல்நிலை, மொத்த_அடிப்படை, தயாரிப்பின்_அடிப்படை)
+// __pArampariya_mElnilY(மொத்த_மேல்நிலை, மொத்த_அடிப்படை, தயாரிப்பின்_அடிப்படை)__
 //
 // __The single blanket rate, for comparison: total overhead over total base,__
 // __applied to this product's share of the base.__
-// பாரம்பரிய_மேல்நிலை(மொத்த_மேல்நிலை, மொத்த_அடிப்படை, தயாரிப்பின்_அடிப்படை) — ஒற்றை அடிப்படையில் பழைய முறை
-செயல் பாரம்பரிய_மேல்நிலை(மொத்த_மேல்நிலை, மொத்த_அடிப்படை, தயாரிப்பின்_அடிப்படை) {
-    (மொத்த_அடிப்படை <= 0) எனில் {
+// __pArampariya_mElnilY(மொத்த_மேல்நிலை, மொத்த_அடிப்படை, தயாரிப்பின்_அடிப்படை) — ஒற்றை அடிப்படையில் பழைய முறை__
+செயல் pArampariya_mElnilY(moqqa_mElnilY, moqqa_atippatY, qayArippiZ_atippatY) {
+    (moqqa_atippatY <= 0) எனில் {
         திரும்பு தவறு("அடிப்படை அளவு இல்லை  (no absorption base)");
     }
-    திரும்பு சரி(வட்டமிடு(மொத்த_மேல்நிலை * தயாரிப்பின்_அடிப்படை
-                           / மொத்த_அடிப்படை, 2));
+    திரும்பு சரி(வட்டமிடு(moqqa_mElnilY * qayArippiZ_atippatY
+                           / moqqa_atippatY, 2));
 }
 
 // __தொகுப்புகளின்_கூட்டல்(செயல்பாடுகள்) — every activity cost pool added up__
-// தொகுப்புகளின்_கூட்டல்(செயல்பாடுகள்) — எல்லாச் செயல்பாட்டுத் தொகுப்புகளும் கூட்டியது
+// __qokuppukaLiZ_kUttal(செயல்பாடுகள்) — எல்லாச் செயல்பாட்டுத் தொகுப்புகளும் கூட்டியது__
 //
 // __Must equal the overhead being assigned. The audit that activity-based costing redistributes overhead rather than inventing it: a finer allocation should move cost between products, never change how much there is.__
-செயல் தொகுப்புகளின்_கூட்டல்(செயல்பாடுகள்) {
-    கூட்டல் = 0;
-    ஒவ்வொரு ஒரு_செயல்பாடு இல் செயல்பாடுகள் {
-        கூட்டல் = கூட்டல் + ஒரு_செயல்பாடு["தொகுப்புச்_செலவு"];
+செயல் qokuppukaLiZ_kUttal(ceyalpAtukaL) {
+    kUttal = 0;
+    ஒவ்வொரு oru_ceyalpAtu இல் ceyalpAtukaL {
+        kUttal = kUttal + oru_ceyalpAtu["qokuppuc_celavu"];
     }
-    திரும்பு வட்டமிடு(கூட்டல், 2);
+    திரும்பு வட்டமிடு(kUttal, 2);
 }
 
 // =========================================================================
 // __குறுக்கு மானியம் — the cross-subsidy__
 // =========================================================================
 //
-// குறுக்கு_மானியம்(செயல்பாடுகள், நுகர்வுகள், மொத்த_அடிப்படை,
+// __kuRukku_mAZiyam(செயல்பாடுகள், நுகர்வுகள், மொத்த_அடிப்படை,__
 //                   தயாரிப்பின்_அடிப்படை, அலகுகள்)
 //
 // __One product, both ways, with the shift and the per-unit effect.__
@@ -145,39 +145,39 @@
 //
 // __The sign convention: a positive shift means the traditional method charged__
 // __**more** than the activities justify — the product was subsidising others.__
-// குறுக்கு_மானியம்(செயல்பாடுகள், நுகர்வுகள், மொத்த_அடிப்படை, தயாரிப்பின்_அடிப்படை, மொத்த_மேல்நிலை) — பழைய முறை ஒரு தயாரிப்புக்கு மறைமுகமாகத் தந்த மானியம்
-செயல் குறுக்கு_மானியம்(செயல்பாடுகள், நுகர்வுகள், மொத்த_அடிப்படை,
-                        தயாரிப்பின்_அடிப்படை, அலகுகள்) {
-    செயல்பாட்டு_விடை = தயாரிப்பின்_மேல்நிலை(செயல்பாடுகள், நுகர்வுகள்);
-    (தவறா(செயல்பாட்டு_விடை)) எனில் { திரும்பு செயல்பாட்டு_விடை; }
+// __kuRukku_mAZiyam(செயல்பாடுகள், நுகர்வுகள், மொத்த_அடிப்படை, தயாரிப்பின்_அடிப்படை, மொத்த_மேல்நிலை) — பழைய முறை ஒரு தயாரிப்புக்கு மறைமுகமாகத் தந்த மானியம்__
+செயல் kuRukku_mAZiyam(ceyalpAtukaL, nukarvukaL, moqqa_atippatY,
+                        qayArippiZ_atippatY, alakukaL) {
+    ceyalpAttu_vitY = qayArippiZ_mElnilY(ceyalpAtukaL, nukarvukaL);
+    (தவறா(ceyalpAttu_vitY)) எனில் { திரும்பு ceyalpAttu_vitY; }
 
-    மொத்த_மேல்நிலை = தொகுப்புகளின்_கூட்டல்(செயல்பாடுகள்);
-    பாரம்பரிய_விடை = பாரம்பரிய_மேல்நிலை(மொத்த_மேல்நிலை, மொத்த_அடிப்படை,
-                                          தயாரிப்பின்_அடிப்படை);
-    (தவறா(பாரம்பரிய_விடை)) எனில் { திரும்பு பாரம்பரிய_விடை; }
+    moqqa_mElnilY = qokuppukaLiZ_kUttal(ceyalpAtukaL);
+    pArampariya_vitY = pArampariya_mElnilY(moqqa_mElnilY, moqqa_atippatY,
+                                          qayArippiZ_atippatY);
+    (தவறா(pArampariya_vitY)) எனில் { திரும்பு pArampariya_vitY; }
 
-    செயல்பாட்டுத்_தொகை = மதிப்பு(செயல்பாட்டு_விடை);
-    பாரம்பரியத்_தொகை = மதிப்பு(பாரம்பரிய_விடை);
+    ceyalpAttuq_qokY = மதிப்பு(ceyalpAttu_vitY);
+    pArampariyaq_qokY = மதிப்பு(pArampariya_vitY);
 
-    அலகுக்கு_செயல்பாடு = 0;
-    அலகுக்கு_பாரம்பரியம் = 0;
-    (அலகுகள் > 0) எனில் {
-        அலகுக்கு_செயல்பாடு = வட்டமிடு(செயல்பாட்டுத்_தொகை / அலகுகள், 4);
-        அலகுக்கு_பாரம்பரியம் = வட்டமிடு(பாரம்பரியத்_தொகை / அலகுகள், 4);
+    alakukku_ceyalpAtu = 0;
+    alakukku_pArampariyam = 0;
+    (alakukaL > 0) எனில் {
+        alakukku_ceyalpAtu = வட்டமிடு(ceyalpAttuq_qokY / alakukaL, 4);
+        alakukku_pArampariyam = வட்டமிடு(pArampariyaq_qokY / alakukaL, 4);
     }
 
-    திரும்பு சரி({"செயல்பாட்டு_அடிப்படை": செயல்பாட்டுத்_தொகை,
-                  "பாரம்பரியம்": பாரம்பரியத்_தொகை,
-                  "மாற்றம்": வட்டமிடு(பாரம்பரியத்_தொகை - செயல்பாட்டுத்_தொகை, 2),
-                  "அலகுக்கு_செயல்பாடு": அலகுக்கு_செயல்பாடு,
-                  "அலகுக்கு_பாரம்பரியம்": அலகுக்கு_பாரம்பரியம்});
+    திரும்பு சரி({"ceyalpAttu_atippatY": ceyalpAttuq_qokY,
+                  "pArampariyam": pArampariyaq_qokY,
+                  "mARRam": வட்டமிடு(pArampariyaq_qokY - ceyalpAttuq_qokY, 2),
+                  "alakukku_ceyalpAtu": alakukku_ceyalpAtu,
+                  "alakukku_pArampariyam": alakukku_pArampariyam});
 }
 
 // =========================================================================
 // __பயனளிக்குமா — when it is worth doing at all__
 // =========================================================================
 //
-// பயனளிக்குமா(செயல்பாடுகள், நுகர்வுகள், மொத்த_அடிப்படை, தயாரிப்பின்_அடிப்படை,
+// __payaZaLikkumA(செயல்பாடுகள், நுகர்வுகள், மொத்த_அடிப்படை, தயாரிப்பின்_அடிப்படை,__
 //              பொருட்படும்_விகிதம்)
 //
 // __Activity-based costing is worth the trouble only where products consume__
@@ -189,22 +189,22 @@
 // __threshold, as a percentage of what the traditional method charged. The__
 // __threshold is a parameter because materiality is a judgement, and there is__
 // __no default.__
-// பயனளிக்குமா(செயல்பாடுகள், நுகர்வுகள், மொத்த_அடிப்படை, தயாரிப்பின்_அடிப்படை, மொத்த_மேல்நிலை, எல்லை) — செயல்பாட்டு முறைக்கு மாறுவது பயனளிக்குமா
-செயல் பயனளிக்குமா(செயல்பாடுகள், நுகர்வுகள், மொத்த_அடிப்படை,
-                   தயாரிப்பின்_அடிப்படை, பொருட்படும்_விகிதம்) {
-    ஒப்பீட்டு_விடை = குறுக்கு_மானியம்(செயல்பாடுகள், நுகர்வுகள், மொத்த_அடிப்படை,
-                                        தயாரிப்பின்_அடிப்படை, 0);
-    (தவறா(ஒப்பீட்டு_விடை)) எனில் { திரும்பு ஒப்பீட்டு_விடை; }
+// __payaZaLikkumA(செயல்பாடுகள், நுகர்வுகள், மொத்த_அடிப்படை, தயாரிப்பின்_அடிப்படை, மொத்த_மேல்நிலை, எல்லை) — செயல்பாட்டு முறைக்கு மாறுவது payaZaLikkumA__
+செயல் payaZaLikkumA(ceyalpAtukaL, nukarvukaL, moqqa_atippatY,
+                   qayArippiZ_atippatY, porutpatum_vikiqam) {
+    oppIttu_vitY = kuRukku_mAZiyam(ceyalpAtukaL, nukarvukaL, moqqa_atippatY,
+                                        qayArippiZ_atippatY, 0);
+    (தவறா(oppIttu_vitY)) எனில் { திரும்பு oppIttu_vitY; }
 
-    ஒப்பீடு = மதிப்பு(ஒப்பீட்டு_விடை);
-    (ஒப்பீடு["பாரம்பரியம்"] <= 0) எனில் { திரும்பு சரி(மெய்); }
+    oppItu = மதிப்பு(oppIttu_vitY);
+    (oppItu["pArampariyam"] <= 0) எனில் { திரும்பு சரி(மெய்); }
 
-    மாற்ற_விகிதம் = முழுமதிப்பு(ஒப்பீடு["மாற்றம்"]) * 100
-                     / ஒப்பீடு["பாரம்பரியம்"];
-    திரும்பு சரி(மாற்ற_விகிதம் > பொருட்படும்_விகிதம்);
+    mARRa_vikiqam = muzumaqippu(oppItu["mARRam"]) * 100
+                     / oppItu["pArampariyam"];
+    திரும்பு சரி(mARRa_vikiqam > porutpatum_vikiqam);
 }
 
-// மொத்தம்_மாறவில்லையா(செயல்பாட்டுத்_தொகைகள், மொத்த_மேல்நிலை)
+// __moqqam_mARavillYyA(செயல்பாட்டுத்_தொகைகள், மொத்த_மேல்நிலை)__
 //
 // __The property that must hold across every product: what activity-based__
 // __costing assigns in total is what the pools held.__
@@ -213,11 +213,11 @@
 // __redistributes rather than reduces. A system that assigns less than the pools__
 // __hold has lost overhead into an activity nobody consumes, and the difference__
 // __will reappear as an under-absorption nobody can explain.__
-// மொத்தம்_மாறவில்லையா(செயல்பாட்டுத்_தொகைகள், மொத்த_மேல்நிலை) — பகிர்ந்த பிறகும் மொத்தம் அதேதானா
-செயல் மொத்தம்_மாறவில்லையா(செயல்பாட்டுத்_தொகைகள், மொத்த_மேல்நிலை) {
-    கூட்டல் = 0;
-    ஒவ்வொரு ஒரு_தொகை இல் செயல்பாட்டுத்_தொகைகள் {
-        கூட்டல் = கூட்டல் + ஒரு_தொகை;
+// __moqqam_mARavillYyA(செயல்பாட்டுத்_தொகைகள், மொத்த_மேல்நிலை) — பகிர்ந்த பிறகும் மொத்தம் அதேதானா__
+செயல் moqqam_mARavillYyA(ceyalpAttuq_qokYkaL, moqqa_mElnilY) {
+    kUttal = 0;
+    ஒவ்வொரு oru_qokY இல் ceyalpAttuq_qokYkaL {
+        kUttal = kUttal + oru_qokY;
     }
-    திரும்பு வட்டமிடு(கூட்டல், 2) == வட்டமிடு(மொத்த_மேல்நிலை, 2);
+    திரும்பு வட்டமிடு(kUttal, 2) == வட்டமிடு(moqqa_mElnilY, 2);
 }

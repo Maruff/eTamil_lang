@@ -28,142 +28,142 @@
 // __--- Which base ---------------------------------------------------------__
 
 // __அடிப்படை_அலகுகள்() — absorb on units produced__
-// அடிப்படை_அலகுகள்() — உற்பத்தி அலகுகளின்மேல் உள்வாங்குதல்
+// __atippatY_alakukaL() — உற்பத்தி அலகுகளின்மேல் உள்வாங்குதல்__
 //
 // __The simplest base and the safest only when every unit is alike. Where a line makes several products, units charge a complex item and a trivial one the same overhead, which is the clearest form of cross-subsidy.__
-செயல் அடிப்படை_அலகுகள்()      { திரும்பு "அலகுகள்"; }
+செயல் atippatY_alakukaL()      { திரும்பு "alakukaL"; }
 // __அடிப்படை_இயந்திர_நேரம்() — absorb on machine hours__
-// அடிப்படை_இயந்திர_நேரம்() — இயந்திர நேரத்தின்மேல் உள்வாங்குதல்
+// __atippatY_iyanqira_nEram() — இயந்திர நேரத்தின்மேல் உள்வாங்குதல்__
 //
 // __The base for a machine-intensive shop, where power, depreciation and maintenance move with running time and not with headcount.__
-செயல் அடிப்படை_இயந்திர_நேரம்() { திரும்பு "இயந்திர_நேரம்"; }
+செயல் atippatY_iyanqira_nEram() { திரும்பு "இயந்திர_நேரம்"; }
 // __அடிப்படை_ஊதிய_நேரம்() — absorb on direct labour hours__
-// அடிப்படை_ஊதிய_நேரம்() — நேரடி ஊதிய நேரத்தின்மேல் உள்வாங்குதல்
+// __atippatY_Uqiya_nEram() — நேரடி ஊதிய நேரத்தின்மேல் உள்வாங்குதல்__
 //
 // __For a labour-intensive shop. Uses hours rather than wages, so a grade that is paid more does not attract more overhead for doing the same work in the same time.__
-செயல் அடிப்படை_ஊதிய_நேரம்()   { திரும்பு "ஊதிய_நேரம்"; }
+செயல் atippatY_Uqiya_nEram()   { திரும்பு "ஊதிய_நேரம்"; }
 // __அடிப்படை_நேரடி_ஊதியம்() — absorb on direct wages__
-// அடிப்படை_நேரடி_ஊதியம்() — நேரடி ஊதியத்தின்மேல் உள்வாங்குதல்
+// __atippatY_nErati_Uqiyam() — நேரடி ஊதியத்தின்மேல் உள்வாங்குதல்__
 //
 // __Hours weighted by rate. Defensible where the costly grades really are the ones that consume supervision and space, and misleading where they are not.__
-செயல் அடிப்படை_நேரடி_ஊதியம்() { திரும்பு "நேரடி_ஊதியம்"; }
+செயல் atippatY_nErati_Uqiyam() { திரும்பு "nErati_Uqiyam"; }
 // __அடிப்படை_நேரடிப்_பொருள்() — absorb on direct material cost__
-// அடிப்படை_நேரடிப்_பொருள்() — நேரடிப் பொருள் செலவின்மேல் உள்வாங்குதல்
+// __atippatY_nEratip_poruL() — நேரடிப் பொருள் செலவின்மேல் உள்வாங்குதல்__
 //
 // __The weakest of the five and kept because it is still used: material cost rarely drives factory overhead, so it mostly redistributes overhead by purchase price. Worth choosing only where handling and storage genuinely dominate.__
-செயல் அடிப்படை_நேரடிப்_பொருள்() { திரும்பு "நேரடிப்_பொருள்"; }
+செயல் atippatY_nEratip_poruL() { திரும்பு "நேரடிப்_பொருள்"; }
 
 // __அடிப்படை_செல்லுபடியா(அடிப்படை_வகை) — is this one of the five bases?__
-// அடிப்படை_செல்லுபடியா(அடிப்படை_வகை) — இது ஐந்து அடிப்படைகளில் ஒன்றா
+// __atippatY_cellupatiyA(அடிப்படை_வகை) — இது ஐந்து அடிப்படைகளில் ஒன்றா__
 //
 // __Checked when the rate is built. A mistyped base would otherwise be recorded with the rate and carried into every absorption after it, and the products would cross-subsidise silently — the failure this module's header warns about, which no variance ever reveals.__
-செயல் அடிப்படை_செல்லுபடியா(அடிப்படை_வகை) {
-    (அடிப்படை_வகை == "அலகுகள்")        எனில் { திரும்பு மெய்; }
-    (அடிப்படை_வகை == "இயந்திர_நேரம்")  எனில் { திரும்பு மெய்; }
-    (அடிப்படை_வகை == "ஊதிய_நேரம்")     எனில் { திரும்பு மெய்; }
-    (அடிப்படை_வகை == "நேரடி_ஊதியம்")   எனில் { திரும்பு மெய்; }
-    (அடிப்படை_வகை == "நேரடிப்_பொருள்") எனில் { திரும்பு மெய்; }
+செயல் atippatY_cellupatiyA(atippatY_vakY) {
+    (atippatY_vakY == "alakukaL")        எனில் { திரும்பு மெய்; }
+    (atippatY_vakY == "இயந்திர_நேரம்")  எனில் { திரும்பு மெய்; }
+    (atippatY_vakY == "ஊதிய_நேரம்")     எனில் { திரும்பு மெய்; }
+    (atippatY_vakY == "nErati_Uqiyam")   எனில் { திரும்பு மெய்; }
+    (atippatY_vakY == "நேரடிப்_பொருள்") எனில் { திரும்பு மெய்; }
     திரும்பு பொய்;
 }
 
 // __--- The rate -----------------------------------------------------------__
 
-// உள்வாங்கல்_விகிதம்(மதிப்பிட்ட_மேல்நிலை, மதிப்பிட்ட_அடிப்படை, அடிப்படை_வகை)
+// __uLvAwkal_vikiqam(மதிப்பிட்ட_மேல்நிலை, மதிப்பிட்ட_அடிப்படை, அடிப்படை_வகை)__
 //
 // __Budgeted overhead over budgeted base. Returned as a record rather than a__
 // __bare number so the base travels with it: a rate of 40 is meaningless until__
 // __you know it is 40 per machine hour and not 40 per unit.__
-// உள்வாங்கல்_விகிதம்(மதிப்பிட்ட_மேல்நிலை, மதிப்பிட்ட_அடிப்படை, அடிப்படை_வகை) — முன்கூட்டிய உள்வாங்கல் விகிதம்
-செயல் உள்வாங்கல்_விகிதம்(மதிப்பிட்ட_மேல்நிலை, மதிப்பிட்ட_அடிப்படை,
-                          அடிப்படை_வகை) {
-    (இல்லை அடிப்படை_செல்லுபடியா(அடிப்படை_வகை)) எனில் {
-        திரும்பு தவறு("அறியப்படாத அடிப்படை வகை: " & அடிப்படை_வகை);
+// __uLvAwkal_vikiqam(மதிப்பிட்ட_மேல்நிலை, மதிப்பிட்ட_அடிப்படை, அடிப்படை_வகை) — முன்கூட்டிய உள்வாங்கல் விகிதம்__
+செயல் uLvAwkal_vikiqam(maqippitta_mElnilY, maqippitta_atippatY,
+                          atippatY_vakY) {
+    (இல்லை atippatY_cellupatiyA(atippatY_vakY)) எனில் {
+        திரும்பு தவறு("அறியப்படாத அடிப்படை வகை: " & atippatY_vakY);
     }
-    (மதிப்பிட்ட_அடிப்படை <= 0) எனில் {
+    (maqippitta_atippatY <= 0) எனில் {
         திரும்பு தவறு("மதிப்பிட்ட அடிப்படை பூஜ்யம்: விகிதம் இல்லை");
     }
     திரும்பு சரி({
-        விகிதப்_பணம்: மதிப்பிட்ட_மேல்நிலை / மதிப்பிட்ட_அடிப்படை,
-        அடிப்படை_வகை: அடிப்படை_வகை
+        vikiqap_paNam: maqippitta_mElnilY / maqippitta_atippatY,
+        atippatY_vakY: atippatY_vakY
     });
 }
 
-// சதவீத_விகிதம்(மதிப்பிட்ட_மேல்நிலை, மதிப்பிட்ட_அடிப்படை)
+// __caqavIqa_vikiqam(மதிப்பிட்ட_மேல்நிலை, மதிப்பிட்ட_அடிப்படை)__
 //
 // __The same thing expressed as a percentage, which is how overhead on direct__
 // __wages or direct material is conventionally quoted — "150% of direct wages".__
-// சதவீத_விகிதம்(மதிப்பிட்ட_மேல்நிலை, மதிப்பிட்ட_அடிப்படை) — உள்வாங்கல் விகிதம், சதவீதமாக
-செயல் சதவீத_விகிதம்(மதிப்பிட்ட_மேல்நிலை, மதிப்பிட்ட_அடிப்படை) {
-    (மதிப்பிட்ட_அடிப்படை <= 0) எனில் {
+// __caqavIqa_vikiqam(மதிப்பிட்ட_மேல்நிலை, மதிப்பிட்ட_அடிப்படை) — உள்வாங்கல் விகிதம், சதவீதமாக__
+செயல் caqavIqa_vikiqam(maqippitta_mElnilY, maqippitta_atippatY) {
+    (maqippitta_atippatY <= 0) எனில் {
         திரும்பு தவறு("மதிப்பிட்ட அடிப்படை பூஜ்யம்: விகிதம் இல்லை");
     }
-    திரும்பு சரி(மதிப்பிட்ட_மேல்நிலை / மதிப்பிட்ட_அடிப்படை * 100);
+    திரும்பு சரி(maqippitta_mElnilY / maqippitta_atippatY * 100);
 }
 
 // __--- Applying it --------------------------------------------------------__
 
-// உள்வாங்கியது(விகிதத்_தொகுதி, உண்மை_அடிப்படை)
+// __uLvAwkiyaqu(விகிதத்_தொகுதி, உண்மை_அடிப்படை)__
 // __உள்வாங்கியது(விகிதத்_தொகுதி, உண்மை_அடிப்படை) — overhead charged onto actual activity__
-// உள்வாங்கியது(விகிதத்_தொகுதி, உண்மை_அடிப்படை) — உண்மைச் செயல்பாட்டின்மேல் ஏற்றப்பட்ட மேல்நிலை
+// __uLvAwkiyaqu(விகிதத்_தொகுதி, உண்மை_அடிப்படை) — உண்மைச் செயல்பாட்டின்மேல் ஏற்றப்பட்ட மேல்நிலை__
 //
 // __The budgeted rate applied to what actually happened. This is the amount that reached the jobs, and it is almost never what was spent — the difference is the over- or under-absorption below, and it is a real amount that has to be disposed of, not an error to suppress.__
-செயல் உள்வாங்கியது(விகிதத்_தொகுதி, உண்மை_அடிப்படை) {
-    திரும்பு விகிதத்_தொகுதி.விகிதப்_பணம் * உண்மை_அடிப்படை;
+செயல் uLvAwkiyaqu(vikiqaq_qokuqi, uNmY_atippatY) {
+    திரும்பு vikiqaq_qokuqi.vikiqap_paNam * uNmY_atippatY;
 }
 
 // __--- What the rate got wrong -------------------------------------------__
 
-// உள்வாங்கல்_வேறுபாடு(உள்வாங்கிய_தொகை, உண்மை_மேல்நிலை)
+// __uLvAwkal_vERupAtu(உள்வாங்கிய_தொகை, உண்மை_மேல்நிலை)__
 //
 // __Positive is over-absorption: more was charged to product than was spent, so__
 // __the period's cost is overstated and the excess is written back. Negative is__
 // __under-absorption and has to be charged. The sign convention is the same one__
 // __niyamam.qmz uses for variances — standard less actual — so the two modules__
 // __read the same way round.__
-// உள்வாங்கல்_வேறுபாடு(உள்வாங்கிய_தொகை, உண்மை_மேல்நிலை) — உள்வாங்கியதற்கும் செலவழித்ததற்கும் உள்ள வேறுபாடு
-செயல் உள்வாங்கல்_வேறுபாடு(உள்வாங்கிய_தொகை, உண்மை_மேல்நிலை) {
-    திரும்பு உள்வாங்கிய_தொகை - உண்மை_மேல்நிலை;
+// __uLvAwkal_vERupAtu(உள்வாங்கிய_தொகை, உண்மை_மேல்நிலை) — உள்வாங்கியதற்கும் செலவழித்ததற்கும் உள்ள வேறுபாடு__
+செயல் uLvAwkal_vERupAtu(uLvAwkiya_qokY, uNmY_mElnilY) {
+    திரும்பு uLvAwkiya_qokY - uNmY_mElnilY;
 }
 
-// __அதிக_உள்வாங்கலா(வேறுபாட்டுத்_தொகை) — was more absorbed than was spent?__
-// அதிக_உள்வாங்கலா(வேறுபாட்டுத்_தொகை) — செலவழித்ததை விட அதிகம் உள்வாங்கப்பட்டதா
+// __அதிக_உள்வாங்கலா(vERupAttuq_qokY) — was more absorbed than was spent?__
+// __aqika_uLvAwkalA(vERupAttuq_qokY) — செலவழித்ததை விட அதிகம் உள்வாங்கப்பட்டதா__
 //
 // __Over-absorption credits the period, because the jobs were charged with overhead the factory did not incur. Favourable as a number and not always as news: it usually means activity ran above the budget the rate was built on, and the rate is now wrong for the rest of the year.__
-செயல் அதிக_உள்வாங்கலா(வேறுபாட்டுத்_தொகை) {
-    திரும்பு வேறுபாட்டுத்_தொகை > 0;
+செயல் aqika_uLvAwkalA(vERupAttuq_qokY) {
+    திரும்பு vERupAttuq_qokY > 0;
 }
 
-// __குறை_உள்வாங்கலா(வேறுபாட்டுத்_தொகை) — was less absorbed than was spent?__
-// குறை_உள்வாங்கலா(வேறுபாட்டுத்_தொகை) — செலவழித்ததை விடக் குறைவாக உள்வாங்கப்பட்டதா
+// __குறை_உள்வாங்கலா(vERupAttuq_qokY) — was less absorbed than was spent?__
+// __kuRY_uLvAwkalA(vERupAttuq_qokY) — செலவழித்ததை விடக் குறைவாக உள்வாங்கப்பட்டதா__
 //
 // __Under-absorption is the cost that never reached a job, and it has to be written off or spread rather than left in a suspense account. Persistent under-absorption is a budgeted-activity figure that was too optimistic, not a spending problem.__
-செயல் குறை_உள்வாங்கலா(வேறுபாட்டுத்_தொகை) {
-    திரும்பு வேறுபாட்டுத்_தொகை < 0;
+செயல் kuRY_uLvAwkalA(vERupAttuq_qokY) {
+    திரும்பு vERupAttuq_qokY < 0;
 }
 
 // __--- Splitting overhead across centres ----------------------------------__
 
-// நிலையங்களுக்குப்_பகிர்(மொத்த_மேல்நிலை, எடைகள்)
+// __nilYyawkaLukkup_pakir(மொத்த_மேல்நிலை, எடைகள்)__
 //
 // __Primary apportionment: one pool of overhead spread over cost centres on some__
 // __measure — floor area for rent, headcount for canteen, machine value for__
-// __insurance. Delegated to kAcu/விகிதத்தில்_பிரி because splitting money by__
+// __insurance. Delegated to kAcu/vikiqaqqil_piri because splitting money by__
 // __weights has a rounding problem that has already been solved there: the parts__
 // __must add back to the whole exactly, and naive division does not guarantee__
 // __that. Amounts are in paise, as everywhere in kAcu.__
-// நிலையங்களுக்குப்_பகிர்(மொத்த_மேல்நிலை, எடைகள்) — மேல்நிலையை நிலையங்களுக்குப் பகிரும்
-செயல் நிலையங்களுக்குப்_பகிர்(மொத்த_மேல்நிலை_பைசா, எடைகள்) {
-    திரும்பு விகிதத்தில்_பிரி(மொத்த_மேல்நிலை_பைசா, எடைகள்);
+// __nilYyawkaLukkup_pakir(மொத்த_மேல்நிலை, எடைகள்) — மேல்நிலையை நிலையங்களுக்குப் பகிரும்__
+செயல் nilYyawkaLukkup_pakir(moqqa_mElnilY_pYcA, etYkaL) {
+    திரும்பு vikiqaqqil_piri(moqqa_mElnilY_pYcA, etYkaL);
 }
 
-// சேவையை_மறுபகிர்(சேவை_மேல்நிலை_பைசா, உற்பத்தி_எடைகள்)
+// __cEvYyY_maRupakir(சேவை_மேல்நிலை_பைசா, உற்பத்தி_எடைகள்)__
 //
 // __Secondary apportionment: a service centre's total is pushed onto production__
 // __centres, because only production centres absorb into units. Reciprocal__
 // __service — two service centres serving each other — needs simultaneous__
 // __equations and is deliberately not attempted here; apportion it manually or__
 // __use the step-down order.__
-// சேவையை_மறுபகிர்(சேவை_மேல்நிலை_பைசா, உற்பத்தி_எடைகள்) — சேவை நிலையச் செலவை உற்பத்தி நிலையங்களுக்கு மறுபகிரும்
-செயல் சேவையை_மறுபகிர்(சேவை_மேல்நிலை_பைசா, உற்பத்தி_எடைகள்) {
-    திரும்பு விகிதத்தில்_பிரி(சேவை_மேல்நிலை_பைசா, உற்பத்தி_எடைகள்);
+// __cEvYyY_maRupakir(சேவை_மேல்நிலை_பைசா, உற்பத்தி_எடைகள்) — சேவை நிலையச் செலவை உற்பத்தி நிலையங்களுக்கு மறுபகிரும்__
+செயல் cEvYyY_maRupakir(cEvY_mElnilY_pYcA, uRpaqqi_etYkaL) {
+    திரும்பு vikiqaqqil_piri(cEvY_mElnilY_pYcA, uRpaqqi_etYkaL);
 }

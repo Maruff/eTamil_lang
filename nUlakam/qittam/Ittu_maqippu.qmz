@@ -15,11 +15,11 @@
 // __Earned value supplies the missing variable, and a cost accountant already__
 // __knows the technique under another name. It is standard costing applied to a__
 // __project: a physical measure of output, valued at standard, compared with__
-// __actual cost. ஈட்டிய_மதிப்பு is the flexed budget; செலவு_வேறுபாடு is the__
-// __total cost variance; செலவுச்_செயல்திறன் is an efficiency ratio.__
+// __actual cost. Ittiya_maqippu is the flexed budget; celavu_vERupAtu is the__
+// __total cost variance; celavuc_ceyalqiRaZ is an efficiency ratio.__
 // __celavu/niyamam.qmz is the same arithmetic on a production order.__
 //
-// __One trap, and it catches everyone once: **கால_வேறுபாடு is in money, not__
+// __One trap, and it catches everyone once: **kAla_vERupAtu is in money, not__
 // __time.** A schedule variance of −85 does not mean the project is 85 short; it__
 // __means the work not yet done was budgeted at 85. Converting that to time__
 // __needs the schedule, which is pAqY.qmz, not this module.__

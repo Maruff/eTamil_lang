@@ -14,6 +14,6 @@
 // __the last date and nothing before, so the same functions work with a__
 // __one-row schedule instead of four.__
 // கருதுகோள் முறையில் ஒரே தவணை; அதே செயல்களே வேலை செய்யும்
-அச்சு நீளம்(ஒற்றைத்_தவணை_அட்டவணை());
-அச்சு ஒற்றைத்_தவணை_அட்டவணை()[0]["விகிதம்"];
-அச்சு ஒற்றைத்_தவணை_அட்டவணை()[0]["தவணை_எண்"];
+அச்சு நீளம்(oRRYq_qavaNY_attavaNY());
+அச்சு oRRYq_qavaNY_attavaNY()[0]["vikiqam"];
+அச்சு oRRYq_qavaNY_attavaNY()[0]["qavaNY_eN"];

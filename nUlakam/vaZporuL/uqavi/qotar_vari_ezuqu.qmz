@@ -6,14 +6,14 @@
 இறக்கு "../vaZporuL.qmz";
 இறக்கு "../rAspY.qmz";
 
-துறை = மதிப்பு(தொடர்_திற("sim:bus", 19200));
+quRY = மதிப்பு(qotar_qiRa("sim:bus", 19200));
 
 // __What most devices actually want. A line-oriented protocol with the newline__
 // __forgotten does not half-work — the far end simply waits for ever.__
 // பெரும்பாலான சாதனங்கள் எதிர்பார்ப்பது இதுவே
-தொடர்_வரி_எழுது(துறை, "<01,1:N:182*3A");
-தொடர்_வரி_எழுது(துறை, "<02,0:N:000*11");
+qotar_vari_ezuqu(quRY, "<01,1:N:182*3A");
+qotar_vari_ezuqu(quRY, "<02,0:N:000*11");
 
-அச்சு போலி_தொடர்_வெளியீடு("sim:bus");
+அச்சு pOli_qotar_veLiyItu("sim:bus");
 
-தொடர்_மூடு(துறை);
+qotar_mUtu(quRY);

@@ -16,5 +16,5 @@
 // __the buyer agreed. Each variance belongs to somebody, and pricing usage at__
 // __actual would move part of the buyer's result onto the shop floor.__
 // நியம விலையிலேயே; ஒவ்வொரு வேறுபாடும் ஒருவரின் பொறுப்பு
-அச்சு பொருள்_பயன்பாட்டு_வேறுபாடு(50, 1000, 1100);
-அச்சு பொருள்_பயன்பாட்டு_வேறுபாடு(50, 1000, 950);
+அச்சு poruL_payaZpAttu_vERupAtu(50, 1000, 1100);
+அச்சு poruL_payaZpAttu_vERupAtu(50, 1000, 950);

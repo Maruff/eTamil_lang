@@ -13,6 +13,6 @@
 // __The tax charge in the profit and loss account, which is why it is never the__
 // __same as the tax paid.__
 // இலாப நட்டக் கணக்கில் வரும் வரிச் செலவு; செலுத்திய வரி அல்ல
-அச்சு மொத்த_வரிச்_செலவு(250000, 30000);
-அச்சு மொத்த_வரிச்_செலவு(250000, 0 - 30000);
-அச்சு மொத்த_வரிச்_செலவு(250000, 0);
+அச்சு moqqa_varic_celavu(250000, 30000);
+அச்சு moqqa_varic_celavu(250000, 0 - 30000);
+அச்சு moqqa_varic_celavu(250000, 0);

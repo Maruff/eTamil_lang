@@ -9,6 +9,6 @@
 // __What a computed share has to pass through before it can be charged. Two__
 // __decimal places is as fine as money gets.__
 // கணக்கிட்ட பங்கு வசூலிக்கப்படுமுன் இதைக் கடக்க வேண்டும்
-அச்சு காசாக(100 / 3);
-அச்சு காசாக(249.999);
-அச்சு காசாக(249.5);
+அச்சு kAcAka(100 / 3);
+அச்சு kAcAka(249.999);
+அச்சு kAcAka(249.5);

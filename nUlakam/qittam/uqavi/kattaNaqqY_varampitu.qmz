@@ -14,6 +14,6 @@
 // __A minimum fee so a bad month does not leave the seller working for nothing,__
 // __and a maximum so a windfall does not pay more than the work was worth.__
 // குறைந்த கட்டணம் விற்பவரைக் காக்கும்; உச்ச கட்டணம் வாங்குபவரைக் காக்கும்
-அச்சு கட்டணத்தை_வரம்பிடு(150000, 50000, 120000);
-அச்சு கட்டணத்தை_வரம்பிடு(20000, 50000, 120000);
-அச்சு கட்டணத்தை_வரம்பிடு(80000, 50000, 120000);
+அச்சு kattaNaqqY_varampitu(150000, 50000, 120000);
+அச்சு kattaNaqqY_varampitu(20000, 50000, 120000);
+அச்சு kattaNaqqY_varampitu(80000, 50000, 120000);

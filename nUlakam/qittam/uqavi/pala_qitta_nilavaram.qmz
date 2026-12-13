@@ -9,25 +9,25 @@
 // __Three projects in the PMO book: a large red one, a small green one nearly done,__
 // __and a closed 500-hour one.__
 // பெரிய சிவப்புத் திட்டம், சிறிய பச்சைத் திட்டம், மூடிய திட்டம்
-சுருக்கங்கள் = [
-    திட்டச்_சுருக்கம்("BK-ACM-0001", "ACME", {நிறம்: "சிவப்பு", நிறைவு: 50, நிலுவைப்_பணிகள்: 2},
-        [பணி_ஆக்கு("a", "", "நடப்பில்", 50, 40, "")]),
-    திட்டச்_சுருக்கம்("BK-ACM-0002", "ACME", {நிறம்: "பச்சை", நிறைவு: 90, நிலுவைப்_பணிகள்: 0},
-        [பணி_ஆக்கு("b", "", "நடப்பில்", 90, 10, "")]),
-    திட்டச்_சுருக்கம்("BK-GLB-0003", "Globex", {நிறம்: "மூடியது", நிறைவு: 100, நிலுவைப்_பணிகள்: 0},
-        [பணி_ஆக்கு("c", "", "மூடியது", 100, 500, "")])];
-நிலவரம் = பல_திட்ட_நிலவரம்(சுருக்கங்கள்);
-அச்சு சொல்லாக்கு(நிலவரம்.திட்டங்கள்) & " திட்டம்: பச்சை " & சொல்லாக்கு(நிலவரம்.பச்சை)
-      & ", மஞ்சள் " & சொல்லாக்கு(நிலவரம்.மஞ்சள்) & ", சிவப்பு " & சொல்லாக்கு(நிலவரம்.சிவப்பு)
-      & ", மூடியது " & சொல்லாக்கு(நிலவரம்.மூடியது);
+curukkawkaL = [
+    qittac_curukkam("BK-ACM-0001", "ACME", {niRam: "civappu", niRYvu: 50, niluvYp_paNikaL: 2},
+        [paNi_Akku("a", "", "நடப்பில்", 50, 40, "")]),
+    qittac_curukkam("BK-ACM-0002", "ACME", {niRam: "paccY", niRYvu: 90, niluvYp_paNikaL: 0},
+        [paNi_Akku("b", "", "நடப்பில்", 90, 10, "")]),
+    qittac_curukkam("BK-GLB-0003", "Globex", {niRam: "mUtiyaqu", niRYvu: 100, niluvYp_paNikaL: 0},
+        [paNi_Akku("c", "", "mUtiyaqu", 100, 500, "")])];
+nilavaram = pala_qitta_nilavaram(curukkawkaL);
+அச்சு சொல்லாக்கு(nilavaram.qittawkaL) & " திட்டம்: பச்சை " & சொல்லாக்கு(nilavaram.paccY)
+      & ", மஞ்சள் " & சொல்லாக்கு(nilavaram.maWcaL) & ", சிவப்பு " & சொல்லாக்கு(nilavaram.civappu)
+      & ", மூடியது " & சொல்லாக்கு(nilavaram.mUtiyaqu);
 
 // __Weighted by hours, (50×40 + 90×10) ÷ 50 = 58, not the 70 a plain mean of 50 and__
 // __90 gives. The closed project is counted above but left out of progress and load.__
 // மணி எடையால் 58; மூடியது எண்ணப்படும், ஆனால் நிறைவிலும் மணியிலும் இல்லை
-அச்சு சொல்லாக்கு(நிலவரம்.நிறைவு) & "% நிறைவு, " & சொல்லாக்கு(நிலவரம்.மொத்த_மணி) & " மணி, "
-      & சொல்லாக்கு(நிலவரம்.நிலுவைப்_பணிகள்) & " நிலுவை";
+அச்சு சொல்லாக்கு(nilavaram.niRYvu) & "% நிறைவு, " & சொல்லாக்கு(nilavaram.moqqa_maNi) & " மணி, "
+      & சொல்லாக்கு(nilavaram.niluvYp_paNikaL) & " நிலுவை";
 
 // __Projects with no estimated hours have nothing to weight, so the plain mean is used.__
-// மணி இல்லாதபோது வெறும் சராசரி
-அச்சு பல_திட்ட_நிலவரம்([திட்டச்_சுருக்கம்("P1", "ACME", {நிறம்: "பச்சை", நிறைவு: 20, நிலுவைப்_பணிகள்: 0}, []),
-                         திட்டச்_சுருக்கம்("P2", "ACME", {நிறம்: "பச்சை", நிறைவு: 60, நிலுவைப்_பணிகள்: 0}, [])]).நிறைவு;
+// __மணி இல்லாதபோது வெறும் carAcari__
+அச்சு pala_qitta_nilavaram([qittac_curukkam("P1", "ACME", {niRam: "paccY", niRYvu: 20, niluvYp_paNikaL: 0}, []),
+                         qittac_curukkam("P2", "ACME", {niRam: "paccY", niRYvu: 60, niluvYp_paNikaL: 0}, [])]).niRYvu;

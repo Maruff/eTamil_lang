@@ -11,13 +11,13 @@
 இறக்கு "../Ittu_maqippu.qmz";
 இறக்கு "../oppanqa_vakY.qmz";
 
-செயல்கள் = [செயல்_ஆக்கு("A", 3, []),
-             செயல்_ஆக்கு("B", 4, ["A"]),
-             செயல்_ஆக்கு("C", 2, ["A"]),
-             செயல்_ஆக்கு("D", 5, ["B", "C"])];
+ceyalkaL = [ceyal_Akku("A", 3, []),
+             ceyal_Akku("B", 4, ["A"]),
+             ceyal_Akku("C", 2, ["A"]),
+             ceyal_Akku("D", 5, ["B", "C"])];
 
 // __The other direction, which the backward pass needs and which nothing in__
 // __the data records: a predecessor list has to be read the wrong way round.__
 // பின்னோக்கிய கடப்புக்குத் தேவை; தரவில் இது நேரடியாக இல்லை
-அச்சு நீளம்(வழித்தோன்றல்கள்(செயல்கள், "A"));
-அச்சு நீளம்(வழித்தோன்றல்கள்(செயல்கள், "D"));
+அச்சு நீளம்(vaziqqOZRalkaL(ceyalkaL, "A"));
+அச்சு நீளம்(vaziqqOZRalkaL(ceyalkaL, "D"));

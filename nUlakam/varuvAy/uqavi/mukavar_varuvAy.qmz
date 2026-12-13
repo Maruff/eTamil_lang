@@ -12,12 +12,12 @@
 
 // __Net. The same transaction, and a fifteenth of the revenue.__
 // நிகரமாக; அதே பரிவர்த்தனை, வருவாய் பதினைந்தில் ஒரு பங்கு
-விடை = முகவர்_வருவாய்(1000000, 850000);
-அச்சு விடை["வருவாய்"];
-அச்சு விடை["விற்பனைச்_செலவு"];
+vitY = mukavar_varuvAy(1000000, 850000);
+அச்சு vitY["varuvAy"];
+அச்சு vitY["viRpaZYc_celavu"];
 
 // __The profit is identical either way, which is what makes this so tempting__
 // __to get wrong: nothing on the bottom line changes.__
-// லாபம் இரு வழியிலும் ஒன்றே; அதனாலேயே இதைத் தவறாகச் செய்வது எளிது
-அச்சு விடை["லாபம்"];
-அச்சு முதன்மை_வருவாய்(1000000, 850000)["லாபம்"];
+// __lApam இரு வழியிலும் ஒன்றே; அதனாலேயே இதைத் தவறாகச் செய்வது எளிது__
+அச்சு vitY["lApam"];
+அச்சு muqaZmY_varuvAy(1000000, 850000)["lApam"];

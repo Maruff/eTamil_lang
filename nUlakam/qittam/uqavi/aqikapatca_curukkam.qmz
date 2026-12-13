@@ -15,8 +15,8 @@
 // __done faster however much is spent, which is the limit a schedule squeeze__
 // __runs into.__
 // இதற்கு மேல் எவ்வளவு செலவழித்தாலும் வேகமாக முடியாது
-அச்சு அதிகபட்ச_சுருக்கம்(செயல்_நேர_செலவு("A", 10, 100000, 7, 130000));
+அச்சு aqikapatca_curukkam(ceyal_nEra_celavu("A", 10, 100000, 7, 130000));
 
 // __An activity that cannot be crashed at all offers nothing.__
 // சுருக்கவே முடியாத செயல் ஒன்றும் தருவதில்லை
-அச்சு அதிகபட்ச_சுருக்கம்(செயல்_நேர_செலவு("B", 5, 50000, 5, 50000));
+அச்சு aqikapatca_curukkam(ceyal_nEra_celavu("B", 5, 50000, 5, 50000));

@@ -14,130 +14,130 @@
 இறக்கு "../atippatY/kaNiqam.qmz";
 இறக்கு "../atippatY/aNi.qmz";
 
-// வரிசை_ஆக்கு(கணக்கு_குறி, பற்று_தொகை, வரவு_தொகை)
+// __varicY_Akku(கணக்கு_குறி, பற்று_தொகை, வரவு_தொகை)__
 // __வரிசை_ஆக்கு(கணக்கு_குறி, பற்று_தொகை, வரவு_தொகை) — one line of a journal entry__
-// வரிசை_ஆக்கு(கணக்கு_குறி, பற்று_தொகை, வரவு_தொகை) — நாட்குறிப்புப் பதிவின் ஒரு வரிசை
+// __varicY_Akku(கணக்கு_குறி, பற்று_தொகை, வரவு_தொகை) — நாட்குறிப்புப் பதிவின் ஒரு வரிசை__
 //
 // __Both amounts are carried, not a single signed figure with a side flag. A line is conventionally one or the other, but holding both means the totals below add without knowing the convention, and a line that somehow has two is visible rather than silently netted.__
-செயல் வரிசை_ஆக்கு(கணக்கு_குறி, பற்று_தொகை, வரவு_தொகை) {
+செயல் varicY_Akku(kaNakku_kuRi, paRRu_qokY, varavu_qokY) {
     திரும்பு {
-        கணக்கு_குறி: கணக்கு_குறி,
-        பற்று_தொகை: பற்று_தொகை,
-        வரவு_தொகை: வரவு_தொகை
+        kaNakku_kuRi: kaNakku_kuRi,
+        paRRu_qokY: paRRu_qokY,
+        varavu_qokY: varavu_qokY
     };
 }
 
 // __பற்று(கணக்கு_குறி, தொகை) / வரவு(கணக்கு_குறி, தொகை) — the readable forms__
-// பற்று_வரிசை(கணக்கு_குறி, தொகை_மதிப்பு) — பற்று வரிசை
-செயல் பற்று_வரிசை(கணக்கு_குறி, தொகை_மதிப்பு) {
-    திரும்பு வரிசை_ஆக்கு(கணக்கு_குறி, தொகை_மதிப்பு, 0);
+// __paRRu_varicY(கணக்கு_குறி, தொகை_மதிப்பு) — பற்று வரிசை__
+செயல் paRRu_varicY(kaNakku_kuRi, qokY_maqippu) {
+    திரும்பு varicY_Akku(kaNakku_kuRi, qokY_maqippu, 0);
 }
 
 // __வரவு_வரிசை(கணக்கு_குறி, தொகை_மதிப்பு) — a credit line__
-// வரவு_வரிசை(கணக்கு_குறி, தொகை_மதிப்பு) — வரவு வரிசை
+// __varavu_varicY(கணக்கு_குறி, தொகை_மதிப்பு) — வரவு வரிசை__
 //
-// __The credit half of the pair with பற்று_வரிசை. Writing the two sides through named helpers rather than positional zeroes is what stops the commonest journal mistake, which is not an unbalanced entry but a balanced one posted the wrong way round.__
-செயல் வரவு_வரிசை(கணக்கு_குறி, தொகை_மதிப்பு) {
-    திரும்பு வரிசை_ஆக்கு(கணக்கு_குறி, 0, தொகை_மதிப்பு);
+// __The credit half of the pair with paRRu_varicY. Writing the two sides through named helpers rather than positional zeroes is what stops the commonest journal mistake, which is not an unbalanced entry but a balanced one posted the wrong way round.__
+செயல் varavu_varicY(kaNakku_kuRi, qokY_maqippu) {
+    திரும்பு varicY_Akku(kaNakku_kuRi, 0, qokY_maqippu);
 }
 
-// பரிவர்த்தனை_ஆக்கு(ஒரு_எண், நாள், விவரம், வரிசைகள்)
+// __parivarqqaZY_Akku(ஒரு_எண், நாள், விவரம், வரிசைகள்)__
 // __பரிவர்த்தனை_ஆக்கு(பரிவர்த்தனை_எண், நாள், விவரம், வரிசைகள்) — assemble one transaction__
-// பரிவர்த்தனை_ஆக்கு(பரிவர்த்தனை_எண், நாள், விவரம், வரிசைகள்) — ஒரு பரிவர்த்தனையை உருவாக்கும்
+// __parivarqqaZY_Akku(பரிவர்த்தனை_எண், நாள், விவரம், வரிசைகள்) — ஒரு பரிவர்த்தனையை உருவாக்கும்__
 //
 // __Builds it; it does not post it. The balance check belongs to posting, so a caller can construct an entry, inspect it and amend it before the ledger ever sees it — and what the ledger accepts is still only what balances.__
-செயல் பரிவர்த்தனை_ஆக்கு(பரிவர்த்தனை_எண், நாள், விவரம், வரிசைகள்) {
+செயல் parivarqqaZY_Akku(parivarqqaZY_eN, nAL, vivaram, varicYkaL) {
     திரும்பு {
-        பரிவர்த்தனை_எண்: பரிவர்த்தனை_எண்,
-        நாள்: நாள்,
-        விவரம்: விவரம்,
-        வரிசைகள்: வரிசைகள்
+        parivarqqaZY_eN: parivarqqaZY_eN,
+        nAL: nAL,
+        vivaram: vivaram,
+        varicYkaL: varicYkaL
     };
 }
 
-// __மொத்த_பற்று / மொத்த_வரவு over a transaction's lines__
-// மொத்த_பற்று(வரிசைகள்) — ஒரு பரிவர்த்தனையின் பற்றுகள் கூட்டியது
-செயல் மொத்த_பற்று(வரிசைகள்) {
-    மொத்தம் = 0;
-    ஒவ்வொரு ஒரு_வரிசை இல் வரிசைகள் {
-        மொத்தம் = மொத்தம் + ஒரு_வரிசை.பற்று_தொகை;
+// __மொத்த_பற்று / moqqa_varavu over a transaction's lines__
+// __moqqa_paRRu(வரிசைகள்) — ஒரு பரிவர்த்தனையின் பற்றுகள் கூட்டியது__
+செயல் moqqa_paRRu(varicYkaL) {
+    moqqam = 0;
+    ஒவ்வொரு oru_varicY இல் varicYkaL {
+        moqqam = moqqam + oru_varicY.paRRu_qokY;
     }
-    திரும்பு மொத்தம்;
+    திரும்பு moqqam;
 }
 
 // __மொத்த_வரவு(வரிசைகள்) — the credits of one transaction, added up__
-// மொத்த_வரவு(வரிசைகள்) — ஒரு பரிவர்த்தனையின் வரவுகள் கூட்டியது
+// __moqqa_varavu(வரிசைகள்) — ஒரு பரிவர்த்தனையின் வரவுகள் கூட்டியது__
 //
-// __Compared against மொத்த_பற்று to decide whether the entry balances. Computed over the lines as given rather than accumulated as they are added, so the check cannot be fooled by an entry assembled in an unusual order.__
-செயல் மொத்த_வரவு(வரிசைகள்) {
-    மொத்தம் = 0;
-    ஒவ்வொரு ஒரு_வரிசை இல் வரிசைகள் {
-        மொத்தம் = மொத்தம் + ஒரு_வரிசை.வரவு_தொகை;
+// __Compared against moqqa_paRRu to decide whether the entry balances. Computed over the lines as given rather than accumulated as they are added, so the check cannot be fooled by an entry assembled in an unusual order.__
+செயல் moqqa_varavu(varicYkaL) {
+    moqqam = 0;
+    ஒவ்வொரு oru_varicY இல் varicYkaL {
+        moqqam = moqqam + oru_varicY.varavu_qokY;
     }
-    திரும்பு மொத்தம்;
+    திரும்பு moqqam;
 }
 
 // __சமநிலையா(பரிவர்த்தனை) — do the two sides agree?__
-// சமநிலையா(பரிவர்த்தனை) — இரு பக்கமும் ஒத்துப்போகிறதா
-செயல் சமநிலையா(பரிவர்த்தனை) {
-    திரும்பு மொத்த_பற்று(பரிவர்த்தனை.வரிசைகள்) == மொத்த_வரவு(பரிவர்த்தனை.வரிசைகள்);
+// __camanilYyA(பரிவர்த்தனை) — இரு பக்கமும் ஒத்துப்போகிறதா__
+செயல் camanilYyA(parivarqqaZY) {
+    திரும்பு moqqa_paRRu(parivarqqaZY.varicYkaL) == moqqa_varavu(parivarqqaZY.varicYkaL);
 }
 
 // __பதிவிடு(பேரேடு, பரிவர்த்தனை) — post, or refuse__
-// பதிவிடு(பேரேடு, பரிவர்த்தனை) — பேரேட்டில் பதியும்; சமநிலை இல்லையெனில் மறுக்கும்
+// __paqivitu(பேரேடு, பரிவர்த்தனை) — பேரேட்டில் பதியும்; சமநிலை இல்லையெனில் மறுக்கும்__
 //
 // __Exact decimals matter here: with f64 a transaction could be a fraction of__
 // __a paisa out and this equality would fail, or worse, silently pass.__
-செயல் பதிவிடு(பேரேடு, பரிவர்த்தனை) {
-    (நீளம்(பரிவர்த்தனை.வரிசைகள்) == 0) எனில் {
-        திரும்பு தவறு("வரிசைகள் இல்லாத பரிவர்த்தனை: " & பரிவர்த்தனை.பரிவர்த்தனை_எண்);
+செயல் paqivitu(pErEtu, parivarqqaZY) {
+    (நீளம்(parivarqqaZY.varicYkaL) == 0) எனில் {
+        திரும்பு தவறு("வரிசைகள் இல்லாத பரிவர்த்தனை: " & parivarqqaZY.parivarqqaZY_eN);
     }
-    (இல்லை சமநிலையா(பரிவர்த்தனை)) எனில் {
-        திரும்பு தவறு("சமநிலை இல்லை " & பரிவர்த்தனை.பரிவர்த்தனை_எண்
-                      & ": பற்று " & மொத்த_பற்று(பரிவர்த்தனை.வரிசைகள்)
-                      & ", வரவு " & மொத்த_வரவு(பரிவர்த்தனை.வரிசைகள்));
+    (இல்லை camanilYyA(parivarqqaZY)) எனில் {
+        திரும்பு தவறு("சமநிலை இல்லை " & parivarqqaZY.parivarqqaZY_eN
+                      & ": பற்று " & moqqa_paRRu(parivarqqaZY.varicYkaL)
+                      & ", வரவு " & moqqa_varavu(parivarqqaZY.varicYkaL));
     }
 
-    புதிய_பேரேடு = பேரேடு;
-    ஒவ்வொரு ஒரு_வரிசை இல் பரிவர்த்தனை.வரிசைகள் {
-        பதிவு = {
-            பரிவர்த்தனை_எண்: பரிவர்த்தனை.பரிவர்த்தனை_எண்,
-            நாள்: பரிவர்த்தனை.நாள்,
-            விவரம்: பரிவர்த்தனை.விவரம்,
-            கணக்கு_குறி: ஒரு_வரிசை.கணக்கு_குறி,
-            பற்று_தொகை: ஒரு_வரிசை.பற்று_தொகை,
-            வரவு_தொகை: ஒரு_வரிசை.வரவு_தொகை
+    puqiya_pErEtu = pErEtu;
+    ஒவ்வொரு oru_varicY இல் parivarqqaZY.varicYkaL {
+        paqivu = {
+            parivarqqaZY_eN: parivarqqaZY.parivarqqaZY_eN,
+            nAL: parivarqqaZY.nAL,
+            vivaram: parivarqqaZY.vivaram,
+            kaNakku_kuRi: oru_varicY.kaNakku_kuRi,
+            paRRu_qokY: oru_varicY.paRRu_qokY,
+            varavu_qokY: oru_varicY.varavu_qokY
         };
-        புதிய_பேரேடு = இணை(புதிய_பேரேடு, பதிவு);
+        puqiya_pErEtu = இணை(puqiya_pErEtu, paqivu);
     }
-    திரும்பு சரி(புதிய_பேரேடு);
+    திரும்பு சரி(puqiya_pErEtu);
 }
 
-// கணக்கு_இருப்பு(பேரேடு, கணக்கு_குறி, வகை)
+// __kaNakku_iruppu(பேரேடு, கணக்கு_குறி, வகை)__
 //
 // __Returned in the account's own normal direction, so an asset with more__
 // __debits than credits reads positive, and so does a liability with more__
 // __credits than debits.__
-// கணக்கு_இருப்பு(பேரேடு, கணக்கு_குறி, வகை) — ஒரு கணக்கின் இருப்பு
-செயல் கணக்கு_இருப்பு(பேரேடு, கணக்கு_குறி, கணக்கு_வகை) {
-    பற்று_மொத்தம் = 0;
-    வரவு_மொத்தம் = 0;
-    ஒவ்வொரு பதிவு இல் பேரேடு {
-        (பதிவு.கணக்கு_குறி == கணக்கு_குறி) எனில் {
-            பற்று_மொத்தம் = பற்று_மொத்தம் + பதிவு.பற்று_தொகை;
-            வரவு_மொத்தம் = வரவு_மொத்தம் + பதிவு.வரவு_தொகை;
+// __kaNakku_iruppu(பேரேடு, கணக்கு_குறி, வகை) — ஒரு கணக்கின் இருப்பு__
+செயல் kaNakku_iruppu(pErEtu, kaNakku_kuRi, kaNakku_vakY) {
+    paRRu_moqqam = 0;
+    varavu_moqqam = 0;
+    ஒவ்வொரு paqivu இல் pErEtu {
+        (paqivu.kaNakku_kuRi == kaNakku_kuRi) எனில் {
+            paRRu_moqqam = paRRu_moqqam + paqivu.paRRu_qokY;
+            varavu_moqqam = varavu_moqqam + paqivu.varavu_qokY;
         }
     }
-    (பற்று_இயல்பா(கணக்கு_வகை)) எனில் {
-        திரும்பு பற்று_மொத்தம் - வரவு_மொத்தம்;
+    (paRRu_iyalpA(kaNakku_vakY)) எனில் {
+        திரும்பு paRRu_moqqam - varavu_moqqam;
     }
-    திரும்பு வரவு_மொத்தம் - பற்று_மொத்தம்;
+    திரும்பு varavu_moqqam - paRRu_moqqam;
 }
 
 // __கணக்கு_பதிவுகள்(பேரேடு, கணக்கு_குறி) — the lines for one account__
-// கணக்கு_பதிவுகள்(பேரேடு, கணக்கு_குறி) — ஒரு கணக்கின் வரிசைகள்
-செயல் கணக்கு_பதிவுகள்(பேரேடு, கணக்கு_குறி) {
-    திரும்பு புலத்தால்_வடிகட்டு(பேரேடு, "கணக்கு_குறி", கணக்கு_குறி);
+// __kaNakku_paqivukaL(பேரேடு, கணக்கு_குறி) — ஒரு கணக்கின் வரிசைகள்__
+செயல் kaNakku_paqivukaL(pErEtu, kaNakku_kuRi) {
+    திரும்பு pulaqqAl_vatikattu(pErEtu, "kaNakku_kuRi", kaNakku_kuRi);
 }
 
 // __--- Period filters ---__
@@ -147,78 +147,78 @@
 // __everything up to a date, because it is cumulative by nature.__
 
 // __காலம்_வடிகட்டு(பேரேடு, காலம்) — postings within the period__
-// காலம்_வடிகட்டு(பேரேடு, காலம்) — அக்காலத்துக்குள் உள்ள பதிவுகள்
-செயல் காலம்_வடிகட்டு(பேரேடு, காலம்) {
-    விடை = [];
-    ஒவ்வொரு பதிவு இல் பேரேடு {
-        (காலத்தில்_உள்ளதா(பதிவு.நாள், காலம்)) எனில் {
-            விடை = இணை(விடை, பதிவு);
+// __kAlam_vatikattu(பேரேடு, காலம்) — அக்காலத்துக்குள் உள்ள பதிவுகள்__
+செயல் kAlam_vatikattu(pErEtu, kAlam) {
+    vitY = [];
+    ஒவ்வொரு paqivu இல் pErEtu {
+        (kAlaqqil_uLLaqA(paqivu.nAL, kAlam)) எனில் {
+            vitY = இணை(vitY, paqivu);
         }
     }
-    திரும்பு விடை;
+    திரும்பு vitY;
 }
 
 // __வரை_வடிகட்டு(பேரேடு, நாள்) — everything on or before a date__
-// வரை_வடிகட்டு(பேரேடு, நாள்) — அந்நாள் வரையிலான அனைத்தும்
-செயல் வரை_வடிகட்டு(பேரேடு, வரம்பு_நாள்) {
-    விடை = [];
-    ஒவ்வொரு பதிவு இல் பேரேடு {
-        (பதிவு.நாள் <= வரம்பு_நாள்) எனில் {
-            விடை = இணை(விடை, பதிவு);
+// __varY_vatikattu(பேரேடு, நாள்) — அந்நாள் வரையிலான அனைத்தும்__
+செயல் varY_vatikattu(pErEtu, varampu_nAL) {
+    vitY = [];
+    ஒவ்வொரு paqivu இல் pErEtu {
+        (paqivu.nAL <= varampu_nAL) எனில் {
+            vitY = இணை(vitY, paqivu);
         }
     }
-    திரும்பு விடை;
+    திரும்பு vitY;
 }
 
-// பரிவர்த்தனை_தொகை(பேரேடு, பரிவர்த்தனை_எண், கணக்கு_குறி)
+// __parivarqqaZY_qokY(பேரேடு, பரிவர்த்தனை_எண், கணக்கு_குறி)__
 // __The amount one transaction put on one account, in that account's normal__
 // __direction. Clearing needs this to know what an invoice was worth.__
-// பரிவர்த்தனை_தொகை(பேரேடு, பரிவர்த்தனை_எண், கணக்கு_குறி) — ஒரு பரிவர்த்தனையில் ஒரு கணக்கின் தொகை
-செயல் பரிவர்த்தனை_தொகை(பேரேடு, பரிவர்த்தனை_எண், கணக்கு_குறி, கணக்கு_வகை) {
-    பற்று_மொத்தம் = 0;
-    வரவு_மொத்தம் = 0;
-    ஒவ்வொரு பதிவு இல் பேரேடு {
-        (பதிவு.பரிவர்த்தனை_எண் == பரிவர்த்தனை_எண்
-         மற்றும் பதிவு.கணக்கு_குறி == கணக்கு_குறி) எனில் {
-            பற்று_மொத்தம் = பற்று_மொத்தம் + பதிவு.பற்று_தொகை;
-            வரவு_மொத்தம் = வரவு_மொத்தம் + பதிவு.வரவு_தொகை;
+// __parivarqqaZY_qokY(பேரேடு, பரிவர்த்தனை_எண், கணக்கு_குறி) — ஒரு பரிவர்த்தனையில் ஒரு கணக்கின் தொகை__
+செயல் parivarqqaZY_qokY(pErEtu, parivarqqaZY_eN, kaNakku_kuRi, kaNakku_vakY) {
+    paRRu_moqqam = 0;
+    varavu_moqqam = 0;
+    ஒவ்வொரு paqivu இல் pErEtu {
+        (paqivu.parivarqqaZY_eN == parivarqqaZY_eN
+         மற்றும் paqivu.kaNakku_kuRi == kaNakku_kuRi) எனில் {
+            paRRu_moqqam = paRRu_moqqam + paqivu.paRRu_qokY;
+            varavu_moqqam = varavu_moqqam + paqivu.varavu_qokY;
         }
     }
-    (பற்று_இயல்பா(கணக்கு_வகை)) எனில் {
-        திரும்பு பற்று_மொத்தம் - வரவு_மொத்தம்;
+    (paRRu_iyalpA(kaNakku_vakY)) எனில் {
+        திரும்பு paRRu_moqqam - varavu_moqqam;
     }
-    திரும்பு வரவு_மொத்தம் - பற்று_மொத்தம்;
+    திரும்பு varavu_moqqam - paRRu_moqqam;
 }
 
-// பரிவர்த்தனை_நாள்(பேரேடு, பரிவர்த்தனை_எண்)
+// __parivarqqaZY_nAL(பேரேடு, பரிவர்த்தனை_எண்)__
 // __பரிவர்த்தனை_நாள்(பேரேடு, பரிவர்த்தனை_எண்) — the date a transaction was posted on__
-// பரிவர்த்தனை_நாள்(பேரேடு, பரிவர்த்தனை_எண்) — பரிவர்த்தனை பதிவான நாள்
+// __parivarqqaZY_nAL(பேரேடு, பரிவர்த்தனை_எண்) — பரிவர்த்தனை பதிவான நாள்__
 //
 // __சரி with the date, or தவறு for a number that is not in the ledger. Needed because the ledger is append-only and flat: the date lives on the entry, and a period report has to ask rather than assume the order of posting matches the order of dates.__
-செயல் பரிவர்த்தனை_நாள்(பேரேடு, பரிவர்த்தனை_எண்) {
-    ஒவ்வொரு பதிவு இல் பேரேடு {
-        (பதிவு.பரிவர்த்தனை_எண் == பரிவர்த்தனை_எண்) எனில் {
-            திரும்பு சரி(பதிவு.நாள்);
+செயல் parivarqqaZY_nAL(pErEtu, parivarqqaZY_eN) {
+    ஒவ்வொரு paqivu இல் pErEtu {
+        (paqivu.parivarqqaZY_eN == parivarqqaZY_eN) எனில் {
+            திரும்பு சரி(paqivu.nAL);
         }
     }
-    திரும்பு தவறு("பரிவர்த்தனை காணவில்லை: " & பரிவர்த்தனை_எண்);
+    திரும்பு தவறு("பரிவர்த்தனை காணவில்லை: " & parivarqqaZY_eN);
 }
 
 // __பரிவர்த்தனை_எண்கள்(பேரேடு, கணக்கு_குறி) — distinct transactions touching__
-// பரிவர்த்தனை_எண்கள்(பேரேடு, கணக்கு_குறி) — அக்கணக்கைத் தொடும் வேறுபட்ட பரிவர்த்தனைகள்
+// __parivarqqaZY_eNkaL(பேரேடு, கணக்கு_குறி) — அக்கணக்கைத் தொடும் வேறுபட்ட பரிவர்த்தனைகள்__
 // __an account, in the order they were posted__
-செயல் பரிவர்த்தனை_எண்கள்(பேரேடு, கணக்கு_குறி) {
-    விடை = [];
-    ஒவ்வொரு பதிவு இல் பேரேடு {
-        (பதிவு.கணக்கு_குறி == கணக்கு_குறி) எனில் {
-            ஏற்கனவே = பொய்;
-            ஒவ்வொரு ஒரு_எண் இல் விடை {
-                (ஒரு_எண் == பதிவு.பரிவர்த்தனை_எண்) எனில் { ஏற்கனவே = மெய்; }
+செயல் parivarqqaZY_eNkaL(pErEtu, kaNakku_kuRi) {
+    vitY = [];
+    ஒவ்வொரு paqivu இல் pErEtu {
+        (paqivu.kaNakku_kuRi == kaNakku_kuRi) எனில் {
+            ERkaZavE = பொய்;
+            ஒவ்வொரு oru_eN இல் vitY {
+                (oru_eN == paqivu.parivarqqaZY_eN) எனில் { ERkaZavE = மெய்; }
             }
-            (இல்லை ஏற்கனவே) எனில் {
-                விடை = இணை(விடை, பதிவு.பரிவர்த்தனை_எண்);
+            (இல்லை ERkaZavE) எனில் {
+                vitY = இணை(vitY, paqivu.parivarqqaZY_eN);
             }
         }
     }
-    திரும்பு விடை;
+    திரும்பு vitY;
 }

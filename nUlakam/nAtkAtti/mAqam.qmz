@@ -12,36 +12,36 @@
 இறக்கு "../atippatY/col.qmz";
 இறக்கு "caripArppu.qmz";
 
-// மாத_முதல்(ஒரு_நாள்) / மாத_இறுதி(ஒரு_நாள்)
-// மாத_முதல்(ஒரு_நாள்) — அம்மாதத்தின் முதல் நாள்
+// __mAqa_muqal(ஒரு_நாள்) / mAqa_iRuqi(ஒரு_நாள்)__
+// __mAqa_muqal(ஒரு_நாள்) — அம்மாதத்தின் முதல் நாள்__
 // __மாத_முதல்(ஒரு_நாள்) — the first of that month__
 //
-// __Always day 1, so it needs no length lookup. Together with மாத_இறுதி it gives the period boundaries that a monthly report, an ageing bucket or an interest rest is computed between.__
-செயல் மாத_முதல்(ஒரு_நாள்) {
-    திரும்பு நாளாக_வடிவமை(ஆண்டைப்_பெறு(ஒரு_நாள்),
-                            மாதத்தைப்_பெறு(ஒரு_நாள்), 1);
+// __Always day 1, so it needs no length lookup. Together with mAqa_iRuqi it gives the period boundaries that a monthly report, an ageing bucket or an interest rest is computed between.__
+செயல் mAqa_muqal(oru_nAL) {
+    திரும்பு nALAka_vativamY(ANtYp_peRu(oru_nAL),
+                            mAqaqqYp_peRu(oru_nAL), 1);
 }
 
 // __மாத_இறுதி(ஒரு_நாள்) — the last day of that month__
-// மாத_இறுதி(ஒரு_நாள்) — அம்மாதத்தின் இறுதி நாள்
+// __mAqa_iRuqi(ஒரு_நாள்) — அம்மாதத்தின் இறுதி நாள்__
 //
-// __Asks மாத_நாட்கள் rather than adding a month and stepping back a day, which would go wrong from the 29th, 30th and 31st. The end of January reached by shifting a month from 31 January is not 28 February in most libraries, and this is the source of the classic month-end bug.__
-செயல் மாத_இறுதி(ஒரு_நாள்) {
-    ஆண்டு_மதிப்பு = ஆண்டைப்_பெறு(ஒரு_நாள்);
-    மாத_மதிப்பு = மாதத்தைப்_பெறு(ஒரு_நாள்);
-    திரும்பு நாளாக_வடிவமை(ஆண்டு_மதிப்பு, மாத_மதிப்பு,
-                            மாத_நாட்கள்(ஆண்டு_மதிப்பு, மாத_மதிப்பு));
+// __Asks mAqa_nAtkaL rather than adding a month and stepping back a day, which would go wrong from the 29th, 30th and 31st. The end of January reached by shifting a month from 31 January is not 28 February in most libraries, and this is the source of the classic month-end bug.__
+செயல் mAqa_iRuqi(oru_nAL) {
+    ANtu_maqippu = ANtYp_peRu(oru_nAL);
+    mAqa_maqippu = mAqaqqYp_peRu(oru_nAL);
+    திரும்பு nALAka_vativamY(ANtu_maqippu, mAqa_maqippu,
+                            mAqa_nAtkaL(ANtu_maqippu, mAqa_maqippu));
 }
 
 // __மாத_இறுதியா(ஒரு_நாள்) — is this the last day of its month?__
-// மாத_இறுதியா(ஒரு_நாள்) — இது அம்மாதத்தின் இறுதி நாளா
+// __mAqa_iRuqiyA(ஒரு_நாள்) — இது அம்மாதத்தின் இறுதி நாளா__
 //
 // __The test a month-end rule needs: a schedule that falls on the end of the month has to land on the 28th, 30th or 31st depending on where it is, and a fixed day number cannot express that.__
-செயல் மாத_இறுதியா(ஒரு_நாள்) {
-    திரும்பு ஒரு_நாள் == மாத_இறுதி(ஒரு_நாள்);
+செயல் mAqa_iRuqiyA(oru_nAL) {
+    திரும்பு oru_nAL == mAqa_iRuqi(oru_nAL);
 }
 
-// மாதங்களைக்_கூட்டு(ஒரு_நாள், மாத_எண்ணிக்கை)
+// __mAqawkaLYk_kUttu(ஒரு_நாள், மாத_எண்ணிக்கை)__
 //
 // __Adding a month is not adding thirty days, and the difference is the last few__
 // __days of every long month. The 31st of January plus one month is the 28th of__
@@ -56,30 +56,30 @@
 // __Always count from the original.__
 //
 // __A negative count subtracts.__
-// மாதங்களைக்_கூட்டு(ஒரு_நாள், மாத_எண்ணிக்கை) — நாளுடன் மாதங்களைக் கூட்டும்
-செயல் மாதங்களைக்_கூட்டு(ஒரு_நாள், மாத_எண்ணிக்கை) {
-    ஆண்டு_மதிப்பு = ஆண்டைப்_பெறு(ஒரு_நாள்);
-    மாத_மதிப்பு = மாதத்தைப்_பெறு(ஒரு_நாள்);
-    நாள்_மதிப்பு = நாளைப்_பெறு(ஒரு_நாள்);
+// __mAqawkaLYk_kUttu(ஒரு_நாள், மாத_எண்ணிக்கை) — நாளுடன் மாதங்களைக் கூட்டும்__
+செயல் mAqawkaLYk_kUttu(oru_nAL, mAqa_eNNikkY) {
+    ANtu_maqippu = ANtYp_peRu(oru_nAL);
+    mAqa_maqippu = mAqaqqYp_peRu(oru_nAL);
+    nAL_maqippu = nALYp_peRu(oru_nAL);
 
-    // __Count months from year zero so that மீதி never sees a negative.__
-    ஓட்டு_மாதம் = ஆண்டு_மதிப்பு * 12 + (மாத_மதிப்பு - 1) + மாத_எண்ணிக்கை;
-    புது_ஆண்டு = தரை(ஓட்டு_மாதம் / 12);
-    புது_மாதம் = மீதி(ஓட்டு_மாதம், 12) + 1;
+    // __Count months from year zero so that mIqi never sees a negative.__
+    Ottu_mAqam = ANtu_maqippu * 12 + (mAqa_maqippu - 1) + mAqa_eNNikkY;
+    puqu_ANtu = தரை(Ottu_mAqam / 12);
+    puqu_mAqam = mIqi(Ottu_mAqam, 12) + 1;
 
-    உச்ச_நாள் = மாத_நாட்கள்(புது_ஆண்டு, புது_மாதம்);
-    (நாள்_மதிப்பு > உச்ச_நாள்) எனில் { நாள்_மதிப்பு = உச்ச_நாள்; }
+    ucca_nAL = mAqa_nAtkaL(puqu_ANtu, puqu_mAqam);
+    (nAL_maqippu > ucca_nAL) எனில் { nAL_maqippu = ucca_nAL; }
 
-    திரும்பு நாளாக_வடிவமை(புது_ஆண்டு, புது_மாதம், நாள்_மதிப்பு);
+    திரும்பு nALAka_vativamY(puqu_ANtu, puqu_mAqam, nAL_maqippu);
 }
 
-// ஆண்டுகளைக்_கூட்டு(ஒரு_நாள், ஆண்டு_எண்ணிக்கை)
+// __ANtukaLYk_kUttu(ஒரு_நாள், ஆண்டு_எண்ணிக்கை)__
 //
 // __Through months, so that the 29th of February clamps to the 28th in a common__
 // __year instead of becoming the 1st of March.__
-// ஆண்டுகளைக்_கூட்டு(ஒரு_நாள், ஆண்டு_எண்ணிக்கை) — நாளுடன் ஆண்டுகளைக் கூட்டும்
-செயல் ஆண்டுகளைக்_கூட்டு(ஒரு_நாள், ஆண்டு_எண்ணிக்கை) {
-    திரும்பு மாதங்களைக்_கூட்டு(ஒரு_நாள், ஆண்டு_எண்ணிக்கை * 12);
+// __ANtukaLYk_kUttu(ஒரு_நாள், ஆண்டு_எண்ணிக்கை) — நாளுடன் ஆண்டுகளைக் கூட்டும்__
+செயல் ANtukaLYk_kUttu(oru_nAL, ANtu_eNNikkY) {
+    திரும்பு mAqawkaLYk_kUttu(oru_nAL, ANtu_eNNikkY * 12);
 }
 
 // =========================================================================
@@ -87,7 +87,7 @@
 // =========================================================================
 //
 // __முடிந்த_மாதங்கள்(தொடக்கம், முடிவு) — whole months completed__
-// முடிந்த_மாதங்கள்(தொடக்கம், முடிவு) — முழுமையாக முடிந்த மாதங்கள்
+// __mutinqa_mAqawkaL(தொடக்கம், முடிவு) — முழுமையாக முடிந்த மாதங்கள்__
 //
 // __The count of calendar months from one date to another, ignoring the part__
 // __month at the end. Gratuity, a period of holding, a loan tenor and a notice__
@@ -98,34 +98,34 @@
 // __because the 28th is as late as February goes — clamping made the target__
 // __date, so the target date counts as reached. Without that rule, a monthly__
 // __obligation starting on the 31st would never complete a month in February.__
-// முடிந்த_மாதங்கள்(தொடக்கம், முடிவு) — முற்றுப்பெற்ற நாட்காட்டி மாதங்கள்; நாட்களை முப்பதால் வகுத்தல் அல்ல
-செயல் முடிந்த_மாதங்கள்(தொடக்கம், முடிவு) {
-    (நாள்_வேறுபாடு(தொடக்கம், முடிவு) <= 0) எனில் { திரும்பு 0; }
+// __mutinqa_mAqawkaL(தொடக்கம், முடிவு) — முற்றுப்பெற்ற நாட்காட்டி மாதங்கள்; நாட்களை முப்பதால் வகுத்தல் அல்ல__
+செயல் mutinqa_mAqawkaL(qotakkam, mutivu) {
+    (நாள்_வேறுபாடு(qotakkam, mutivu) <= 0) எனில் { திரும்பு 0; }
 
-    கச்சா = (ஆண்டைப்_பெறு(முடிவு) * 12 + மாதத்தைப்_பெறு(முடிவு))
-             - (ஆண்டைப்_பெறு(தொடக்கம்) * 12 + மாதத்தைப்_பெறு(தொடக்கம்));
+    kaccA = (ANtYp_peRu(mutivu) * 12 + mAqaqqYp_peRu(mutivu))
+             - (ANtYp_peRu(qotakkam) * 12 + mAqaqqYp_peRu(qotakkam));
 
     // __The day of the month has not come round yet, unless the month ran out__
     // __first — in which case its last day is the day it came round on.__
-    (நாளைப்_பெறு(முடிவு) < நாளைப்_பெறு(தொடக்கம்)
-     மற்றும் இல்லை மாத_இறுதியா(முடிவு)) எனில் {
-        கச்சா = கச்சா - 1;
+    (nALYp_peRu(mutivu) < nALYp_peRu(qotakkam)
+     மற்றும் இல்லை mAqa_iRuqiyA(mutivu)) எனில் {
+        kaccA = kaccA - 1;
     }
-    (கச்சா < 0) எனில் { திரும்பு 0; }
-    திரும்பு கச்சா;
+    (kaccA < 0) எனில் { திரும்பு 0; }
+    திரும்பு kaccA;
 }
 
 // __முடிந்த_ஆண்டுகள்(தொடக்கம், முடிவு) — whole years completed__
-// முடிந்த_ஆண்டுகள்(தொடக்கம், முடிவு) — முழுமையாக முடிந்த ஆண்டுகள்
+// __mutinqa_ANtukaL(தொடக்கம், முடிவு) — முழுமையாக முடிந்த ஆண்டுகள்__
 //
 // __Somebody's age, and the number of completed years of service that gratuity__
 // __is paid on.__
-செயல் முடிந்த_ஆண்டுகள்(தொடக்கம், முடிவு) {
-    திரும்பு தரை(முடிந்த_மாதங்கள்(தொடக்கம், முடிவு) / 12);
+செயல் mutinqa_ANtukaL(qotakkam, mutivu) {
+    திரும்பு தரை(mutinqa_mAqawkaL(qotakkam, mutivu) / 12);
 }
 
 // __பகுதி_மாதங்கள்(தொடக்கம், முடிவு) — months, counting a part month as whole__
-// பகுதி_மாதங்கள்(தொடக்கம், முடிவு) — முழு மாதங்களுக்குப் பின் எஞ்சும் பகுதி
+// __pakuqi_mAqawkaL(தொடக்கம், முடிவு) — முழு மாதங்களுக்குப் பின் எஞ்சும் பகுதி__
 //
 // __This is the rule the Income Tax Act's interest sections use — "for every__
 // __month or part of a month" — and it is the reason muZvari.qmz and__
@@ -139,30 +139,30 @@
 // __full year is twelve months by this rule against thirteen by the division.__
 // __The division always overcharges and never under-charges, which is why it__
 // __survives review: nobody disputes an interest computation in their favour.__
-// பகுதி_மாதங்கள்(தொடக்கம், முடிவு) — தொடங்கிய மாதமும் சேர்ந்த நாட்காட்டி மாதங்கள்; நாட்களை முப்பதால் வகுத்து மேல்வழித்தல் அல்ல
-செயல் பகுதி_மாதங்கள்(தொடக்கம், முடிவு) {
-    (நாள்_வேறுபாடு(தொடக்கம், முடிவு) <= 0) எனில் { திரும்பு 0; }
+// __pakuqi_mAqawkaL(தொடக்கம், முடிவு) — தொடங்கிய மாதமும் சேர்ந்த நாட்காட்டி மாதங்கள்; நாட்களை முப்பதால் வகுத்து மேல்வழித்தல் அல்ல__
+செயல் pakuqi_mAqawkaL(qotakkam, mutivu) {
+    (நாள்_வேறுபாடு(qotakkam, mutivu) <= 0) எனில் { திரும்பு 0; }
 
-    முழுமை = முடிந்த_மாதங்கள்(தொடக்கம், முடிவு);
-    (மாதங்களைக்_கூட்டு(தொடக்கம், முழுமை) == முடிவு) எனில் { திரும்பு முழுமை; }
-    திரும்பு முழுமை + 1;
+    muzumY = mutinqa_mAqawkaL(qotakkam, mutivu);
+    (mAqawkaLYk_kUttu(qotakkam, muzumY) == mutivu) எனில் { திரும்பு muzumY; }
+    திரும்பு muzumY + 1;
 }
 
-// __முந்தையது(அ, ஆ) / பிந்தையது(அ, ஆ) — the earlier and the later__
-// முந்தையது(அ, ஆ) — இரு நாள்களில் முந்தியது
+// __முந்தையது(அ, ஆ) / pinqYyaqu(அ, ஆ) — the earlier and the later__
+// __munqYyaqu(அ, ஆ) — இரு நாள்களில் முந்தியது__
 //
 // __ISO-8601 text sorts chronologically, so this is a string comparison and__
 // __needs no arithmetic. That is the whole reason the format was chosen.__
-செயல் முந்தையது(அ, ஆ) {
-    (அ <= ஆ) எனில் { திரும்பு அ; }
-    திரும்பு ஆ;
+செயல் munqYyaqu(a, A) {
+    (a <= A) எனில் { திரும்பு a; }
+    திரும்பு A;
 }
 
 // __பிந்தையது(அ, ஆ) — the later of two dates__
-// பிந்தையது(அ, ஆ) — இரு நாள்களில் பிந்தியது
+// __pinqYyaqu(அ, ஆ) — இரு நாள்களில் பிந்தியது__
 //
-// __A string comparison, like முந்தையது, because ISO-8601 text sorts chronologically. Ties return அ, which matters only in that the answer is a date and not a copy — the two are equal.__
-செயல் பிந்தையது(அ, ஆ) {
-    (அ >= ஆ) எனில் { திரும்பு அ; }
-    திரும்பு ஆ;
+// __A string comparison, like munqYyaqu, because ISO-8601 text sorts chronologically. Ties return அ, which matters only in that the answer is a date and not a copy — the two are equal.__
+செயல் pinqYyaqu(a, A) {
+    (a >= A) எனில் { திரும்பு a; }
+    திரும்பு A;
 }

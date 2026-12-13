@@ -12,11 +12,11 @@
 இறக்கு "../ceyalmuRY.qmz";
 இறக்கு "../niyamam.qmz";
 
-இருப்புகள் = [{"குறி": "P1", "தொகை": 50000}];
+iruppukaL = [{"kuRi": "P1", "qokY": 50000}];
 
 // __A new list rather than a changed one, and a centre that was not there is__
 // __added — which is how each round of the re-apportionment builds up.__
 // புதிய பட்டியலே; இல்லாத நிலையம் சேர்க்கப்படும்
-புதியது = நிலையத்_தொகையைக்_கூட்டு(இருப்புகள், "P1", 10000);
-அச்சு நிலையத்_தொகையைப்_பெறு(புதியது, "P1");
-அச்சு நிலையத்_தொகையைப்_பெறு(நிலையத்_தொகையைக்_கூட்டு(இருப்புகள், "P2", 7000), "P2");
+puqiyaqu = nilYyaq_qokYyYk_kUttu(iruppukaL, "P1", 10000);
+அச்சு nilYyaq_qokYyYp_peRu(puqiyaqu, "P1");
+அச்சு nilYyaq_qokYyYp_peRu(nilYyaq_qokYyYk_kUttu(iruppukaL, "P2", 7000), "P2");

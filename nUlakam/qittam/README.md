@@ -13,30 +13,30 @@ The second half is what a PMO application runs on every day: tasks and their rol
 | File | What it holds | Functions |
 |---|---|---|
 | `Ittu_maqippu.qmz` | ஈட்டு மதிப்பு (earned value management) | — |
-| `Ittu_vERupAtu.qmz` | ஈட்டு வேறுபாடு: variances and performance indices | `செலவு_வேறுபாடு` `கால_வேறுபாடு` `கணக்கியல்_வேறுபாடு` `செலவுச்_செயல்திறன்` `காலச்_செயல்திறன்` `எதிர்பார்க்கும்_காலம்` |
-| `AvaNac_cUzal.qmz` | ஆவணச் சூழல்: project data shaped for a document template | `ஆவண_மதிப்புகள்` `அடுக்கிய_இயல்புகள்` `ஆவணத்_தொகுதி` `நிலை_அறிக்கைச்_சூழல்` `சாசனச்_சூழல்` |
+| `Ittu_vERupAtu.qmz` | ஈட்டு வேறுபாடு: variances and performance indices | `celavu_vERupAtu` `kAla_vERupAtu` `kaNakkiyal_vERupAtu` `celavuc_ceyalqiRaZ` `kAlac_ceyalqiRaZ` `eqirpArkkum_kAlam` |
+| `AvaNac_cUzal.qmz` | ஆவணச் சூழல்: project data shaped for a document template | `AvaNa_maqippukaL` `atukkiya_iyalpukaL` `AvaNaq_qokuqi` `nilY_aRikkYc_cUzal` `cAcaZac_cUzal` |
 | `aluvalakam_cOqaZY.qmz` | tests for rescheduling, change requests into tasks, scope, the portfolio, lifecycle readiness and document contexts | — |
-| `attavaNY.qmz` | அட்டவணை: the network on the calendar | `மணியிலிருந்து_நாட்கள்` `மீதி_நாட்கள்` `நாட்காட்டியில்_இடு` |
-| `kattam.qmz` | கட்டம்: lifecycle phases and template readiness | `வாழ்க்கைக்_கட்டங்கள்` `அடுத்த_கட்டம்` `பிணைப்பு_ஆக்கு` `பாதையில்_மதிப்பு` `வார்ப்புத்_தயார்நிலை` |
-| `curukkal.qmz` | சுருக்கல் (crashing, the time-cost trade-off) | `செயல்_நேர_செலவு` `அதிகபட்ச_சுருக்கம்` `செலவுச்_சரிவு` `மலிவான_வேட்பாளர்` `கடுமையானதா` `கூட்டுச்_சரிவு` `இயல்பு_நேரடிச்_செலவு` `மொத்தச்_செலவு` `தாமதச்_செலவுடன்` |
-| `kattuppAtu.qmz` | கட்டுப்பாட்டுக் கணக்கு (control accounts, | `கட்டுப்பாட்டுக்_கணக்கு_ஆக்கு` `ஒரே_கணக்கா` `பாதையில்_கணக்குகள்` `கட்டமைப்பை_சரிபார்` `காலப்_பகிர்வு` `திரட்டிய_நிதி` `மொத்த_நிதி` `நிதித்_தொகுதி_ஆக்கு` `அளவீட்டு_அடிப்படை` `அனுமதித்த_நிதி` `இருப்பை_விடுவி` |
-| `mARRak_kOrikkY.qmz` | மாற்றக் கோரிக்கை: change control, the scope gate, and approved changes as tasks | `மாற்றக்_கோரிக்கை_வரைவு` `புதிய_பணிக்கு_அனுமதியா` `மாற்ற_உருப்படி_ஆக்கு` `மாற்றத்தைப்_பணிகளாக்கு` |
-| `maRu_attavaNY.qmz` | மறு அட்டவணை: rescheduling a project under way, on actuals | `அட்டவணைக்கு_அமை` `மறு_அட்டவணையிடு` `துணைச்_சாளரங்கள்` |
-| `muZZERRa_muRY.qmz` | முன்னேற்ற முறை: how much of a package counts as done | `முறை_0_100` `முறை_50_50` `முறை_மைல்கற்கள்` `ஈட்டிய_மதிப்பு` `நிறைவுப்_பங்கு_நிதியால்` |
-| `muZZurYppu.qmz` | முன்னுரைப்பு: what this will cost by the end | `முடிவில்_மதிப்பீடு_மீதியால்` `முடிவில்_மதிப்பீடு_திறனால்` `முடிவில்_மதிப்பீடு_இரண்டாலும்` `முடிக்க_மீதி` `முடிவில்_வேறுபாடு` `முடிக்கத்_தேவையான_திறன்` |
-| `nOkkam.qmz` | நோக்கம்: scope decisions and what chosen features add | `நோக்க_வரி_ஆக்கு` `அம்ச_விளைவு_ஆக்கு` `நோக்கத்தைப்_பயன்படுத்து` |
-| `nalam.qmz` | நலம்: milestones and the RAG status, with its reasons | `மைல்கல்_ஆக்கு` `மைல்கல்_வேறுபாடு` `கழிந்த_சதவீதம்` `பின்னடைவு_எல்லை` `திட்ட_நலம்` |
-| `nilavaram.qmz` | நிலவரம்: the whole picture, as a report block | `நிலவரம்` `நிலவரத்தை_அச்சிடு` |
-| `nilY_aRikkY.qmz` | நிலை அறிக்கை: the status report's period and candidates | `அடுத்தவைக்_காலம்` `அறிக்கைக்_காலம்` `அறிக்கை_வேட்பாளர்கள்` |
-| `nilYmARRam.qmz` | நிலை மாற்றம்: a lifecycle as data | `நிலை_மாற்றம்_ஆக்கு` `நிலை_வரைவு_ஆக்கு` `அடுத்த_நிலைகள்` `மாற்றம்_அனுமதியா` `இறுதி_நிலையா` `நிலையை_நகர்த்து` |
-| `oppanqa_vakY.qmz` | ஒப்பந்த வகை, and who carries the cost risk | `விற்பவர்_இடர்` `உறுதி_நிலை_லாபம்` `ஊக்கக்_கட்டணம்` `கட்டணத்தை_வரம்பிடு` `முழுப்_பொறுப்புப்_புள்ளி` `புள்ளியைத்_தாண்டியதா` `நிலை_விலை_ஊக்கம்` `செலவுடன்_நிலைக்_கட்டணம்` `செலவுடன்_ஊக்கம்` `நேரமும்_பொருளும்` `மிகைச்_செலவின்_விளைவு` |
-| `pala_qittam.qmz` | பல திட்டம்: the portfolio, overall and by client | `திட்டச்_சுருக்கம்` `பல_திட்ட_நிலவரம்` `வாடிக்கையாளர்_வாரியாக` |
-| `paNi.qmz` | பணி: status, priority, baseline lock, roll-up | `பணி_ஆக்கு` `பணி_நிலைகள்` `பணி_முடிந்ததா` `பணி_நிலுவையா` `முன்னுரிமை_தரம்` `நிலைக்கான_நிறைவு` `பூட்டிலும்_மாறுபவை` `பூட்டிய_மாற்றம்_சரியா` `திரட்டிய_நிறைவு` `எடையிட்ட_நிறைவு` `பெற்றோர்_முன்_வரிசை` |
+| `attavaNY.qmz` | அட்டவணை: the network on the calendar | `maNiyilirunqu_nAtkaL` `mIqi_nAtkaL` `nAtkAttiyil_itu` |
+| `kattam.qmz` | கட்டம்: lifecycle phases and template readiness | `vAzkkYk_kattawkaL` `atuqqa_kattam` `piNYppu_Akku` `pAqYyil_maqippu` `vArppuq_qayArnilY` |
+| `curukkal.qmz` | சுருக்கல் (crashing, the time-cost trade-off) | `ceyal_nEra_celavu` `aqikapatca_curukkam` `celavuc_carivu` `malivAZa_vEtpALar` `katumYyAZaqA` `kUttuc_carivu` `iyalpu_nEratic_celavu` `moqqac_celavu` `qAmaqac_celavutaZ` |
+| `kattuppAtu.qmz` | கட்டுப்பாட்டுக் கணக்கு (control accounts, | `kattuppAttuk_kaNakku_Akku` `orE_kaNakkA` `pAqYyil_kaNakkukaL` `kattamYppY_caripAr` `kAlap_pakirvu` `qirattiya_niqi` `moqqa_niqi` `niqiq_qokuqi_Akku` `aLavIttu_atippatY` `aZumaqiqqa_niqi` `iruppY_vituvi` |
+| `mARRak_kOrikkY.qmz` | மாற்றக் கோரிக்கை: change control, the scope gate, and approved changes as tasks | `mARRak_kOrikkY_varYvu` `puqiya_paNikku_aZumaqiyA` `mARRa_uruppati_Akku` `mARRaqqYp_paNikaLAkku` |
+| `maRu_attavaNY.qmz` | மறு அட்டவணை: rescheduling a project under way, on actuals | `attavaNYkku_amY` `maRu_attavaNYyitu` `quNYc_cALarawkaL` |
+| `muZZERRa_muRY.qmz` | முன்னேற்ற முறை: how much of a package counts as done | `muRY_0_100` `muRY_50_50` `muRY_mYlkaRkaL` `Ittiya_maqippu` `niRYvup_pawku_niqiyAl` |
+| `muZZurYppu.qmz` | முன்னுரைப்பு: what this will cost by the end | `mutivil_maqippItu_mIqiyAl` `mutivil_maqippItu_qiRaZAl` `mutivil_maqippItu_iraNtAlum` `mutikka_mIqi` `mutivil_vERupAtu` `mutikkaq_qEvYyAZa_qiRaZ` |
+| `nOkkam.qmz` | நோக்கம்: scope decisions and what chosen features add | `nOkka_vari_Akku` `amca_viLYvu_Akku` `nOkkaqqYp_payaZpatuqqu` |
+| `nalam.qmz` | நலம்: milestones and the RAG status, with its reasons | `mYlkal_Akku` `mYlkal_vERupAtu` `kazinqa_caqavIqam` `piZZatYvu_ellY` `qitta_nalam` |
+| `nilavaram.qmz` | நிலவரம்: the whole picture, as a report block | `nilavaram` `nilavaraqqY_accitu` |
+| `nilY_aRikkY.qmz` | நிலை அறிக்கை: the status report's period and candidates | `atuqqavYk_kAlam` `aRikkYk_kAlam` `aRikkY_vEtpALarkaL` |
+| `nilYmARRam.qmz` | நிலை மாற்றம்: a lifecycle as data | `nilY_mARRam_Akku` `nilY_varYvu_Akku` `atuqqa_nilYkaL` `mARRam_aZumaqiyA` `iRuqi_nilYyA` `nilYyY_nakarqqu` |
+| `oppanqa_vakY.qmz` | ஒப்பந்த வகை, and who carries the cost risk | `viRpavar_itar` `uRuqi_nilY_lApam` `Ukkak_kattaNam` `kattaNaqqY_varampitu` `muzup_poRuppup_puLLi` `puLLiyYq_qANtiyaqA` `nilY_vilY_Ukkam` `celavutaZ_nilYk_kattaNam` `celavutaZ_Ukkam` `nEramum_poruLum` `mikYc_celaviZ_viLYvu` |
+| `pala_qittam.qmz` | பல திட்டம்: the portfolio, overall and by client | `qittac_curukkam` `pala_qitta_nilavaram` `vAtikkYyALar_vAriyAka` |
+| `paNi.qmz` | பணி: status, priority, baseline lock, roll-up | `paNi_Akku` `paNi_nilYkaL` `paNi_mutinqaqA` `paNi_niluvYyA` `muZZurimY_qaram` `nilYkkAZa_niRYvu` `pUttilum_mARupavY` `pUttiya_mARRam_cariyA` `qirattiya_niRYvu` `etYyitta_niRYvu` `peRROr_muZ_varicY` |
 | `paNi_cOqaZY.qmz` | tests for the task, schedule, health and change-control modules | — |
-| `pAqY.qmz` | கடுமையான பாதை (the critical path method) | `செயல்_ஆக்கு` `செயலைத்_தேடு` `வழித்தோன்றல்கள்` `முன்னோடிகள்_உள்ளனவா` `சுழற்சி_உள்ளதா` `வலையைக்_கணக்கிடு` `கடுமையானவை` `உணர்திறன்_வலையா` `பெறு_புலம்` `குறி_உள்ளதா` `பதிவைத்_தேடு` `பதிவை_மாற்று` |
-| `pakuppu.qmz` | வேலைப் பகுப்பு (the work breakdown structure) | `கணு_ஆக்கு` `கணு_தேடு` `சேய்கள்` `மூலங்கள்` `இலைக்_கணுவா` `வேலைத்_தொகுப்புகள்` `உள்_கூட்டல்` `ஆழம்` `நூறு_விதி_சரியா` `விதியை_சரிபார்` |
-| `qittam_cOqaZY.qmz` | tests for the project costing modules | `காலத்தைப்_பெறு` |
-| `qotarpu.qmz` | தொடர்பு, the four dependency types and lag | `தொடர்பு_சுற்று_எல்லை` `முனை_ஆக்கு` `தொடர்பு_ஆக்கு` `தொடர்பு_வகை_சரியா` `முன்னோட்டமா` `முனையைப்_பெறு` `கால_அளவைப்_பெறு` `முந்தியைப்_பெறு` `முந்தியை_அமை` `தாழ்த்தியை_அமை` `தேவையான_தொடக்கம்` `அனுமதித்த_முடிவு` `தொடர்பு_வலையைக்_கணக்கிடு` `தொடர்பு_கடுமையானவை` `தொடர்பு_முனையின்_புலம்` `மொத்தத்_தாமதம்` `முன்னோட்டங்கள்` `தாமதப்_பங்கு` `சுருக்கக்கூடிய_காலம்` |
+| `pAqY.qmz` | கடுமையான பாதை (the critical path method) | `ceyal_Akku` `ceyalYq_qEtu` `vaziqqOZRalkaL` `muZZOtikaL_uLLaZavA` `cuzaRci_uLLaqA` `valYyYk_kaNakkitu` `katumYyAZavY` `uNarqiRaZ_valYyA` `peRu_pulam` `kuRi_uLLaqA` `paqivYq_qEtu` `paqivY_mARRu` |
+| `pakuppu.qmz` | வேலைப் பகுப்பு (the work breakdown structure) | `kaNu_Akku` `kaNu_qEtu` `cEykaL` `mUlawkaL` `ilYk_kaNuvA` `vElYq_qokuppukaL` `uL_kUttal` `Azam` `nURu_viqi_cariyA` `viqiyY_caripAr` |
+| `qittam_cOqaZY.qmz` | tests for the project costing modules | `kAlaqqYp_peRu` |
+| `qotarpu.qmz` | தொடர்பு, the four dependency types and lag | `qotarpu_cuRRu_ellY` `muZY_Akku` `qotarpu_Akku` `qotarpu_vakY_cariyA` `muZZOttamA` `muZYyYp_peRu` `kAla_aLavYp_peRu` `munqiyYp_peRu` `munqiyY_amY` `qAzqqiyY_amY` `qEvYyAZa_qotakkam` `aZumaqiqqa_mutivu` `qotarpu_valYyYk_kaNakkitu` `qotarpu_katumYyAZavY` `qotarpu_muZYyiZ_pulam` `moqqaq_qAmaqam` `muZZOttawkaL` `qAmaqap_pawku` `curukkakkUtiya_kAlam` |
 
 ## uqavi — உதவி (worked examples)
 

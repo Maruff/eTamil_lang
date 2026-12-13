@@ -18,8 +18,8 @@
 // __The reporting currency belongs to the company, so a group can hold__
 // __subsidiaries reporting in different ones.__
 // அறிக்கை நாணயம் நிறுவனத்தினுடையது
-நிறுவனங்கள் = [நிறுவனம்_ஆக்கு("IN", "தமிழ் இயந்திரங்கள்", "INR"),
-                நிறுவனம்_ஆக்கு("SG", "Tamil Machines Pte", "SGD")];
+niRuvaZawkaL = [niRuvaZam_Akku("IN", "தமிழ் இயந்திரங்கள்", "INR"),
+                niRuvaZam_Akku("SG", "Tamil Machines Pte", "SGD")];
 
-அச்சு நிறுவனங்கள்[0]["பெயர்"];
-அச்சு நிறுவனங்கள்[1]["அறிக்கை_நாணயம்"];
+அச்சு niRuvaZawkaL[0]["peyar"];
+அச்சு niRuvaZawkaL[1]["aRikkY_nANayam"];

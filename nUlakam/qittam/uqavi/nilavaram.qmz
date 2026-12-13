@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Mohammed Maruff (Esan Maruff) <esan@etamil.in>
-// __நிலவரம்(திட்டமிட்டது, ஈட்டியது, உண்மைச்_செலவு, மொத்த_நிதி) — the whole earned-value picture from three figures__
-// மூன்று எண்களிலிருந்து ஈட்டு மதிப்பின் முழு நிலவரம்
+// __நிலவரம்(திட்டமிட்டது, ஈட்டியது, உண்மைச்_செலவு, moqqa_niqi) — the whole earned-value picture from three figures__
+// __மூன்று எண்களிலிருந்து ஈட்டு மதிப்பின் முழு nilavaram__
 
 இறக்கு "../pakuppu.qmz";
 இறக்கு "../pAqY.qmz";
@@ -15,16 +15,16 @@
 // __value: planned, earned and actual, and every variance and forecast is__
 // __arithmetic on those.__
 // மூன்று உள்ளீடுகள்; மற்ற அனைத்தும் அவற்றின் கணக்கே
-ஒரு_நிலவரம் = மதிப்பு(நிலவரம்(300000, 250000, 300000, 1000000));
+oru_nilavaram = மதிப்பு(nilavaram(300000, 250000, 300000, 1000000));
 
-அச்சு ஒரு_நிலவரம்["செலவு_வேறுபாடு"];
-அச்சு ஒரு_நிலவரம்["கால_வேறுபாடு"];
-அச்சு வட்டமிடு(ஒரு_நிலவரம்["செலவுத்_திறன்"], 4);
-அச்சு வட்டமிடு(ஒரு_நிலவரம்["காலத்_திறன்"], 4);
-அச்சு ஒரு_நிலவரம்["முடிவில்_மதிப்பீடு"];
-அச்சு ஒரு_நிலவரம்["முடிவில்_வேறுபாடு"];
-அச்சு ஒரு_நிலவரம்["முடிக்க_மீதி"];
+அச்சு oru_nilavaram["celavu_vERupAtu"];
+அச்சு oru_nilavaram["kAla_vERupAtu"];
+அச்சு வட்டமிடு(oru_nilavaram["celavuq_qiRaZ"], 4);
+அச்சு வட்டமிடு(oru_nilavaram["kAlaq_qiRaZ"], 4);
+அச்சு oru_nilavaram["mutivil_maqippItu"];
+அச்சு oru_nilavaram["mutivil_vERupAtu"];
+அச்சு oru_nilavaram["mutikka_mIqi"];
 
 // __Nothing spent yet is a தவறு rather than a report full of infinities.__
 // ஒன்றும் செலவழிக்காத நிலையில் இது தவறே
-அச்சு தவறா(நிலவரம்(300000, 250000, 0, 1000000));
+அச்சு தவறா(nilavaram(300000, 250000, 0, 1000000));

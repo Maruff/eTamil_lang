@@ -20,6 +20,6 @@
 // __The vector is normalised on the way in, so every comparison afterwards is a__
 // __dot product and nothing has to remember whether it was done.__
 // உள்ளே செல்லும்போதே ஒருமைப்படுத்தப்படுகிறது
-ஆவணம் = பொதிந்த_ஆவணம்("vari.md", [3, 4]);
-அச்சு ஆவணம்["குறி"];
-அச்சு வட்டமிடு((திசை_அளவு(ஆவணம்["திசையன்"])), 6);
+AvaNam = poqinqa_AvaNam("vari.md", [3, 4]);
+அச்சு AvaNam["kuRi"];
+அச்சு வட்டமிடு((qicY_aLavu(AvaNam["qicYyaZ"])), 6);

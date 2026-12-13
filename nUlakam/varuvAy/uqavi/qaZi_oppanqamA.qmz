@@ -13,9 +13,9 @@
 // __Both conditions: the extra goods are distinct, AND they are priced at their__
 // __standalone value. Extra goods at a discount are not a separate contract.__
 // இரண்டும் வேண்டும்: தனிப் பொருட்கள், தனி விலையிலேயே
-அச்சு தனி_ஒப்பந்தமா(மாற்றம்_ஆக்கு("M1", 200000, 200000, மெய், மெய்));
-அச்சு தனி_ஒப்பந்தமா(மாற்றம்_ஆக்கு("M2", 150000, 200000, மெய், மெய்));
-அச்சு தனி_ஒப்பந்தமா(மாற்றம்_ஆக்கு("M3", 200000, 200000, பொய், மெய்));
+அச்சு qaZi_oppanqamA(mARRam_Akku("M1", 200000, 200000, மெய், மெய்));
+அச்சு qaZi_oppanqamA(mARRam_Akku("M2", 150000, 200000, மெய், மெய்));
+அச்சு qaZi_oppanqamA(mARRam_Akku("M3", 200000, 200000, பொய், மெய்));
 
 // __A separate contract is the easy case: the original is untouched and no__
 // __revenue already recognised has to be revisited.__

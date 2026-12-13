@@ -13,6 +13,6 @@
 // __To the nearest ten, unlike the income which rounds down. Two different__
 // __rules in the same computation, and neither is a choice.__
 // வரி அருகிலுள்ள பத்துக்கு; வருமானம் கீழ்நோக்கி — இரண்டும் வெவ்வேறு விதிகள்
-அச்சு வரியை_வட்டமிடு(144303);
-அச்சு வரியை_வட்டமிடு(144306);
-அச்சு வரியை_வட்டமிடு(0);
+அச்சு variyY_vattamitu(144303);
+அச்சு variyY_vattamitu(144306);
+அச்சு variyY_vattamitu(0);

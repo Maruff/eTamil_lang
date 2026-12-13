@@ -7,28 +7,28 @@
 
 // __Average first, then the excess, then any co-payment, then the sub-limit,__
 // __then the sum insured. The order is the policy's, and it changes the answer.__
-// சராசரி, பின் கழிவு, பின் பங்கேற்பு, பின் உட்வரம்பு, பின் காப்பீட்டுத் தொகை
-குறை = கோரல்_தீர்வு({"இழப்பு": 500000, "காப்பீடு": 2500000,
-                      "உண்மை_மதிப்பு": 5000000, "கழிவு": 10000});
-அச்சு குறை["சராசரிக்குப்_பின்"];
-அச்சு குறை["செலுத்தத்தக்கது"];
+// __carAcari, பின் கழிவு, பின் பங்கேற்பு, பின் உட்வரம்பு, பின் காப்பீட்டுத் தொகை__
+kuRY = kOral_qIrvu({"izappu": 500000, "kAppItu": 2500000,
+                      "uNmY_maqippu": 5000000, "kazivu": 10000});
+அச்சு kuRY["carAcarikkup_piZ"];
+அச்சு kuRY["celuqqaqqakkaqu"];
 
 // __It says so when the policy was short, rather than leaving the reader to__
 // __work out why the payout is smaller than the loss.__
 // கொள்கை குறைவாக இருந்ததை அது சொல்கிறது
-அச்சு குறை["குறை_காப்பீடா"];
+அச்சு kuRY["kuRY_kAppItA"];
 
 // __The same loss on a fully insured policy pays roughly twice as much.__
 // முழுமையாகக் காப்பீடு செய்திருந்தால் அதே இழப்பு இரு மடங்கு செலுத்தும்
-முழு = கோரல்_தீர்வு({"இழப்பு": 500000, "காப்பீடு": 5000000,
-                      "உண்மை_மதிப்பு": 5000000, "கழிவு": 10000});
-அச்சு முழு["செலுத்தத்தக்கது"];
+muzu = kOral_qIrvu({"izappu": 500000, "kAppItu": 5000000,
+                      "uNmY_maqippu": 5000000, "kazivu": 10000});
+அச்சு muzu["celuqqaqqakkaqu"];
 
 // __A co-payment of a fifth, and a sub-limit that caps its own head.__
 // ஐந்தில் ஒரு பங்கேற்பு; தன் தலைப்புக்கே உட்வரம்பு
-அச்சு கோரல்_தீர்வு({"இழப்பு": 100000, "காப்பீடு": 1000000, "பங்கேற்பு": 20})["செலுத்தத்தக்கது"];
-அச்சு கோரல்_தீர்வு({"இழப்பு": 100000, "காப்பீடு": 1000000, "உட்_வரம்பு": 60000})["செலுத்தத்தக்கது"];
+அச்சு kOral_qIrvu({"izappu": 100000, "kAppItu": 1000000, "pawkERpu": 20})["celuqqaqqakkaqu"];
+அச்சு kOral_qIrvu({"izappu": 100000, "kAppItu": 1000000, "ut_varampu": 60000})["celuqqaqqakkaqu"];
 
 // __And a loss inside the excess pays nothing, not a negative.__
 // கழிவுக்குள் அடங்கும் இழப்பு ஒன்றும் செலுத்தாது; எதிர்மறை அல்ல
-அச்சு கோரல்_தீர்வு({"இழப்பு": 5000, "காப்பீடு": 1000000, "கழிவு": 10000})["செலுத்தத்தக்கது"];
+அச்சு kOral_qIrvu({"izappu": 5000, "kAppItu": 1000000, "kazivu": 10000})["celuqqaqqakkaqu"];

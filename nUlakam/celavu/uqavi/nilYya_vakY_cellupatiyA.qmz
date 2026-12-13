@@ -12,6 +12,6 @@
 இறக்கு "../ceyalmuRY.qmz";
 இறக்கு "../niyamam.qmz";
 
-அச்சு நிலைய_வகை_செல்லுபடியா(வகை_உற்பத்தி());
-அச்சு நிலைய_வகை_செல்லுபடியா(வகை_சேவைத்துறை());
-அச்சு நிலைய_வகை_செல்லுபடியா("ஏதோ");
+அச்சு nilYya_vakY_cellupatiyA(vakY_uRpaqqi());
+அச்சு nilYya_vakY_cellupatiyA(vakY_cEvYqquRY());
+அச்சு nilYya_vakY_cellupatiyA("ஏதோ");

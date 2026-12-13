@@ -19,12 +19,12 @@
 
 // __Every other field survives, which is what lets a result be re-scored by a__
 // __second stage without losing what the first stage found out about it.__
-// மற்ற புலங்கள் அப்படியே; இரண்டாம் நிலை மீண்டும் மதிப்பெண் இடலாம்
-உருப்படி = {"குறி": "vari.md", "தலைப்புரை": "வரி", "மதிப்பெண்": 1.0};
-புதியது = மதிப்பெண்_சேர்(உருப்படி, 7.5);
-அச்சு புதியது["மதிப்பெண்"];
-அச்சு புதியது["தலைப்புரை"];
+// __மற்ற pulawkaL அப்படியே; இரண்டாம் நிலை மீண்டும் மதிப்பெண் இடலாம்__
+uruppati = {"kuRi": "vari.md", "qalYppurY": "வரி", "maqippeN": 1.0};
+puqiyaqu = maqippeN_cEr(uruppati, 7.5);
+அச்சு puqiyaqu["maqippeN"];
+அச்சு puqiyaqu["qalYppurY"];
 
 // __And the original is unchanged.__
 // மூலம் மாறாமல் இருக்கிறது
-அச்சு உருப்படி["மதிப்பெண்"];
+அச்சு uruppati["maqippeN"];

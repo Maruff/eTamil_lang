@@ -30,8 +30,8 @@
 // __Bands rather than code. A state that changes its slabs needs a row, not a__
 // __release.__
 // மாநிலம் படிகளை மாற்றினால் ஒரு வரிசை போதும்; வெளியீடு தேவையில்லை
-அச்சு மதிப்பு(படி_வரி_கணக்கிடு("pt", "33", "2026-04-01", 30000));
+அச்சு மதிப்பு(pati_vari_kaNakkitu("pt", "33", "2026-04-01", 30000));
 
 // __A tax with no bands loaded is a தவறு rather than a tax of nothing.__
 // படிகளே இல்லாத வரி தவறே; பூஜ்ஜிய வரி அல்ல
-அச்சு தவறா(படி_வரி_கணக்கிடு("pt", "99", "2026-04-01", 30000));
+அச்சு தவறா(pati_vari_kaNakkitu("pt", "99", "2026-04-01", 30000));

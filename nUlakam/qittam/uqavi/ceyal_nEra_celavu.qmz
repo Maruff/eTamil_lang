@@ -15,7 +15,7 @@
 // __costs at the shortest it can be done in. Everything in this file is a way__
 // __of reading the line between them.__
 // வளைவின் இரு புள்ளிகள்; இக்கோப்பு முழுவதும் அவற்றுக்கு இடையிலான கோட்டைப் படிப்பதே
-நேரத்_தரவு = செயல்_நேர_செலவு("A", 10, 100000, 7, 130000);
-அச்சு நேரத்_தரவு["இயல்பு_காலம்"];
-அச்சு நேரத்_தரவு["சுருக்க_காலம்"];
-அச்சு நேரத்_தரவு["சுருக்கச்_செலவு"];
+nEraq_qaravu = ceyal_nEra_celavu("A", 10, 100000, 7, 130000);
+அச்சு nEraq_qaravu["iyalpu_kAlam"];
+அச்சு nEraq_qaravu["curukka_kAlam"];
+அச்சு nEraq_qaravu["curukkac_celavu"];

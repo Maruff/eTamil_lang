@@ -3,7 +3,7 @@
 // __nUlakam/vawki/vatti.qmz — வட்டி (interest)__
 // வட்டி
 //
-// __Rates are written the way சதவீதம் in kaNiqam.qmz already expects them: as a__
+// __Rates are written the way caqavIqam in kaNiqam.qmz already expects them: as a__
 // __number out of a hundred. 8.5% per annum is 8.5 — not 8.5%, and not 0.085.__
 //
 // __Worth saying plainly, because the language has a % literal and 8.5% is__
@@ -27,85 +27,85 @@
 // __up in foreign-currency facilities. The caller says which, because getting it__
 // __wrong is a difference in money and not something to guess at.__
 
-உண்மை_365 = 365;
-உண்மை_360 = 360;
+uNmY_365 = 365;
+uNmY_360 = 360;
 
-// __நாட்கள்(தொடக்க_நாள், முடிவு_நாள்) — actual days between two ISO dates__
-// நாட்கள்(தொடக்க_நாள், முடிவு_நாள்) — இரு நாள்களுக்கு இடையே உள்ள உண்மையான நாட்கள்
-செயல் நாட்கள்(தொடக்க_நாள், முடிவு_நாள்) {
-    திரும்பு நாள்_வேறுபாடு(தொடக்க_நாள், முடிவு_நாள்);
+// __நாட்கள்(தொடக்க_நாள், mutivu_nAL) — actual days between two ISO dates__
+// __nAtkaL(தொடக்க_நாள், mutivu_nAL) — இரு நாள்களுக்கு இடையே உள்ள உண்மையான nAtkaL__
+செயல் nAtkaL(qotakka_nAL, mutivu_nAL) {
+    திரும்பு நாள்_வேறுபாடு(qotakka_nAL, mutivu_nAL);
 }
 
 // __ஆண்டுப்_பங்கு(எத்தனை_நாட்கள், ஆண்டு_நாட்கள்) — the year fraction__
-// ஆண்டுப்_பங்கு(எத்தனை_நாட்கள், ஆண்டு_நாட்கள்) — ஆண்டில் இது எவ்வளவு பங்கு
-செயல் ஆண்டுப்_பங்கு(எத்தனை_நாட்கள், ஆண்டு_நாட்கள்) {
-    திரும்பு எத்தனை_நாட்கள் / ஆண்டு_நாட்கள்;
+// __ANtup_pawku(எத்தனை_நாட்கள், ஆண்டு_நாட்கள்) — ஆண்டில் இது எவ்வளவு பங்கு__
+செயல் ANtup_pawku(eqqaZY_nAtkaL, ANtu_nAtkaL) {
+    திரும்பு eqqaZY_nAtkaL / ANtu_nAtkaL;
 }
 
 // __--- powers ---------------------------------------------------------------__
 //
-// __அடுக்கு(அடிப்படை, எத்தனை_முறை) — a base raised a whole number of times.__
-// அடுக்கு(அடிப்படை, எத்தனை_முறை) — ஓர் அடிப்படையை முழு எண் முறை பெருக்கும்
+// __அடுக்கு(அடிப்படை, eqqaZY_muRY) — a base raised a whole number of times.__
+// __அடுக்கு(அடிப்படை, eqqaZY_muRY) — ஓர் அடிப்படையை முழு எண் முறை பெருக்கும்__
 //
 // __By repeated multiplication, not a floating-point pow. Every number here is a__
 // __fixed-point decimal, and the reason for that is that money must not drift;__
 // __borrowing a float to raise 1.00708333 to the power of 240 would put the__
 // __drift back at exactly the step that compounds it.__
-செயல் அடுக்கு(அடிப்படை, எத்தனை_முறை) {
-    (எத்தனை_முறை <= 0) எனில் { திரும்பு 1; }
-    விடை = 1;
-    எண்ணி = 0;
-    (எண்ணி < எத்தனை_முறை) சுற்று {
-        விடை = விடை * அடிப்படை;
-        எண்ணி = எண்ணி + 1;
+செயல் அடுக்கு(atippatY, eqqaZY_muRY) {
+    (eqqaZY_muRY <= 0) எனில் { திரும்பு 1; }
+    vitY = 1;
+    eNNi = 0;
+    (eNNi < eqqaZY_muRY) சுற்று {
+        vitY = vitY * atippatY;
+        eNNi = eNNi + 1;
     }
-    திரும்பு விடை;
+    திரும்பு vitY;
 }
 
 // __--- simple interest ------------------------------------------------------__
 //
-// எளிய_வட்டி(அசல்_தொகை, ஆண்டு_விகிதம், எத்தனை_நாட்கள், ஆண்டு_நாட்கள்)
+// __eLiya_vatti(அசல்_தொகை, ஆண்டு_விகிதம், எத்தனை_நாட்கள், ஆண்டு_நாட்கள்)__
 //
 // __Rounded to the paisa, because that is the unit a bank posts.__
-// எளிய_வட்டி(அசல்_தொகை, ஆண்டு_விகிதம், எத்தனை_நாட்கள், ஆண்டு_நாட்கள்) — கூட்டாத எளிய வட்டி
-செயல் எளிய_வட்டி(அசல்_தொகை, ஆண்டு_விகிதம், எத்தனை_நாட்கள், ஆண்டு_நாட்கள்) {
-    ஆண்டுக்_கணக்கு = சதவீதம்(அசல்_தொகை, ஆண்டு_விகிதம்);
-    திரும்பு வட்டமிடு(ஆண்டுக்_கணக்கு * எத்தனை_நாட்கள் / ஆண்டு_நாட்கள், 2);
+// __eLiya_vatti(அசல்_தொகை, ஆண்டு_விகிதம், எத்தனை_நாட்கள், ஆண்டு_நாட்கள்) — கூட்டாத எளிய வட்டி__
+செயல் eLiya_vatti(acal_qokY, ANtu_vikiqam, eqqaZY_nAtkaL, ANtu_nAtkaL) {
+    ANtuk_kaNakku = caqavIqam(acal_qokY, ANtu_vikiqam);
+    திரும்பு வட்டமிடு(ANtuk_kaNakku * eqqaZY_nAtkaL / ANtu_nAtkaL, 2);
 }
 
 // __நாளாந்த_வட்டி(அசல்_தொகை, ஆண்டு_விகிதம், ஆண்டு_நாட்கள்) — one day's interest__
-// நாளாந்த_வட்டி(அசல்_தொகை, ஆண்டு_விகிதம், ஆண்டு_நாட்கள்) — ஒரு நாளுக்கான வட்டி
+// __nALAnqa_vatti(அசல்_தொகை, ஆண்டு_விகிதம், ஆண்டு_நாட்கள்) — ஒரு நாளுக்கான வட்டி__
 //
 // __Deliberately not rounded. A day's interest on a small balance is often a__
 // __fraction of a paisa, and rounding each day before adding them up loses more__
 // __than it tidies. Round the total, once, when it is posted.__
-செயல் நாளாந்த_வட்டி(அசல்_தொகை, ஆண்டு_விகிதம், ஆண்டு_நாட்கள்) {
-    திரும்பு சதவீதம்(அசல்_தொகை, ஆண்டு_விகிதம்) / ஆண்டு_நாட்கள்;
+செயல் nALAnqa_vatti(acal_qokY, ANtu_vikiqam, ANtu_nAtkaL) {
+    திரும்பு caqavIqam(acal_qokY, ANtu_vikiqam) / ANtu_nAtkaL;
 }
 
 // __--- compound interest ----------------------------------------------------__
 //
-// கூட்டு_வட்டி(அசல்_தொகை, ஆண்டு_விகிதம், ஆண்டுகள், ஆண்டுக்கு_எத்தனை)
+// __kUttu_vatti(அசல்_தொகை, ஆண்டு_விகிதம், ஆண்டுகள், ஆண்டுக்கு_எத்தனை)__
 //
 // __ஆண்டுக்கு_எத்தனை is how often it compounds in a year: 4 for a quarterly__
 // __deposit, which is what most Indian term deposits do, 12 for monthly.__
 //
 // __Answers the interest alone rather than the maturity value, so it reads the__
-// __same way எளிய_வட்டி does.__
-// கூட்டு_வட்டி(அசல்_தொகை, ஆண்டு_விகிதம், ஆண்டுகள், ஆண்டுக்கு_எத்தனை) — வட்டிக்கும் வட்டி சேரும் கணக்கு
-செயல் கூட்டு_வட்டி(அசல்_தொகை, ஆண்டு_விகிதம், ஆண்டுகள், ஆண்டுக்கு_எத்தனை) {
-    ஒரு_முறை_விகிதம் = ஆண்டு_விகிதம் / (ஆண்டுக்கு_எத்தனை * 100);
-    எத்தனை_முறைகள் = ஆண்டுக்கு_எத்தனை * ஆண்டுகள்;
-    வளர்ச்சி = அடுக்கு(1 + ஒரு_முறை_விகிதம், எத்தனை_முறைகள்);
-    திரும்பு வட்டமிடு(அசல்_தொகை * வளர்ச்சி - அசல்_தொகை, 2);
+// __same way eLiya_vatti does.__
+// __kUttu_vatti(அசல்_தொகை, ஆண்டு_விகிதம், ஆண்டுகள், ஆண்டுக்கு_எத்தனை) — வட்டிக்கும் வட்டி சேரும் கணக்கு__
+செயல் kUttu_vatti(acal_qokY, ANtu_vikiqam, ANtukaL, ANtukku_eqqaZY) {
+    oru_muRY_vikiqam = ANtu_vikiqam / (ANtukku_eqqaZY * 100);
+    eqqaZY_muRYkaL = ANtukku_eqqaZY * ANtukaL;
+    vaLarcci = அடுக்கு(1 + oru_muRY_vikiqam, eqqaZY_muRYkaL);
+    திரும்பு வட்டமிடு(acal_qokY * vaLarcci - acal_qokY, 2);
 }
 
-// முதிர்வுத்_தொகை(அசல்_தொகை, ஆண்டு_விகிதம், ஆண்டுகள், ஆண்டுக்கு_எத்தனை)
+// __muqirvuq_qokY(அசல்_தொகை, ஆண்டு_விகிதம், ஆண்டுகள், ஆண்டுக்கு_எத்தனை)__
 // __முதிர்வுத்_தொகை(அசல்_தொகை, ஆண்டு_விகிதம், ஆண்டுகள், ஆண்டுக்கு_எத்தனை) — what a deposit is worth at maturity__
-// முதிர்வுத்_தொகை(அசல்_தொகை, ஆண்டு_விகிதம், ஆண்டுகள், ஆண்டுக்கு_எத்தனை) — முதிர்வில் வைப்புத்தொகை எவ்வளவாகும்
+// __muqirvuq_qokY(அசல்_தொகை, ஆண்டு_விகிதம், ஆண்டுகள், ஆண்டுக்கு_எத்தனை) — முதிர்வில் வைப்புத்தொகை எவ்வளவாகும்__
 //
 // __Principal plus compound interest, so the compounding frequency matters: the same nominal rate paid quarterly and annually gives different money, and quoting one while computing the other is the commonest error in a deposit schedule.__
-செயல் முதிர்வுத்_தொகை(அசல்_தொகை, ஆண்டு_விகிதம், ஆண்டுகள், ஆண்டுக்கு_எத்தனை) {
-    திரும்பு அசல்_தொகை
-           + கூட்டு_வட்டி(அசல்_தொகை, ஆண்டு_விகிதம், ஆண்டுகள், ஆண்டுக்கு_எத்தனை);
+செயல் muqirvuq_qokY(acal_qokY, ANtu_vikiqam, ANtukaL, ANtukku_eqqaZY) {
+    திரும்பு acal_qokY
+           + kUttu_vatti(acal_qokY, ANtu_vikiqam, ANtukaL, ANtukku_eqqaZY);
 }

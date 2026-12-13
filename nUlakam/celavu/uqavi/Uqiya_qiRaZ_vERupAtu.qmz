@@ -12,8 +12,8 @@
 இறக்கு "../ceyalmuRY.qmz";
 இறக்கு "../niyamam.qmz";
 
-அச்சு ஊதிய_திறன்_வேறுபாடு(120, 2000, 2100);
-அச்சு ஊதிய_திறன்_வேறுபாடு(120, 2000, 1900);
+அச்சு Uqiya_qiRaZ_vERupAtu(120, 2000, 2100);
+அச்சு Uqiya_qiRaZ_vERupAtu(120, 2000, 1900);
 
 // __A favourable rate variance and an adverse efficiency variance together is__
 // __the classic sign of cheaper, slower labour — and the two are usually the__

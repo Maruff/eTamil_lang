@@ -11,10 +11,10 @@
 // __read, which is what makes it the right choice for a checksum or an id__
 // __that a person will type or compare by eye.__
 // ஒரு பைட்டுக்கு இரண்டு எழுத்துகள்; படிப்பதற்கு எளிது
-அச்சு பதினாறு_ஆக்கு("Man");
-அச்சு பதினாறு_ஆக்கு("A");
+அச்சு paqiZARu_Akku("Man");
+அச்சு paqiZARu_Akku("A");
 
 // __On bytes, not characters, so the length tells you the byte length of the__
 // __text — six hex characters to a Tamil letter, three bytes each.__
 // பைட்டுகளின்மீதே; ஒரு தமிழ் எழுத்துக்கு ஆறு பதினாறு-எழுத்துகள்
-அச்சு பதினாறு_ஆக்கு("த");
+அச்சு paqiZARu_Akku("த");

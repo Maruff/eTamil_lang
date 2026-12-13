@@ -20,12 +20,12 @@
 // __Pointed at a port with nothing on it, so the sample needs no model. What it__
 // __shows is the failure mode: an unreachable model is a தவறு that comes back,__
 // __and a caller can fall back to quoting the documentation.__
-// மாதிரி இல்லாத துறை; தொங்குவதில்லை, தவறாகவே திரும்பும்
-எங்கும்_இல்லை = வழங்குநர்_ஆக்கு("ollama", "http://127.0.0.1:1", "granite3.3:2b", "");
-அச்சு தவறா(உருவாக்கு(எங்கும்_இல்லை, "What is a paisa?"));
+// __mAqiri இல்லாத துறை; தொங்குவதில்லை, தவறாகவே திரும்பும்__
+ewkum_illY = vazawkunar_Akku("ollama", "http://127.0.0.1:1", "granite3.3:2b", "");
+அச்சு தவறா(uruvAkku(ewkum_illY, "What is a paisa?"));
 
 // __A provider that needs a key and has none is refused before anything is__
 // __sent, which is a different failure and says so.__
 // திறவுகோல் இல்லாத வழங்குநர், ஒன்றும் அனுப்பப்படுமுன்பே மறுக்கப்படுகிறார்
-திறவுகோலின்றி = வழங்குநர்_ஆக்கு("other", "https://api.example", "m", "");
-அச்சு தவறு_மதிப்பு(உருவாக்கு(திறவுகோலின்றி, "What is a paisa?"));
+qiRavukOliZRi = vazawkunar_Akku("other", "https://api.example", "m", "");
+அச்சு தவறு_மதிப்பு(uruvAkku(qiRavukOliZRi, "What is a paisa?"));

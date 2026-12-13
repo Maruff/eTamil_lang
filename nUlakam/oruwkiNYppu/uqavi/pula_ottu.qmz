@@ -8,13 +8,13 @@
 // __"add", not "replace": add creates or overwrites, while replace fails on a__
 // __field the item does not have yet, such as a due date never set.__
 // சேர்த்தல் உருவாக்கும் அல்லது மேலெழுதும்; மாற்றுதல் இல்லாத புலத்தில் தோல்வியுறும்
-அச்சு ஜேசான்_ஆக்கு(புல_ஒட்டு("Microsoft.VSTS.Scheduling.DueDate", "2026-10-30"));
+அச்சு ஜேசான்_ஆக்கு(pula_ottu("Microsoft.VSTS.Scheduling.DueDate", "2026-10-30"));
 
 // __Numbers stay numbers, and 0 is a real value: no hours left is sent as 0.__
 // எண்கள் எண்களாகவே; 0 என்பதும் உண்மையான மதிப்பு
-அச்சு ஜேசான்_ஆக்கு(புல_ஒட்டு("Microsoft.VSTS.Scheduling.RemainingWork", 0));
+அச்சு ஜேசான்_ஆக்கு(pula_ottu("Microsoft.VSTS.Scheduling.RemainingWork", 0));
 
-// __It takes the reference name. A display name is refused by ஒட்டுகள்_சரியா,__
+// __It takes the reference name. A display name is refused by ottukaL_cariyA,__
 // __which the create and update calls run first, so it never reaches the service.__
-// குறிப்புப் பெயரே வேண்டும்; காட்சிப் பெயரை ஒட்டுகள்_சரியா அனுப்பும் முன்பே மறுக்கும்
-அச்சு ஒட்டுகள்_சரியா([புல_ஒட்டு("Remaining Work", 0)]);
+// __குறிப்புப் பெயரே வேண்டும்; காட்சிப் பெயரை ottukaL_cariyA அனுப்பும் முன்பே மறுக்கும்__
+அச்சு ottukaL_cariyA([pula_ottu("Remaining Work", 0)]);

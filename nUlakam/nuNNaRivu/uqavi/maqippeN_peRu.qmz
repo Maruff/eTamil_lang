@@ -20,4 +20,4 @@
 // __Every ranking function goes through this, so an item that arrived without a__
 // __score sorts to the bottom instead of stopping the sort.__
 // மதிப்பெண் இல்லாத உருப்படி வரிசையை நிறுத்துவதில்லை
-அச்சு மதிப்பெண்_பெறு({"குறி": "a", "மதிப்பெண்": 4.5});
+அச்சு maqippeN_peRu({"kuRi": "a", "maqippeN": 4.5});

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Mohammed Maruff (Esan Maruff) <esan@etamil.in>
 // __சிறந்தவை(குறியீட்டு, கேள்விப்_பதங்கள், எண்ணிக்கை) — the best few matches__
-// சிறந்த சில பொருத்தங்கள்
+// __சிறந்த சில poruqqawkaL__
 
 இறக்கு "../coRpiri.qmz";
 இறக்கு "../eNNikkY.qmz";
@@ -17,13 +17,13 @@
 இறக்கு "../urYyAkkam.qmz";
 இறக்கு "../utpoqippu.qmz";
 
-ஆவணங்கள் = [ஆவணம்_ஆக்கு("vari.md", தேடல்_பதங்கள்("income tax slab rates")),
-              ஆவணம்_ஆக்கு("paNam.md", தேடல்_பதங்கள்("money tax paise")),
-              ஆவணம்_ஆக்கு("vatti.md", தேடல்_பதங்கள்("interest tax rates"))];
-குறியீட்டு = குறியீட்டு_ஆக்கு(ஆவணங்கள்);
+AvaNawkaL = [AvaNam_Akku("vari.md", qEtal_paqawkaL("income tax slab rates")),
+              AvaNam_Akku("paNam.md", qEtal_paqawkaL("money tax paise")),
+              AvaNam_Akku("vatti.md", qEtal_paqawkaL("interest tax rates"))];
+kuRiyIttu = kuRiyIttu_Akku(AvaNawkaL);
 
 // __What a prompt is built from. More than a handful of documents does not__
 // __help a small model and does crowd out the question.__
 // தூண்டுதல் இதிலிருந்தே கட்டப்படுகிறது; சில ஆவணங்களே போதும்
-அச்சு நீளம்(சிறந்தவை(குறியீட்டு, தேடல்_பதங்கள்("tax"), 2));
-அச்சு நீளம்(சிறந்தவை(குறியீட்டு, தேடல்_பதங்கள்("tax"), 10));
+அச்சு நீளம்(ciRanqavY(kuRiyIttu, qEtal_paqawkaL("tax"), 2));
+அச்சு நீளம்(ciRanqavY(kuRiyIttu, qEtal_paqawkaL("tax"), 10));

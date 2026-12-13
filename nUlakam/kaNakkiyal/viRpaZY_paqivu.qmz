@@ -10,23 +10,23 @@
 
 இறக்கு "pErEtu.qmz";
 
-// kaNakkiyal_விற்பனை_பதிவு(ஆவண_எண், நாள், ஆவணம், செலுத்தல்_கணக்கு, கணக்குகள்)
-// __ஆவணம் is the result of vaNikam_ஆவணம்_கூட்டு. கணக்குகள் names: வருவாய், மத்தி, மாநிலம், ஒருங்கு,__
+// __kaNakkiyal_viRpaZY_paqivu(ஆவண_எண், நாள், ஆவணம், செலுத்தல்_கணக்கு, கணக்குகள்)__
+// __ஆவணம் is the result of vaNikam_AvaNam_kUttu. கணக்குகள் names: வருவாய், மத்தி, மாநிலம், ஒருங்கு,__
 // __முழுமை_கணக்கு, செலவு_கணக்கு, சரக்கு. Returns a transaction that balances, or a தவறு.__
-செயல் kaNakkiyal_விற்பனை_பதிவு(ஆவண_எண், நாள், ஆவணம், செலுத்தல்_கணக்கு, கணக்குகள்) {
-    வரிசைகள் = [];
-    வரிசைகள் = இணை(வரிசைகள், பற்று_வரிசை(செலுத்தல்_கணக்கு, ஆவணம்.செலுத்த_வேண்டியது));
-    (ஆவணம்.சுற்று_வேறுபாடு > 0) எனில் { வரிசைகள் = இணை(வரிசைகள், வரவு_வரிசை(கணக்குகள்.முழுமை_கணக்கு, ஆவணம்.சுற்று_வேறுபாடு)); }
-    (ஆவணம்.சுற்று_வேறுபாடு < 0) எனில் { வரிசைகள் = இணை(வரிசைகள், பற்று_வரிசை(கணக்குகள்.முழுமை_கணக்கு, 0 - ஆவணம்.சுற்று_வேறுபாடு)); }
-    வரிசைகள் = இணை(வரிசைகள், வரவு_வரிசை(கணக்குகள்.வருவாய், ஆவணம்.அடிப்படை));
-    (ஆவணம்.மத்தி > 0) எனில் { வரிசைகள் = இணை(வரிசைகள், வரவு_வரிசை(கணக்குகள்.மத்தி, ஆவணம்.மத்தி)); }
-    (ஆவணம்.மாநிலம் > 0) எனில் { வரிசைகள் = இணை(வரிசைகள், வரவு_வரிசை(கணக்குகள்.மாநிலம், ஆவணம்.மாநிலம்)); }
-    (ஆவணம்.ஒருங்கு > 0) எனில் { வரிசைகள் = இணை(வரிசைகள், வரவு_வரிசை(கணக்குகள்.ஒருங்கு, ஆவணம்.ஒருங்கு)); }
-    (ஆவணம்.செலவு > 0) எனில் {
-        வரிசைகள் = இணை(வரிசைகள், பற்று_வரிசை(கணக்குகள்.செலவு_கணக்கு, ஆவணம்.செலவு));
-        வரிசைகள் = இணை(வரிசைகள், வரவு_வரிசை(கணக்குகள்.சரக்கு, ஆவணம்.செலவு));
+செயல் kaNakkiyal_viRpaZY_paqivu(AvaNa_eN, nAL, AvaNam, celuqqal_kaNakku, kaNakkukaL) {
+    varicYkaL = [];
+    varicYkaL = இணை(varicYkaL, paRRu_varicY(celuqqal_kaNakku, AvaNam.celuqqa_vENtiyaqu));
+    (AvaNam.cuRRu_vERupAtu > 0) எனில் { varicYkaL = இணை(varicYkaL, varavu_varicY(kaNakkukaL.muzumY_kaNakku, AvaNam.cuRRu_vERupAtu)); }
+    (AvaNam.cuRRu_vERupAtu < 0) எனில் { varicYkaL = இணை(varicYkaL, paRRu_varicY(kaNakkukaL.muzumY_kaNakku, 0 - AvaNam.cuRRu_vERupAtu)); }
+    varicYkaL = இணை(varicYkaL, varavu_varicY(kaNakkukaL.varuvAy, AvaNam.atippatY));
+    (AvaNam.maqqi > 0) எனில் { varicYkaL = இணை(varicYkaL, varavu_varicY(kaNakkukaL.maqqi, AvaNam.maqqi)); }
+    (AvaNam.mAnilam > 0) எனில் { varicYkaL = இணை(varicYkaL, varavu_varicY(kaNakkukaL.mAnilam, AvaNam.mAnilam)); }
+    (AvaNam.oruwku > 0) எனில் { varicYkaL = இணை(varicYkaL, varavu_varicY(kaNakkukaL.oruwku, AvaNam.oruwku)); }
+    (AvaNam.celavu > 0) எனில் {
+        varicYkaL = இணை(varicYkaL, paRRu_varicY(kaNakkukaL.celavu_kaNakku, AvaNam.celavu));
+        varicYkaL = இணை(varicYkaL, varavu_varicY(kaNakkukaL.carakku, AvaNam.celavu));
     }
-    ப = பரிவர்த்தனை_ஆக்கு(ஆவண_எண், நாள், "விற்பனை  (sale)", வரிசைகள்);
-    (இல்லை சமநிலையா(ப)) எனில் { திரும்பு தவறு("பதிவு சமநிலையில் இல்லை  (the entry does not balance)"); }
-    திரும்பு சரி(ப);
+    pa = parivarqqaZY_Akku(AvaNa_eN, nAL, "விற்பனை  (sale)", varicYkaL);
+    (இல்லை camanilYyA(pa)) எனில் { திரும்பு தவறு("பதிவு சமநிலையில் இல்லை  (the entry does not balance)"); }
+    திரும்பு சரி(pa);
 }

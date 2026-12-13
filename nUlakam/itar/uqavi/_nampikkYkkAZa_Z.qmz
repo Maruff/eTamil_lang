@@ -9,12 +9,12 @@
 // __The table read the other way round. Fifty per cent needs none: the mean__
 // __itself is the fifty-fifty date.__
 // அட்டவணையை மறுதிசையில் படிப்பது; ஐம்பது சதவீதத்திற்கு விலகலே தேவையில்லை
-அச்சு _நம்பிக்கைக்கான_Z(50);
+அச்சு nampikkYkkAZa_icat(50);
 
 // __The familiar ones. Note how little the date moves between 50% and 85%, and__
 // __how much it moves between 95% and 99% — which is the shape of every__
 // __argument about a committed date.__
 // 95-லிருந்து 99 வரை நகரும் தூரமே ஒவ்வொரு கால அவகாசப் பேச்சின் வடிவம்
-அச்சு _நம்பிக்கைக்கான_Z(85);
-அச்சு _நம்பிக்கைக்கான_Z(95);
-அச்சு _நம்பிக்கைக்கான_Z(99);
+அச்சு nampikkYkkAZa_icat(85);
+அச்சு nampikkYkkAZa_icat(95);
+அச்சு nampikkYkkAZa_icat(99);

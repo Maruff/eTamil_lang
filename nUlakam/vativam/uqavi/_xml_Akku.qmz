@@ -11,13 +11,13 @@
 // __called \"Raja & Sons\" written into a .docx unescaped produces a file Word__
 // __refuses to open, and the report is blamed on the template.__
 // ஆவணத்துள் செல்லும் ஒவ்வொரு மதிப்பும் இதன் வழியே செல்கிறது
-அச்சு _xml_ஆக்கு("Raja & Sons");
-அச்சு _xml_ஆக்கு("a < b > c");
+அச்சு eksemel_Akku("Raja & Sons");
+அச்சு eksemel_Akku("a < b > c");
 
 // __The ampersand is replaced first, so an escape is not escaped twice.__
 // & முதலில் மாற்றப்படுகிறது; மறைப்பு இருமுறை மறைக்கப்படுவதில்லை
-அச்சு _xml_ஆக்கு("&lt;");
+அச்சு eksemel_Akku("&lt;");
 
 // __Tamil needs nothing done to it.__
 // தமிழுக்கு எதுவும் செய்யத் தேவையில்லை
-அச்சு _xml_ஆக்கு("வணக்கம்");
+அச்சு eksemel_Akku("வணக்கம்");

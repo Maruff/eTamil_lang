@@ -21,9 +21,9 @@
 // __subject is named: a paragraph about rounding may never use the word__
 // __\"money\", and the heading above it does.__
 // தலைப்பும் சேர்க்கப்படுகிறது; பொருள் பெயரிடப்படும் ஒரே இடம் அதுவாக இருக்கலாம்
-அச்சு உரை_தயாரி("காசு — வட்டமிடல்", "பைசா வரை வட்டமிடப்படுகிறது.", 500);
+அச்சு urY_qayAri("காசு — வட்டமிடல்", "பைசா வரை வட்டமிடப்படுகிறது.", 500);
 
 // __A body longer than the limit is cut, because an embedding model has a fixed__
 // __window and quietly ignores whatever does not fit.__
-// எல்லைக்கு மேல் வெட்டப்படுகிறது; மாதிரி மிச்சத்தை அமைதியாகப் புறக்கணிக்கும்
-அச்சு உரை_தயாரி("தலைப்பு", "ஒரு நீண்ட உடல்பகுதி இங்கே", 10);
+// __எல்லைக்கு மேல் வெட்டப்படுகிறது; mAqiri மிச்சத்தை அமைதியாகப் புறக்கணிக்கும்__
+அச்சு urY_qayAri("தலைப்பு", "ஒரு நீண்ட உடல்பகுதி இங்கே", 10);

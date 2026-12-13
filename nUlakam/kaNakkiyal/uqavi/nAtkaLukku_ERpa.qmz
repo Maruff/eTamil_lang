@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Mohammed Maruff (Esan Maruff) <esan@etamil.in>
-// __நாட்களுக்கு_ஏற்ப(தொகை_மதிப்பு, ஊதிய_நாட்கள், மாத_நாட்கள்) — pro-rate an amount for days worked__
+// __நாட்களுக்கு_ஏற்ப(தொகை_மதிப்பு, ஊதிய_நாட்கள், mAqa_nAtkaL) — pro-rate an amount for days worked__
 // பணிபுரிந்த நாட்களுக்கு ஏற்பத் தொகை
 
 இறக்கு "../kaNakkukaL.qmz";
@@ -19,6 +19,6 @@
 // __February and March are not the same number of days and a payroll that__
 // __assumes thirty is wrong twice a year.__
 // மாதத்தின் நீளமும் அளபுருவே; பிப்ரவரியும் மார்ச்சும் ஒன்றல்ல
-அச்சு நாட்களுக்கு_ஏற்ப(48000, 15, 30);
-அச்சு நாட்களுக்கு_ஏற்ப(48000, 15, 31);
-அச்சு நாட்களுக்கு_ஏற்ப(48000, 30, 30);
+அச்சு nAtkaLukku_ERpa(48000, 15, 30);
+அச்சு nAtkaLukku_ERpa(48000, 15, 31);
+அச்சு nAtkaLukku_ERpa(48000, 30, 30);

@@ -19,13 +19,13 @@
 
 // __A well-formed reply gives the text, trimmed.__
 // முறையான பதிலிலிருந்து உரை கிடைக்கும்
-அச்சு மதிப்பு(பதிலிறுப்பைப்_பிரி("{\"response\": \"  A hundredth of a rupee.  \"}"));
+அச்சு மதிப்பு(paqiliRuppYp_piri("{\"response\": \"  A hundredth of a rupee.  \"}"));
 
 // __A reply that is not JSON at all is a தவறு rather than an empty answer: a__
 // __server that returned an HTML error page has not answered the question.__
 // ஜேசான் அல்லாத பதில் தவறே; காலி விடை அல்ல
-அச்சு தவறா(பதிலிறுப்பைப்_பிரி("<html>502</html>"));
+அச்சு தவறா(paqiliRuppYp_piri("<html>502</html>"));
 
 // __And so is well-formed JSON with no response field in it.__
 // பதில் புலமே இல்லாத ஜேசானும் தவறே
-அச்சு தவறு_மதிப்பு(பதிலிறுப்பைப்_பிரி("{\"error\": \"model not found\"}"));
+அச்சு தவறு_மதிப்பு(paqiliRuppYp_piri("{\"error\": \"model not found\"}"));

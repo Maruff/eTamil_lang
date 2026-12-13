@@ -12,37 +12,37 @@
 // __1, 2, 3 are the hardware ports.__
 
 // __தொடர்_திற(சாதனம், வேகம்) — open a serial port at a baud rate: சரி(port) or தவறு(why)__
-// தொடர்_திற(சாதனம், வேகம்) — சொன்ன வேகத்தில் தொடர்த் துறையைத் திறக்கும்
-செயல் தொடர்_திற(சாதனம், வேகம்) {
-    திரும்பு _serialOpen(சாதனம், வேகம்);
+// __qotar_qiRa(சாதனம், வேகம்) — சொன்ன வேகத்தில் தொடர்த் துறையைத் திறக்கும்__
+செயல் qotar_qiRa(cAqaZam, vEkam) {
+    திரும்பு _serialOpen(cAqaZam, vEkam);
 }
 
 // __தொடர்_வரி_படி(துறை, காலம்) — the next whole line, waiting up to காலம் ms: சரி(line), சரி("") if none has arrived yet, or தவறு(why)__
-// தொடர்_வரி_படி(துறை, காலம்) — அடுத்த முழு வரி; சொன்ன காலம் வரை காத்திருக்கும்
+// __qotar_vari_pati(துறை, காலம்) — அடுத்த முழு வரி; சொன்ன காலம் வரை காத்திருக்கும்__
 //
 // __காலம் 0 does not wait at all, which is what a firmware loop wants. "No line__
 // __yet" is empty text rather than இன்மை because a board has no இன்மை, and one__
 // __answer on every board is what lets one program run on all of them.__
-செயல் தொடர்_வரி_படி(துறை, காலம்) {
-    விடை = _serialReadLine(துறை, காலம்);
-    ((சரியா(விடை)) மற்றும் (மதிப்பு(விடை) == இன்மை)) எனில் { திரும்பு சரி(""); }
-    திரும்பு விடை;
+செயல் qotar_vari_pati(quRY, kAlam) {
+    vitY = _serialReadLine(quRY, kAlam);
+    ((சரியா(vitY)) மற்றும் (மதிப்பு(vitY) == இன்மை)) எனில் { திரும்பு சரி(""); }
+    திரும்பு vitY;
 }
 
 // __தொடர்_எழுது(துறை, செய்தி) — send text as it is__
-// தொடர்_எழுது(துறை, செய்தி) — உரையை அப்படியே அனுப்பும்
-செயல் தொடர்_எழுது(துறை, செய்தி) {
-    திரும்பு _serialWrite(துறை, செய்தி);
+// __qotar_ezuqu(துறை, செய்தி) — உரையை அப்படியே அனுப்பும்__
+செயல் qotar_ezuqu(quRY, ceyqi) {
+    திரும்பு _serialWrite(quRY, ceyqi);
 }
 
 // __தொடர்_வரி_எழுது(துறை, செய்தி) — send text and end the line__
-// தொடர்_வரி_எழுது(துறை, செய்தி) — உரையை அனுப்பி வரியை முடிக்கும்
-செயல் தொடர்_வரி_எழுது(துறை, செய்தி) {
-    திரும்பு _serialWrite(துறை, செய்தி & "\n");
+// __qotar_vari_ezuqu(துறை, செய்தி) — உரையை அனுப்பி வரியை முடிக்கும்__
+செயல் qotar_vari_ezuqu(quRY, ceyqi) {
+    திரும்பு _serialWrite(quRY, ceyqi & "\n");
 }
 
 // __தொடர்_மூடு(துறை) — close a port__
-// தொடர்_மூடு(துறை) — துறையை மூடும்
-செயல் தொடர்_மூடு(துறை) {
-    திரும்பு _serialClose(துறை);
+// __qotar_mUtu(துறை) — துறையை மூடும்__
+செயல் qotar_mUtu(quRY) {
+    திரும்பு _serialClose(quRY);
 }

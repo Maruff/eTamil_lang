@@ -20,7 +20,7 @@
 // __A retrieval system cannot be improved without a set of questions whose__
 // __answers are known. Judging by eye rewards whichever change was made last.__
 // விடை தெரிந்த கேள்விகள் இல்லாமல் தேடலை மேம்படுத்த முடியாது
-சோதனைகள் = [சோதனை_ஆக்கு("வரி எப்படிக் கணக்கிடப்படுகிறது?", "vari.md"),
-             சோதனை_ஆக்கு("பணம் எப்படிச் சேமிக்கப்படுகிறது?", "paNam.md")];
-அச்சு சோதனைகள்[0]["கேள்வி"];
-அச்சு சோதனைகள்[0]["எதிர்பார்ப்பு"];
+cOqaZYkaL = [cOqaZY_Akku("வரி எப்படிக் கணக்கிடப்படுகிறது?", "vari.md"),
+             cOqaZY_Akku("பணம் எப்படிச் சேமிக்கப்படுகிறது?", "paNam.md")];
+அச்சு cOqaZYkaL[0]["kELvi"];
+அச்சு cOqaZYkaL[0]["eqirpArppu"];

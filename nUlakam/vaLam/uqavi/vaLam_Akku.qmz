@@ -11,14 +11,14 @@
 // __six hours and an engineer on eight are not utilised differently because__
 // __one of them booked less time.__
 // நாளின் மணிகள் வளத்தின் பகுதியே; எல்லோருக்கும் ஒரே எண் அல்ல
-பொறியாளர் = வளம்_ஆக்கு("E1", "பாலமுரளி", "பணியாளர்", 8);
-ஒப்பந்தக்காரர் = வளம்_ஆக்கு("E2", "நிரஞ்சனா", "ஒப்பந்தம்", 6);
+poRiyALar = vaLam_Akku("E1", "பாலமுரளி", "பணியாளர்", 8);
+oppanqakkArar = vaLam_Akku("E2", "நிரஞ்சனா", "ஒப்பந்தம்", 6);
 
-அச்சு பொறியாளர்["பெயர்"];
-அச்சு பொறியாளர்["நாள்_மணிகள்"];
-அச்சு ஒப்பந்தக்காரர்["நாள்_மணிகள்"];
+அச்சு poRiyALar["peyar"];
+அச்சு poRiyALar["nAL_maNikaL"];
+அச்சு oppanqakkArar["nAL_maNikaL"];
 
 // __The kind is carried too, because a subcontractor's time is posted to a__
 // __different account from an employee's.__
 // வகையும் சுமக்கப்படுகிறது; பதிவிடும் கணக்கு வேறு
-அச்சு ஒப்பந்தக்காரர்["வகை"];
+அச்சு oppanqakkArar["vakY"];

@@ -14,5 +14,5 @@
 
 // __A wage settlement, or overtime worked at a premium.__
 // ஊதிய ஒப்பந்தமோ, மிகை நேர ஊதியமோ
-அச்சு ஊதிய_வீத_வேறுபாடு(2100, 120, 125);
-அச்சு ஊதிய_வீத_வேறுபாடு(2100, 120, 115);
+அச்சு Uqiya_vIqa_vERupAtu(2100, 120, 125);
+அச்சு Uqiya_vIqa_vERupAtu(2100, 120, 115);

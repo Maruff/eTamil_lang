@@ -5,29 +5,29 @@
 
 இறக்கு "../varavu.qmz";
 
-ரகசியம் = "fake-secret-for-samples";
-எங்கள்_சேவை = "PMO Sync Service";
-பதிந்தது = கைரேகை({ "நடப்பு_நிலை": "நடப்பில்" }, ரகசியம்);
-புதியது = கைரேகை({ "நடப்பு_நிலை": "மூடியது" }, ரகசியம்);
+rakaciyam = "fake-secret-for-samples";
+ewkaL_cEvY = "PMO Sync Service";
+paqinqaqu = kYrEkY({ "natappu_nilY": "நடப்பில்" }, rakaciyam);
+puqiyaqu = kYrEkY({ "natappu_nilY": "mUtiyaqu" }, rakaciyam);
 
 // __We pushed revision 9, and the hook for revision 9 came back: our own echo.__
 // நாம் அனுப்பிய திருத்தம் 9 திரும்பி வந்தது; இது எதிரொலி
-அச்சு வரவு_முடிவு(9, 9, எங்கள்_சேவை, எங்கள்_சேவை, புதியது, பதிந்தது);
+அச்சு varavu_mutivu(9, 9, ewkaL_cEvY, ewkaL_cEvY, puqiyaqu, paqinqaqu);
 
 // __Revision 10, but saved by our own service identity: an echo too, from a__
 // __push whose revision we had not recorded yet.__
 // திருத்தம் 10, ஆனால் நம் சேவை அடையாளமே மாற்றியது; இதுவும் எதிரொலி
-அச்சு வரவு_முடிவு(10, 9, எங்கள்_சேவை, எங்கள்_சேவை, புதியது, பதிந்தது);
+அச்சு varavu_mutivu(10, 9, ewkaL_cEvY, ewkaL_cEvY, puqiyaqu, paqinqaqu);
 
 // __A real person saved it, but nothing we hold has changed: skipped as no change.__
 // ஒருவர் சேமித்தார், ஆனால் புதிதாக ஒன்றுமில்லை
-அச்சு வரவு_முடிவு(10, 9, "கலா", எங்கள்_சேவை, பதிந்தது, பதிந்தது);
+அச்சு varavu_mutivu(10, 9, "கலா", ewkaL_cEvY, paqinqaqu, paqinqaqu);
 
 // __A real person, a real change: apply it.__
-// உண்மையான மாற்றம்; ஏற்கலாம்
-அச்சு வரவு_முடிவு(10, 9, "கலா", எங்கள்_சேவை, புதியது, பதிந்தது);
+// __உண்மையான mARRam; ஏற்கலாம்__
+அச்சு varavu_mutivu(10, 9, "கலா", ewkaL_cEvY, puqiyaqu, paqinqaqu);
 
 // __An item never pushed nor applied passes 0 and "", and every brake is off.__
 // __An empty identity never matches, so it cannot swallow every change.__
 // ஒருபோதும் அனுப்பாத உருப்படிக்கு 0, ""; வெற்று அடையாளம் எதையும் விழுங்காது
-அச்சு வரவு_முடிவு(1, 0, "", "", புதியது, "");
+அச்சு varavu_mutivu(1, 0, "", "", puqiyaqu, "");

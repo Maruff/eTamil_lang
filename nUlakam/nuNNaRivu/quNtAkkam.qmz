@@ -20,39 +20,39 @@
 இறக்கு "../atippatY/aNi.qmz";
 
 // __பத்திகளாக(சரம்) — split on blank lines, keeping paragraphs intact__
-// பத்திகளாக(சரம்) — வெற்று வரிகளில் பிரித்து, பத்திகளை முழுமையாக வைக்கும்
+// __paqqikaLAka(சரம்) — வெற்று வரிகளில் பிரித்து, பத்திகளை முழுமையாக வைக்கும்__
 //
 // __The preferred split, because the author already decided where the breaks__
 // __belong. Empty results are dropped, so runs of blank lines do not produce__
 // __chunks made of nothing.__
-செயல் பத்திகளாக(சரம்) {
-    கூறுகள் = பிரி(சரம், "\n\n");
-    விடை = [];
-    ஒவ்வொரு ஒரு_கூறு இல் கூறுகள் {
-        சுத்தம் = ஒழுங்கு(ஒரு_கூறு);
-        (நீளம்(சுத்தம்) > 0) எனில் {
-            விடை = இணை(விடை, சுத்தம்);
+செயல் paqqikaLAka(caram) {
+    kURukaL = பிரி(caram, "\n\n");
+    vitY = [];
+    ஒவ்வொரு oru_kURu இல் kURukaL {
+        cuqqam = ozuwku(oru_kURu);
+        (நீளம்(cuqqam) > 0) எனில் {
+            vitY = இணை(vitY, cuqqam);
         }
     }
-    திரும்பு விடை;
+    திரும்பு vitY;
 }
 
 // __வரிகளாக(சரம்) — split on single newlines__
-// வரிகளாக(சரம்) — ஒவ்வொரு வரியாகப் பிரிக்கும்
-செயல் வரிகளாக(சரம்) {
-    கூறுகள் = பிரி(சரம், "\n");
-    விடை = [];
-    ஒவ்வொரு ஒரு_கூறு இல் கூறுகள் {
-        சுத்தம் = ஒழுங்கு(ஒரு_கூறு);
-        (நீளம்(சுத்தம்) > 0) எனில் {
-            விடை = இணை(விடை, சுத்தம்);
+// __varikaLAka(சரம்) — ஒவ்வொரு வரியாகப் பிரிக்கும்__
+செயல் varikaLAka(caram) {
+    kURukaL = பிரி(caram, "\n");
+    vitY = [];
+    ஒவ்வொரு oru_kURu இல் kURukaL {
+        cuqqam = ozuwku(oru_kURu);
+        (நீளம்(cuqqam) > 0) எனில் {
+            vitY = இணை(vitY, cuqqam);
         }
     }
-    திரும்பு விடை;
+    திரும்பு vitY;
 }
 
 // __அளவுக்கேற்பத்_துண்டாக்கு(சரம், அளவு, மேற்பொருந்தல்) — fixed-size chunks that overlap__
-// அளவுக்கேற்பத்_துண்டாக்கு(சரம், அளவு, மேற்பொருந்தல்) — நிலையான அளவில், சிறிது மேற்பொருந்தும்படித் துண்டாக்கும்
+// __aLavukkERpaq_quNtAkku(சரம், அளவு, மேற்பொருந்தல்) — நிலையான அளவில், சிறிது மேற்பொருந்தும்படித் துண்டாக்கும்__
 //
 // __The fallback for text with no paragraph structure. மேற்பொருந்தல் is how__
 // __many characters each chunk repeats from the one before, so a sentence__
@@ -62,71 +62,71 @@
 // __below the size rather than trusted — the failure would be an endless loop__
 // __producing an ever-growing array, which is a poor way to learn about a__
 // __mistake in a configuration value.__
-// அளவுக்கேற்பத்_துண்டாக்கு(சரம், அளவு, மேற்பொருந்தல்) — பத்திப் பிரிவில்லாத உரையை அளவுக்கேற்பத் துண்டாக்கும்; மேற்பொருந்தல் எல்லையில் விழும் தொடரைக் காக்கும்
-செயல் அளவுக்கேற்பத்_துண்டாக்கு(சரம், அளவு, மேற்பொருந்தல்) {
-    (அளவு <= 0) எனில் { திரும்பு [சரம்]; }
-    பாதுகாப்பான_மேற்பொருந்தல் = மேற்பொருந்தல்;
-    (பாதுகாப்பான_மேற்பொருந்தல் >= அளவு) எனில் {
-        பாதுகாப்பான_மேற்பொருந்தல் = அளவு - 1;
+// __aLavukkERpaq_quNtAkku(சரம், அளவு, மேற்பொருந்தல்) — பத்திப் பிரிவில்லாத உரையை அளவுக்கேற்பத் துண்டாக்கும்; மேற்பொருந்தல் எல்லையில் விழும் தொடரைக் காக்கும்__
+செயல் aLavukkERpaq_quNtAkku(caram, aLavu, mERporunqal) {
+    (aLavu <= 0) எனில் { திரும்பு [caram]; }
+    pAqukAppAZa_mERporunqal = mERporunqal;
+    (pAqukAppAZa_mERporunqal >= aLavu) எனில் {
+        pAqukAppAZa_mERporunqal = aLavu - 1;
     }
-    (பாதுகாப்பான_மேற்பொருந்தல் < 0) எனில் { பாதுகாப்பான_மேற்பொருந்தல் = 0; }
+    (pAqukAppAZa_mERporunqal < 0) எனில் { pAqukAppAZa_mERporunqal = 0; }
 
-    நகர்வு = அளவு - பாதுகாப்பான_மேற்பொருந்தல்;
-    மொத்தம் = நீளம்(சரம்);
-    விடை = [];
-    தொடக்கம் = 0;
-    (தொடக்கம் < மொத்தம்) சுற்று {
-        விடை = இணை(விடை, துண்டு(சரம், தொடக்கம், அளவு));
-        தொடக்கம் = தொடக்கம் + நகர்வு;
+    nakarvu = aLavu - pAqukAppAZa_mERporunqal;
+    moqqam = நீளம்(caram);
+    vitY = [];
+    qotakkam = 0;
+    (qotakkam < moqqam) சுற்று {
+        vitY = இணை(vitY, quNtu(caram, qotakkam, aLavu));
+        qotakkam = qotakkam + nakarvu;
     }
-    திரும்பு விடை;
+    திரும்பு vitY;
 }
 
 // __பத்திகளை_ஒன்றிணை(பத்திகள், அதிகபட்ச_அளவு) — merge short paragraphs up to a size__
-// பத்திகளை_ஒன்றிணை(பத்திகள், அதிகபட்ச_அளவு) — சிறு பத்திகளைச் சொன்ன அளவு வரை ஒன்றாக்கும்
+// __paqqikaLY_oZRiNY(பத்திகள், அதிகபட்ச_அளவு) — சிறு பத்திகளைச் சொன்ன அளவு வரை ஒன்றாக்கும்__
 //
 // __Paragraph splitting alone leaves one-line paragraphs — a heading, a single__
 // __sentence — that carry too little to be matched on their own. This packs__
 // __consecutive ones together until adding the next would exceed the limit,__
 // __so headings travel with the text they introduce.__
-செயல் பத்திகளை_ஒன்றிணை(பத்திகள், அதிகபட்ச_அளவு) {
-    விடை = [];
-    நடப்புத்_துண்டு = "";
-    ஒவ்வொரு ஒரு_பத்தி இல் பத்திகள் {
-        (நீளம்(நடப்புத்_துண்டு) == 0) எனில் {
-            நடப்புத்_துண்டு = ஒரு_பத்தி;
+செயல் paqqikaLY_oZRiNY(paqqikaL, aqikapatca_aLavu) {
+    vitY = [];
+    natappuq_quNtu = "";
+    ஒவ்வொரு oru_paqqi இல் paqqikaL {
+        (நீளம்(natappuq_quNtu) == 0) எனில் {
+            natappuq_quNtu = oru_paqqi;
         } இன்றேல் {
-            (நீளம்(நடப்புத்_துண்டு) + நீளம்(ஒரு_பத்தி) + 2 <= அதிகபட்ச_அளவு) எனில் {
-                நடப்புத்_துண்டு = நடப்புத்_துண்டு & "\n\n" & ஒரு_பத்தி;
+            (நீளம்(natappuq_quNtu) + நீளம்(oru_paqqi) + 2 <= aqikapatca_aLavu) எனில் {
+                natappuq_quNtu = natappuq_quNtu & "\n\n" & oru_paqqi;
             } இன்றேல் {
-                விடை = இணை(விடை, நடப்புத்_துண்டு);
-                நடப்புத்_துண்டு = ஒரு_பத்தி;
+                vitY = இணை(vitY, natappuq_quNtu);
+                natappuq_quNtu = oru_paqqi;
             }
         }
     }
-    (நீளம்(நடப்புத்_துண்டு) > 0) எனில் {
-        விடை = இணை(விடை, நடப்புத்_துண்டு);
+    (நீளம்(natappuq_quNtu) > 0) எனில் {
+        vitY = இணை(vitY, natappuq_quNtu);
     }
-    திரும்பு விடை;
+    திரும்பு vitY;
 }
 
 // __ஆவணத்தைத்_துண்டாக்கு(சரம், அதிகபட்ச_அளவு) — the recommended pipeline__
-// ஆவணத்தைத்_துண்டாக்கு(சரம், அதிகபட்ச_அளவு) — பரிந்துரைக்கப்படும் முழு துண்டாக்க வரிசை
+// __AvaNaqqYq_quNtAkku(சரம், அதிகபட்ச_அளவு) — பரிந்துரைக்கப்படும் முழு துண்டாக்க வரிசை__
 //
 // __Paragraphs first, merged up to the limit, and anything still oversized cut__
 // __to length. Structure is respected where it exists and imposed only where it__
 // __does not, which is the order that keeps the most meaning.__
-செயல் ஆவணத்தைத்_துண்டாக்கு(சரம், அதிகபட்ச_அளவு) {
-    ஒன்றிணைந்தவை = பத்திகளை_ஒன்றிணை(பத்திகளாக(சரம்), அதிகபட்ச_அளவு);
-    விடை = [];
-    ஒவ்வொரு ஒரு_துண்டு இல் ஒன்றிணைந்தவை {
-        (நீளம்(ஒரு_துண்டு) <= அதிகபட்ச_அளவு) எனில் {
-            விடை = இணை(விடை, ஒரு_துண்டு);
+செயல் AvaNaqqYq_quNtAkku(caram, aqikapatca_aLavu) {
+    oZRiNYnqavY = paqqikaLY_oZRiNY(paqqikaLAka(caram), aqikapatca_aLavu);
+    vitY = [];
+    ஒவ்வொரு oru_quNtu இல் oZRiNYnqavY {
+        (நீளம்(oru_quNtu) <= aqikapatca_aLavu) எனில் {
+            vitY = இணை(vitY, oru_quNtu);
         } இன்றேல் {
-            ஒவ்வொரு சிறு_துண்டு இல் அளவுக்கேற்பத்_துண்டாக்கு(ஒரு_துண்டு, அதிகபட்ச_அளவு, 0) {
-                விடை = இணை(விடை, சிறு_துண்டு);
+            ஒவ்வொரு ciRu_quNtu இல் aLavukkERpaq_quNtAkku(oru_quNtu, aqikapatca_aLavu, 0) {
+                vitY = இணை(vitY, ciRu_quNtu);
             }
         }
     }
-    திரும்பு விடை;
+    திரும்பு vitY;
 }

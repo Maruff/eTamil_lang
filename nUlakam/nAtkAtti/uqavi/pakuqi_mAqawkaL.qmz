@@ -10,11 +10,11 @@
 // __The other convention, and the one a hire charge or a parking fee uses: any__
 // __part of a month is a month.__
 // மாதத்தின் ஒரு பகுதியும் ஒரு மாதமே
-அச்சு பகுதி_மாதங்கள்("2026-01-15", "2026-04-15");
-அச்சு பகுதி_மாதங்கள்("2026-01-15", "2026-04-16");
+அச்சு pakuqi_mAqawkaL("2026-01-15", "2026-04-15");
+அச்சு pakuqi_mAqawkaL("2026-01-15", "2026-04-16");
 
-// __Which differs from முடிந்த_மாதங்கள் by one wherever there is a remainder,__
+// __Which differs from mutinqa_mAqawkaL by one wherever there is a remainder,__
 // __and the two are worth naming apart rather than adding one at the call site.__
 // மீதம் இருக்கும் இடங்களில் இரண்டும் ஒன்றால் வேறுபடும்
-அச்சு முடிந்த_மாதங்கள்("2026-01-15", "2026-04-16");
-அச்சு பகுதி_மாதங்கள்("2026-04-15", "2026-01-15");
+அச்சு mutinqa_mAqawkaL("2026-01-15", "2026-04-16");
+அச்சு pakuqi_mAqawkaL("2026-04-15", "2026-01-15");

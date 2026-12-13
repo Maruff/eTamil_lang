@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Mohammed Maruff (Esan Maruff) <esan@etamil.in>
 // __nUlakam/nAtkAtti/vElYnAL.qmz — வேலைநாள் (working days)__
-// வேலை நாட்கள்
+// __வேலை nAtkaL__
 //
 // __nAL.qmz counts every day. This one counts only the days work happens on,__
 // __which is the difference between a duration and a date.__
@@ -28,14 +28,14 @@
 
 // __How far forward or back a search will go before giving up. A run of__
 // __holidays longer than this is not a calendar, it is a mistake in one.__
-// தேடல்_எல்லை() — வேலை நாள் தேடலில் எத்தனை நாட்கள் வரை தேடுவது
-செயல் தேடல்_எல்லை() { திரும்பு 400; }
+// __qEtal_ellY() — வேலை நாள் தேடலில் எத்தனை nAtkaL வரை தேடுவது__
+செயல் qEtal_ellY() { திரும்பு 400; }
 
 // =========================================================================
 // __நாட்காட்டி — the calendar__
 // =========================================================================
 //
-// நாட்காட்டி_ஆக்கு(வார_ஓய்வு_நாட்கள், விடுமுறை_நாட்கள்)
+// __nAtkAtti_Akku(வார_ஓய்வு_நாட்கள், விடுமுறை_நாட்கள்)__
 //
 // __வார_ஓய்வு_நாட்கள் is a list of weekday numbers that are not worked, in__
 // __nAL.qmz's numbering — 0 is Sunday, 6 is Saturday. A five-day week is [0, 6];__
@@ -44,61 +44,61 @@
 //
 // __விடுமுறை_நாட்கள் is a list of ISO dates. Holidays that fall on a weekend__
 // __need not be removed — a day that is off twice is off once.__
-// நாட்காட்டி_ஆக்கு(வார_ஓய்வு_நாட்கள், விடுமுறை_நாட்கள்) — வேலை நாட்காட்டியை உருவாக்கும்
-செயல் நாட்காட்டி_ஆக்கு(வார_ஓய்வு_நாட்கள், விடுமுறை_நாட்கள்) {
-    திரும்பு {"வார_ஓய்வு": வார_ஓய்வு_நாட்கள்,
-              "விடுமுறைகள்": விடுமுறை_நாட்கள்};
+// __nAtkAtti_Akku(வார_ஓய்வு_நாட்கள், விடுமுறை_நாட்கள்) — வேலை நாட்காட்டியை உருவாக்கும்__
+செயல் nAtkAtti_Akku(vAra_Oyvu_nAtkaL, vitumuRY_nAtkaL) {
+    திரும்பு {"vAra_Oyvu": vAra_Oyvu_nAtkaL,
+              "vitumuRYkaL": vitumuRY_nAtkaL};
 }
 
-// பட்டியலில்_உள்ளதா(ஒரு_பட்டியல், தேடும்_உருப்படி)
+// __pattiyalil_uLLaqA(ஒரு_பட்டியல், தேடும்_உருப்படி)__
 // __பட்டியலில்_உள்ளதா(ஒரு_பட்டியல், தேடும்_உருப்படி) — is this value in the list?__
-// பட்டியலில்_உள்ளதா(ஒரு_பட்டியல், தேடும்_உருப்படி) — இம்மதிப்பு பட்டியலில் உள்ளதா
+// __pattiyalil_uLLaqA(ஒரு_பட்டியல், தேடும்_உருப்படி) — இம்மதிப்பு பட்டியலில் uLLaqA__
 //
 // __A linear scan, which is right for the lists it is used on: a weekend is two weekday numbers and a holiday calendar is a few dozen dates. Local to this module so the calendar has no dependency on col.qmz.__
-செயல் பட்டியலில்_உள்ளதா(ஒரு_பட்டியல், தேடும்_உருப்படி) {
-    ஒவ்வொரு ஓர்_உருப்படி இல் ஒரு_பட்டியல் {
-        (ஓர்_உருப்படி == தேடும்_உருப்படி) எனில் { திரும்பு மெய்; }
+செயல் pattiyalil_uLLaqA(oru_pattiyal, qEtum_uruppati) {
+    ஒவ்வொரு Or_uruppati இல் oru_pattiyal {
+        (Or_uruppati == qEtum_uruppati) எனில் { திரும்பு மெய்; }
     }
     திரும்பு பொய்;
 }
 
 // __வார_ஓய்வா(ஒரு_நாள், ஒரு_நாட்காட்டி) — does this date fall on the weekly off?__
-// வார_ஓய்வா(ஒரு_நாள், ஒரு_நாட்காட்டி) — இந்நாள் வார ஓய்வு நாளா
+// __vAra_OyvA(ஒரு_நாள், ஒரு_நாட்காட்டி) — இந்நாள் வார ஓய்வு நாளா__
 //
 // __The off days come from the calendar rather than being assumed to be Saturday and Sunday. A six-day working week with only Sunday off is common here, and a factory running Tuesday to Sunday is not unusual.__
-செயல் வார_ஓய்வா(ஒரு_நாள், ஒரு_நாட்காட்டி) {
-    திரும்பு பட்டியலில்_உள்ளதா(ஒரு_நாட்காட்டி["வார_ஓய்வு"], வாரநாள்(ஒரு_நாள்));
+செயல் vAra_OyvA(oru_nAL, oru_nAtkAtti) {
+    திரும்பு pattiyalil_uLLaqA(oru_nAtkAtti["vAra_Oyvu"], vAranAL(oru_nAL));
 }
 
 // __விடுமுறையா(ஒரு_நாள், ஒரு_நாட்காட்டி) — is this date a declared holiday?__
-// விடுமுறையா(ஒரு_நாள், ஒரு_நாட்காட்டி) — இந்நாள் அறிவிக்கப்பட்ட விடுமுறையா
+// __vitumuRYyA(ஒரு_நாள், ஒரு_நாட்காட்டி) — இந்நாள் அறிவிக்கப்பட்ட vitumuRYyA__
 //
 // __Holidays are listed as dates, not rules, because most of the ones that matter in India move with the lunar calendar and cannot be derived from the Gregorian one. The list is the caller's to supply and to keep current.__
-செயல் விடுமுறையா(ஒரு_நாள், ஒரு_நாட்காட்டி) {
-    திரும்பு பட்டியலில்_உள்ளதா(ஒரு_நாட்காட்டி["விடுமுறைகள்"], ஒரு_நாள்);
+செயல் vitumuRYyA(oru_nAL, oru_nAtkAtti) {
+    திரும்பு pattiyalil_uLLaqA(oru_nAtkAtti["vitumuRYkaL"], oru_nAL);
 }
 
 // __வேலை_நாளா(ஒரு_நாள், ஒரு_நாட்காட்டி) — neither a weekly off nor a holiday__
-// வேலை_நாளா(ஒரு_நாள், ஒரு_நாட்காட்டி) — வார ஓய்வும் அல்ல, விடுமுறையும் அல்ல
-செயல் வேலை_நாளா(ஒரு_நாள், ஒரு_நாட்காட்டி) {
-    (வார_ஓய்வா(ஒரு_நாள், ஒரு_நாட்காட்டி)) எனில் { திரும்பு பொய்; }
-    (விடுமுறையா(ஒரு_நாள், ஒரு_நாட்காட்டி)) எனில் { திரும்பு பொய்; }
+// __vElY_nALA(ஒரு_நாள், ஒரு_நாட்காட்டி) — வார ஓய்வும் அல்ல, விடுமுறையும் அல்ல__
+செயல் vElY_nALA(oru_nAL, oru_nAtkAtti) {
+    (vAra_OyvA(oru_nAL, oru_nAtkAtti)) எனில் { திரும்பு பொய்; }
+    (vitumuRYyA(oru_nAL, oru_nAtkAtti)) எனில் { திரும்பு பொய்; }
     திரும்பு மெய்;
 }
 
 // __வேலை_வாரம்_உள்ளதா(ஒரு_நாட்காட்டி) — is any weekday worked at all__
-// வேலை_வாரம்_உள்ளதா(ஒரு_நாட்காட்டி) — வாரத்தில் ஏதேனும் ஒரு நாள் வேலை உண்டா
+// __vElY_vAram_uLLaqA(ஒரு_நாட்காட்டி) — வாரத்தில் ஏதேனும் ஒரு நாள் வேலை உண்டா__
 //
 // __The guard every search depends on. A calendar whose weekly offs cover all__
 // __seven days has no working day anywhere, ever, and walking forward to look__
 // __for one does not terminate.__
-செயல் வேலை_வாரம்_உள்ளதா(ஒரு_நாட்காட்டி) {
-    வாரநாள்_எண் = 0;
-    (வாரநாள்_எண் < 7) சுற்று {
-        (இல்லை பட்டியலில்_உள்ளதா(ஒரு_நாட்காட்டி["வார_ஓய்வு"], வாரநாள்_எண்)) எனில் {
+செயல் vElY_vAram_uLLaqA(oru_nAtkAtti) {
+    vAranAL_eN = 0;
+    (vAranAL_eN < 7) சுற்று {
+        (இல்லை pattiyalil_uLLaqA(oru_nAtkAtti["vAra_Oyvu"], vAranAL_eN)) எனில் {
             திரும்பு மெய்;
         }
-        வாரநாள்_எண் = வாரநாள்_எண் + 1;
+        vAranAL_eN = vAranAL_eN + 1;
     }
     திரும்பு பொய்;
 }
@@ -107,97 +107,97 @@
 // __அடுத்ததும் முந்தையதும் — finding a working day__
 // =========================================================================
 //
-// அடுத்த_வேலை_நாள்(ஒரு_நாள், ஒரு_நாட்காட்டி)
+// __atuqqa_vElY_nAL(ஒரு_நாள், ஒரு_நாட்காட்டி)__
 //
 // __The next working day strictly **after** the one given, so calling it on a__
-// __Monday answers Tuesday rather than Monday. Use நகர்த்தி_வேலை_நாள் for "this__
+// __Monday answers Tuesday rather than Monday. Use nakarqqi_vElY_nAL for "this__
 // __day, or the next working one" — the two are different questions and using__
 // __one for the other shifts every date in a schedule by a day.__
-// அடுத்த_வேலை_நாள்(ஒரு_நாள், ஒரு_நாட்காட்டி) — இதற்குப் பின் வரும் முதல் வேலை நாள்
-செயல் அடுத்த_வேலை_நாள்(ஒரு_நாள், ஒரு_நாட்காட்டி) {
-    (இல்லை வேலை_வாரம்_உள்ளதா(ஒரு_நாட்காட்டி)) எனில் {
+// __atuqqa_vElY_nAL(ஒரு_நாள், ஒரு_நாட்காட்டி) — இதற்குப் பின் வரும் முதல் வேலை நாள்__
+செயல் atuqqa_vElY_nAL(oru_nAL, oru_nAtkAtti) {
+    (இல்லை vElY_vAram_uLLaqA(oru_nAtkAtti)) எனில் {
         திரும்பு தவறு("நாட்காட்டியில் வேலை நாள் எதுவும் இல்லை  "
                        & "(this calendar has no working weekday at all)");
     }
-    நகரும்_நாள் = நாள்_கூட்டு(ஒரு_நாள், 1);
-    எண்ணி = 0;
-    (எண்ணி < தேடல்_எல்லை()) சுற்று {
-        (வேலை_நாளா(நகரும்_நாள், ஒரு_நாட்காட்டி)) எனில் { திரும்பு சரி(நகரும்_நாள்); }
-        நகரும்_நாள் = நாள்_கூட்டு(நகரும்_நாள், 1);
-        எண்ணி = எண்ணி + 1;
+    nakarum_nAL = நாள்_கூட்டு(oru_nAL, 1);
+    eNNi = 0;
+    (eNNi < qEtal_ellY()) சுற்று {
+        (vElY_nALA(nakarum_nAL, oru_nAtkAtti)) எனில் { திரும்பு சரி(nakarum_nAL); }
+        nakarum_nAL = நாள்_கூட்டு(nakarum_nAL, 1);
+        eNNi = eNNi + 1;
     }
     திரும்பு தவறு("தொடர் விடுமுறைகள் தேடல் எல்லையை மீறின  "
                    & "(no working day within the search limit of "
-                   & சொல்லாக்கு(தேடல்_எல்லை()) & " days)");
+                   & சொல்லாக்கு(qEtal_ellY()) & " days)");
 }
 
 // __முந்தைய_வேலை_நாள்(ஒரு_நாள், ஒரு_நாட்காட்டி) — the last working day on or before this date__
-// முந்தைய_வேலை_நாள்(ஒரு_நாள், ஒரு_நாட்காட்டி) — இந்நாளிலோ அதற்கு முன்போ உள்ள கடைசி வேலை நாள்
+// __munqYya_vElY_nAL(ஒரு_நாள், ஒரு_நாட்காட்டி) — இந்நாளிலோ அதற்கு முன்போ உள்ள கடைசி வேலை நாள்__
 //
-// __Steps back until it finds one. The pair to அடுத்த_வேலை_நாள், and the direction matters: a payment due on a holiday is usually brought forward, while a deadline is usually pushed back, and neither convention is safe to assume for the other.__
-செயல் முந்தைய_வேலை_நாள்(ஒரு_நாள், ஒரு_நாட்காட்டி) {
-    (இல்லை வேலை_வாரம்_உள்ளதா(ஒரு_நாட்காட்டி)) எனில் {
+// __Steps back until it finds one. The pair to atuqqa_vElY_nAL, and the direction matters: a payment due on a holiday is usually brought forward, while a deadline is usually pushed back, and neither convention is safe to assume for the other.__
+செயல் munqYya_vElY_nAL(oru_nAL, oru_nAtkAtti) {
+    (இல்லை vElY_vAram_uLLaqA(oru_nAtkAtti)) எனில் {
         திரும்பு தவறு("நாட்காட்டியில் வேலை நாள் எதுவும் இல்லை  "
                        & "(this calendar has no working weekday at all)");
     }
-    நகரும்_நாள் = நாள்_கூட்டு(ஒரு_நாள், 0 - 1);
-    எண்ணி = 0;
-    (எண்ணி < தேடல்_எல்லை()) சுற்று {
-        (வேலை_நாளா(நகரும்_நாள், ஒரு_நாட்காட்டி)) எனில் { திரும்பு சரி(நகரும்_நாள்); }
-        நகரும்_நாள் = நாள்_கூட்டு(நகரும்_நாள், 0 - 1);
-        எண்ணி = எண்ணி + 1;
+    nakarum_nAL = நாள்_கூட்டு(oru_nAL, 0 - 1);
+    eNNi = 0;
+    (eNNi < qEtal_ellY()) சுற்று {
+        (vElY_nALA(nakarum_nAL, oru_nAtkAtti)) எனில் { திரும்பு சரி(nakarum_nAL); }
+        nakarum_nAL = நாள்_கூட்டு(nakarum_nAL, 0 - 1);
+        eNNi = eNNi + 1;
     }
     திரும்பு தவறு("தொடர் விடுமுறைகள் தேடல் எல்லையை மீறின  "
                    & "(no working day within the search limit of "
-                   & சொல்லாக்கு(தேடல்_எல்லை()) & " days)");
+                   & சொல்லாக்கு(qEtal_ellY()) & " days)");
 }
 
-// நகர்த்தி_வேலை_நாள்(ஒரு_நாள், ஒரு_நாட்காட்டி)
+// __nakarqqi_vElY_nAL(ஒரு_நாள், ஒரு_நாட்காட்டி)__
 //
 // __This day if it is worked, otherwise the next one that is. The form a start__
 // __date wants: an activity told to start on a Sunday starts on the Monday, and__
 // __one told to start on a Monday starts that Monday.__
-// நகர்த்தி_வேலை_நாள்(ஒரு_நாள், ஒரு_நாட்காட்டி) — வேலை நாள் இல்லையெனில் அடுத்த வேலை நாளுக்கு நகர்த்தும்
-செயல் நகர்த்தி_வேலை_நாள்(ஒரு_நாள், ஒரு_நாட்காட்டி) {
-    (வேலை_நாளா(ஒரு_நாள், ஒரு_நாட்காட்டி)) எனில் { திரும்பு சரி(ஒரு_நாள்); }
-    திரும்பு அடுத்த_வேலை_நாள்(ஒரு_நாள், ஒரு_நாட்காட்டி);
+// __nakarqqi_vElY_nAL(ஒரு_நாள், ஒரு_நாட்காட்டி) — வேலை நாள் இல்லையெனில் அடுத்த வேலை நாளுக்கு நகர்த்தும்__
+செயல் nakarqqi_vElY_nAL(oru_nAL, oru_nAtkAtti) {
+    (vElY_nALA(oru_nAL, oru_nAtkAtti)) எனில் { திரும்பு சரி(oru_nAL); }
+    திரும்பு atuqqa_vElY_nAL(oru_nAL, oru_nAtkAtti);
 }
 
 // =========================================================================
 // __எண்ணுதலும் கூட்டுதலும் — counting and adding__
 // =========================================================================
 //
-// வேலை_நாட்களைக்_கூட்டு(ஒரு_நாள், எண்ணிக்கை, ஒரு_நாட்காட்டி)
+// __vElY_nAtkaLYk_kUttu(ஒரு_நாள், எண்ணிக்கை, ஒரு_நாட்காட்டி)__
 //
 // __Move forward or back by a number of **working** days. Zero answers the day__
 // __itself unchanged, worked or not — shifting by nothing should not move a__
 // __date, and a caller who wants it rolled onto a working day should say so with__
-// நகர்த்தி_வேலை_நாள்.
+// __nakarqqi_vElY_nAL.__
 //
 // __A negative count walks backwards, which is how a "must be ready five working__
 // __days before delivery" date is found.__
-// வேலை_நாட்களைக்_கூட்டு(ஒரு_நாள், எண்ணிக்கை, ஒரு_நாட்காட்டி) — சொன்ன வேலை நாட்களைக் கூட்டும்
-செயல் வேலை_நாட்களைக்_கூட்டு(ஒரு_நாள், எண்ணிக்கை, ஒரு_நாட்காட்டி) {
-    (எண்ணிக்கை == 0) எனில் { திரும்பு சரி(ஒரு_நாள்); }
+// __vElY_nAtkaLYk_kUttu(ஒரு_நாள், எண்ணிக்கை, ஒரு_நாட்காட்டி) — சொன்ன வேலை நாட்களைக் கூட்டும்__
+செயல் vElY_nAtkaLYk_kUttu(oru_nAL, eNNikkY, oru_nAtkAtti) {
+    (eNNikkY == 0) எனில் { திரும்பு சரி(oru_nAL); }
 
-    நகரும்_நாள் = ஒரு_நாள்;
-    மீதி_எண்ணிக்கை = முழுமதிப்பு(எண்ணிக்கை);
-    முன்னோக்கியா = எண்ணிக்கை > 0;
+    nakarum_nAL = oru_nAL;
+    mIqi_eNNikkY = muzumaqippu(eNNikkY);
+    muZZOkkiyA = eNNikkY > 0;
 
-    (மீதி_எண்ணிக்கை > 0) சுற்று {
-        (முன்னோக்கியா) எனில் {
-            அடுத்தது = அடுத்த_வேலை_நாள்(நகரும்_நாள், ஒரு_நாட்காட்டி);
+    (mIqi_eNNikkY > 0) சுற்று {
+        (muZZOkkiyA) எனில் {
+            atuqqaqu = atuqqa_vElY_nAL(nakarum_nAL, oru_nAtkAtti);
         } இன்றேல் {
-            அடுத்தது = முந்தைய_வேலை_நாள்(நகரும்_நாள், ஒரு_நாட்காட்டி);
+            atuqqaqu = munqYya_vElY_nAL(nakarum_nAL, oru_nAtkAtti);
         }
-        (தவறா(அடுத்தது)) எனில் { திரும்பு அடுத்தது; }
-        நகரும்_நாள் = மதிப்பு(அடுத்தது);
-        மீதி_எண்ணிக்கை = மீதி_எண்ணிக்கை - 1;
+        (தவறா(atuqqaqu)) எனில் { திரும்பு atuqqaqu; }
+        nakarum_nAL = மதிப்பு(atuqqaqu);
+        mIqi_eNNikkY = mIqi_eNNikkY - 1;
     }
-    திரும்பு சரி(நகரும்_நாள்);
+    திரும்பு சரி(nakarum_nAL);
 }
 
-// வேலை_நாட்களை_எண்ணு(தொடக்கம், முடிவு, ஒரு_நாட்காட்டி)
+// __vElY_nAtkaLY_eNNu(தொடக்கம், முடிவு, ஒரு_நாட்காட்டி)__
 //
 // __How many working days fall in a range, **both ends included**. Inclusive__
 // __because that is what a duration means: an activity that starts and finishes__
@@ -206,26 +206,26 @@
 // __A range whose end precedes its start is zero rather than negative. A__
 // __backwards range is a caller's error and a negative count of days would__
 // __propagate silently into a cost.__
-// வேலை_நாட்களை_எண்ணு(தொடக்கம், முடிவு, ஒரு_நாட்காட்டி) — இரு நாள்களுக்கு இடையே உள்ள வேலை நாட்கள்
-செயல் வேலை_நாட்களை_எண்ணு(தொடக்கம், முடிவு, ஒரு_நாட்காட்டி) {
-    (நாள்_வேறுபாடு(தொடக்கம், முடிவு) < 0) எனில் { திரும்பு 0; }
+// __vElY_nAtkaLY_eNNu(தொடக்கம், முடிவு, ஒரு_நாட்காட்டி) — இரு நாள்களுக்கு இடையே உள்ள வேலை nAtkaL__
+செயல் vElY_nAtkaLY_eNNu(qotakkam, mutivu, oru_nAtkAtti) {
+    (நாள்_வேறுபாடு(qotakkam, mutivu) < 0) எனில் { திரும்பு 0; }
 
-    எண்ணிக்கை = 0;
-    நகரும்_நாள் = தொடக்கம்;
-    (நாள்_வேறுபாடு(நகரும்_நாள், முடிவு) >= 0) சுற்று {
-        (வேலை_நாளா(நகரும்_நாள், ஒரு_நாட்காட்டி)) எனில் {
-            எண்ணிக்கை = எண்ணிக்கை + 1;
+    eNNikkY = 0;
+    nakarum_nAL = qotakkam;
+    (நாள்_வேறுபாடு(nakarum_nAL, mutivu) >= 0) சுற்று {
+        (vElY_nALA(nakarum_nAL, oru_nAtkAtti)) எனில் {
+            eNNikkY = eNNikkY + 1;
         }
-        நகரும்_நாள் = நாள்_கூட்டு(நகரும்_நாள், 1);
+        nakarum_nAL = நாள்_கூட்டு(nakarum_nAL, 1);
     }
-    திரும்பு எண்ணிக்கை;
+    திரும்பு eNNikkY;
 }
 
 // =========================================================================
 // __அட்டவணை — turning a duration into dates__
 // =========================================================================
 //
-// முடிவு_நாள்(தொடக்கம், கால_அளவு, ஒரு_நாட்காட்டி)
+// __mutivu_nAL(தொடக்கம், கால_அளவு, ஒரு_நாட்காட்டி)__
 //
 // __The bridge from qittam/pAqY.qmz to a calendar. The critical path computes in__
 // __abstract time units; this turns one into a finish date.__
@@ -238,48 +238,48 @@
 //
 // __The start is rolled onto a working day first, because an activity cannot__
 // __begin on a Sunday.__
-// முடிவு_நாள்(தொடக்கம், கால_அளவு, ஒரு_நாட்காட்டி) — சொன்ன வேலை நாட்களுக்குப் பின் முடியும் நாள்
-செயல் முடிவு_நாள்(தொடக்கம், கால_அளவு, ஒரு_நாட்காட்டி) {
-    (கால_அளவு <= 0) எனில் {
+// __mutivu_nAL(தொடக்கம், கால_அளவு, ஒரு_நாட்காட்டி) — சொன்ன வேலை நாட்களுக்குப் பின் முடியும் நாள்__
+செயல் mutivu_nAL(qotakkam, kAla_aLavu, oru_nAtkAtti) {
+    (kAla_aLavu <= 0) எனில் {
         திரும்பு தவறு("கால அளவு ஒரு நாளாவது இருக்க வேண்டும்  "
                        & "(a duration must be at least one day)");
     }
-    உண்மைத்_தொடக்கம் = நகர்த்தி_வேலை_நாள்(தொடக்கம், ஒரு_நாட்காட்டி);
-    (தவறா(உண்மைத்_தொடக்கம்)) எனில் { திரும்பு உண்மைத்_தொடக்கம்; }
-    திரும்பு வேலை_நாட்களைக்_கூட்டு(மதிப்பு(உண்மைத்_தொடக்கம்), கால_அளவு - 1,
-                                     ஒரு_நாட்காட்டி);
+    uNmYq_qotakkam = nakarqqi_vElY_nAL(qotakkam, oru_nAtkAtti);
+    (தவறா(uNmYq_qotakkam)) எனில் { திரும்பு uNmYq_qotakkam; }
+    திரும்பு vElY_nAtkaLYk_kUttu(மதிப்பு(uNmYq_qotakkam), kAla_aLavu - 1,
+                                     oru_nAtkAtti);
 }
 
-// பணி_அட்டவணை(தொடக்கம், கால_அளவு, ஒரு_நாட்காட்டி)
+// __paNi_attavaNY(தொடக்கம், கால_அளவு, ஒரு_நாட்காட்டி)__
 //
 // __Start and finish together, with the working days between them, so a Gantt__
 // __row can be drawn from one call. The count is returned because the elapsed__
 // __days and the worked days differ by exactly the weekends and holidays, and__
 // __showing both is what makes a schedule arguable.__
-// பணி_அட்டவணை(தொடக்கம், கால_அளவு, ஒரு_நாட்காட்டி) — பணியின் தொடக்கமும் முடிவும்
-செயல் பணி_அட்டவணை(தொடக்கம், கால_அளவு, ஒரு_நாட்காட்டி) {
-    உண்மைத்_தொடக்கம் = நகர்த்தி_வேலை_நாள்(தொடக்கம், ஒரு_நாட்காட்டி);
-    (தவறா(உண்மைத்_தொடக்கம்)) எனில் { திரும்பு உண்மைத்_தொடக்கம்; }
+// __paNi_attavaNY(தொடக்கம், கால_அளவு, ஒரு_நாட்காட்டி) — பணியின் தொடக்கமும் முடிவும்__
+செயல் paNi_attavaNY(qotakkam, kAla_aLavu, oru_nAtkAtti) {
+    uNmYq_qotakkam = nakarqqi_vElY_nAL(qotakkam, oru_nAtkAtti);
+    (தவறா(uNmYq_qotakkam)) எனில் { திரும்பு uNmYq_qotakkam; }
 
-    முடிவு = முடிவு_நாள்(தொடக்கம், கால_அளவு, ஒரு_நாட்காட்டி);
-    (தவறா(முடிவு)) எனில் { திரும்பு முடிவு; }
+    mutivu = mutivu_nAL(qotakkam, kAla_aLavu, oru_nAtkAtti);
+    (தவறா(mutivu)) எனில் { திரும்பு mutivu; }
 
-    தொடக்க_நாள் = மதிப்பு(உண்மைத்_தொடக்கம்);
-    முடிவு_மதிப்பு = மதிப்பு(முடிவு);
-    திரும்பு சரி({"தொடக்கம்": தொடக்க_நாள்,
-                  "முடிவு": முடிவு_மதிப்பு,
-                  "வேலை_நாட்கள்": வேலை_நாட்களை_எண்ணு(தொடக்க_நாள்,
-                                                        முடிவு_மதிப்பு,
-                                                        ஒரு_நாட்காட்டி),
-                  "மொத்த_நாட்கள்": நாள்_வேறுபாடு(தொடக்க_நாள்,
-                                                   முடிவு_மதிப்பு) + 1});
+    qotakka_nAL = மதிப்பு(uNmYq_qotakkam);
+    mutivu_maqippu = மதிப்பு(mutivu);
+    திரும்பு சரி({"qotakkam": qotakka_nAL,
+                  "mutivu": mutivu_maqippu,
+                  "vElY_nAtkaL": vElY_nAtkaLY_eNNu(qotakka_nAL,
+                                                        mutivu_maqippu,
+                                                        oru_nAtkAtti),
+                  "moqqa_nAtkaL": நாள்_வேறுபாடு(qotakka_nAL,
+                                                   mutivu_maqippu) + 1});
 }
 
 // =========================================================================
 // __உருட்டல் மரபுகள் — business day conventions__
 // =========================================================================
 //
-// உருட்டு(ஒரு_நாள், ஒரு_நாட்காட்டி, மரபுப்_பெயர்)
+// __uruttu(ஒரு_நாள், ஒரு_நாட்காட்டி, மரபுப்_பெயர்)__
 //
 // __A due date that lands on a holiday has to move, and which way it moves is a__
 // __term of the contract rather than a matter of taste. The four conventions:__
@@ -287,7 +287,7 @@
 //   __"அடுத்தது"            forward to the next working day__
 //   __"திருத்திய_அடுத்தது"  forward, unless that crosses into the next month,__
 //                          __in which case backward__
-//   __"முந்தையது"           back to the previous working day__
+//   __"munqYyaqu"           back to the previous working day__
 //   __"திருத்திய_முந்தையது" back, unless that crosses into the previous month,__
 //                          __in which case forward__
 //
@@ -297,35 +297,35 @@
 // __financial year — which changes the accounts, the interest and the tax.__
 // __Modified following is the usual convention in lending for exactly that__
 // __reason, and it is why this cannot be a flag for "roll forward".__
-// உருட்டு(ஒரு_நாள், ஒரு_நாட்காட்டி) — வேலை நாள் இல்லையெனில் அடுத்ததற்கு உருட்டும்
-செயல் உருட்டு(ஒரு_நாள், ஒரு_நாட்காட்டி, மரபுப்_பெயர்) {
-    (வேலை_நாளா(ஒரு_நாள், ஒரு_நாட்காட்டி)) எனில் { திரும்பு சரி(ஒரு_நாள்); }
+// __uruttu(ஒரு_நாள், ஒரு_நாட்காட்டி) — வேலை நாள் இல்லையெனில் அடுத்ததற்கு உருட்டும்__
+செயல் uruttu(oru_nAL, oru_nAtkAtti, marapup_peyar) {
+    (vElY_nALA(oru_nAL, oru_nAtkAtti)) எனில் { திரும்பு சரி(oru_nAL); }
 
-    (மரபுப்_பெயர் == "அடுத்தது") எனில் {
-        திரும்பு அடுத்த_வேலை_நாள்(ஒரு_நாள், ஒரு_நாட்காட்டி);
+    (marapup_peyar == "atuqqaqu") எனில் {
+        திரும்பு atuqqa_vElY_nAL(oru_nAL, oru_nAtkAtti);
     }
-    (மரபுப்_பெயர் == "முந்தையது") எனில் {
-        திரும்பு முந்தைய_வேலை_நாள்(ஒரு_நாள், ஒரு_நாட்காட்டி);
+    (marapup_peyar == "முந்தையது") எனில் {
+        திரும்பு munqYya_vElY_nAL(oru_nAL, oru_nAtkAtti);
     }
 
-    (மரபுப்_பெயர் == "திருத்திய_அடுத்தது") எனில் {
-        முன்னோக்கு = அடுத்த_வேலை_நாள்(ஒரு_நாள், ஒரு_நாட்காட்டி);
-        (தவறா(முன்னோக்கு)) எனில் { திரும்பு முன்னோக்கு; }
-        (மாதத்தைப்_பெறு(மதிப்பு(முன்னோக்கு)) == மாதத்தைப்_பெறு(ஒரு_நாள்)) எனில் {
-            திரும்பு முன்னோக்கு;
+    (marapup_peyar == "திருத்திய_அடுத்தது") எனில் {
+        muZZOkku = atuqqa_vElY_nAL(oru_nAL, oru_nAtkAtti);
+        (தவறா(muZZOkku)) எனில் { திரும்பு muZZOkku; }
+        (mAqaqqYp_peRu(மதிப்பு(muZZOkku)) == mAqaqqYp_peRu(oru_nAL)) எனில் {
+            திரும்பு muZZOkku;
         }
-        திரும்பு முந்தைய_வேலை_நாள்(ஒரு_நாள், ஒரு_நாட்காட்டி);
+        திரும்பு munqYya_vElY_nAL(oru_nAL, oru_nAtkAtti);
     }
 
-    (மரபுப்_பெயர் == "திருத்திய_முந்தையது") எனில் {
-        பின்னோக்கு = முந்தைய_வேலை_நாள்(ஒரு_நாள், ஒரு_நாட்காட்டி);
-        (தவறா(பின்னோக்கு)) எனில் { திரும்பு பின்னோக்கு; }
-        (மாதத்தைப்_பெறு(மதிப்பு(பின்னோக்கு)) == மாதத்தைப்_பெறு(ஒரு_நாள்)) எனில் {
-            திரும்பு பின்னோக்கு;
+    (marapup_peyar == "திருத்திய_முந்தையது") எனில் {
+        piZZOkku = munqYya_vElY_nAL(oru_nAL, oru_nAtkAtti);
+        (தவறா(piZZOkku)) எனில் { திரும்பு piZZOkku; }
+        (mAqaqqYp_peRu(மதிப்பு(piZZOkku)) == mAqaqqYp_peRu(oru_nAL)) எனில் {
+            திரும்பு piZZOkku;
         }
-        திரும்பு அடுத்த_வேலை_நாள்(ஒரு_நாள், ஒரு_நாட்காட்டி);
+        திரும்பு atuqqa_vElY_nAL(oru_nAL, oru_nAtkAtti);
     }
 
     திரும்பு தவறு("அறியப்படாத உருட்டல் மரபு  "
-                   & "(unknown rolling convention): " & சொல்லாக்கு(மரபுப்_பெயர்));
+                   & "(unknown rolling convention): " & சொல்லாக்கு(marapup_peyar));
 }

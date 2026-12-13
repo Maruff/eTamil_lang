@@ -14,18 +14,18 @@
 
 இறக்கு "nUlakam/vaZporuL/vaZporuL.qmz";
 
-நிலை எண் கதவு_முனை = 9;
+nilY eN kaqavu_muZY = 9;
 
-கதவு_இணை(கதவு_முனை);
-கோணம் = 0;
-நகர்வு = 10;
+kaqavu_iNY(kaqavu_muZY);
+kONam = 0;
+nakarvu = 10;
 
 இடைவெளி 0.05 {
-    கோணம் = கோணம் + நகர்வு;
-    ((கோணம் >= 180) அல்லது (கோணம் <= 0)) எனில் { நகர்வு = 0 - நகர்வு; }
-    கதவு_திருப்பு(கோணம்);
+    kONam = kONam + nakarvu;
+    ((kONam >= 180) அல்லது (kONam <= 0)) எனில் { nakarvu = 0 - nakarvu; }
+    kaqavu_qiruppu(kONam);
 }
 
 இடைவெளி 1 {
-    அச்சு "கதவு " & கதவு_கோணம்() & "°";
+    அச்சு "கதவு " & kaqavu_kONam() & "°";
 }

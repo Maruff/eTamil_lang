@@ -7,62 +7,62 @@
 இறக்கு "../cOqaZY/cOqaZY.qmz";
 இறக்கு "viqikaL.qmz";
 
-ஓட்டம் = சோதனை_தொடக்கம்("marunqakam — விதிகள்");
+Ottam = cOqaZY_qotakkam("marunqakam — விதிகள்");
 
-அட்டவணைகள் = [
-    marunqakam_அட்டவணை_ஆக்கு("T1", மெய், பொய், பொய்),
-    marunqakam_அட்டவணை_ஆக்கு("T2", மெய், மெய், மெய்),
-    marunqakam_அட்டவணை_ஆக்கு("T3", பொய், மெய், பொய்)
+attavaNYkaL = [
+    marunqakam_attavaNY_Akku("T1", மெய், பொய், பொய்),
+    marunqakam_attavaNY_Akku("T2", மெய், மெய், மெய்),
+    marunqakam_attavaNY_Akku("T3", பொய், மெய், பொய்)
 ];
-இன்று_நாள் = "2026-12-13";
-சீட்டு = { மருத்துவர்: "Dr A", மருத்துவர்_பதிவு_எண்: "R1", நோயாளி: "P", நாள்: "2026-12-01", மருந்துகள்: ["d1", "d2"] };
+iZRu_nAL = "2026-12-13";
+cIttu = { maruqquvar: "Dr A", maruqquvar_paqivu_eN: "R1", nOyALi: "P", nAL: "2026-12-01", marunqukaL: ["d1", "d2"] };
 
-ஓட்டம் = உறுதிசெய்(ஓட்டம், சரியா(marunqakam_அட்டவணை_தேடு(அட்டவணைகள், "T2")), "a known schedule is found");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(marunqakam_அட்டவணை_தேடு(அட்டவணைகள், "ZZ")), "an unknown schedule is refused");
-ஓட்டம் = சமம்(ஓட்டம், marunqakam_சரிபார்க்கப்படாதவை(அட்டவணைகள்), ["T1", "T3"], "unverified rows are listed");
+Ottam = uRuqicey(Ottam, சரியா(marunqakam_attavaNY_qEtu(attavaNYkaL, "T2")), "a known schedule is found");
+Ottam = uRuqicey(Ottam, தவறா(marunqakam_attavaNY_qEtu(attavaNYkaL, "ZZ")), "an unknown schedule is refused");
+Ottam = camam(Ottam, marunqakam_caripArkkappatAqavY(attavaNYkaL), ["T1", "T3"], "unverified rows are listed");
 
 // __--- the decision ---------------------------------------------------------__
-ஒ = மதிப்பு(marunqakam_விற்பனை_அனுமதி(அட்டவணைகள், "", "d9", இன்மை, இன்று_நாள், 180));
-ஓட்டம் = சமம்(ஓட்டம், ஒ.சீட்டு_பயன்பாடு, பொய், "unscheduled: no prescription used");
-ஓட்டம் = சமம்(ஓட்டம், ஒ.பதிவேடு, பொய், "and no register");
+o = மதிப்பு(marunqakam_viRpaZY_aZumaqi(attavaNYkaL, "", "d9", இன்மை, iZRu_nAL, 180));
+Ottam = camam(Ottam, o.cIttu_payaZpAtu, பொய், "unscheduled: no prescription used");
+Ottam = camam(Ottam, o.paqivEtu, பொய், "and no register");
 
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(marunqakam_விற்பனை_அனுமதி(அட்டவணைகள், "T1", "d1", இன்மை, இன்று_நாள், 180)), "a prescription-only drug without one is refused");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், சரியா(marunqakam_விற்பனை_அனுமதி(அட்டவணைகள், "T1", "d1", சீட்டு, இன்று_நாள், 180)), "with a valid prescription it is allowed");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(marunqakam_விற்பனை_அனுமதி(அட்டவணைகள், "T1", "d3", சீட்டு, இன்று_நாள், 180)), "a drug the prescription does not name is refused");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(marunqakam_விற்பனை_அனுமதி(அட்டவணைகள், "ZZ", "d1", சீட்டு, இன்று_நாள், 180)), "an unknown schedule is refused, not passed as unscheduled");
+Ottam = uRuqicey(Ottam, தவறா(marunqakam_viRpaZY_aZumaqi(attavaNYkaL, "T1", "d1", இன்மை, iZRu_nAL, 180)), "a prescription-only drug without one is refused");
+Ottam = uRuqicey(Ottam, சரியா(marunqakam_viRpaZY_aZumaqi(attavaNYkaL, "T1", "d1", cIttu, iZRu_nAL, 180)), "with a valid prescription it is allowed");
+Ottam = uRuqicey(Ottam, தவறா(marunqakam_viRpaZY_aZumaqi(attavaNYkaL, "T1", "d3", cIttu, iZRu_nAL, 180)), "a drug the prescription does not name is refused");
+Ottam = uRuqicey(Ottam, தவறா(marunqakam_viRpaZY_aZumaqi(attavaNYkaL, "ZZ", "d1", cIttu, iZRu_nAL, 180)), "an unknown schedule is refused, not passed as unscheduled");
 
-ஆ = மதிப்பு(marunqakam_விற்பனை_அனுமதி(அட்டவணைகள், "T2", "d2", சீட்டு, இன்று_நாள், 180));
-ஓட்டம் = சமம்(ஓட்டம், ஆ.பதிவேடு, மெய், "a register-required schedule says so");
-இ = மதிப்பு(marunqakam_விற்பனை_அனுமதி(அட்டவணைகள், "T3", "d9", இன்மை, இன்று_நாள், 180));
-ஓட்டம் = சமம்(ஓட்டம், இ.பதிவேடு, மெய், "a register can be required without a prescription");
+A = மதிப்பு(marunqakam_viRpaZY_aZumaqi(attavaNYkaL, "T2", "d2", cIttu, iZRu_nAL, 180));
+Ottam = camam(Ottam, A.paqivEtu, மெய், "a register-required schedule says so");
+i = மதிப்பு(marunqakam_viRpaZY_aZumaqi(attavaNYkaL, "T3", "d9", இன்மை, iZRu_nAL, 180));
+Ottam = camam(Ottam, i.paqivEtu, மெய், "a register can be required without a prescription");
 
 // __--- prescription validity -------------------------------------------------__
-ஓட்டம் = உறுதிசெய்(ஓட்டம், சரியா(marunqakam_சீட்டு_செல்லுமா(சீட்டு, "2026-12-13", 12)), "12 days old, window 12: valid");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(marunqakam_சீட்டு_செல்லுமா(சீட்டு, "2026-12-13", 11)), "12 days old, window 11: out of date");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(marunqakam_சீட்டு_செல்லுமா(சீட்டு, "2026-11-30", 180)), "dated in the future is refused");
-குறைந்த = { மருத்துவர்: "", மருத்துவர்_பதிவு_எண்: "R1", நோயாளி: "P", நாள்: "2026-12-01", மருந்துகள்: ["d1"] };
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(marunqakam_சீட்டு_செல்லுமா(குறைந்த, இன்று_நாள், 180)), "no doctor is refused");
+Ottam = uRuqicey(Ottam, சரியா(marunqakam_cIttu_cellumA(cIttu, "2026-12-13", 12)), "12 days old, window 12: valid");
+Ottam = uRuqicey(Ottam, தவறா(marunqakam_cIttu_cellumA(cIttu, "2026-12-13", 11)), "12 days old, window 11: out of date");
+Ottam = uRuqicey(Ottam, தவறா(marunqakam_cIttu_cellumA(cIttu, "2026-11-30", 180)), "dated in the future is refused");
+kuRYnqa = { maruqquvar: "", maruqquvar_paqivu_eN: "R1", nOyALi: "P", nAL: "2026-12-01", marunqukaL: ["d1"] };
+Ottam = uRuqicey(Ottam, தவறா(marunqakam_cIttu_cellumA(kuRYnqa, iZRu_nAL, 180)), "no doctor is refused");
 
 // __--- register line ---------------------------------------------------------__
-வ = marunqakam_பதிவேட்டு_வரி(சீட்டு, "d2", "L1", 5, இன்று_நாள்);
-ஓட்டம் = சமம்(ஓட்டம், வ.நோயாளி, "P", "the line carries the patient");
-ஓட்டம் = சமம்(ஓட்டம், வ.லாட், "L1", "and the lot sold");
-ஓட்டம் = சமம்(ஓட்டம், வ.அளவு, 5, "and the quantity");
+va = marunqakam_paqivEttu_vari(cIttu, "d2", "L1", 5, iZRu_nAL);
+Ottam = camam(Ottam, va.nOyALi, "P", "the line carries the patient");
+Ottam = camam(Ottam, va.lAt, "L1", "and the lot sold");
+Ottam = camam(Ottam, va.aLavu, 5, "and the quantity");
 
 // __--- substitutes -------------------------------------------------------------__
-மருந்துகள் = [
-    { குறி: "a", கலவை: "X", வீரியம்: "500", வடிவ: "tab", அட்டவணை: "", விலை: 300 },
-    { குறி: "b", கலவை: "X", வீரியம்: "500", வடிவ: "tab", அட்டவணை: "", விலை: 100 },
-    { குறி: "c", கலவை: "X", வீரியம்: "250", வடிவ: "tab", அட்டவணை: "", விலை: 50 },
-    { குறி: "d", கலவை: "Y", வீரியம்: "500", வடிவ: "tab", அட்டவணை: "", விலை: 10 }
+marunqukaL = [
+    { kuRi: "a", kalavY: "X", vIriyam: "500", vativa: "tab", attavaNY: "", vilY: 300 },
+    { kuRi: "b", kalavY: "X", vIriyam: "500", vativa: "tab", attavaNY: "", vilY: 100 },
+    { kuRi: "c", kalavY: "X", vIriyam: "250", vativa: "tab", attavaNY: "", vilY: 50 },
+    { kuRi: "d", kalavY: "Y", vIriyam: "500", vativa: "tab", attavaNY: "", vilY: 10 }
 ];
-மா = marunqakam_மாற்று_மருந்துகள்(மருந்துகள், "X", "500", "tab");
-ஓட்டம் = சமம்(ஓட்டம், நீளம்(மா), 2, "only same composition, strength and form");
-ஓட்டம் = சமம்(ஓட்டம், மா[0].குறி, "b", "cheapest first");
+mA = marunqakam_mARRu_marunqukaL(marunqukaL, "X", "500", "tab");
+Ottam = camam(Ottam, நீளம்(mA), 2, "only same composition, strength and form");
+Ottam = camam(Ottam, mA[0].kuRi, "b", "cheapest first");
 
 // __--- licence -----------------------------------------------------------------__
-ஓட்டம் = உறுதிசெய்(ஓட்டம், சரியா(marunqakam_உரிமம்_செல்லுமா("LIC1", "2027-01-01", இன்று_நாள்)), "a live licence");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(marunqakam_உரிமம்_செல்லுமா("LIC1", "2026-12-01", இன்று_நாள்)), "an expired licence is refused");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(marunqakam_உரிமம்_செல்லுமா("", "2027-01-01", இன்று_நாள்)), "no number is refused");
+Ottam = uRuqicey(Ottam, சரியா(marunqakam_urimam_cellumA("LIC1", "2027-01-01", iZRu_nAL)), "a live licence");
+Ottam = uRuqicey(Ottam, தவறா(marunqakam_urimam_cellumA("LIC1", "2026-12-01", iZRu_nAL)), "an expired licence is refused");
+Ottam = uRuqicey(Ottam, தவறா(marunqakam_urimam_cellumA("", "2027-01-01", iZRu_nAL)), "no number is refused");
 
-சோதனை_முடிவு(ஓட்டம்);
+cOqaZY_mutivu(Ottam);

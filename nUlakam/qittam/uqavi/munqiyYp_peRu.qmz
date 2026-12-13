@@ -11,7 +11,7 @@
 இறக்கு "../Ittu_maqippu.qmz";
 இறக்கு "../oppanqa_vakY.qmz";
 
-முந்திகள் = [{"குறி": "P", "தொடக்கம்": 0, "முடிவு": 4}];
-அச்சு முந்தியைப்_பெறு(முந்திகள், "P", "தொடக்கம்");
-அச்சு முந்தியைப்_பெறு(முந்திகள், "P", "முடிவு");
-அச்சு முந்தியைப்_பெறு(முந்திகள், "Z", "தொடக்கம்");
+munqikaL = [{"kuRi": "P", "qotakkam": 0, "mutivu": 4}];
+அச்சு munqiyYp_peRu(munqikaL, "P", "qotakkam");
+அச்சு munqiyYp_peRu(munqikaL, "P", "mutivu");
+அச்சு munqiyYp_peRu(munqikaL, "Z", "qotakkam");

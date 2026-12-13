@@ -11,12 +11,12 @@
 இறக்கு "../Ittu_maqippu.qmz";
 இறக்கு "../oppanqa_vakY.qmz";
 
-தரவுகள் = [செயல்_நேர_செலவு("A", 10, 100000, 7, 130000),
-            செயல்_நேர_செலவு("D", 6, 60000, 5, 75000)];
+qaravukaL = [ceyal_nEra_celavu("A", 10, 100000, 7, 130000),
+            ceyal_nEra_celavu("D", 6, 60000, 5, 75000)];
 
 // __Once there are two critical paths, a day has to be taken off both or the__
 // __project does not move. The cost of a day is then the sum, which is why__
 // __crashing gets abruptly more expensive as paths go critical.__
 // இரு கடுமையான பாதைகள் இருந்தால், இரண்டிலிருந்தும் ஒரு நாள் எடுக்க வேண்டும்
-அச்சு கூட்டுச்_சரிவு(தரவுகள், ["A"]);
-அச்சு கூட்டுச்_சரிவு(தரவுகள், ["A", "D"]);
+அச்சு kUttuc_carivu(qaravukaL, ["A"]);
+அச்சு kUttuc_carivu(qaravukaL, ["A", "D"]);

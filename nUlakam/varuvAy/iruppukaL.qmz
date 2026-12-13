@@ -31,35 +31,35 @@
 // __ஒரு ஒப்பந்தத்தின் நிலை — one contract's position__
 // =========================================================================
 //
-// ஒப்பந்த_நிலை(ஒப்பந்தக்_குறி, அங்கீகரித்த_வருவாய், விலைப்பட்டியலிட்டது)
+// __oppanqa_nilY(ஒப்பந்தக்_குறி, அங்கீகரித்த_வருவாய், விலைப்பட்டியலிட்டது)__
 //
 // __Netted within the contract, which is the only place netting is allowed.__
 // __Exactly one of the two balances is non-zero, and a contract exactly in step__
 // __has neither — which is worth being able to say, rather than reporting a zero__
 // __asset.__
-// ஒப்பந்த_நிலை(ஒப்பந்தக்_குறி, அங்கீகரித்த_வருவாய், விலைப்பட்டியலிட்டது) — ஒப்பந்தத்தின் இருப்பு நிலை
-செயல் ஒப்பந்த_நிலை(ஒப்பந்தக்_குறி, அங்கீகரித்த_வருவாய், விலைப்பட்டியலிட்டது) {
-    வேறுபாடு = வட்டமிடு(அங்கீகரித்த_வருவாய் - விலைப்பட்டியலிட்டது, 2);
+// __oppanqa_nilY(ஒப்பந்தக்_குறி, அங்கீகரித்த_வருவாய், விலைப்பட்டியலிட்டது) — ஒப்பந்தத்தின் இருப்பு நிலை__
+செயல் oppanqa_nilY(oppanqak_kuRi, awkIkariqqa_varuvAy, vilYppattiyalittaqu) {
+    vERupAtu = வட்டமிடு(awkIkariqqa_varuvAy - vilYppattiyalittaqu, 2);
 
-    (வேறுபாடு > 0) எனில் {
-        திரும்பு {"குறி": ஒப்பந்தக்_குறி,
-                  "அங்கீகரித்த_வருவாய்": வட்டமிடு(அங்கீகரித்த_வருவாய், 2),
-                  "விலைப்பட்டியலிட்டது": வட்டமிடு(விலைப்பட்டியலிட்டது, 2),
-                  "ஒப்பந்தச்_சொத்து": வேறுபாடு,
-                  "ஒப்பந்தப்_பொறுப்பு": 0};
+    (vERupAtu > 0) எனில் {
+        திரும்பு {"kuRi": oppanqak_kuRi,
+                  "awkIkariqqa_varuvAy": வட்டமிடு(awkIkariqqa_varuvAy, 2),
+                  "vilYppattiyalittaqu": வட்டமிடு(vilYppattiyalittaqu, 2),
+                  "oppanqac_coqqu": vERupAtu,
+                  "oppanqap_poRuppu": 0};
     }
-    திரும்பு {"குறி": ஒப்பந்தக்_குறி,
-              "அங்கீகரித்த_வருவாய்": வட்டமிடு(அங்கீகரித்த_வருவாய், 2),
-              "விலைப்பட்டியலிட்டது": வட்டமிடு(விலைப்பட்டியலிட்டது, 2),
-              "ஒப்பந்தச்_சொத்து": 0,
-              "ஒப்பந்தப்_பொறுப்பு": 0 - வேறுபாடு};
+    திரும்பு {"kuRi": oppanqak_kuRi,
+              "awkIkariqqa_varuvAy": வட்டமிடு(awkIkariqqa_varuvAy, 2),
+              "vilYppattiyalittaqu": வட்டமிடு(vilYppattiyalittaqu, 2),
+              "oppanqac_coqqu": 0,
+              "oppanqap_poRuppu": 0 - vERupAtu};
 }
 
 // =========================================================================
 // __சொத்தா, பெறவேண்டியதா — contract asset or receivable__
 // =========================================================================
 //
-// உரிமை_வகை(காலம்_மட்டும்_நிபந்தனையா)
+// __urimY_vakY(காலம்_மட்டும்_நிபந்தனையா)__
 //
 // __Both are amounts the entity expects to collect, and they are different__
 // __things:__
@@ -78,17 +78,17 @@
 // __The test is whether anything other than time remains. Not whether an invoice__
 // __has been raised — invoicing is an administrative act and the standard is__
 // __indifferent to it.__
-// உரிமை_வகை(அங்கீகரித்த_வருவாய், விலைப்பட்டியலிட்டது) — ஒப்பந்தச் சொத்தா, ஒப்பந்தப் பொறுப்பா
-செயல் உரிமை_வகை(காலம்_மட்டும்_நிபந்தனையா) {
-    (காலம்_மட்டும்_நிபந்தனையா) எனில் { திரும்பு "பெறவேண்டியது"; }
-    திரும்பு "ஒப்பந்தச்_சொத்து";
+// __urimY_vakY(அங்கீகரித்த_வருவாய், விலைப்பட்டியலிட்டது) — ஒப்பந்தச் சொத்தா, ஒப்பந்தப் பொறுப்பா__
+செயல் urimY_vakY(kAlam_mattum_nipanqaZYyA) {
+    (kAlam_mattum_nipanqaZYyA) எனில் { திரும்பு "பெறவேண்டியது"; }
+    திரும்பு "oppanqac_coqqu";
 }
 
 // =========================================================================
 // __தேக்கம் — retention__
 // =========================================================================
 //
-// தேக்கத்_தொகை(விலைப்பட்டியல்_தொகை, தேக்க_விகிதம்)
+// __qEkkaq_qokY(விலைப்பட்டியல்_தொகை, தேக்க_விகிதம்)__
 //
 // __Money the customer keeps back from each certified bill until the defects__
 // __liability period expires. It is part of the transaction price and it is__
@@ -98,13 +98,13 @@
 // __Treating retention as revenue only on release is the common error, and it__
 // __understates revenue for the whole life of the contract and then overstates__
 // __it in the final year.__
-// தேக்கத்_தொகை(விலைப்பட்டியல்_தொகை, தேக்க_விகிதம்) — விலைப்பட்டியலில் தேக்கி வைக்கப்படும் தொகை
-செயல் தேக்கத்_தொகை(விலைப்பட்டியல்_தொகை, தேக்க_விகிதம்) {
-    (தேக்க_விகிதம் <= 0) எனில் { திரும்பு 0; }
-    திரும்பு வட்டப்_பங்கு(விலைப்பட்டியல்_தொகை, தேக்க_விகிதம்);
+// __qEkkaq_qokY(விலைப்பட்டியல்_தொகை, தேக்க_விகிதம்) — விலைப்பட்டியலில் தேக்கி வைக்கப்படும் தொகை__
+செயல் qEkkaq_qokY(vilYppattiyal_qokY, qEkka_vikiqam) {
+    (qEkka_vikiqam <= 0) எனில் { திரும்பு 0; }
+    திரும்பு vattap_pawku(vilYppattiyal_qokY, qEkka_vikiqam);
 }
 
-// தேக்கத்தை_வகைப்படுத்து(தேக்கத்_தொகைமதிப்பு, குறை_நீக்கம்_மட்டுமா)
+// __qEkkaqqY_vakYppatuqqu(தேக்கத்_தொகைமதிப்பு, குறை_நீக்கம்_மட்டுமா)__
 //
 // __Retention is a **receivable** only where nothing but time remains — the work__
 // __is done and the money falls due on a date. Where release depends on making__
@@ -113,27 +113,27 @@
 //
 // __Most retention is the second kind while the defects period runs, and becomes__
 // __the first when it expires.__
-// தேக்கத்தை_வகைப்படுத்து(தேக்கத்_தொகைமதிப்பு, குறை_நீக்கம்_மட்டுமா) — தேக்கத் தொகையை வகைப்படுத்தும்
-செயல் தேக்கத்தை_வகைப்படுத்து(தேக்கத்_தொகைமதிப்பு, குறை_நீக்கம்_மட்டுமா) {
-    திரும்பு {"தொகை": வட்டமிடு(தேக்கத்_தொகைமதிப்பு, 2),
-              "வகை": உரிமை_வகை(குறை_நீக்கம்_மட்டுமா)};
+// __qEkkaqqY_vakYppatuqqu(தேக்கத்_தொகைமதிப்பு, குறை_நீக்கம்_மட்டுமா) — தேக்கத் தொகையை வகைப்படுத்தும்__
+செயல் qEkkaqqY_vakYppatuqqu(qEkkaq_qokYmaqippu, kuRY_nIkkam_mattumA) {
+    திரும்பு {"qokY": வட்டமிடு(qEkkaq_qokYmaqippu, 2),
+              "vakY": urimY_vakY(kuRY_nIkkam_mattumA)};
 }
 
-// விலைப்பட்டியல்_நிகரம்(விலைப்பட்டியல்_தொகை, தேக்க_விகிதம்)
+// __vilYppattiyal_nikaram(விலைப்பட்டியல்_தொகை, தேக்க_விகிதம்)__
 //
 // __What is actually collectable now from a bill: the certified amount less the__
 // __retention withheld from it.__
-// விலைப்பட்டியல்_நிகரம்(விலைப்பட்டியல்_தொகை, தேக்க_விகிதம்) — தேக்கம் போக விலைப்பட்டியலின் நிகரத் தொகை
-செயல் விலைப்பட்டியல்_நிகரம்(விலைப்பட்டியல்_தொகை, தேக்க_விகிதம்) {
-    திரும்பு வட்டமிடு(விலைப்பட்டியல்_தொகை
-                       - தேக்கத்_தொகை(விலைப்பட்டியல்_தொகை, தேக்க_விகிதம்), 2);
+// __vilYppattiyal_nikaram(விலைப்பட்டியல்_தொகை, தேக்க_விகிதம்) — தேக்கம் போக விலைப்பட்டியலின் நிகரத் தொகை__
+செயல் vilYppattiyal_nikaram(vilYppattiyal_qokY, qEkka_vikiqam) {
+    திரும்பு வட்டமிடு(vilYppattiyal_qokY
+                       - qEkkaq_qokY(vilYppattiyal_qokY, qEkka_vikiqam), 2);
 }
 
 // =========================================================================
 // __தொகுத்தல் — aggregating across contracts__
 // =========================================================================
 //
-// ஒப்பந்தங்களைத்_தொகு(நிலைகள்)
+// __oppanqawkaLYq_qoku(நிலைகள்)__
 //
 // __Every contract asset added into one figure and every contract liability into__
 // __another. **Gross, never netted**, which is the whole reason this function__
@@ -142,21 +142,21 @@
 // __The record also carries the net, because somebody will want it and it is__
 // __better computed here beside the two gross figures than derived somewhere__
 // __else without them. It is not what goes on the balance sheet.__
-// ஒப்பந்தங்களைத்_தொகு(நிலைகள்) — எல்லா ஒப்பந்தங்களின் இருப்புகளையும் தொகுக்கும்
-செயல் ஒப்பந்தங்களைத்_தொகு(நிலைகள்) {
-    சொத்துக்_கூட்டல் = 0;
-    பொறுப்புக்_கூட்டல் = 0;
-    ஒவ்வொரு ஒரு_நிலை இல் நிலைகள் {
-        சொத்துக்_கூட்டல் = சொத்துக்_கூட்டல் + ஒரு_நிலை["ஒப்பந்தச்_சொத்து"];
-        பொறுப்புக்_கூட்டல் = பொறுப்புக்_கூட்டல் + ஒரு_நிலை["ஒப்பந்தப்_பொறுப்பு"];
+// __oppanqawkaLYq_qoku(நிலைகள்) — எல்லா ஒப்பந்தங்களின் இருப்புகளையும் தொகுக்கும்__
+செயல் oppanqawkaLYq_qoku(nilYkaL) {
+    coqquk_kUttal = 0;
+    poRuppuk_kUttal = 0;
+    ஒவ்வொரு oru_nilY இல் nilYkaL {
+        coqquk_kUttal = coqquk_kUttal + oru_nilY["oppanqac_coqqu"];
+        poRuppuk_kUttal = poRuppuk_kUttal + oru_nilY["oppanqap_poRuppu"];
     }
-    திரும்பு {"மொத்தச்_சொத்து": வட்டமிடு(சொத்துக்_கூட்டல், 2),
-              "மொத்தப்_பொறுப்பு": வட்டமிடு(பொறுப்புக்_கூட்டல், 2),
-              "நிகரம்": வட்டமிடு(சொத்துக்_கூட்டல் - பொறுப்புக்_கூட்டல், 2),
-              "ஒப்பந்த_எண்ணிக்கை": நீளம்(நிலைகள்)};
+    திரும்பு {"moqqac_coqqu": வட்டமிடு(coqquk_kUttal, 2),
+              "moqqap_poRuppu": வட்டமிடு(poRuppuk_kUttal, 2),
+              "nikaram": வட்டமிடு(coqquk_kUttal - poRuppuk_kUttal, 2),
+              "oppanqa_eNNikkY": நீளம்(nilYkaL)};
 }
 
-// தவறாக_நிகரமிட்டால்(நிலைகள்)
+// __qavaRAka_nikaramittAl(நிலைகள்)__
 //
 // __What a portfolio-level netting would report, so the difference can be__
 // __measured rather than argued about.__
@@ -165,12 +165,12 @@
 // __here because the size of the understatement is the only thing that makes the__
 // __rule feel worth obeying, and in a contracting business it is usually very__
 // __large.__
-// தவறாக_நிகரமிட்டால்(நிலைகள்) — சொத்தையும் பொறுப்பையும் தவறாக நிகரமிட்டால் என்ன விளையும்
-செயல் தவறாக_நிகரமிட்டால்(நிலைகள்) {
-    தொகுப்பு_விடை = ஒப்பந்தங்களைத்_தொகு(நிலைகள்);
-    சிறியது_பக்கம் = சிறியது(தொகுப்பு_விடை["மொத்தச்_சொத்து"],
-                              தொகுப்பு_விடை["மொத்தப்_பொறுப்பு"]);
-    திரும்பு {"மறைந்த_தொகை": வட்டமிடு(சிறியது_பக்கம், 2),
-              "உண்மையான_சொத்து": தொகுப்பு_விடை["மொத்தச்_சொத்து"],
-              "உண்மையான_பொறுப்பு": தொகுப்பு_விடை["மொத்தப்_பொறுப்பு"]};
+// __qavaRAka_nikaramittAl(நிலைகள்) — சொத்தையும் பொறுப்பையும் தவறாக நிகரமிட்டால் என்ன விளையும்__
+செயல் qavaRAka_nikaramittAl(nilYkaL) {
+    qokuppu_vitY = oppanqawkaLYq_qoku(nilYkaL);
+    ciRiyaqu_pakkam = ciRiyaqu(qokuppu_vitY["moqqac_coqqu"],
+                              qokuppu_vitY["moqqap_poRuppu"]);
+    திரும்பு {"maRYnqa_qokY": வட்டமிடு(ciRiyaqu_pakkam, 2),
+              "uNmYyAZa_coqqu": qokuppu_vitY["moqqac_coqqu"],
+              "uNmYyAZa_poRuppu": qokuppu_vitY["moqqap_poRuppu"]};
 }

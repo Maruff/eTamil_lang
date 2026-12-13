@@ -14,9 +14,9 @@
 // __period ends. It is earned revenue that has been invoiced and will not be__
 // __paid for a year.__
 // ஒவ்வொரு பில்லிலும் பிடித்து வைக்கப்படுவது; ஓராண்டு கழித்தே கிடைக்கும்
-அச்சு தேக்கத்_தொகை(1000000, 5);
-அச்சு தேக்கத்_தொகை(1000000, 10);
+அச்சு qEkkaq_qokY(1000000, 5);
+அச்சு qEkkaq_qokY(1000000, 10);
 
 // __No retention is nothing held back.__
 // தேக்கம் இல்லையெனில் ஒன்றும் பிடிக்கப்படுவதில்லை
-அச்சு தேக்கத்_தொகை(1000000, 0);
+அச்சு qEkkaq_qokY(1000000, 0);

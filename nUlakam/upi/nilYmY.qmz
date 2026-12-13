@@ -25,26 +25,26 @@
 இறக்கு "../atippatY/aNi.qmz";
 
 // __The states, as the switch reports them.__
-தொடங்கியது = "INITIATED";   // __sent, nothing heard__
-நிலுவையில் = "PENDING";     // __accepted, not settled — the dangerous one__
-வெற்றியானது = "SUCCESS";     // __settled, money moved__
-தோல்வியானது = "FAILURE";     // __settled, money did not move__
-திருப்பியது = "REVERSED";    // __it moved and then came back__
+qotawkiyaqu = "INITIATED";   // __sent, nothing heard__
+niluvYyil = "PENDING";     // __accepted, not settled — the dangerous one__
+veRRiyAZaqu = "SUCCESS";     // __settled, money moved__
+qOlviyAZaqu = "FAILURE";     // __settled, money did not move__
+qiruppiyaqu = "REVERSED";    // __it moved and then came back__
 
 // __நிலைமைகள்() — every state, for a program that wants to check its own table__
-// நிலைமைகள்() — எல்லா நிலைமைகளும்; தன் பட்டியலைத் தானே சரிபார்க்க விரும்பும் நிரலுக்கு
-செயல் நிலைமைகள்() {
-    திரும்பு [தொடங்கியது, நிலுவையில், வெற்றியானது, தோல்வியானது, திருப்பியது];
+// __nilYmYkaL() — எல்லா நிலைமைகளும்; தன் பட்டியலைத் தானே சரிபார்க்க விரும்பும் நிரலுக்கு__
+செயல் nilYmYkaL() {
+    திரும்பு [qotawkiyaqu, niluvYyil, veRRiyAZaqu, qOlviyAZaqu, qiruppiyaqu];
 }
 
 // __அறியப்பட்டதா(நிலைமை) — is this one of ours?__
-// அறியப்பட்டதா(நிலைமை) — இது நமக்குத் தெரிந்த நிலைமையா
+// __aRiyappattaqA(நிலைமை) — இது நமக்குத் தெரிந்த நிலைமையா__
 //
 // __A switch that answers something unrecognised must not be guessed at. An__
 // __unknown state is not a failure and is certainly not a success.__
-செயல் அறியப்பட்டதா(நிலைமை) {
-    ஒவ்வொரு ஒன்று இல் நிலைமைகள்() {
-        (ஒன்று == நிலைமை) எனில் { திரும்பு மெய்; }
+செயல் aRiyappattaqA(nilYmY) {
+    ஒவ்வொரு oZRu இல் nilYmYkaL() {
+        (oZRu == nilYmY) எனில் { திரும்பு மெய்; }
     }
     திரும்பு பொய்;
 }
@@ -52,37 +52,37 @@
 // __--- the two questions ----------------------------------------------------__
 
 // __பணம்_வந்ததா(நிலைமை) — has the money actually arrived?__
-// பணம்_வந்ததா(நிலைமை) — பணம் உண்மையிலேயே வந்துவிட்டதா
+// __paNam_vanqaqA(நிலைமை) — பணம் உண்மையிலேயே வந்துவிட்டதா__
 //
 // __The only state that says yes is SUCCESS. Not PENDING, however long it has__
 // __been pending; not INITIATED; and not REVERSED, which arrived and left again.__
 // __Everything a merchant does on the strength of a payment hangs on this__
 // __answer, so it is deliberately the narrowest question in the file.__
-செயல் பணம்_வந்ததா(நிலைமை) {
-    திரும்பு நிலைமை == வெற்றியானது;
+செயல் paNam_vanqaqA(nilYmY) {
+    திரும்பு nilYmY == veRRiyAZaqu;
 }
 
 // __சரிபார்க்கவா(நிலைமை) — must this be asked about again?__
-// சரிபார்க்கவா(நிலைமை) — இதை மீண்டும் கேட்டுப் பார்க்க வேண்டுமா
+// __caripArkkavA(நிலைமை) — இதை மீண்டும் கேட்டுப் பார்க்க வேண்டுமா__
 //
 // __Anything not settled. A pending payment is reconciled until the switch says__
 // __one way or the other; abandoning it is how a real payment ends up recorded__
 // __as a failure.__
-செயல் சரிபார்க்கவா(நிலைமை) {
-    (அறியப்பட்டதா(நிலைமை) == பொய்) எனில் { திரும்பு மெய்; }
-    திரும்பு நிலைமை == தொடங்கியது அல்லது நிலைமை == நிலுவையில்;
+செயல் caripArkkavA(nilYmY) {
+    (aRiyappattaqA(nilYmY) == பொய்) எனில் { திரும்பு மெய்; }
+    திரும்பு nilYmY == qotawkiyaqu அல்லது nilYmY == niluvYyil;
 }
 
 // __முடிந்ததா(நிலைமை) — is this settled, either way?__
-// முடிந்ததா(நிலைமை) — இது எப்படியோ ஒரு முடிவுக்கு வந்துவிட்டதா
-செயல் முடிந்ததா(நிலைமை) {
-    திரும்பு சரிபார்க்கவா(நிலைமை) == பொய்;
+// __mutinqaqA(நிலைமை) — இது எப்படியோ ஒரு முடிவுக்கு வந்துவிட்டதா__
+செயல் mutinqaqA(nilYmY) {
+    திரும்பு caripArkkavA(nilYmY) == பொய்;
 }
 
 // __--- the moves ------------------------------------------------------------__
 //
 // __நகர்வு_சரியா(இருந்து, வரை) — may a payment move between these?__
-// நகர்வு_சரியா(இருந்து, வரை) — இந்த இரு நிலைமைகளுக்கு இடையே நகர்வது முறையா
+// __nakarvu_cariyA(இருந்து, வரை) — இந்த இரு நிலைமைகளுக்கு இடையே நகர்வது முறையா__
 //
 // __Settled means settled: a success does not become a failure because a later__
 // __poll was confused, and a failure does not quietly become a success. The one__
@@ -90,38 +90,38 @@
 //
 // __Enforcing this is what stops a late or duplicated callback from rewriting__
 // __history — and callbacks do arrive late, and out of order.__
-செயல் நகர்வு_சரியா(இருந்து, வரை) {
-    (அறியப்பட்டதா(இருந்து) == பொய் அல்லது அறியப்பட்டதா(வரை) == பொய்) எனில் {
+செயல் nakarvu_cariyA(irunqu, varY) {
+    (aRiyappattaqA(irunqu) == பொய் அல்லது aRiyappattaqA(varY) == பொய்) எனில் {
         திரும்பு பொய்;
     }
-    (இருந்து == வரை) எனில் { திரும்பு மெய்; }
+    (irunqu == varY) எனில் { திரும்பு மெய்; }
 
-    (இருந்து == தொடங்கியது) எனில் {
-        திரும்பு வரை == நிலுவையில் அல்லது வரை == வெற்றியானது
-                அல்லது வரை == தோல்வியானது;
+    (irunqu == qotawkiyaqu) எனில் {
+        திரும்பு varY == niluvYyil அல்லது varY == veRRiyAZaqu
+                அல்லது varY == qOlviyAZaqu;
     }
-    (இருந்து == நிலுவையில்) எனில் {
-        திரும்பு வரை == வெற்றியானது அல்லது வரை == தோல்வியானது;
+    (irunqu == niluvYyil) எனில் {
+        திரும்பு varY == veRRiyAZaqu அல்லது varY == qOlviyAZaqu;
     }
-    (இருந்து == வெற்றியானது) எனில் {
-        திரும்பு வரை == திருப்பியது;
+    (irunqu == veRRiyAZaqu) எனில் {
+        திரும்பு varY == qiruppiyaqu;
     }
     // __FAILURE and REVERSED are the end of the story.__
     திரும்பு பொய்;
 }
 
 // __நகர்த்து(இருந்து, வரை) — the new state, or a தவறு saying why not__
-// நகர்த்து(இருந்து, வரை) — புதிய நிலைமை; முறையற்றதெனில் ஏன் என்று சொல்லும் தவறு
+// __nakarqqu(இருந்து, வரை) — புதிய நிலைமை; முறையற்றதெனில் ஏன் என்று சொல்லும் தவறு__
 //
 // __A result rather than a boolean, so that refusing an impossible move is__
 // __something a caller has to handle rather than something it can overlook.__
-செயல் நகர்த்து(இருந்து, வரை) {
-    (அறியப்பட்டதா(வரை) == பொய்) எனில் {
-        திரும்பு தவறு("தெரியாத நிலைமை  (unknown state): " & வரை);
+செயல் nakarqqu(irunqu, varY) {
+    (aRiyappattaqA(varY) == பொய்) எனில் {
+        திரும்பு தவறு("தெரியாத நிலைமை  (unknown state): " & varY);
     }
-    (நகர்வு_சரியா(இருந்து, வரை) == பொய்) எனில் {
+    (nakarvu_cariyA(irunqu, varY) == பொய்) எனில் {
         திரும்பு தவறு("இந்த நகர்வு அனுமதிக்கப்படவில்லை  (that move is not allowed): "
-                       & இருந்து & " → " & வரை);
+                       & irunqu & " → " & varY);
     }
-    திரும்பு சரி(வரை);
+    திரும்பு சரி(varY);
 }

@@ -15,11 +15,11 @@
 இறக்கு "../vari.qmz";
 இறக்கு "../vari_vikiqam.qmz";
 
-அச்சு வகை_வருவாய்();
+அச்சு vakY_varuvAy();
 
 // __Revenue and expense do not go on the balance sheet: they are closed into__
 // __equity at the year end, and a report that showed them there would count__
 // __the same profit twice.__
 // வருவாயும் செலவும் இருப்புநிலையில் வருவதில்லை; ஆண்டிறுதியில் பங்குக்குள் மூடப்படுகின்றன
-அச்சு இருப்புநிலைக்கானதா(வகை_வருவாய்());
-அச்சு பற்று_இயல்பா(வகை_வருவாய்());
+அச்சு iruppunilYkkAZaqA(vakY_varuvAy());
+அச்சு paRRu_iyalpA(vakY_varuvAy());

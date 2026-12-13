@@ -14,10 +14,10 @@
 // __licence of something never sold separately. Everything else is priced, and__
 // __the remainder is its share.__
 // தனியே விற்கப்படாத ஒன்றுக்கு, மற்றவற்றைக் கழித்து எஞ்சியதே
-அச்சு மதிப்பு(எஞ்சிய_முறை(1000000, [600000, 150000]));
+அச்சு மதிப்பு(eWciya_muRY(1000000, [600000, 150000]));
 
 // __If the observable prices leave nothing, the method has nothing to say —__
 // __and answering zero would price the unknown obligation at nothing.__
 // எஞ்சியதே இல்லையென்றால் இம்முறை பயனற்றது
-அச்சு தவறா(எஞ்சிய_முறை(1000000, [600000, 400000]));
-அச்சு தவறா(எஞ்சிய_முறை(1000000, [1200000]));
+அச்சு தவறா(eWciya_muRY(1000000, [600000, 400000]));
+அச்சு தவறா(eWciya_muRY(1000000, [1200000]));

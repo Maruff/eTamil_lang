@@ -9,15 +9,15 @@
 
 // __A lakh at eight per cent for five years, compounded quarterly — which is__
 // __how a bank deposit in India is normally written.__
-// ஒரு லட்சம், எட்டு சதவீதம், ஐந்தாண்டு, காலாண்டுக் கூட்டல்
-அச்சு கூட்டு_வட்டி(100000, 8, 5, 4);
+// __ஒரு latcam, எட்டு caqavIqam, ஐந்தாண்டு, காலாண்டுக் கூட்டல்__
+அச்சு kUttu_vatti(100000, 8, 5, 4);
 
 // __How often it compounds is not a detail. The same rate over the same years__
 // __pays more the more often it is added.__
 // எத்தனை முறை கூட்டப்படுகிறது என்பது சிறு விவரம் அல்ல
-அச்சு கூட்டு_வட்டி(100000, 8, 5, 1);
-அச்சு கூட்டு_வட்டி(100000, 8, 5, 12);
+அச்சு kUttu_vatti(100000, 8, 5, 1);
+அச்சு kUttu_vatti(100000, 8, 5, 12);
 
 // __And the answer is the interest alone, not the interest and the principal.__
 // விடை வட்டி மட்டுமே; அசல் அல்ல
-அச்சு கூட்டு_வட்டி(100000, 8, 0, 4);
+அச்சு kUttu_vatti(100000, 8, 0, 4);

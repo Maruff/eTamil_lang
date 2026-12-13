@@ -8,20 +8,20 @@
 // __The category decides and the name is ignored: Doing and Active are both__
 // __in progress, Done and Closed both closed.__
 // வகைமையே முடிவு செய்கிறது; பெயர் புறக்கணிக்கப்படுகிறது
-அச்சு உள்_நிலை("Doing", "InProgress");
-அச்சு உள்_நிலை("Done", "Completed");
-அச்சு உள்_நிலை("Removed", "Removed");
+அச்சு uL_nilY("Doing", "InProgress");
+அச்சு uL_nilY("Done", "Completed");
+அச்சு uL_nilY("Removed", "Removed");
 
 // __A Ready state is a test gate, kept under InProgress so the board shows it__
 // __as work in hand; it still comes in as resolved.__
 // "தயார்" எனத் தொடங்கும் நிலை சோதனை வாயில்; அது தீர்ந்ததாகவே வரும்
-அச்சு உள்_நிலை("Ready for UAT", "InProgress");
+அச்சு uL_nilY("Ready for UAT", "InProgress");
 
 // __The prefix counts only under InProgress. A backlog state a team calls just__
 // __Ready, under Proposed, means refined and waiting, so it stays to do.__
 // முன்னொட்டு நடப்பு வகைமையில் மட்டும்; முன்மொழிவு வகைமையில் உள்ள "தயார்" நிலை செய்யவேண்டியதே
-அச்சு உள்_நிலை("Ready", "Proposed");
+அச்சு uL_nilY("Ready", "Proposed");
 
 // __An unknown category is taken as in progress, the least wrong guess.__
 // அறியாத வகைமை நடப்பில் எனக் கொள்ளப்படும்
-அச்சு உள்_நிலை("Parked", "");
+அச்சு uL_nilY("Parked", "");

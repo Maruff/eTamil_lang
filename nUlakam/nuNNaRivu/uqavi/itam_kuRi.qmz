@@ -17,15 +17,15 @@
 இறக்கு "../urYyAkkam.qmz";
 இறக்கு "../utpoqippu.qmz";
 
-தரவரிசை = [{"குறி": "a", "மதிப்பெண்": 9.0},
-             {"குறி": "b", "மதிப்பெண்": 4.0}];
+qaravaricY = [{"kuRi": "a", "maqippeN": 9.0},
+             {"kuRi": "b", "maqippeN": 4.0}];
 
 // __From one, because a rank of one is first and every measurement built on it__
 // __divides by the rank.__
 // ஒன்றிலிருந்து; அளவீடுகள் இடத்தால் வகுக்கின்றன
-அச்சு இடம்_குறி(தரவரிசை, "குறி", "a");
-அச்சு இடம்_குறி(தரவரிசை, "குறி", "b");
+அச்சு itam_kuRi(qaravaricY, "kuRi", "a");
+அச்சு itam_kuRi(qaravaricY, "kuRi", "b");
 
 // __Not found is -1, which is distinguishable from every real position.__
 // கிடைக்கவில்லையெனில் -1
-அச்சு இடம்_குறி(தரவரிசை, "குறி", "z");
+அச்சு itam_kuRi(qaravaricY, "kuRi", "z");

@@ -10,14 +10,14 @@
 இறக்கு "../muZvari.qmz";
 இறக்கு "../oqqivari.qmz";
 
-கணக்குகள் = [ஒத்திவரிக்_கணக்கு(800000, 600000, மெய், 25),
-              ஒத்திவரிக்_கணக்கு(500000, 0, பொய், 25),
-              ஒத்திவரிக்_கணக்கு(300000, 200000, மெய், 25)];
+kaNakkukaL = [oqqivarik_kaNakku(800000, 600000, மெய், 25),
+              oqqivarik_kaNakku(500000, 0, பொய், 25),
+              oqqivarik_kaNakku(300000, 200000, மெய், 25)];
 
 // __Assets and liabilities totalled separately, and netted only where the__
-// __offset conditions are met — see ஈடுசெய்யலாமா.__
+// __offset conditions are met — see ItuceyyalAmA.__
 // சொத்தும் பொறுப்பும் தனித்தனியே
-திரட்டியது = ஒத்திவரியைத்_திரட்டு(கணக்குகள்);
-அச்சு திரட்டியது["மொத்தச்_சொத்து"];
-அச்சு திரட்டியது["மொத்தப்_பொறுப்பு"];
-அச்சு திரட்டியது["நிகரம்"];
+qirattiyaqu = oqqivariyYq_qirattu(kaNakkukaL);
+அச்சு qirattiyaqu["moqqac_coqqu"];
+அச்சு qirattiyaqu["moqqap_poRuppu"];
+அச்சு qirattiyaqu["nikaram"];

@@ -16,5 +16,5 @@
 // __worked and hours worked slowly are different problems with different__
 // __owners: one is a breakdown or a shortage, the other is the shop floor.__
 // வேலையே இல்லாத நேரமும், மெதுவாக வேலை செய்த நேரமும் வெவ்வேறு பிரச்சினைகள்
-அச்சு ஊதிய_செயலிழப்பு_வேறுபாடு(120, 100);
-அச்சு ஊதிய_செயலிழப்பு_வேறுபாடு(120, 0);
+அச்சு Uqiya_ceyalizappu_vERupAtu(120, 100);
+அச்சு Uqiya_ceyalizappu_vERupAtu(120, 0);

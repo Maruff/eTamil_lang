@@ -24,59 +24,59 @@
 // __--- what was earned ------------------------------------------------------__
 //
 // __மொத்தச்_சம்பளம்(கூறுகள்) — the components added up__
-// மொத்தச்_சம்பளம்(கூறுகள்) — கூறுகள் அனைத்தும் கூட்டியது
+// __moqqac_campaLam(கூறுகள்) — கூறுகள் அனைத்தும் கூட்டியது__
 //
 // __கூறுகள் is a record: {"அடிப்படை": 40000, "வீட்டுப்படி": 16000, ...}. Naming__
 // __them is the employer's business; adding them is not.__
-செயல் மொத்தச்_சம்பளம்(கூறுகள்) {
-    கூட்டல் = 0;
-    ஒவ்வொரு கூற்றுப்_பெயர் இல் கூறுகள் {
-        கூட்டல் = கூட்டல் + கூறுகள்[கூற்றுப்_பெயர்];
+செயல் moqqac_campaLam(kURukaL) {
+    kUttal = 0;
+    ஒவ்வொரு kURRup_peyar இல் kURukaL {
+        kUttal = kUttal + kURukaL[kURRup_peyar];
     }
-    திரும்பு வட்டமிடு(கூட்டல், 2);
+    திரும்பு வட்டமிடு(kUttal, 2);
 }
 
-// நாட்களுக்கு_ஏற்ப(தொகை_மதிப்பு, ஊதிய_நாட்கள், மாத_நாட்கள்)
+// __nAtkaLukku_ERpa(தொகை_மதிப்பு, ஊதிய_நாட்கள், mAqa_nAtkaL)__
 //
 // __Loss of pay. A month is not thirty days for this: February is twenty-eight,__
 // __and paying a month's salary divided by thirty in February overpays every__
 // __year. The number of days in the month is passed in for that reason.__
-// நாட்களுக்கு_ஏற்ப(தொகை_மதிப்பு, ஊதிய_நாட்கள், மாத_நாட்கள்) — பணிபுரிந்த நாட்களுக்கு ஏற்பத் தொகை
-செயல் நாட்களுக்கு_ஏற்ப(தொகை_மதிப்பு, ஊதிய_நாட்கள், மாத_நாட்கள்) {
-    திரும்பு நாள்_விகிதம்(தொகை_மதிப்பு, ஊதிய_நாட்கள், மாத_நாட்கள்);
+// __nAtkaLukku_ERpa(தொகை_மதிப்பு, ஊதிய_நாட்கள், mAqa_nAtkaL) — பணிபுரிந்த நாட்களுக்கு ஏற்பத் தொகை__
+செயல் nAtkaLukku_ERpa(qokY_maqippu, Uqiya_nAtkaL, mAqa_nAtkaL) {
+    திரும்பு nAL_vikiqam(qokY_maqippu, Uqiya_nAtkaL, mAqa_nAtkaL);
 }
 
 // __--- contributions with a ceiling -----------------------------------------__
 //
-// வரம்புடன்_பங்களிப்பு(பங்களிப்பு_ஊதியம், விகிதம், உச்ச_வரம்பு)
+// __varamputaZ_pawkaLippu(பங்களிப்பு_ஊதியம், விகிதம், உச்ச_வரம்பு)__
 //
 // __The provident fund shape: a percentage of wages, but only of wages up to a__
 // __ceiling. Pass 0 as the ceiling for no ceiling — an employer may contribute__
 // __on full wages, and many do.__
-// வரம்புடன்_பங்களிப்பு(பங்களிப்பு_ஊதியம், விகிதம், உச்ச_வரம்பு) — உச்ச வரம்புக்குட்பட்ட பங்களிப்பு
-செயல் வரம்புடன்_பங்களிப்பு(பங்களிப்பு_ஊதியம், விகிதம், உச்ச_வரம்பு) {
-    கணக்கிடத்தக்கது = பங்களிப்பு_ஊதியம்;
-    (உச்ச_வரம்பு > 0 மற்றும் பங்களிப்பு_ஊதியம் > உச்ச_வரம்பு) எனில் {
-        கணக்கிடத்தக்கது = உச்ச_வரம்பு;
+// __varamputaZ_pawkaLippu(பங்களிப்பு_ஊதியம், விகிதம், உச்ச_வரம்பு) — உச்ச வரம்புக்குட்பட்ட pawkaLippu__
+செயல் varamputaZ_pawkaLippu(pawkaLippu_Uqiyam, vikiqam, ucca_varampu) {
+    kaNakkitaqqakkaqu = pawkaLippu_Uqiyam;
+    (ucca_varampu > 0 மற்றும் pawkaLippu_Uqiyam > ucca_varampu) எனில் {
+        kaNakkitaqqakkaqu = ucca_varampu;
     }
-    திரும்பு வட்டமிடு(சதவீதம்(கணக்கிடத்தக்கது, விகிதம்), 2);
+    திரும்பு வட்டமிடு(caqavIqam(kaNakkitaqqakkaqu, vikiqam), 2);
 }
 
-// தகுதிக்குள்_பங்களிப்பு(மொத்தம், விகிதம், தகுதி_எல்லை)
+// __qakuqikkuL_pawkaLippu(மொத்தம், விகிதம், தகுதி_எல்லை)__
 //
 // __The employees' state insurance shape, and it is not the same as a ceiling.__
 // __Above the eligibility limit nothing is contributed at all, rather than__
 // __something being contributed on the limit. Treating one like the other is a__
 // __deduction taken from someone who owes none.__
-// தகுதிக்குள்_பங்களிப்பு(மொத்தம், விகிதம், தகுதி_எல்லை) — தகுதி எல்லைக்குள் இருந்தால் மட்டும் பங்களிப்பு
-செயல் தகுதிக்குள்_பங்களிப்பு(மொத்தத்_தொகை, விகிதம், தகுதி_எல்லை) {
-    (தகுதி_எல்லை > 0 மற்றும் மொத்தத்_தொகை > தகுதி_எல்லை) எனில் { திரும்பு 0; }
-    திரும்பு வட்டமிடு(சதவீதம்(மொத்தத்_தொகை, விகிதம்), 2);
+// __qakuqikkuL_pawkaLippu(மொத்தம், விகிதம், தகுதி_எல்லை) — தகுதி எல்லைக்குள் இருந்தால் மட்டும் pawkaLippu__
+செயல் qakuqikkuL_pawkaLippu(moqqaq_qokY, vikiqam, qakuqi_ellY) {
+    (qakuqi_ellY > 0 மற்றும் moqqaq_qokY > qakuqi_ellY) எனில் { திரும்பு 0; }
+    திரும்பு வட்டமிடு(caqavIqam(moqqaq_qokY, vikiqam), 2);
 }
 
 // __--- slabs ----------------------------------------------------------------__
 //
-// படிநிலை_வரி(வரிக்குரிய_தொகை, படிகள்)
+// __patinilY_vari(வரிக்குரிய_தொகை, படிகள்)__
 //
 // __One engine for professional tax, for income tax, and for anything else__
 // __stated as bands. படிகள் is an array ordered by where each band starts:__
@@ -93,49 +93,49 @@
 //
 // __A band may instead carry a fixed amount, which is how professional tax is__
 // __usually stated: so many rupees a month for pay in this range.__
-// படிநிலை_வரி(வரிக்குரிய_ஊதியம், படிகள்) — படிவரிசைப்படி தொழில் வரி
-செயல் படிநிலை_வரி(வரிக்குரிய_தொகை, படிகள்) {
-    (வரிக்குரிய_தொகை <= 0) எனில் { திரும்பு 0; }
+// __patinilY_vari(வரிக்குரிய_ஊதியம், படிகள்) — படிவரிசைப்படி தொழில் வரி__
+செயல் patinilY_vari(varikkuriya_qokY, patikaL) {
+    (varikkuriya_qokY <= 0) எனில் { திரும்பு 0; }
 
-    வரி_மொத்தம் = 0;
-    படி_எண் = 0;
-    எத்தனை = நீளம்(படிகள்);
+    vari_moqqam = 0;
+    pati_eN = 0;
+    eqqaZY = நீளம்(patikaL);
 
-    (படி_எண் < எத்தனை) சுற்று {
-        இந்தப்_படி = படிகள்[படி_எண்];
-        தொடக்கம் = இந்தப்_படி["முதல்"];
+    (pati_eN < eqqaZY) சுற்று {
+        inqap_pati = patikaL[pati_eN];
+        qotakkam = inqap_pati["muqal"];
 
         // __Where this band ends is where the next one starts.__
-        (படி_எண் + 1 < எத்தனை) எனில் {
-            முடிவு = படிகள்[படி_எண் + 1]["முதல்"];
+        (pati_eN + 1 < eqqaZY) எனில் {
+            mutivu = patikaL[pati_eN + 1]["muqal"];
         }
         இன்றேல் {
-            முடிவு = வரிக்குரிய_தொகை;
+            mutivu = varikkuriya_qokY;
         }
 
-        (வரிக்குரிய_தொகை > தொடக்கம்) எனில் {
-            மேல்_எல்லை = முடிவு;
-            (வரிக்குரிய_தொகை < முடிவு) எனில் { மேல்_எல்லை = வரிக்குரிய_தொகை; }
-            இந்தப்_பகுதி = மேல்_எல்லை - தொடக்கம்;
+        (varikkuriya_qokY > qotakkam) எனில் {
+            mEl_ellY = mutivu;
+            (varikkuriya_qokY < mutivu) எனில் { mEl_ellY = varikkuriya_qokY; }
+            inqap_pakuqi = mEl_ellY - qotakkam;
 
             // __A band states either a rate on its own part, or a flat amount.__
-            நிலையானது = புலம்_அல்லது(இந்தப்_படி, "நிலைத்_தொகை", 0);
-            (நிலையானது > 0) எனில் {
-                வரி_மொத்தம் = நிலையானது;
+            nilYyAZaqu = புலம்_அல்லது(inqap_pati, "nilYq_qokY", 0);
+            (nilYyAZaqu > 0) எனில் {
+                vari_moqqam = nilYyAZaqu;
             }
             இன்றேல் {
-                விகிதம் = புலம்_அல்லது(இந்தப்_படி, "விகிதம்", 0);
-                வரி_மொத்தம் = வரி_மொத்தம் + சதவீதம்(இந்தப்_பகுதி, விகிதம்);
+                vikiqam = புலம்_அல்லது(inqap_pati, "vikiqam", 0);
+                vari_moqqam = vari_moqqam + caqavIqam(inqap_pakuqi, vikiqam);
             }
         }
-        படி_எண் = படி_எண் + 1;
+        pati_eN = pati_eN + 1;
     }
-    திரும்பு வட்டமிடு(வரி_மொத்தம், 2);
+    திரும்பு வட்டமிடு(vari_moqqam, 2);
 }
 
 // __--- gratuity -------------------------------------------------------------__
 //
-// பணிக்கொடை(கடைசிச்_சம்பளம், பணி_ஆண்டுகள், மேல்_எண், கீழ்_எண், உச்ச_வரம்பு)
+// __paNikkotY(கடைசிச்_சம்பளம், பணி_ஆண்டுகள், மேல்_எண், கீழ்_எண், உச்ச_வரம்பு)__
 //
 // __The Payment of Gratuity Act states it as fifteen days' wages for each__
 // __completed year, on a month reckoned as twenty-six working days — so__
@@ -143,27 +143,27 @@
 // __than written in, as is the statutory maximum: all three have been amended.__
 //
 // __Pass 0 as the maximum for none.__
-// பணிக்கொடை(கடைசிச்_சம்பளம், பணி_ஆண்டுகள், மேல்_எண், கீழ்_எண், உச்ச_வரம்பு) — பணிக்கொடைத் தொகை
-செயல் பணிக்கொடை(கடைசிச்_சம்பளம், பணி_ஆண்டுகள், மேல்_எண், கீழ்_எண், உச்ச_வரம்பு) {
-    (கீழ்_எண் <= 0 அல்லது பணி_ஆண்டுகள் <= 0) எனில் { திரும்பு 0; }
-    கணக்கு = கடைசிச்_சம்பளம் * மேல்_எண் / கீழ்_எண் * பணி_ஆண்டுகள்;
-    விடை = வட்டமிடு(கணக்கு, 2);
-    (உச்ச_வரம்பு > 0 மற்றும் விடை > உச்ச_வரம்பு) எனில் { திரும்பு உச்ச_வரம்பு; }
-    திரும்பு விடை;
+// __paNikkotY(கடைசிச்_சம்பளம், பணி_ஆண்டுகள், மேல்_எண், கீழ்_எண், உச்ச_வரம்பு) — பணிக்கொடைத் தொகை__
+செயல் paNikkotY(katYcic_campaLam, paNi_ANtukaL, mEl_eN, kIz_eN, ucca_varampu) {
+    (kIz_eN <= 0 அல்லது paNi_ANtukaL <= 0) எனில் { திரும்பு 0; }
+    kaNakku = katYcic_campaLam * mEl_eN / kIz_eN * paNi_ANtukaL;
+    vitY = வட்டமிடு(kaNakku, 2);
+    (ucca_varampu > 0 மற்றும் vitY > ucca_varampu) எனில் { திரும்பு ucca_varampu; }
+    திரும்பு vitY;
 }
 
 // __--- the payslip ----------------------------------------------------------__
 //
-// சம்பளச்_சீட்டு(கூறுகள், பிடித்தங்கள்)
+// __campaLac_cIttu(கூறுகள், பிடித்தங்கள்)__
 //
 // __Answers {மொத்தம், பிடித்தம், கையில்}. Deliberately dull: it adds up what it__
 // __is given and subtracts what it is given. Deciding which deductions apply is__
 // __the caller's, because that decision is where the statute lives.__
-// சம்பளச்_சீட்டு(கூறுகள், பிடித்தங்கள்) — மொத்தம், பிடித்தம், நிகரம் கொண்ட சம்பளச் சீட்டு
-செயல் சம்பளச்_சீட்டு(கூறுகள், பிடித்தங்கள்) {
-    மொத்தம் = மொத்தச்_சம்பளம்(கூறுகள்);
-    பிடித்தக்_கூட்டல் = மொத்தச்_சம்பளம்(பிடித்தங்கள்);
-    திரும்பு {"மொத்தம்": மொத்தம்,
-              "பிடித்தம்": பிடித்தக்_கூட்டல்,
-              "கையில்": வட்டமிடு(மொத்தம் - பிடித்தக்_கூட்டல், 2)};
+// __campaLac_cIttu(கூறுகள், பிடித்தங்கள்) — மொத்தம், பிடித்தம், நிகரம் கொண்ட சம்பளச் சீட்டு__
+செயல் campaLac_cIttu(kURukaL, pitiqqawkaL) {
+    moqqam = moqqac_campaLam(kURukaL);
+    pitiqqak_kUttal = moqqac_campaLam(pitiqqawkaL);
+    திரும்பு {"moqqam": moqqam,
+              "pitiqqam": pitiqqak_kUttal,
+              "kYyil": வட்டமிடு(moqqam - pitiqqak_kUttal, 2)};
 }

@@ -12,17 +12,17 @@
 இறக்கு "../ceyalmuRY.qmz";
 இறக்கு "../niyamam.qmz";
 
-S1 = சேவை_நிலையம்_ஆக்கு("S1", 100000,
-         [பகிர்வு_ஆக்கு("P1", 50), பகிர்வு_ஆக்கு("P2", 30),
-          பகிர்வு_ஆக்கு("S2", 20)]);
-S2 = சேவை_நிலையம்_ஆக்கு("S2", 60000,
-         [பகிர்வு_ஆக்கு("P1", 40), பகிர்வு_ஆக்கு("P2", 50),
-          பகிர்வு_ஆக்கு("S1", 10)]);
+S1 = cEvY_nilYyam_Akku("S1", 100000,
+         [pakirvu_Akku("P1", 50), pakirvu_Akku("P2", 30),
+          pakirvu_Akku("S2", 20)]);
+S2 = cEvY_nilYyam_Akku("S2", 60000,
+         [pakirvu_Akku("P1", 40), pakirvu_Akku("P2", 50),
+          pakirvu_Akku("S1", 10)]);
 
 // __Here on purpose. The step method's answer depends on an order somebody__
 // __chose, and quantifying that is more honest than defending the choice.__
 // வரிசையை யாரோ தேர்ந்தெடுத்தார்; அதன் விளைவை எண்ணாகச் சொல்வதே நேர்மை
-வேறுபாடு = படிநிலை_வரிசை_வேறுபாடு([S1, S2], [S2, S1], ["P1", "P2"], "P1");
-அச்சு வேறுபாடு["முதல்_வரிசையில்"];
-அச்சு வேறுபாடு["இரண்டாம்_வரிசையில்"];
-அச்சு வேறுபாடு["வேறுபாடு"];
+vERupAtu = patinilY_varicY_vERupAtu([S1, S2], [S2, S1], ["P1", "P2"], "P1");
+அச்சு vERupAtu["muqal_varicYyil"];
+அச்சு vERupAtu["iraNtAm_varicYyil"];
+அச்சு vERupAtu["vERupAtu"];

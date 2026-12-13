@@ -17,12 +17,12 @@
 இறக்கு "../urYyAkkam.qmz";
 இறக்கு "../utpoqippu.qmz";
 
-பட்டியல் = [{"குறி": "a", "மதிப்பெண்": 1.0},
-             {"குறி": "b", "மதிப்பெண்": 4.5},
-             {"குறி": "c", "மதிப்பெண்": 2.2}];
+pattiyal = [{"kuRi": "a", "maqippeN": 1.0},
+             {"kuRi": "b", "maqippeN": 4.5},
+             {"kuRi": "c", "maqippeN": 2.2}];
 
 // __A threshold is what stops a search answering a question it has no material__
 // __for: three weak matches are worse than saying nothing was found.__
 // பலவீனமான பொருத்தங்களைவிட, ஒன்றும் கிடைக்கவில்லை என்பதே மேல்
-அச்சு நீளம்(வரம்புக்கு_மேல்(பட்டியல், 2.0));
-அச்சு நீளம்(வரம்புக்கு_மேல்(பட்டியல், 5.0));
+அச்சு நீளம்(varampukku_mEl(pattiyal, 2.0));
+அச்சு நீளம்(varampukku_mEl(pattiyal, 5.0));

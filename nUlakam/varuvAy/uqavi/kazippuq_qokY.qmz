@@ -14,15 +14,15 @@
 // __even. Amortising a commission straight-line against revenue that is not__
 // __straight-line reports a margin that moves for no reason.__
 // வருவாயின் அதே முன்னேற்றத்தில்; அதனால் விளிம்பு சீராக இருக்கும்
-முதல்_காலம் = கழிப்புத்_தொகை(120000, 0.25, 0);
-அச்சு முதல்_காலம்["இதுவரை_கழித்தது"];
-அச்சு முதல்_காலம்["இந்தக்_காலம்"];
-அச்சு முதல்_காலம்["புத்தக_மதிப்பு"];
+muqal_kAlam = kazippuq_qokY(120000, 0.25, 0);
+அச்சு muqal_kAlam["iquvarY_kaziqqaqu"];
+அச்சு muqal_kAlam["inqak_kAlam"];
+அச்சு muqal_kAlam["puqqaka_maqippu"];
 
 // __Cumulative, like the revenue: the period's charge is the difference.__
 // வருவாயைப் போலவே இதுவரைத் தொகையே; வேறுபாடே இக்காலத்தின் கழிப்பு
-அச்சு கழிப்புத்_தொகை(120000, 0.60, 30000)["இந்தக்_காலம்"];
+அச்சு kazippuq_qokY(120000, 0.60, 30000)["inqak_kAlam"];
 
 // __Progress that went backwards does not produce a credit.__
 // முன்னேற்றம் பின்னோக்கிச் சென்றாலும் வரவு எழுவதில்லை
-அச்சு கழிப்புத்_தொகை(120000, 0.10, 30000)["இந்தக்_காலம்"];
+அச்சு kazippuq_qokY(120000, 0.10, 30000)["inqak_kAlam"];

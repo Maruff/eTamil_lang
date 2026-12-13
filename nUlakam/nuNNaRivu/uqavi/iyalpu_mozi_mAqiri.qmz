@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Mohammed Maruff (Esan Maruff) <esan@etamil.in>
 // __இயல்பு_மொழி_மாதிரி() — the default text model__
-// இயல்பு உரையாக்க மாதிரி
+// __இயல்பு உரையாக்க mAqiri__
 
 இறக்கு "../coRpiri.qmz";
 இறக்கு "../eNNikkY.qmz";
@@ -19,5 +19,5 @@
 
 // __Small enough to run on an ordinary laptop. A default that needs a graphics__
 // __card is a default that excludes most of the people the library is for.__
-// சாதாரண மடிக்கணினியில் ஓடும் அளவு சிறியது
-அச்சு இயல்பு_மொழி_மாதிரி();
+// __சாதாரண மடிக்கணினியில் ஓடும் அளவு ciRiyaqu__
+அச்சு iyalpu_mozi_mAqiri();

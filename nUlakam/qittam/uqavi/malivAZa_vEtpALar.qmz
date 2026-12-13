@@ -11,17 +11,17 @@
 இறக்கு "../Ittu_maqippu.qmz";
 இறக்கு "../oppanqa_vakY.qmz";
 
-தரவுகள் = [செயல்_நேர_செலவு("A", 10, 100000, 7, 130000),
-            செயல்_நேர_செலவு("C", 4, 40000, 2, 44000),
-            செயல்_நேர_செலவு("D", 6, 60000, 5, 75000)];
+qaravukaL = [ceyal_nEra_celavu("A", 10, 100000, 7, 130000),
+            ceyal_nEra_celavu("C", 4, 40000, 2, 44000),
+            ceyal_nEra_celavu("D", 6, 60000, 5, 75000)];
 
 // __Critical and cheapest, in that order. C is cheaper per day than either, and__
 // __crashing it would shorten nothing.__
 // முதலில் கடுமையானது, பின் மலிவானது — அந்த வரிசையிலேயே
-தேர்வு = மதிப்பு(மலிவான_வேட்பாளர்(தரவுகள், ["A", "D"]));
-அச்சு தேர்வு["செயல்_குறி"];
-அச்சு தேர்வு["சரிவு"];
+qErvu = மதிப்பு(malivAZa_vEtpALar(qaravukaL, ["A", "D"]));
+அச்சு qErvu["ceyal_kuRi"];
+அச்சு qErvu["carivu"];
 
 // __With nothing critical there is nothing worth crashing.__
 // கடுமையானது ஒன்றுமில்லையெனில் சுருக்கத் தகுந்ததும் இல்லை
-அச்சு தவறா(மலிவான_வேட்பாளர்(தரவுகள், []));
+அச்சு தவறா(malivAZa_vEtpALar(qaravukaL, []));

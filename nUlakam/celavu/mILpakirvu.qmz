@@ -3,7 +3,7 @@
 // __nUlakam/celavu/mILpakirvu.qmz — மீள்பகிர்வு, reciprocal service apportionment__
 // பரஸ்பரச் சேவை மீள்பகிர்வு
 //
-// __mElnilY.qmz's சேவையை_மறுபகிர் spreads a service centre's cost over the__
+// __mElnilY.qmz's cEvYyY_maRupakir spreads a service centre's cost over the__
 // __production centres and says, at the point of definition, that two service__
 // __centres serving *each other* needs simultaneous equations and is not__
 // __attempted there. This is that.__
@@ -36,7 +36,7 @@
 // __கட்டமைப்பு — the shape of the problem__
 // =========================================================================
 //
-// சேவை_நிலையம்_ஆக்கு(நிலையக்_குறி, நேரடிச்_செலவு, பகிர்வுகள்)
+// __cEvY_nilYyam_Akku(நிலையக்_குறி, நேரடிச்_செலவு, பகிர்வுகள்)__
 //
 // __பகிர்வுகள் is a list of {"க்கு", "விகிதம்"} — where this centre's cost goes__
 // __and in what proportion. Recipients may be production centres or other__
@@ -44,98 +44,98 @@
 //
 // __The percentages should total a hundred. They are not checked here because a__
 // __centre that retains part of its own cost is a real, if unusual, arrangement,__
-// __and பகிர்வு_மொத்தம் lets a caller check when it wants to.__
-// சேவை_நிலையம்_ஆக்கு(நிலையக்_குறி, நேரடிச்_செலவு, பகிர்வுகள்) — ஒரு சேவை நிலையத்தை உருவாக்கும்
-செயல் சேவை_நிலையம்_ஆக்கு(நிலையக்_குறி, நேரடிச்_செலவு, பகிர்வுகள்) {
-    திரும்பு {"குறி": நிலையக்_குறி,
-              "நேரடிச்_செலவு": நேரடிச்_செலவு,
-              "பகிர்வுகள்": பகிர்வுகள்};
+// __and pakirvu_moqqam lets a caller check when it wants to.__
+// __cEvY_nilYyam_Akku(நிலையக்_குறி, நேரடிச்_செலவு, பகிர்வுகள்) — ஒரு சேவை நிலையத்தை உருவாக்கும்__
+செயல் cEvY_nilYyam_Akku(nilYyak_kuRi, nEratic_celavu, pakirvukaL) {
+    திரும்பு {"kuRi": nilYyak_kuRi,
+              "nEratic_celavu": nEratic_celavu,
+              "pakirvukaL": pakirvukaL};
 }
 
 // __பகிர்வு_ஆக்கு(க்கு_குறி, விகித_மதிப்பு) — one share of a service centre's cost__
-// பகிர்வு_ஆக்கு(க்கு_குறி, விகித_மதிப்பு) — சேவை நிலையச் செலவின் ஒரு பங்கு
+// __pakirvu_Akku(க்கு_குறி, விகித_மதிப்பு) — சேவை நிலையச் செலவின் ஒரு பங்கு__
 //
 // __Who receives it, and what proportion. Held as a list per centre rather than as a matrix, because most centres serve a handful of others and a full matrix of mostly zeroes is harder to read and to get right.__
-செயல் பகிர்வு_ஆக்கு(க்கு_குறி, விகித_மதிப்பு) {
-    திரும்பு {"க்கு": க்கு_குறி, "விகிதம்": விகித_மதிப்பு};
+செயல் pakirvu_Akku(kku_kuRi, vikiqa_maqippu) {
+    திரும்பு {"kku": kku_kuRi, "vikiqam": vikiqa_maqippu};
 }
 
 // __பகிர்வு_மொத்தம்(ஒரு_நிலையம்) — the shares of one centre, added up__
-// பகிர்வு_மொத்தம்(ஒரு_நிலையம்) — ஒரு நிலையத்தின் பங்குகள் கூட்டியது
+// __pakirvu_moqqam(ஒரு_நிலையம்) — ஒரு நிலையத்தின் பங்குகள் கூட்டியது__
 //
 // __Should come to 1. Worth checking before a run: shares that total less than 1 leave cost stranded in the service centre, and more than 1 create cost that was never incurred — and repeated distribution then fails to converge instead of failing loudly.__
-செயல் பகிர்வு_மொத்தம்(ஒரு_நிலையம்) {
-    கூட்டல் = 0;
-    ஒவ்வொரு ஒரு_பகிர்வு இல் ஒரு_நிலையம்["பகிர்வுகள்"] {
-        கூட்டல் = கூட்டல் + ஒரு_பகிர்வு["விகிதம்"];
+செயல் pakirvu_moqqam(oru_nilYyam) {
+    kUttal = 0;
+    ஒவ்வொரு oru_pakirvu இல் oru_nilYyam["pakirvukaL"] {
+        kUttal = kUttal + oru_pakirvu["vikiqam"];
     }
-    திரும்பு கூட்டல்;
+    திரும்பு kUttal;
 }
 
 // __--- small helpers, named so they cannot collide across nUlakam -----------__
 
 // __உற்பத்தியா(உற்பத்திக்_குறிகள், ஒரு_குறி) — is this a production centre?__
-// உற்பத்தியா(உற்பத்திக்_குறிகள், ஒரு_குறி) — இது உற்பத்தி நிலையமா
+// __uRpaqqiyA(உற்பத்திக்_குறிகள், ஒரு_குறி) — இது உற்பத்தி நிலையமா__
 //
 // __The test that stops the recursion. Cost sent to a production centre stays there; cost sent to a service centre has to go round again, which is the reciprocity this module exists for.__
-செயல் உற்பத்தியா(உற்பத்திக்_குறிகள், ஒரு_குறி) {
-    ஒவ்வொரு ஓர்_உற்பத்தி இல் உற்பத்திக்_குறிகள் {
-        (ஓர்_உற்பத்தி == ஒரு_குறி) எனில் { திரும்பு மெய்; }
+செயல் uRpaqqiyA(uRpaqqik_kuRikaL, oru_kuRi) {
+    ஒவ்வொரு Or_uRpaqqi இல் uRpaqqik_kuRikaL {
+        (Or_uRpaqqi == oru_kuRi) எனில் { திரும்பு மெய்; }
     }
     திரும்பு பொய்;
 }
 
 // __நிலையத்_தொகையைப்_பெறு(இருப்புகள், ஒரு_குறி) — one centre's running balance__
-// நிலையத்_தொகையைப்_பெறு(இருப்புகள், ஒரு_குறி) — ஒரு நிலையத்தின் நடப்பு இருப்பு
+// __nilYyaq_qokYyYp_peRu(இருப்புகள், ஒரு_குறி) — ஒரு நிலையத்தின் நடப்பு இருப்பு__
 //
 // __Zero for a centre not in the list, which is the right answer here: a centre that has received nothing yet holds nothing, and distinguishing that from absent would complicate every caller for no gain.__
-செயல் நிலையத்_தொகையைப்_பெறு(இருப்புகள், ஒரு_குறி) {
-    ஒவ்வொரு ஓர்_இருப்பு இல் இருப்புகள் {
-        (ஓர்_இருப்பு["குறி"] == ஒரு_குறி) எனில் { திரும்பு ஓர்_இருப்பு["தொகை"]; }
+செயல் nilYyaq_qokYyYp_peRu(iruppukaL, oru_kuRi) {
+    ஒவ்வொரு Or_iruppu இல் iruppukaL {
+        (Or_iruppu["kuRi"] == oru_kuRi) எனில் { திரும்பு Or_iruppu["qokY"]; }
     }
     திரும்பு 0;
 }
 
-// நிலையத்_தொகையைக்_கூட்டு(இருப்புகள், ஒரு_குறி, சேர்க்கும்_தொகை)
+// __nilYyaq_qokYyYk_kUttu(இருப்புகள், ஒரு_குறி, சேர்க்கும்_தொகை)__
 //
 // __Answers a new list rather than changing the old one, because a செயல் cannot__
 // __mutate what it is given. Every accumulation below is a reassignment.__
-// நிலையத்_தொகையைக்_கூட்டு(இருப்புகள், ஒரு_குறி, சேர்க்கும்_தொகை) — ஒரு நிலையத்தின் இருப்புடன் கூட்டும்
-செயல் நிலையத்_தொகையைக்_கூட்டு(இருப்புகள், ஒரு_குறி, சேர்க்கும்_தொகை) {
-    விடை = [];
-    கிடைத்ததா = பொய்;
-    ஒவ்வொரு ஓர்_இருப்பு இல் இருப்புகள் {
-        (ஓர்_இருப்பு["குறி"] == ஒரு_குறி) எனில் {
-            விடை = இணை(விடை, {"குறி": ஒரு_குறி,
-                                "தொகை": ஓர்_இருப்பு["தொகை"] + சேர்க்கும்_தொகை});
-            கிடைத்ததா = மெய்;
+// __nilYyaq_qokYyYk_kUttu(இருப்புகள், ஒரு_குறி, சேர்க்கும்_தொகை) — ஒரு நிலையத்தின் இருப்புடன் கூட்டும்__
+செயல் nilYyaq_qokYyYk_kUttu(iruppukaL, oru_kuRi, cErkkum_qokY) {
+    vitY = [];
+    kitYqqaqA = பொய்;
+    ஒவ்வொரு Or_iruppu இல் iruppukaL {
+        (Or_iruppu["kuRi"] == oru_kuRi) எனில் {
+            vitY = இணை(vitY, {"kuRi": oru_kuRi,
+                                "qokY": Or_iruppu["qokY"] + cErkkum_qokY});
+            kitYqqaqA = மெய்;
         } இன்றேல் {
-            விடை = இணை(விடை, ஓர்_இருப்பு);
+            vitY = இணை(vitY, Or_iruppu);
         }
     }
-    (இல்லை கிடைத்ததா) எனில் {
-        விடை = இணை(விடை, {"குறி": ஒரு_குறி, "தொகை": சேர்க்கும்_தொகை});
+    (இல்லை kitYqqaqA) எனில் {
+        vitY = இணை(vitY, {"kuRi": oru_kuRi, "qokY": cErkkum_qokY});
     }
-    திரும்பு விடை;
+    திரும்பு vitY;
 }
 
 // __இருப்புகளின்_கூட்டல்(இருப்புகள்) — every balance added together__
-// இருப்புகளின்_கூட்டல்(இருப்புகள்) — எல்லா இருப்புகளும் கூட்டியது
+// __iruppukaLiZ_kUttal(இருப்புகள்) — எல்லா இருப்புகளும் கூட்டியது__
 //
 // __The convergence test for repeated distribution: the run stops when what is still sitting in the service centres is immaterial. It is also the audit — the total across all centres must equal the direct cost put in, at every round.__
-செயல் இருப்புகளின்_கூட்டல்(இருப்புகள்) {
-    கூட்டல் = 0;
-    ஒவ்வொரு ஓர்_இருப்பு இல் இருப்புகள் {
-        கூட்டல் = கூட்டல் + ஓர்_இருப்பு["தொகை"];
+செயல் iruppukaLiZ_kUttal(iruppukaL) {
+    kUttal = 0;
+    ஒவ்வொரு Or_iruppu இல் iruppukaL {
+        kUttal = kUttal + Or_iruppu["qokY"];
     }
-    திரும்பு கூட்டல்;
+    திரும்பு kUttal;
 }
 
 // =========================================================================
 // __ஒரேசமயச் சமன்பாடு — the exact answer, for two centres__
 // =========================================================================
 //
-// இரு_சேவை_ஒரேசமயம்(அ_நேரடி, ஆ_நேரடி, அ_இலிருந்து_ஆ, ஆ_இலிருந்து_அ)
+// __iru_cEvY_orEcamayam(அ_நேரடி, ஆ_நேரடி, அ_இலிருந்து_ஆ, ஆ_இலிருந்து_அ)__
 //
 // __With two service centres the mutual dependency is two equations in two__
 // __unknowns:__
@@ -156,30 +156,30 @@
 // __Two centres that send each other everything — a·b = 1 — have no solution,__
 // __because nothing would ever reach production. It is a தவறு rather than a__
 // __division by zero.__
-// இரு_சேவை_ஒரேசமயம்(நிலையங்கள், உற்பத்திக்_குறிகள்) — இரு சேவை நிலையங்களை ஒரேசமயம் தீர்க்கும்
-செயல் இரு_சேவை_ஒரேசமயம்(அ_நேரடி, ஆ_நேரடி, அ_இலிருந்து_ஆ, ஆ_இலிருந்து_அ) {
-    அ_பின்னம் = அ_இலிருந்து_ஆ / 100;
-    ஆ_பின்னம் = ஆ_இலிருந்து_அ / 100;
-    வகுப்பான் = 1 - அ_பின்னம் * ஆ_பின்னம்;
+// __iru_cEvY_orEcamayam(நிலையங்கள், உற்பத்திக்_குறிகள்) — இரு சேவை நிலையங்களை ஒரேசமயம் தீர்க்கும்__
+செயல் iru_cEvY_orEcamayam(a_nErati, A_nErati, a_ilirunqu_A, A_ilirunqu_a) {
+    a_piZZam = a_ilirunqu_A / 100;
+    A_piZZam = A_ilirunqu_a / 100;
+    vakuppAZ = 1 - a_piZZam * A_piZZam;
 
-    (வகுப்பான் <= 0) எனில் {
+    (vakuppAZ <= 0) எனில் {
         திரும்பு தவறு("சேவை மையங்கள் ஒன்றுக்கொன்று அனைத்தையும் அனுப்புகின்றன  "
                        & "(the two centres pass everything to each other, so "
                        & "nothing reaches production and there is no solution)");
     }
 
-    அ_மொத்தம் = (அ_நேரடி + ஆ_பின்னம் * ஆ_நேரடி) / வகுப்பான்;
-    ஆ_மொத்தம் = (ஆ_நேரடி + அ_பின்னம் * அ_நேரடி) / வகுப்பான்;
+    a_moqqam = (a_nErati + A_piZZam * A_nErati) / vakuppAZ;
+    A_moqqam = (A_nErati + a_piZZam * a_nErati) / vakuppAZ;
 
-    திரும்பு சரி({"அ_மொத்தம்": வட்டமிடு(அ_மொத்தம், 2),
-                  "ஆ_மொத்தம்": வட்டமிடு(ஆ_மொத்தம், 2)});
+    திரும்பு சரி({"a_moqqam": வட்டமிடு(a_moqqam, 2),
+                  "A_moqqam": வட்டமிடு(A_moqqam, 2)});
 }
 
 // =========================================================================
 // __மீண்டும் பகிர்தல் — the iterative answer, for any number__
 // =========================================================================
 //
-// மீண்டும்_பகிர்(சேவை_நிலையங்கள், உற்பத்திக்_குறிகள், சுற்று_எல்லை, துல்லியம்)
+// __mINtum_pakir(சேவை_நிலையங்கள், உற்பத்திக்_குறிகள், சுற்று_எல்லை, துல்லியம்)__
 //
 // __Hand every service centre's balance out at once, collect what lands back on__
 // __service centres, and do it again. Each pass multiplies the service balances__
@@ -196,78 +196,78 @@
 // __The round limit is a guard and not a tuning knob. Reaching it means the__
 // __service centres pass nearly everything to each other, which is a__
 // __configuration worth failing on rather than truncating.__
-// மீண்டும்_பகிர்(நிலையங்கள், உற்பத்திக்_குறிகள், சுற்றுகள்) — திரும்பத் திரும்பப் பகிர்ந்து ஒன்றுசேரச் செய்யும்
-செயல் மீண்டும்_பகிர்(சேவை_நிலையங்கள், உற்பத்திக்_குறிகள், சுற்று_எல்லை,
-                     துல்லியம்) {
-    உற்பத்தி_இருப்புகள் = [];
-    ஒவ்வொரு ஓர்_உற்பத்தி இல் உற்பத்திக்_குறிகள் {
-        உற்பத்தி_இருப்புகள் = இணை(உற்பத்தி_இருப்புகள்,
-                                    {"குறி": ஓர்_உற்பத்தி, "தொகை": 0});
+// __mINtum_pakir(நிலையங்கள், உற்பத்திக்_குறிகள், சுற்றுகள்) — திரும்பத் திரும்பப் பகிர்ந்து ஒன்றுசேரச் செய்யும்__
+செயல் mINtum_pakir(cEvY_nilYyawkaL, uRpaqqik_kuRikaL, cuRRu_ellY,
+                     qulliyam) {
+    uRpaqqi_iruppukaL = [];
+    ஒவ்வொரு Or_uRpaqqi இல் uRpaqqik_kuRikaL {
+        uRpaqqi_iruppukaL = இணை(uRpaqqi_iruppukaL,
+                                    {"kuRi": Or_uRpaqqi, "qokY": 0});
     }
 
-    சேவை_இருப்புகள் = [];
-    ஒவ்வொரு ஒரு_நிலையம் இல் சேவை_நிலையங்கள் {
-        சேவை_இருப்புகள் = இணை(சேவை_இருப்புகள்,
-                                {"குறி": ஒரு_நிலையம்["குறி"],
-                                 "தொகை": ஒரு_நிலையம்["நேரடிச்_செலவு"]});
+    cEvY_iruppukaL = [];
+    ஒவ்வொரு oru_nilYyam இல் cEvY_nilYyawkaL {
+        cEvY_iruppukaL = இணை(cEvY_iruppukaL,
+                                {"kuRi": oru_nilYyam["kuRi"],
+                                 "qokY": oru_nilYyam["nEratic_celavu"]});
     }
 
-    மீதம் = இருப்புகளின்_கூட்டல்(சேவை_இருப்புகள்);
-    சுற்றெண் = 0;
+    mIqam = iruppukaLiZ_kUttal(cEvY_iruppukaL);
+    cuRReN = 0;
 
-    (மீதம் > துல்லியம் மற்றும் சுற்றெண் < சுற்று_எல்லை) சுற்று {
-        புதிய_சேவை = [];
-        ஒவ்வொரு ஒரு_நிலையம் இல் சேவை_நிலையங்கள் {
-            புதிய_சேவை = இணை(புதிய_சேவை,
-                              {"குறி": ஒரு_நிலையம்["குறி"], "தொகை": 0});
+    (mIqam > qulliyam மற்றும் cuRReN < cuRRu_ellY) சுற்று {
+        puqiya_cEvY = [];
+        ஒவ்வொரு oru_nilYyam இல் cEvY_nilYyawkaL {
+            puqiya_cEvY = இணை(puqiya_cEvY,
+                              {"kuRi": oru_nilYyam["kuRi"], "qokY": 0});
         }
 
-        ஒவ்வொரு ஒரு_நிலையம் இல் சேவை_நிலையங்கள் {
-            கையிருப்பு = நிலையத்_தொகையைப்_பெறு(சேவை_இருப்புகள்,
-                                                 ஒரு_நிலையம்["குறி"]);
-            ஒவ்வொரு ஒரு_பகிர்வு இல் ஒரு_நிலையம்["பகிர்வுகள்"] {
-                // __Raw, not சதவீதம் — that rounds to the paisa, and rounding__
+        ஒவ்வொரு oru_nilYyam இல் cEvY_nilYyawkaL {
+            kYyiruppu = nilYyaq_qokYyYp_peRu(cEvY_iruppukaL,
+                                                 oru_nilYyam["kuRi"]);
+            ஒவ்வொரு oru_pakirvu இல் oru_nilYyam["pakirvukaL"] {
+                // __Raw, not caqavIqam — that rounds to the paisa, and rounding__
                 // __every share on every round injects money into the total.__
                 // __Rounding happens once, where the answer leaves.__
-                பங்குத்_தொகை = கையிருப்பு * ஒரு_பகிர்வு["விகிதம்"] / 100;
-                (உற்பத்தியா(உற்பத்திக்_குறிகள், ஒரு_பகிர்வு["க்கு"])) எனில் {
-                    உற்பத்தி_இருப்புகள் = நிலையத்_தொகையைக்_கூட்டு(
-                        உற்பத்தி_இருப்புகள், ஒரு_பகிர்வு["க்கு"], பங்குத்_தொகை);
+                pawkuq_qokY = kYyiruppu * oru_pakirvu["vikiqam"] / 100;
+                (uRpaqqiyA(uRpaqqik_kuRikaL, oru_pakirvu["kku"])) எனில் {
+                    uRpaqqi_iruppukaL = nilYyaq_qokYyYk_kUttu(
+                        uRpaqqi_iruppukaL, oru_pakirvu["kku"], pawkuq_qokY);
                 } இன்றேல் {
-                    புதிய_சேவை = நிலையத்_தொகையைக்_கூட்டு(
-                        புதிய_சேவை, ஒரு_பகிர்வு["க்கு"], பங்குத்_தொகை);
+                    puqiya_cEvY = nilYyaq_qokYyYk_kUttu(
+                        puqiya_cEvY, oru_pakirvu["kku"], pawkuq_qokY);
                 }
             }
         }
 
-        சேவை_இருப்புகள் = புதிய_சேவை;
-        மீதம் = இருப்புகளின்_கூட்டல்(சேவை_இருப்புகள்);
-        சுற்றெண் = சுற்றெண் + 1;
+        cEvY_iruppukaL = puqiya_cEvY;
+        mIqam = iruppukaLiZ_kUttal(cEvY_iruppukaL);
+        cuRReN = cuRReN + 1;
     }
 
-    (மீதம் > துல்லியம்) எனில் {
+    (mIqam > qulliyam) எனில் {
         திரும்பு தவறு("மீள்பகிர்வு ஒன்றுசேரவில்லை  "
                        & "(repeated distribution did not converge within "
-                       & சொல்லாக்கு(சுற்று_எல்லை) & " rounds; the service "
+                       & சொல்லாக்கு(cuRRu_ellY) & " rounds; the service "
                        & "centres pass nearly everything to each other)");
     }
 
-    விடைப்_பட்டியல் = [];
-    ஒவ்வொரு ஓர்_இருப்பு இல் உற்பத்தி_இருப்புகள் {
-        விடைப்_பட்டியல் = இணை(விடைப்_பட்டியல்,
-                                {"குறி": ஓர்_இருப்பு["குறி"],
-                                 "தொகை": வட்டமிடு(ஓர்_இருப்பு["தொகை"], 2)});
+    vitYp_pattiyal = [];
+    ஒவ்வொரு Or_iruppu இல் uRpaqqi_iruppukaL {
+        vitYp_pattiyal = இணை(vitYp_pattiyal,
+                                {"kuRi": Or_iruppu["kuRi"],
+                                 "qokY": வட்டமிடு(Or_iruppu["qokY"], 2)});
     }
-    திரும்பு சரி({"உற்பத்திக்கு": விடைப்_பட்டியல்,
-                  "சுற்றுகள்": சுற்றெண்,
-                  "மீதம்": வட்டமிடு(மீதம், 6)});
+    திரும்பு சரி({"uRpaqqikku": vitYp_pattiyal,
+                  "cuRRukaL": cuRReN,
+                  "mIqam": வட்டமிடு(mIqam, 6)});
 }
 
 // =========================================================================
 // __படிநிலைப் பகிர்வு — the approximation, and its arbitrariness__
 // =========================================================================
 //
-// படிநிலைப்_பகிர்வு(வரிசைப்படுத்திய_நிலையங்கள், உற்பத்திக்_குறிகள்)
+// __patinilYp_pakirvu(வரிசைப்படுத்திய_நிலையங்கள், உற்பத்திக்_குறிகள்)__
 //
 // __Take the service centres in the order given. Each one distributes its whole__
 // __balance — including whatever earlier centres sent it — and is then closed;__
@@ -279,69 +279,69 @@
 //
 // __The order is a parameter because there is no right one. Convention takes the__
 // __centre serving the most others first, which is a rule of thumb and not a__
-// __derivation — and `படிநிலை_வரிசை_வேறுபாடு` exists to show what turns on it.__
-// படிநிலைப்_பகிர்வு(வரிசைப்படுத்திய_நிலையங்கள், உற்பத்திக்_குறிகள்) — ஒரு வரிசையில் ஒருமுறை மட்டும் பகிரும் முறை
-செயல் படிநிலைப்_பகிர்வு(வரிசைப்படுத்திய_நிலையங்கள், உற்பத்திக்_குறிகள்) {
-    உற்பத்தி_இருப்புகள் = [];
-    ஒவ்வொரு ஓர்_உற்பத்தி இல் உற்பத்திக்_குறிகள் {
-        உற்பத்தி_இருப்புகள் = இணை(உற்பத்தி_இருப்புகள்,
-                                    {"குறி": ஓர்_உற்பத்தி, "தொகை": 0});
+// __derivation — and `patinilY_varicY_vERupAtu` exists to show what turns on it.__
+// __patinilYp_pakirvu(வரிசைப்படுத்திய_நிலையங்கள், உற்பத்திக்_குறிகள்) — ஒரு வரிசையில் ஒருமுறை மட்டும் பகிரும் முறை__
+செயல் patinilYp_pakirvu(varicYppatuqqiya_nilYyawkaL, uRpaqqik_kuRikaL) {
+    uRpaqqi_iruppukaL = [];
+    ஒவ்வொரு Or_uRpaqqi இல் uRpaqqik_kuRikaL {
+        uRpaqqi_iruppukaL = இணை(uRpaqqi_iruppukaL,
+                                    {"kuRi": Or_uRpaqqi, "qokY": 0});
     }
 
-    சேவை_இருப்புகள் = [];
-    ஒவ்வொரு ஒரு_நிலையம் இல் வரிசைப்படுத்திய_நிலையங்கள் {
-        சேவை_இருப்புகள் = இணை(சேவை_இருப்புகள்,
-                                {"குறி": ஒரு_நிலையம்["குறி"],
-                                 "தொகை": ஒரு_நிலையம்["நேரடிச்_செலவு"]});
+    cEvY_iruppukaL = [];
+    ஒவ்வொரு oru_nilYyam இல் varicYppatuqqiya_nilYyawkaL {
+        cEvY_iruppukaL = இணை(cEvY_iruppukaL,
+                                {"kuRi": oru_nilYyam["kuRi"],
+                                 "qokY": oru_nilYyam["nEratic_celavu"]});
     }
 
-    மூடியவை = [];
-    ஒவ்வொரு ஒரு_நிலையம் இல் வரிசைப்படுத்திய_நிலையங்கள் {
-        கையிருப்பு = நிலையத்_தொகையைப்_பெறு(சேவை_இருப்புகள்,
-                                             ஒரு_நிலையம்["குறி"]);
+    mUtiyavY = [];
+    ஒவ்வொரு oru_nilYyam இல் varicYppatuqqiya_nilYyawkaL {
+        kYyiruppu = nilYyaq_qokYyYp_peRu(cEvY_iruppukaL,
+                                             oru_nilYyam["kuRi"]);
 
         // __Only recipients still open count, and the percentages are rescaled__
         // __over them so the whole balance is distributed.__
-        திறந்த_எடை = 0;
-        ஒவ்வொரு ஒரு_பகிர்வு இல் ஒரு_நிலையம்["பகிர்வுகள்"] {
-            (இல்லை உற்பத்தியா(மூடியவை, ஒரு_பகிர்வு["க்கு"])) எனில் {
-                திறந்த_எடை = திறந்த_எடை + ஒரு_பகிர்வு["விகிதம்"];
+        qiRanqa_etY = 0;
+        ஒவ்வொரு oru_pakirvu இல் oru_nilYyam["pakirvukaL"] {
+            (இல்லை uRpaqqiyA(mUtiyavY, oru_pakirvu["kku"])) எனில் {
+                qiRanqa_etY = qiRanqa_etY + oru_pakirvu["vikiqam"];
             }
         }
 
-        (திறந்த_எடை > 0) எனில் {
-            ஒவ்வொரு ஒரு_பகிர்வு இல் ஒரு_நிலையம்["பகிர்வுகள்"] {
-                (இல்லை உற்பத்தியா(மூடியவை, ஒரு_பகிர்வு["க்கு"])) எனில் {
-                    பங்குத்_தொகை = கையிருப்பு * ஒரு_பகிர்வு["விகிதம்"]
-                                    / திறந்த_எடை;
-                    (உற்பத்தியா(உற்பத்திக்_குறிகள், ஒரு_பகிர்வு["க்கு"])) எனில் {
-                        உற்பத்தி_இருப்புகள் = நிலையத்_தொகையைக்_கூட்டு(
-                            உற்பத்தி_இருப்புகள், ஒரு_பகிர்வு["க்கு"],
-                            பங்குத்_தொகை);
+        (qiRanqa_etY > 0) எனில் {
+            ஒவ்வொரு oru_pakirvu இல் oru_nilYyam["pakirvukaL"] {
+                (இல்லை uRpaqqiyA(mUtiyavY, oru_pakirvu["kku"])) எனில் {
+                    pawkuq_qokY = kYyiruppu * oru_pakirvu["vikiqam"]
+                                    / qiRanqa_etY;
+                    (uRpaqqiyA(uRpaqqik_kuRikaL, oru_pakirvu["kku"])) எனில் {
+                        uRpaqqi_iruppukaL = nilYyaq_qokYyYk_kUttu(
+                            uRpaqqi_iruppukaL, oru_pakirvu["kku"],
+                            pawkuq_qokY);
                     } இன்றேல் {
-                        சேவை_இருப்புகள் = நிலையத்_தொகையைக்_கூட்டு(
-                            சேவை_இருப்புகள், ஒரு_பகிர்வு["க்கு"], பங்குத்_தொகை);
+                        cEvY_iruppukaL = nilYyaq_qokYyYk_kUttu(
+                            cEvY_iruppukaL, oru_pakirvu["kku"], pawkuq_qokY);
                     }
                 }
             }
         }
-        மூடியவை = இணை(மூடியவை, ஒரு_நிலையம்["குறி"]);
+        mUtiyavY = இணை(mUtiyavY, oru_nilYyam["kuRi"]);
     }
 
-    விடைப்_பட்டியல் = [];
-    ஒவ்வொரு ஓர்_இருப்பு இல் உற்பத்தி_இருப்புகள் {
-        விடைப்_பட்டியல் = இணை(விடைப்_பட்டியல்,
-                                {"குறி": ஓர்_இருப்பு["குறி"],
-                                 "தொகை": வட்டமிடு(ஓர்_இருப்பு["தொகை"], 2)});
+    vitYp_pattiyal = [];
+    ஒவ்வொரு Or_iruppu இல் uRpaqqi_iruppukaL {
+        vitYp_pattiyal = இணை(vitYp_pattiyal,
+                                {"kuRi": Or_iruppu["kuRi"],
+                                 "qokY": வட்டமிடு(Or_iruppu["qokY"], 2)});
     }
-    திரும்பு விடைப்_பட்டியல்;
+    திரும்பு vitYp_pattiyal;
 }
 
 // =========================================================================
 // __சரிபார்ப்பு — what must hold whichever method is used__
 // =========================================================================
 //
-// உற்பத்திக்கு_மொத்தம்(விடைப்_பட்டியல்)
+// __uRpaqqikku_moqqam(விடைப்_பட்டியல்)__
 //
 // __Everything the service centres held must end up on a production centre. The__
 // __direct costs in and the apportioned costs out are the same money, and a__
@@ -349,29 +349,29 @@
 //
 // __This is the assertion worth making about all three methods, and it holds for__
 // __all three even though two of them disagree about *where* the money goes.__
-// உற்பத்திக்கு_மொத்தம்(விடைப்_பட்டியல்) — உற்பத்தி நிலையங்களுக்குச் சேர்ந்த மொத்தம்
-செயல் உற்பத்திக்கு_மொத்தம்(விடைப்_பட்டியல்) {
-    கூட்டல் = 0;
-    ஒவ்வொரு ஓர்_இருப்பு இல் விடைப்_பட்டியல் {
-        கூட்டல் = கூட்டல் + ஓர்_இருப்பு["தொகை"];
+// __uRpaqqikku_moqqam(விடைப்_பட்டியல்) — உற்பத்தி நிலையங்களுக்குச் சேர்ந்த மொத்தம்__
+செயல் uRpaqqikku_moqqam(vitYp_pattiyal) {
+    kUttal = 0;
+    ஒவ்வொரு Or_iruppu இல் vitYp_pattiyal {
+        kUttal = kUttal + Or_iruppu["qokY"];
     }
-    திரும்பு வட்டமிடு(கூட்டல், 2);
+    திரும்பு வட்டமிடு(kUttal, 2);
 }
 
-// நேரடிச்_செலவின்_மொத்தம்(சேவை_நிலையங்கள்)
+// __nEratic_celaviZ_moqqam(சேவை_நிலையங்கள்)__
 // __நேரடிச்_செலவின்_மொத்தம்(சேவை_நிலையங்கள்) — the service centres' own cost, before any sharing__
-// நேரடிச்_செலவின்_மொத்தம்(சேவை_நிலையங்கள்) — பகிர்வதற்கு முன் சேவை நிலையங்களின் சொந்தச் செலவு
+// __nEratic_celaviZ_moqqam(சேவை_நிலையங்கள்) — பகிர்வதற்கு முன் சேவை நிலையங்களின் சொந்தச் செலவு__
 //
 // __What the apportionment has to account for exactly. Whichever of the three methods is used, the cost landing on production must equal this: simultaneous and repeated distribution both reach it, and step-down misses it by the reciprocal service it refused to see.__
-செயல் நேரடிச்_செலவின்_மொத்தம்(சேவை_நிலையங்கள்) {
-    கூட்டல் = 0;
-    ஒவ்வொரு ஒரு_நிலையம் இல் சேவை_நிலையங்கள் {
-        கூட்டல் = கூட்டல் + ஒரு_நிலையம்["நேரடிச்_செலவு"];
+செயல் nEratic_celaviZ_moqqam(cEvY_nilYyawkaL) {
+    kUttal = 0;
+    ஒவ்வொரு oru_nilYyam இல் cEvY_nilYyawkaL {
+        kUttal = kUttal + oru_nilYyam["nEratic_celavu"];
     }
-    திரும்பு வட்டமிடு(கூட்டல், 2);
+    திரும்பு வட்டமிடு(kUttal, 2);
 }
 
-// படிநிலை_வரிசை_வேறுபாடு(முதல்_வரிசை, இரண்டாம்_வரிசை, உற்பத்திக்_குறிகள்,
+// __patinilY_varicY_vERupAtu(முதல்_வரிசை, இரண்டாம்_வரிசை, உற்பத்திக்_குறிகள்,__
 //                          ஒரு_குறி)
 //
 // __What one production centre is charged under two different step-down orders.__
@@ -380,14 +380,14 @@
 // __reconcile to the same money, and the product cost differs — so a unit cost__
 // __arrived at this way depends on a decision nobody records and few would__
 // __recognise as a decision.__
-// படிநிலை_வரிசை_வேறுபாடு(முதல்_வரிசை, இரண்டாம்_வரிசை, உற்பத்திக்_குறிகள், நிலையங்கள்) — வரிசை மாறினால் விடை எவ்வளவு மாறும்
-செயல் படிநிலை_வரிசை_வேறுபாடு(முதல்_வரிசை, இரண்டாம்_வரிசை, உற்பத்திக்_குறிகள்,
-                               ஒரு_குறி) {
-    முதல் = படிநிலைப்_பகிர்வு(முதல்_வரிசை, உற்பத்திக்_குறிகள்);
-    இரண்டாம் = படிநிலைப்_பகிர்வு(இரண்டாம்_வரிசை, உற்பத்திக்_குறிகள்);
-    முதல்_தொகை = நிலையத்_தொகையைப்_பெறு(முதல், ஒரு_குறி);
-    இரண்டாம்_தொகை = நிலையத்_தொகையைப்_பெறு(இரண்டாம், ஒரு_குறி);
-    திரும்பு {"முதல்_வரிசையில்": முதல்_தொகை,
-              "இரண்டாம்_வரிசையில்": இரண்டாம்_தொகை,
-              "வேறுபாடு": வட்டமிடு(முதல்_தொகை - இரண்டாம்_தொகை, 2)};
+// __patinilY_varicY_vERupAtu(முதல்_வரிசை, இரண்டாம்_வரிசை, உற்பத்திக்_குறிகள், நிலையங்கள்) — வரிசை மாறினால் விடை எவ்வளவு மாறும்__
+செயல் patinilY_varicY_vERupAtu(muqal_varicY, iraNtAm_varicY, uRpaqqik_kuRikaL,
+                               oru_kuRi) {
+    muqal = patinilYp_pakirvu(muqal_varicY, uRpaqqik_kuRikaL);
+    iraNtAm = patinilYp_pakirvu(iraNtAm_varicY, uRpaqqik_kuRikaL);
+    muqal_qokY = nilYyaq_qokYyYp_peRu(muqal, oru_kuRi);
+    iraNtAm_qokY = nilYyaq_qokYyYp_peRu(iraNtAm, oru_kuRi);
+    திரும்பு {"muqal_varicYyil": muqal_qokY,
+              "iraNtAm_varicYyil": iraNtAm_qokY,
+              "vERupAtu": வட்டமிடு(muqal_qokY - iraNtAm_qokY, 2)};
 }

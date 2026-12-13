@@ -14,11 +14,11 @@
 // __losses has the weakest evidence of future profit, which is exactly when__
 // __this asset is largest — and the tension is the point.__
 // இழப்பு வரலாறு உள்ள நிறுவனத்திற்கே இச்சொத்து பெரிது, சான்று பலவீனம்
-நம்பிக்கையுடன் = இழப்பின்_ஒத்திவரி(2000000, 3000000, 25);
-அச்சு நம்பிக்கையுடன்["அங்கீகரித்தது"];
+nampikkYyutaZ = izappiZ_oqqivari(2000000, 3000000, 25);
+அச்சு nampikkYyutaZ["awkIkariqqaqu"];
 
 // __Expecting less profit than the loss: only part of it is recognised.__
-// லாபம் குறைவாக எதிர்பார்க்கப்பட்டால் ஒரு பகுதியே
-ஒரு_பகுதி = இழப்பின்_ஒத்திவரி(2000000, 1000000, 25);
-அச்சு ஒரு_பகுதி["அங்கீகரித்தது"];
-அச்சு ஒரு_பகுதி["அங்கீகரிக்காதது"];
+// __lApam குறைவாக எதிர்பார்க்கப்பட்டால் ஒரு பகுதியே__
+oru_pakuqi = izappiZ_oqqivari(2000000, 1000000, 25);
+அச்சு oru_pakuqi["awkIkariqqaqu"];
+அச்சு oru_pakuqi["awkIkarikkAqaqu"];

@@ -31,7 +31,7 @@
 // __காலப்போக்கிலா — over time, or at a point in time__
 // =========================================================================
 //
-// காலப்போக்கிலா(ஒரே_நேரத்தில்_நுகர்கிறாரா, வாடிக்கையாளர்_கட்டுப்பாட்டிலா,
+// __kAlappOkkilA(ஒரே_நேரத்தில்_நுகர்கிறாரா, வாடிக்கையாளர்_கட்டுப்பாட்டிலா,__
 //                மாற்று_பயன்_இல்லையா, செலுத்த_உரிமை_உண்டா)
 //
 // __Any **one** of three criteria makes an obligation satisfied over time:__
@@ -51,15 +51,15 @@
 // __merely for costs, and enforceable, not customary — revenue waits until__
 // __delivery. A great many construction contracts turn on this single point, and__
 // __the answer is in the termination clause rather than in the specification.__
-// காலப்போக்கிலா(கட்டுப்பாட்டுக்_குறியீடுகள்) — வருவாய் காலப்போக்கில் அங்கீகரிக்கப்பட வேண்டுமா
-செயல் காலப்போக்கிலா(ஒரே_நேரத்தில்_நுகர்கிறாரா, வாடிக்கையாளர்_கட்டுப்பாட்டிலா,
-                      மாற்று_பயன்_இல்லையா, செலுத்த_உரிமை_உண்டா) {
-    (ஒரே_நேரத்தில்_நுகர்கிறாரா) எனில் { திரும்பு மெய்; }
-    (வாடிக்கையாளர்_கட்டுப்பாட்டிலா) எனில் { திரும்பு மெய்; }
-    திரும்பு மாற்று_பயன்_இல்லையா மற்றும் செலுத்த_உரிமை_உண்டா;
+// __kAlappOkkilA(கட்டுப்பாட்டுக்_குறியீடுகள்) — வருவாய் காலப்போக்கில் அங்கீகரிக்கப்பட வேண்டுமா__
+செயல் kAlappOkkilA(orE_nEraqqil_nukarkiRArA, vAtikkYyALar_kattuppAttilA,
+                      mARRu_payaZ_illYyA, celuqqa_urimY_uNtA) {
+    (orE_nEraqqil_nukarkiRArA) எனில் { திரும்பு மெய்; }
+    (vAtikkYyALar_kattuppAttilA) எனில் { திரும்பு மெய்; }
+    திரும்பு mARRu_payaZ_illYyA மற்றும் celuqqa_urimY_uNtA;
 }
 
-// கட்டுப்பாட்டு_குறியீடுகள்(செலுத்த_உரிமை_உண்டா, உரிமம்_மாறியதா,
+// __kattuppAttu_kuRiyItukaL(செலுத்த_உரிமை_உண்டா, உரிமம்_மாறியதா,__
 //                            கைவசம்_உள்ளதா, இடர்_பலன்_மாறியதா, ஏற்றுக்கொண்டாரா)
 //
 // __Where an obligation is **not** satisfied over time, revenue is recognised__
@@ -69,17 +69,17 @@
 // __No threshold is imposed, because the standard imposes none: three of five is__
 // __not an answer. The count is a prompt to look at which three, and a decision__
 // __that rests on a majority of indicators is a decision that has not been made.__
-// கட்டுப்பாட்டு_குறியீடுகள்(செலுத்த_உரிமை_உண்டா, உரிமம்_மாறியதா, பயன்பாடு_தொடங்கியதா, வேறு_பயன்_இல்லையா) — கட்டுப்பாடு மாறியதைக் காட்டும் குறியீடுகள்
-செயல் கட்டுப்பாட்டு_குறியீடுகள்(செலுத்த_உரிமை_உண்டா, உரிமம்_மாறியதா,
-                                 கைவசம்_உள்ளதா, இடர்_பலன்_மாறியதா,
-                                 ஏற்றுக்கொண்டாரா) {
-    எண்ணிக்கை = 0;
-    (செலுத்த_உரிமை_உண்டா) எனில் { எண்ணிக்கை = எண்ணிக்கை + 1; }
-    (உரிமம்_மாறியதா) எனில் { எண்ணிக்கை = எண்ணிக்கை + 1; }
-    (கைவசம்_உள்ளதா) எனில் { எண்ணிக்கை = எண்ணிக்கை + 1; }
-    (இடர்_பலன்_மாறியதா) எனில் { எண்ணிக்கை = எண்ணிக்கை + 1; }
-    (ஏற்றுக்கொண்டாரா) எனில் { எண்ணிக்கை = எண்ணிக்கை + 1; }
-    திரும்பு எண்ணிக்கை;
+// __kattuppAttu_kuRiyItukaL(செலுத்த_உரிமை_உண்டா, உரிமம்_மாறியதா, பயன்பாடு_தொடங்கியதா, வேறு_பயன்_இல்லையா) — கட்டுப்பாடு மாறியதைக் காட்டும் குறியீடுகள்__
+செயல் kattuppAttu_kuRiyItukaL(celuqqa_urimY_uNtA, urimam_mARiyaqA,
+                                 kYvacam_uLLaqA, itar_palaZ_mARiyaqA,
+                                 ERRukkoNtArA) {
+    eNNikkY = 0;
+    (celuqqa_urimY_uNtA) எனில் { eNNikkY = eNNikkY + 1; }
+    (urimam_mARiyaqA) எனில் { eNNikkY = eNNikkY + 1; }
+    (kYvacam_uLLaqA) எனில் { eNNikkY = eNNikkY + 1; }
+    (itar_palaZ_mARiyaqA) எனில் { eNNikkY = eNNikkY + 1; }
+    (ERRukkoNtArA) எனில் { eNNikkY = eNNikkY + 1; }
+    திரும்பு eNNikkY;
 }
 
 // =========================================================================
@@ -87,18 +87,18 @@
 // =========================================================================
 
 // __முன்னேற்றத்தை_வரம்பிடு(கச்சா_முன்னேற்றம்) — held to 0 and 1__
-// முன்னேற்றத்தை_வரம்பிடு(கச்சா_முன்னேற்றம்) — பூஜ்ஜியத்துக்கும் ஒன்றுக்கும் இடையே வைக்கும்
+// __muZZERRaqqY_varampitu(கச்சா_முன்னேற்றம்) — பூஜ்ஜியத்துக்கும் ஒன்றுக்கும் இடையே வைக்கும்__
 //
 // __An obligation cannot be more than satisfied. Costs overrunning the estimate__
 // __push a cost-to-cost measure above 1, and a progress of 1.2 would recognise__
 // __more revenue than the obligation is worth.__
-செயல் முன்னேற்றத்தை_வரம்பிடு(கச்சா_முன்னேற்றம்) {
-    (கச்சா_முன்னேற்றம் < 0) எனில் { திரும்பு 0; }
-    (கச்சா_முன்னேற்றம் > 1) எனில் { திரும்பு 1; }
-    திரும்பு கச்சா_முன்னேற்றம்;
+செயல் muZZERRaqqY_varampitu(kaccA_muZZERRam) {
+    (kaccA_muZZERRam < 0) எனில் { திரும்பு 0; }
+    (kaccA_muZZERRam > 1) எனில் { திரும்பு 1; }
+    திரும்பு kaccA_muZZERRam;
 }
 
-// செலவு_முன்னேற்றம்(ஏற்பட்ட_செலவு, மொத்த_எதிர்பார்க்கும்_செலவு)
+// __celavu_muZZERRam(ஏற்பட்ட_செலவு, மொத்த_எதிர்பார்க்கும்_செலவு)__
 //
 // __The input method, cost-to-cost: costs incurred over total costs expected. It__
 // __measures **effort**, and it assumes effort and transfer move together, which__
@@ -106,17 +106,17 @@
 //
 // __A total expected cost of nothing is a தவறு rather than complete progress: an__
 // __obligation with no estimate has not been estimated.__
-// செலவு_முன்னேற்றம்(ஏற்பட்ட_செலவு, மொத்த_எதிர்பார்க்கும்_செலவு) — செலவை வைத்து அளக்கும் முன்னேற்றம்
-செயல் செலவு_முன்னேற்றம்(ஏற்பட்ட_செலவு, மொத்த_எதிர்பார்க்கும்_செலவு) {
-    (மொத்த_எதிர்பார்க்கும்_செலவு <= 0) எனில் {
+// __celavu_muZZERRam(ஏற்பட்ட_செலவு, மொத்த_எதிர்பார்க்கும்_செலவு) — செலவை வைத்து அளக்கும் முன்னேற்றம்__
+செயல் celavu_muZZERRam(ERpatta_celavu, moqqa_eqirpArkkum_celavu) {
+    (moqqa_eqirpArkkum_celavu <= 0) எனில் {
         திரும்பு தவறு("மொத்தச் செலவு மதிப்பிடப்படவில்லை  "
                        & "(no total expected cost, so progress cannot be measured)");
     }
-    திரும்பு சரி(முன்னேற்றத்தை_வரம்பிடு(ஏற்பட்ட_செலவு
-                                          / மொத்த_எதிர்பார்க்கும்_செலவு));
+    திரும்பு சரி(muZZERRaqqY_varampitu(ERpatta_celavu
+                                          / moqqa_eqirpArkkum_celavu));
 }
 
-// வெளியீட்டு_முன்னேற்றம்(முடித்த_அளவு, மொத்த_அளவு)
+// __veLiyIttu_muZZERRam(முடித்த_அளவு, மொத்த_அளவு)__
 //
 // __The output method: units delivered, milestones reached, surveys of work__
 // __performed. It measures what the customer has **received**, which is what the__
@@ -125,19 +125,19 @@
 //
 // __It is used less because outputs are harder to observe than costs, and that__
 // __is a practical reason rather than a conceptual one.__
-// வெளியீட்டு_முன்னேற்றம்(முடித்த_அளவு, மொத்த_அளவு) — வெளியீட்டை வைத்து அளக்கும் முன்னேற்றம்
-செயல் வெளியீட்டு_முன்னேற்றம்(முடித்த_அளவு, மொத்த_அளவு) {
-    (மொத்த_அளவு <= 0) எனில் {
+// __veLiyIttu_muZZERRam(முடித்த_அளவு, மொத்த_அளவு) — வெளியீட்டை வைத்து அளக்கும் முன்னேற்றம்__
+செயல் veLiyIttu_muZZERRam(mutiqqa_aLavu, moqqa_aLavu) {
+    (moqqa_aLavu <= 0) எனில் {
         திரும்பு தவறு("மொத்த அளவு இல்லை  (no total output to measure against)");
     }
-    திரும்பு சரி(முன்னேற்றத்தை_வரம்பிடு(முடித்த_அளவு / மொத்த_அளவு));
+    திரும்பு சரி(muZZERRaqqY_varampitu(mutiqqa_aLavu / moqqa_aLavu));
 }
 
 // =========================================================================
 // __நிறுவப்படாத பொருட்கள் — uninstalled materials__
 // =========================================================================
 //
-// நிறுவாத_பொருள்_முன்னேற்றம்(ஏற்பட்ட_செலவு, மொத்த_எதிர்பார்க்கும்_செலவு,
+// __niRuvAqa_poruL_muZZERRam(ஏற்பட்ட_செலவு, மொத்த_எதிர்பார்க்கும்_செலவு,__
 //                              நிறுவாத_பொருள்_செலவு)
 //
 // __The adjustment cost-to-cost needs, and the one most often left out.__
@@ -156,22 +156,22 @@
 // __entity procures them without being meaningfully involved in designing or__
 // __manufacturing them, and control passes to the customer before installation.__
 // __Deciding that is the caller's; the caller passes the cost.__
-// நிறுவாத_பொருள்_முன்னேற்றம்(ஏற்பட்ட_செலவு, பொருள்_செலவு, மொத்த_எதிர்பார்க்கும்_செலவு) — நிறுவப்படாத பொருளை விலக்கிய முன்னேற்றம்
-செயல் நிறுவாத_பொருள்_முன்னேற்றம்(ஏற்பட்ட_செலவு, மொத்த_எதிர்பார்க்கும்_செலவு,
-                                    நிறுவாத_பொருள்_செலவு) {
-    சரிசெய்த_ஏற்பட்டது = ஏற்பட்ட_செலவு - நிறுவாத_பொருள்_செலவு;
-    சரிசெய்த_மொத்தம் = மொத்த_எதிர்பார்க்கும்_செலவு - நிறுவாத_பொருள்_செலவு;
+// __niRuvAqa_poruL_muZZERRam(ஏற்பட்ட_செலவு, பொருள்_செலவு, மொத்த_எதிர்பார்க்கும்_செலவு) — நிறுவப்படாத பொருளை விலக்கிய முன்னேற்றம்__
+செயல் niRuvAqa_poruL_muZZERRam(ERpatta_celavu, moqqa_eqirpArkkum_celavu,
+                                    niRuvAqa_poruL_celavu) {
+    cariceyqa_ERpattaqu = ERpatta_celavu - niRuvAqa_poruL_celavu;
+    cariceyqa_moqqam = moqqa_eqirpArkkum_celavu - niRuvAqa_poruL_celavu;
 
-    (சரிசெய்த_மொத்தம் <= 0) எனில் {
+    (cariceyqa_moqqam <= 0) எனில் {
         திரும்பு தவறு("பொருட்களை நீக்கியபின் அளக்க ஒன்றுமில்லை  "
                        & "(nothing left to measure once the materials are "
                        & "excluded)");
     }
-    (சரிசெய்த_ஏற்பட்டது < 0) எனில் { சரிசெய்த_ஏற்பட்டது = 0; }
-    திரும்பு சரி(முன்னேற்றத்தை_வரம்பிடு(சரிசெய்த_ஏற்பட்டது / சரிசெய்த_மொத்தம்));
+    (cariceyqa_ERpattaqu < 0) எனில் { cariceyqa_ERpattaqu = 0; }
+    திரும்பு சரி(muZZERRaqqY_varampitu(cariceyqa_ERpattaqu / cariceyqa_moqqam));
 }
 
-// நிறுவாத_பொருளுடன்_வருவாய்(ஒதுக்கிய_மதிப்பு, ஏற்பட்ட_செலவு,
+// __niRuvAqa_poruLutaZ_varuvAy(ஒதுக்கிய_மதிப்பு, ஏற்பட்ட_செலவு,__
 //                             மொத்த_எதிர்பார்க்கும்_செலவு,
 //                             நிறுவாத_பொருள்_செலவு)
 //
@@ -182,40 +182,40 @@
 // __The materials come back in at cost, outside the percentage. The two halves__
 // __are returned separately as well as the total, because the zero-margin part__
 // __is exactly what an auditor asks to see.__
-// நிறுவாத_பொருளுடன்_வருவாய்(ஒதுக்கிய_மதிப்பு, ஏற்பட்ட_செலவு, பொருள்_செலவு, மொத்த_எதிர்பார்க்கும்_செலவு) — நிறுவப்படாத பொருளைச் சேர்த்த வருவாய்
-செயல் நிறுவாத_பொருளுடன்_வருவாய்(ஒதுக்கிய_மதிப்பு, ஏற்பட்ட_செலவு,
-                                   மொத்த_எதிர்பார்க்கும்_செலவு,
-                                   நிறுவாத_பொருள்_செலவு) {
-    முன்னேற்ற_விடை = நிறுவாத_பொருள்_முன்னேற்றம்(ஏற்பட்ட_செலவு,
-                                                   மொத்த_எதிர்பார்க்கும்_செலவு,
-                                                   நிறுவாத_பொருள்_செலவு);
-    (தவறா(முன்னேற்ற_விடை)) எனில் { திரும்பு முன்னேற்ற_விடை; }
+// __niRuvAqa_poruLutaZ_varuvAy(ஒதுக்கிய_மதிப்பு, ஏற்பட்ட_செலவு, பொருள்_செலவு, மொத்த_எதிர்பார்க்கும்_செலவு) — நிறுவப்படாத பொருளைச் சேர்த்த வருவாய்__
+செயல் niRuvAqa_poruLutaZ_varuvAy(oqukkiya_maqippu, ERpatta_celavu,
+                                   moqqa_eqirpArkkum_celavu,
+                                   niRuvAqa_poruL_celavu) {
+    muZZERRa_vitY = niRuvAqa_poruL_muZZERRam(ERpatta_celavu,
+                                                   moqqa_eqirpArkkum_celavu,
+                                                   niRuvAqa_poruL_celavu);
+    (தவறா(muZZERRa_vitY)) எனில் { திரும்பு muZZERRa_vitY; }
 
-    முன்னேற்றம் = மதிப்பு(முன்னேற்ற_விடை);
-    விளிம்புப்_பகுதி = வட்டமிடு(முன்னேற்றம்
-                                 * (ஒதுக்கிய_மதிப்பு - நிறுவாத_பொருள்_செலவு), 2);
+    muZZERRam = மதிப்பு(muZZERRa_vitY);
+    viLimpup_pakuqi = வட்டமிடு(muZZERRam
+                                 * (oqukkiya_maqippu - niRuvAqa_poruL_celavu), 2);
 
-    திரும்பு சரி({"முன்னேற்றம்": முன்னேற்றம்,
-                  "விளிம்புள்ள_வருவாய்": விளிம்புப்_பகுதி,
-                  "விளிம்பற்ற_வருவாய்": வட்டமிடு(நிறுவாத_பொருள்_செலவு, 2),
-                  "மொத்த_வருவாய்": வட்டமிடு(விளிம்புப்_பகுதி
-                                             + நிறுவாத_பொருள்_செலவு, 2)});
+    திரும்பு சரி({"muZZERRam": muZZERRam,
+                  "viLimpuLLa_varuvAy": viLimpup_pakuqi,
+                  "viLimpaRRa_varuvAy": வட்டமிடு(niRuvAqa_poruL_celavu, 2),
+                  "moqqa_varuvAy": வட்டமிடு(viLimpup_pakuqi
+                                             + niRuvAqa_poruL_celavu, 2)});
 }
 
 // =========================================================================
 // __வருவாய் — the amount__
 // =========================================================================
 
-// இதுவரை_வருவாய்(ஒதுக்கிய_மதிப்பு, முன்னேற்றம்)
+// __iquvarY_varuvAy(ஒதுக்கிய_மதிப்பு, முன்னேற்றம்)__
 // __இதுவரை_வருவாய்(ஒதுக்கிய_மதிப்பு, முன்னேற்றம்) — revenue earned to date on a performance obligation__
-// இதுவரை_வருவாய்(ஒதுக்கிய_மதிப்பு, முன்னேற்றம்) — இக்கடமையில் இதுவரை ஈட்டிய வருவாய்
+// __iquvarY_varuvAy(ஒதுக்கிய_மதிப்பு, முன்னேற்றம்) — இக்கடமையில் இதுவரை ஈட்டிய வருவாய்__
 //
 // __The transaction price at the measured progress, with progress clamped to the range first. Cumulative, not incremental: IFRS 15 measures the position and the period's revenue is the difference between two of these, which is what keeps a revised estimate from restating what was already reported.__
-செயல் இதுவரை_வருவாய்(ஒதுக்கிய_மதிப்பு, முன்னேற்றம்) {
-    திரும்பு வட்டமிடு(ஒதுக்கிய_மதிப்பு * முன்னேற்றத்தை_வரம்பிடு(முன்னேற்றம்), 2);
+செயல் iquvarY_varuvAy(oqukkiya_maqippu, muZZERRam) {
+    திரும்பு வட்டமிடு(oqukkiya_maqippu * muZZERRaqqY_varampitu(muZZERRam), 2);
 }
 
-// இந்தக்_காலத்து_வருவாய்(இதுவரை_தொகை, முன்பு_அங்கீகரித்தது)
+// __inqak_kAlaqqu_varuvAy(இதுவரை_தொகை, முன்பு_அங்கீகரித்தது)__
 //
 // __What this period recognises: revenue to date less revenue already taken.__
 //
@@ -227,12 +227,12 @@
 //
 // __Clamping this at zero would carry the overstatement forward silently, which__
 // __is the one thing the cumulative method exists to prevent.__
-// இந்தக்_காலத்து_வருவாய்(இதுவரை_தொகை, முன்பு_அங்கீகரித்தது) — இக்காலத்தில் மட்டும் அங்கீகரிக்க வேண்டியது
-செயல் இந்தக்_காலத்து_வருவாய்(இதுவரை_தொகை, முன்பு_அங்கீகரித்தது) {
-    திரும்பு வட்டக்_கழி(இதுவரை_தொகை, முன்பு_அங்கீகரித்தது);
+// __inqak_kAlaqqu_varuvAy(இதுவரை_தொகை, முன்பு_அங்கீகரித்தது) — இக்காலத்தில் மட்டும் அங்கீகரிக்க வேண்டியது__
+செயல் inqak_kAlaqqu_varuvAy(iquvarY_qokY, muZpu_awkIkariqqaqu) {
+    திரும்பு vattak_kazi(iquvarY_qokY, muZpu_awkIkariqqaqu);
 }
 
-// மீட்பளவு_வருவாய்(ஏற்பட்ட_செலவு, மீட்கக்கூடியதா)
+// __mItpaLavu_varuvAy(ஏற்பட்ட_செலவு, மீட்கக்கூடியதா)__
 //
 // __The early-stage case: the outcome cannot be reasonably measured, but the__
 // __costs incurred are expected to be recovered. Revenue is recognised **equal__
@@ -241,14 +241,14 @@
 // __Where recovery is not expected, nothing is recognised and the costs are an__
 // __expense. There is no third answer: a contract whose costs may not be__
 // __recovered does not get a reduced margin, it gets none.__
-// மீட்பளவு_வருவாய்(ஏற்பட்ட_செலவு, மீட்கக்கூடியதா) — முன்னேற்றத்தை அளக்க முடியாதபோது செலவளவு வருவாய்
-செயல் மீட்பளவு_வருவாய்(ஏற்பட்ட_செலவு, மீட்கக்கூடியதா) {
-    (இல்லை மீட்கக்கூடியதா) எனில் { திரும்பு 0; }
-    (ஏற்பட்ட_செலவு <= 0) எனில் { திரும்பு 0; }
-    திரும்பு வட்டமிடு(ஏற்பட்ட_செலவு, 2);
+// __mItpaLavu_varuvAy(ஏற்பட்ட_செலவு, மீட்கக்கூடியதா) — முன்னேற்றத்தை அளக்க முடியாதபோது செலவளவு வருவாய்__
+செயல் mItpaLavu_varuvAy(ERpatta_celavu, mItkakkUtiyaqA) {
+    (இல்லை mItkakkUtiyaqA) எனில் { திரும்பு 0; }
+    (ERpatta_celavu <= 0) எனில் { திரும்பு 0; }
+    திரும்பு வட்டமிடு(ERpatta_celavu, 2);
 }
 
-// வருவாய்_நிலவரம்(ஒதுக்கிய_மதிப்பு, ஏற்பட்ட_செலவு, மொத்த_எதிர்பார்க்கும்_செலவு,
+// __varuvAy_nilavaram(ஒதுக்கிய_மதிப்பு, ஏற்பட்ட_செலவு, மொத்த_எதிர்பார்க்கும்_செலவு,__
 //          முன்பு_அங்கீகரித்தது)
 //
 // __The whole position for one obligation on a cost-to-cost basis: progress,__
@@ -259,21 +259,21 @@
 // __when a contract goes wrong. Progress and revenue both keep moving up while__
 // __the margin falls, and a report that shows only the first two shows a project__
 // __going well right up to the point where it does not.__
-// வருவாய்_நிலவரம்(ஒதுக்கிய_மதிப்பு, ஏற்பட்ட_செலவு, மொத்த_எதிர்பார்க்கும்_செலவு, முன்பு_அங்கீகரித்தது) — வருவாயின் முழு நிலவரம்
-செயல் வருவாய்_நிலவரம்(ஒதுக்கிய_மதிப்பு, ஏற்பட்ட_செலவு, மொத்த_எதிர்பார்க்கும்_செலவு,
-               முன்பு_அங்கீகரித்தது) {
-    முன்னேற்ற_விடை = செலவு_முன்னேற்றம்(ஏற்பட்ட_செலவு,
-                                         மொத்த_எதிர்பார்க்கும்_செலவு);
-    (தவறா(முன்னேற்ற_விடை)) எனில் { திரும்பு முன்னேற்ற_விடை; }
+// __varuvAy_nilavaram(ஒதுக்கிய_மதிப்பு, ஏற்பட்ட_செலவு, மொத்த_எதிர்பார்க்கும்_செலவு, முன்பு_அங்கீகரித்தது) — வருவாயின் முழு nilavaram__
+செயல் varuvAy_nilavaram(oqukkiya_maqippu, ERpatta_celavu, moqqa_eqirpArkkum_celavu,
+               muZpu_awkIkariqqaqu) {
+    muZZERRa_vitY = celavu_muZZERRam(ERpatta_celavu,
+                                         moqqa_eqirpArkkum_celavu);
+    (தவறா(muZZERRa_vitY)) எனில் { திரும்பு muZZERRa_vitY; }
 
-    முன்னேற்றம் = மதிப்பு(முன்னேற்ற_விடை);
-    இதுவரை = இதுவரை_வருவாய்(ஒதுக்கிய_மதிப்பு, முன்னேற்றம்);
+    muZZERRam = மதிப்பு(muZZERRa_vitY);
+    iquvarY = iquvarY_varuvAy(oqukkiya_maqippu, muZZERRam);
 
-    திரும்பு சரி({"முன்னேற்றம்": முன்னேற்றம்,
-                  "இதுவரை_வருவாய்": இதுவரை,
-                  "இந்தக்_காலம்": இந்தக்_காலத்து_வருவாய்(இதுவரை,
-                                                          முன்பு_அங்கீகரித்தது),
-                  "எதிர்பார்க்கும்_விளிம்பு":
-                      வட்டமிடு(ஒதுக்கிய_மதிப்பு - மொத்த_எதிர்பார்க்கும்_செலவு, 2),
-                  "ஏற்பட்ட_செலவு": வட்டமிடு(ஏற்பட்ட_செலவு, 2)});
+    திரும்பு சரி({"muZZERRam": muZZERRam,
+                  "iquvarY_varuvAy": iquvarY,
+                  "inqak_kAlam": inqak_kAlaqqu_varuvAy(iquvarY,
+                                                          muZpu_awkIkariqqaqu),
+                  "eqirpArkkum_viLimpu":
+                      வட்டமிடு(oqukkiya_maqippu - moqqa_eqirpArkkum_celavu, 2),
+                  "ERpatta_celavu": வட்டமிடு(ERpatta_celavu, 2)});
 }

@@ -1,12 +1,12 @@
 // __Income Tax Calculator__
-எண் வருவாய்1;
+எண் varuvAy1;
 அச்சு "Enter income: ";
-உள்ளிடு வருவாய்1;
-வரி1 = 20%;
+உள்ளிடு varuvAy1;
+vari1 = 20%;
 
-(வருவாய்1 > 800000) எனில் {
+(varuvAy1 > 800000) எனில் {
     அச்சு "High Tax Bracket";
-    அச்சு (வருவாய்1-800000)*வரி1;
+    அச்சு (varuvAy1-800000)*vari1;
 }
 இன்றேல் {
     அச்சு "Low Tax Bracket (No Tax)";

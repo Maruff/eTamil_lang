@@ -40,7 +40,7 @@
 // __கடமை — who has to pay, and on what__
 // =========================================================================
 //
-// மதிப்பிட்ட_வரி(மொத்த_வரி, மூலப்_பிடித்தம், நிவாரணங்கள்)
+// __maqippitta_vari(மொத்த_வரி, மூலப்_பிடித்தம், நிவாரணங்கள்)__
 //
 // __"Assessed tax" — the year's tax less tax already deducted at source and less__
 // __any relief. It is the base for every computation in this module, and using__
@@ -50,24 +50,24 @@
 // __it. The payee's liability is reduced by what was deducted, and recovering an__
 // __undeposited deduction is the department's problem with the deductor, not the__
 // __payee's with the department.__
-// மதிப்பிட்ட_வரி(மொத்த_வரி, மூலப்_பிடித்தம், நிவாரணங்கள்) — முன்வரிக்கு அடிப்படையான மதிப்பிட்ட வரி
-செயல் மதிப்பிட்ட_வரி(மொத்த_வரி, மூலப்_பிடித்தம், நிவாரணங்கள்) {
-    விடை = மொத்த_வரி - மூலப்_பிடித்தம் - நிவாரணங்கள்;
-    (விடை < 0) எனில் { திரும்பு 0; }
-    திரும்பு வட்டமிடு(விடை, 2);
+// __maqippitta_vari(மொத்த_வரி, மூலப்_பிடித்தம், நிவாரணங்கள்) — முன்வரிக்கு அடிப்படையான மதிப்பிட்ட வரி__
+செயல் maqippitta_vari(moqqa_vari, mUlap_pitiqqam, nivAraNawkaL) {
+    vitY = moqqa_vari - mUlap_pitiqqam - nivAraNawkaL;
+    (vitY < 0) எனில் { திரும்பு 0; }
+    திரும்பு வட்டமிடு(vitY, 2);
 }
 
-// கடமை_உள்ளதா(மதிப்பிட்ட_வரித்_தொகை, குறைந்த_எல்லை)
+// __katamY_uLLaqA(மதிப்பிட்ட_வரித்_தொகை, குறைந்த_எல்லை)__
 //
 // __Advance tax is payable only where the assessed tax reaches a threshold.__
 // __Below it there is no liability and therefore no interest under 234B or 234C__
 // __— which makes this the first question to ask, not the last.__
-// கடமை_உள்ளதா(மதிப்பிட்ட_வரித்_தொகை, குறைந்த_எல்லை) — முன்வரி செலுத்தும் கடமை உண்டா
-செயல் கடமை_உள்ளதா(மதிப்பிட்ட_வரித்_தொகை, குறைந்த_எல்லை) {
-    திரும்பு மதிப்பிட்ட_வரித்_தொகை >= குறைந்த_எல்லை;
+// __katamY_uLLaqA(மதிப்பிட்ட_வரித்_தொகை, குறைந்த_எல்லை) — முன்வரி செலுத்தும் கடமை உண்டா__
+செயல் katamY_uLLaqA(maqippitta_variq_qokY, kuRYnqa_ellY) {
+    திரும்பு maqippitta_variq_qokY >= kuRYnqa_ellY;
 }
 
-// மூத்தவர்_விலக்கு(வயது, வயது_எல்லை, தொழில்_வருமானம்_உள்ளதா, குடியிருப்பாளரா)
+// __mUqqavar_vilakku(வயது, வயது_எல்லை, தொழில்_வருமானம்_உள்ளதா, குடியிருப்பாளரா)__
 //
 // __A resident senior citizen with no business or professional income is not__
 // __liable to advance tax at all — section 207(2). Three conditions, and the__
@@ -76,12 +76,12 @@
 //
 // __The exemption is from advance tax, which means from 234B and 234C. It is not__
 // __an exemption from the tax itself, and it is not an exemption from 234A.__
-// மூத்தவர்_விலக்கு(வயது, வயது_எல்லை, தொழில்_வருமானம்_உள்ளதா, குடியிருப்பாளரா) — மூத்த குடிமகனுக்கு முன்வரி விலக்கு உண்டா
-செயல் மூத்தவர்_விலக்கு(வயது, வயது_எல்லை, தொழில்_வருமானம்_உள்ளதா,
-                         குடியிருப்பாளரா) {
-    (இல்லை குடியிருப்பாளரா) எனில் { திரும்பு பொய்; }
-    (தொழில்_வருமானம்_உள்ளதா) எனில் { திரும்பு பொய்; }
-    திரும்பு வயது >= வயது_எல்லை;
+// __mUqqavar_vilakku(வயது, வயது_எல்லை, தொழில்_வருமானம்_உள்ளதா, குடியிருப்பாளரா) — மூத்த குடிமகனுக்கு முன்வரி விலக்கு உண்டா__
+செயல் mUqqavar_vilakku(vayaqu, vayaqu_ellY, qozil_varumAZam_uLLaqA,
+                         kutiyiruppALarA) {
+    (இல்லை kutiyiruppALarA) எனில் { திரும்பு பொய்; }
+    (qozil_varumAZam_uLLaqA) எனில் { திரும்பு பொய்; }
+    திரும்பு vayaqu >= vayaqu_ellY;
 }
 
 // =========================================================================
@@ -89,7 +89,7 @@
 // =========================================================================
 //
 // __முன்வரித்_தவணைகள்() — the schedule for a non-corporate assessee__
-// முன்வரித்_தவணைகள்() — வழக்கமான நான்கு தவணை அட்டவணை
+// __muZvariq_qavaNYkaL() — வழக்கமான நான்கு தவணை அட்டவணை__
 //
 // __Each record holds:__
 //   __"தவணை_எண்"        which instalment__
@@ -116,45 +116,45 @@
 // __pays the whole liability in one instalment on the last date, and the dates__
 // __and percentages have been amended before. Every function below takes the__
 // __schedule as an argument so another one can be passed.__
-// முன்வரித்_தவணைகள்() — முன்கூட்டிய வரியின் தவணை நாட்களும், அவ்வப்போது செலுத்த வேண்டிய விழுக்காடுகளும்
-செயல் முன்வரித்_தவணைகள்() {
+// __muZvariq_qavaNYkaL() — முன்கூட்டிய வரியின் தவணை நாட்களும், அவ்வப்போது செலுத்த வேண்டிய விழுக்காடுகளும்__
+செயல் muZvariq_qavaNYkaL() {
     திரும்பு [
-        {"தவணை_எண்": 1, "விகிதம்": 15,  "நிவாரண_விகிதம்": 12, "மாதங்கள்": 3},
-        {"தவணை_எண்": 2, "விகிதம்": 45,  "நிவாரண_விகிதம்": 36, "மாதங்கள்": 3},
-        {"தவணை_எண்": 3, "விகிதம்": 75,  "நிவாரண_விகிதம்": 75, "மாதங்கள்": 3},
-        {"தவணை_எண்": 4, "விகிதம்": 100, "நிவாரண_விகிதம்": 100, "மாதங்கள்": 1}
+        {"qavaNY_eN": 1, "vikiqam": 15,  "nivAraNa_vikiqam": 12, "mAqawkaL": 3},
+        {"qavaNY_eN": 2, "vikiqam": 45,  "nivAraNa_vikiqam": 36, "mAqawkaL": 3},
+        {"qavaNY_eN": 3, "vikiqam": 75,  "nivAraNa_vikiqam": 75, "mAqawkaL": 3},
+        {"qavaNY_eN": 4, "vikiqam": 100, "nivAraNa_vikiqam": 100, "mAqawkaL": 1}
     ];
 }
 
 // __ஒற்றைத்_தவணை_அட்டவணை() — the presumptive-income schedule__
-// ஒற்றைத்_தவணை_அட்டவணை() — கருதுகோள் வருமானத்துக்கான ஒற்றைத் தவணை அட்டவணை
+// __oRRYq_qavaNY_attavaNY() — கருதுகோள் வருமானத்துக்கான ஒற்றைத் தவணை அட்டவணை__
 //
 // __The whole liability on the last date, and nothing before it. Kept here__
 // __because it is the other schedule that actually exists, and because writing__
 // __it out makes clear that the instalment machinery is a table and not a__
 // __hard-coded four.__
-செயல் ஒற்றைத்_தவணை_அட்டவணை() {
+செயல் oRRYq_qavaNY_attavaNY() {
     திரும்பு [
-        {"தவணை_எண்": 4, "விகிதம்": 100, "நிவாரண_விகிதம்": 100, "மாதங்கள்": 1}
+        {"qavaNY_eN": 4, "vikiqam": 100, "nivAraNa_vikiqam": 100, "mAqawkaL": 1}
     ];
 }
 
-// தவணை_வரை_தேவை(மதிப்பிட்ட_வரித்_தொகை, அட்டவணை, தவணை_எண்)
+// __qavaNY_varY_qEvY(மதிப்பிட்ட_வரித்_தொகை, அட்டவணை, தவணை_எண்)__
 //
 // __The cumulative amount that should have been paid by one instalment date.__
-// தவணை_வரை_தேவை(மதிப்பிட்ட_வரித்_தொகை, அட்டவணை, தவணை_எண்) — அத்தவணை வரை செலுத்தியிருக்க வேண்டியது
-செயல் தவணை_வரை_தேவை(மதிப்பிட்ட_வரித்_தொகை, அட்டவணை, தவணை_எண்) {
-    ஒவ்வொரு ஒரு_தவணை இல் அட்டவணை {
-        (ஒரு_தவணை["தவணை_எண்"] == தவணை_எண்) எனில் {
-            திரும்பு சரி(வட்டமிடு(சதவீதம்(மதிப்பிட்ட_வரித்_தொகை,
-                                             ஒரு_தவணை["விகிதம்"]), 2));
+// __qavaNY_varY_qEvY(மதிப்பிட்ட_வரித்_தொகை, அட்டவணை, தவணை_எண்) — அத்தவணை வரை செலுத்தியிருக்க வேண்டியது__
+செயல் qavaNY_varY_qEvY(maqippitta_variq_qokY, attavaNY, qavaNY_eN) {
+    ஒவ்வொரு oru_qavaNY இல் attavaNY {
+        (oru_qavaNY["qavaNY_eN"] == qavaNY_eN) எனில் {
+            திரும்பு சரி(வட்டமிடு(caqavIqam(maqippitta_variq_qokY,
+                                             oru_qavaNY["vikiqam"]), 2));
         }
     }
     திரும்பு தவறு("அட்டவணையில் இந்தத் தவணை இல்லை  "
-                   & "(no such instalment in the schedule): " & தவணை_எண்);
+                   & "(no such instalment in the schedule): " & qavaNY_eN);
 }
 
-// தவணை_அட்டவணையை_ஆக்கு(மதிப்பிட்ட_வரித்_தொகை, அட்டவணை)
+// __qavaNY_attavaNYyY_Akku(மதிப்பிட்ட_வரித்_தொகை, அட்டவணை)__
 //
 // __The full plan: what is cumulatively due by each date, and what that means__
 // __paying on the date itself.__
@@ -162,27 +162,27 @@
 // __The two are different numbers and both are wanted. The cumulative figure is__
 // __what the interest is measured against; the difference is what leaves the__
 // __bank account.__
-// தவணை_அட்டவணையை_ஆக்கு(மதிப்பிட்ட_வரித்_தொகை, அட்டவணை) — தவணை வாரியான செலுத்தல் அட்டவணை
-செயல் தவணை_அட்டவணையை_ஆக்கு(மதிப்பிட்ட_வரித்_தொகை, அட்டவணை) {
-    விடை = [];
-    முந்தையது = 0;
-    ஒவ்வொரு ஒரு_தவணை இல் அட்டவணை {
-        திரட்டியது = வட்டமிடு(சதவீதம்(மதிப்பிட்ட_வரித்_தொகை,
-                                        ஒரு_தவணை["விகிதம்"]), 2);
-        விடை = இணை(விடை, {"தவணை_எண்": ஒரு_தவணை["தவணை_எண்"],
-                            "விகிதம்": ஒரு_தவணை["விகிதம்"],
-                            "திரட்டியது": திரட்டியது,
-                            "இப்போது_செலுத்த": வட்டமிடு(திரட்டியது - முந்தையது, 2)});
-        முந்தையது = திரட்டியது;
+// __qavaNY_attavaNYyY_Akku(மதிப்பிட்ட_வரித்_தொகை, அட்டவணை) — தவணை வாரியான செலுத்தல் அட்டவணை__
+செயல் qavaNY_attavaNYyY_Akku(maqippitta_variq_qokY, attavaNY) {
+    vitY = [];
+    munqYyaqu = 0;
+    ஒவ்வொரு oru_qavaNY இல் attavaNY {
+        qirattiyaqu = வட்டமிடு(caqavIqam(maqippitta_variq_qokY,
+                                        oru_qavaNY["vikiqam"]), 2);
+        vitY = இணை(vitY, {"qavaNY_eN": oru_qavaNY["qavaNY_eN"],
+                            "vikiqam": oru_qavaNY["vikiqam"],
+                            "qirattiyaqu": qirattiyaqu,
+                            "ippOqu_celuqqa": வட்டமிடு(qirattiyaqu - munqYyaqu, 2)});
+        munqYyaqu = qirattiyaqu;
     }
-    திரும்பு விடை;
+    திரும்பு vitY;
 }
 
 // =========================================================================
 // __வட்டிக்கான அடிப்படை — Rule 119A__
 // =========================================================================
 //
-// வட்டிக்குரிய_அடிப்படை(தொகை_மதிப்பு)
+// __vattikkuriya_atippatY(தொகை_மதிப்பு)__
 //
 // __Rule 119A: the amount interest is computed on is rounded off to a multiple__
 // __of one hundred rupees and any fraction of a hundred is **ignored** — so it__
@@ -192,26 +192,26 @@
 // __between a computation that agrees with the department's and one that does__
 // __not. Note that it rounds the *base*, not the interest: the interest itself__
 // __is not rounded by this rule.__
-// வட்டிக்குரிய_அடிப்படை(தொகை_மதிப்பு) — வட்டி கணக்கிட நூறின் மடங்காக வட்டமிடும்
-செயல் வட்டிக்குரிய_அடிப்படை(தொகை_மதிப்பு) {
-    (தொகை_மதிப்பு <= 0) எனில் { திரும்பு 0; }
-    திரும்பு தரை(தொகை_மதிப்பு / 100) * 100;
+// __vattikkuriya_atippatY(தொகை_மதிப்பு) — வட்டி கணக்கிட நூறின் மடங்காக வட்டமிடும்__
+செயல் vattikkuriya_atippatY(qokY_maqippu) {
+    (qokY_maqippu <= 0) எனில் { திரும்பு 0; }
+    திரும்பு தரை(qokY_maqippu / 100) * 100;
 }
 
-// மாதங்களாக(நாட்களின்_எண்ணிக்கை)
+// __mAqawkaLAka(நாட்களின்_எண்ணிக்கை)__
 //
 // __Part of a month is a whole month. Same rule as in mUlavari.qmz, and the same__
 // __caveat: a caller with real dates should count calendar months itself.__
-// மாதங்களாக(நாட்களின்_எண்ணிக்கை) — நாட்களை மாதங்களாக்கும்
-செயல் மாதங்களாக(நாட்களின்_எண்ணிக்கை) {
-    திரும்பு வட்ட_மாதங்கள்(நாட்களின்_எண்ணிக்கை);
+// __mAqawkaLAka(நாட்களின்_எண்ணிக்கை) — நாட்களை மாதங்களாக்கும்__
+செயல் mAqawkaLAka(nAtkaLiZ_eNNikkY) {
+    திரும்பு vatta_mAqawkaL(nAtkaLiZ_eNNikkY);
 }
 
 // =========================================================================
 // __234C — paid late__
 // =========================================================================
 //
-// தவணை_வட்டி(மதிப்பிட்ட_வரித்_தொகை, செலுத்தியவை, அட்டவணை, மாத_வீதம்)
+// __qavaNY_vatti(மதிப்பிட்ட_வரித்_தொகை, செலுத்தியவை, அட்டவணை, mAqa_vIqam)__
 //
 // __செலுத்தியவை is the **cumulative** advance tax paid by each instalment date,__
 // __in the schedule's order. Interest is charged instalment by instalment, on__
@@ -227,56 +227,56 @@
 //
 // __Answers each instalment's working and the total, because 234C is the__
 // __computation most often disputed and a bare total cannot be argued with.__
-// தவணை_வட்டி(தேவை, செலுத்தியது, மாத_வீதம், மாதங்கள்) — ஒரு தவணை குறைந்ததற்கான வட்டி
-செயல் தவணை_வட்டி(மதிப்பிட்ட_வரித்_தொகை, செலுத்தியவை, அட்டவணை, மாத_வீதம்) {
-    வரிசைகள் = [];
-    மொத்த_வட்டி = 0;
-    இட_எண் = 0;
+// __qavaNY_vatti(தேவை, செலுத்தியது, mAqa_vIqam, மாதங்கள்) — ஒரு தவணை குறைந்ததற்கான வட்டி__
+செயல் qavaNY_vatti(maqippitta_variq_qokY, celuqqiyavY, attavaNY, mAqa_vIqam) {
+    varicYkaL = [];
+    moqqa_vatti = 0;
+    ita_eN = 0;
 
-    ஒவ்வொரு ஒரு_தவணை இல் அட்டவணை {
-        செலுத்தியது = 0;
-        (இட_எண் < நீளம்(செலுத்தியவை)) எனில் {
-            செலுத்தியது = செலுத்தியவை[இட_எண்];
+    ஒவ்வொரு oru_qavaNY இல் attavaNY {
+        celuqqiyaqu = 0;
+        (ita_eN < நீளம்(celuqqiyavY)) எனில் {
+            celuqqiyaqu = celuqqiyavY[ita_eN];
         }
 
-        தேவை = வட்டமிடு(சதவீதம்(மதிப்பிட்ட_வரித்_தொகை,
-                                  ஒரு_தவணை["விகிதம்"]), 2);
-        நிவாரண_எல்லை = வட்டமிடு(சதவீதம்(மதிப்பிட்ட_வரித்_தொகை,
-                                           ஒரு_தவணை["நிவாரண_விகிதம்"]), 2);
+        qEvY = வட்டமிடு(caqavIqam(maqippitta_variq_qokY,
+                                  oru_qavaNY["vikiqam"]), 2);
+        nivAraNa_ellY = வட்டமிடு(caqavIqam(maqippitta_variq_qokY,
+                                           oru_qavaNY["nivAraNa_vikiqam"]), 2);
 
-        இந்த_வட்டி = 0;
-        குறை = 0;
+        inqa_vatti = 0;
+        kuRY = 0;
         // __The band is a gate, not a reduction: below it, the shortfall is__
         // __measured against the full requirement.__
-        (செலுத்தியது < நிவாரண_எல்லை) எனில் {
-            குறை = வட்டமிடு(தேவை - செலுத்தியது, 2);
-            (குறை > 0) எனில் {
-                அடிப்படை_மதிப்பு = வட்டிக்குரிய_அடிப்படை(குறை);
-                இந்த_வட்டி = வட்டமிடு(சதவீதம்(அடிப்படை_மதிப்பு, மாத_வீதம்)
-                                        * ஒரு_தவணை["மாதங்கள்"], 2);
+        (celuqqiyaqu < nivAraNa_ellY) எனில் {
+            kuRY = வட்டமிடு(qEvY - celuqqiyaqu, 2);
+            (kuRY > 0) எனில் {
+                atippatY_maqippu = vattikkuriya_atippatY(kuRY);
+                inqa_vatti = வட்டமிடு(caqavIqam(atippatY_maqippu, mAqa_vIqam)
+                                        * oru_qavaNY["mAqawkaL"], 2);
             }
         }
 
-        வரிசைகள் = இணை(வரிசைகள், {"தவணை_எண்": ஒரு_தவணை["தவணை_எண்"],
-                                    "தேவை": தேவை,
-                                    "செலுத்தியது": செலுத்தியது,
-                                    "நிவாரண_எல்லை": நிவாரண_எல்லை,
-                                    "குறை": குறை,
-                                    "மாதங்கள்": ஒரு_தவணை["மாதங்கள்"],
-                                    "வட்டி": இந்த_வட்டி});
-        மொத்த_வட்டி = வட்டமிடு(மொத்த_வட்டி + இந்த_வட்டி, 2);
-        இட_எண் = இட_எண் + 1;
+        varicYkaL = இணை(varicYkaL, {"qavaNY_eN": oru_qavaNY["qavaNY_eN"],
+                                    "qEvY": qEvY,
+                                    "celuqqiyaqu": celuqqiyaqu,
+                                    "nivAraNa_ellY": nivAraNa_ellY,
+                                    "kuRY": kuRY,
+                                    "mAqawkaL": oru_qavaNY["mAqawkaL"],
+                                    "vatti": inqa_vatti});
+        moqqa_vatti = வட்டமிடு(moqqa_vatti + inqa_vatti, 2);
+        ita_eN = ita_eN + 1;
     }
 
-    திரும்பு {"வரிசைகள்": வரிசைகள், "மொத்த_வட்டி": மொத்த_வட்டி};
+    திரும்பு {"varicYkaL": varicYkaL, "moqqa_vatti": moqqa_vatti};
 }
 
 // =========================================================================
 // __234B — not enough paid__
 // =========================================================================
 //
-// குறைபாட்டு_வட்டி(மதிப்பிட்ட_வரித்_தொகை, செலுத்திய_முன்வரி,
-//                    குறைந்த_விகிதம், மாத_வீதம், மாதங்கள்)
+// __kuRYpAttu_vatti(மதிப்பிட்ட_வரித்_தொகை, செலுத்திய_முன்வரி,__
+// __குறைந்த_விகிதம், mAqa_vIqam, மாதங்கள்)__
 //
 // __Where the advance tax paid is less than a stated percentage of the assessed__
 // __tax, interest runs on the **whole** shortfall from the 1st of April__
@@ -287,32 +287,32 @@
 // __on the full eleven per cent shortfall, not on the one per cent by which the__
 // __gate was missed. Pay ninety and it is nothing. There is no proportioning__
 // __anywhere in this section.__
-// குறைபாட்டு_வட்டி(மதிப்பிட்ட_வரித்_தொகை, செலுத்திய_முன்வரி, மாத_வீதம், மாதங்கள்) — முன்வரிக் குறைபாட்டுக்கான வட்டி
-செயல் குறைபாட்டு_வட்டி(மதிப்பிட்ட_வரித்_தொகை, செலுத்திய_முன்வரி,
-                          குறைந்த_விகிதம், மாத_வீதம், மாதங்கள்) {
-    எல்லை = சதவீதம்(மதிப்பிட்ட_வரித்_தொகை, குறைந்த_விகிதம்);
-    (செலுத்திய_முன்வரி >= எல்லை) எனில் {
-        திரும்பு {"பொருந்துமா": பொய், "குறை": 0, "அடிப்படை": 0, "வட்டி": 0};
+// __kuRYpAttu_vatti(மதிப்பிட்ட_வரித்_தொகை, செலுத்திய_முன்வரி, mAqa_vIqam, மாதங்கள்) — முன்வரிக் குறைபாட்டுக்கான வட்டி__
+செயல் kuRYpAttu_vatti(maqippitta_variq_qokY, celuqqiya_muZvari,
+                          kuRYnqa_vikiqam, mAqa_vIqam, mAqawkaL) {
+    ellY = caqavIqam(maqippitta_variq_qokY, kuRYnqa_vikiqam);
+    (celuqqiya_muZvari >= ellY) எனில் {
+        திரும்பு {"porunqumA": பொய், "kuRY": 0, "atippatY": 0, "vatti": 0};
     }
 
-    குறை = வட்டமிடு(மதிப்பிட்ட_வரித்_தொகை - செலுத்திய_முன்வரி, 2);
-    (குறை <= 0) எனில் {
-        திரும்பு {"பொருந்துமா": பொய், "குறை": 0, "அடிப்படை": 0, "வட்டி": 0};
+    kuRY = வட்டமிடு(maqippitta_variq_qokY - celuqqiya_muZvari, 2);
+    (kuRY <= 0) எனில் {
+        திரும்பு {"porunqumA": பொய், "kuRY": 0, "atippatY": 0, "vatti": 0};
     }
 
-    அடிப்படை_மதிப்பு = வட்டிக்குரிய_அடிப்படை(குறை);
-    திரும்பு {"பொருந்துமா": மெய்,
-              "குறை": குறை,
-              "அடிப்படை": அடிப்படை_மதிப்பு,
-              "வட்டி": வட்டமிடு(சதவீதம்(அடிப்படை_மதிப்பு, மாத_வீதம்)
-                                  * மாதங்கள், 2)};
+    atippatY_maqippu = vattikkuriya_atippatY(kuRY);
+    திரும்பு {"porunqumA": மெய்,
+              "kuRY": kuRY,
+              "atippatY": atippatY_maqippu,
+              "vatti": வட்டமிடு(caqavIqam(atippatY_maqippu, mAqa_vIqam)
+                                  * mAqawkaL, 2)};
 }
 
 // =========================================================================
 // __234A — filed late__
 // =========================================================================
 //
-// தாமதத்_தாக்கல்_வட்டி(மொத்த_வரி, செலுத்தியவை, மாத_வீதம், மாதங்கள்)
+// __qAmaqaq_qAkkal_vatti(மொத்த_வரி, செலுத்தியவை, mAqa_vIqam, மாதங்கள்)__
 //
 // __Interest for filing the return after its due date, on the tax unpaid at that__
 // __point. செலுத்தியவை is everything already credited — advance tax, tax__
@@ -323,24 +323,24 @@
 // __section charges interest on an amount and not a penalty for a date. A late__
 // __return with tax outstanding is expensive; a late return with tax paid costs__
 // __nothing under this section.__
-// தாமதத்_தாக்கல்_வட்டி(மொத்த_வரி, செலுத்தியவை, மாத_வீதம், மாதங்கள்) — தாமதமாகத் தாக்கல் செய்ததற்கான வட்டி
-செயல் தாமதத்_தாக்கல்_வட்டி(மொத்த_வரி, செலுத்தியவை, மாத_வீதம், மாதங்கள்) {
-    நிலுவைத்_தொகை = மொத்த_வரி - செலுத்தியவை;
-    (நிலுவைத்_தொகை <= 0 அல்லது மாதங்கள் <= 0) எனில் {
-        திரும்பு {"நிலுவை": 0, "அடிப்படை": 0, "வட்டி": 0};
+// __qAmaqaq_qAkkal_vatti(மொத்த_வரி, செலுத்தியவை, mAqa_vIqam, மாதங்கள்) — தாமதமாகத் தாக்கல் செய்ததற்கான வட்டி__
+செயல் qAmaqaq_qAkkal_vatti(moqqa_vari, celuqqiyavY, mAqa_vIqam, mAqawkaL) {
+    niluvYq_qokY = moqqa_vari - celuqqiyavY;
+    (niluvYq_qokY <= 0 அல்லது mAqawkaL <= 0) எனில் {
+        திரும்பு {"niluvY": 0, "atippatY": 0, "vatti": 0};
     }
-    அடிப்படை_மதிப்பு = வட்டிக்குரிய_அடிப்படை(நிலுவைத்_தொகை);
-    திரும்பு {"நிலுவை": வட்டமிடு(நிலுவைத்_தொகை, 2),
-              "அடிப்படை": அடிப்படை_மதிப்பு,
-              "வட்டி": வட்டமிடு(சதவீதம்(அடிப்படை_மதிப்பு, மாத_வீதம்)
-                                  * மாதங்கள், 2)};
+    atippatY_maqippu = vattikkuriya_atippatY(niluvYq_qokY);
+    திரும்பு {"niluvY": வட்டமிடு(niluvYq_qokY, 2),
+              "atippatY": atippatY_maqippu,
+              "vatti": வட்டமிடு(caqavIqam(atippatY_maqippu, mAqa_vIqam)
+                                  * mAqawkaL, 2)};
 }
 
 // =========================================================================
 // __இறுதிக் கணக்கு — what is actually owed__
 // =========================================================================
 //
-// செலுத்த_வேண்டியது(மொத்த_வரி, மூலப்_பிடித்தம், செலுத்திய_முன்வரி,
+// __celuqqa_vENtiyaqu(மொத்த_வரி, மூலப்_பிடித்தம், செலுத்திய_முன்வரி,__
 //                     சுய_மதிப்பீட்டு_வரி, வட்டிகள்)
 //
 // __The bottom line of a return: tax, plus every interest charge, less__
@@ -348,14 +348,14 @@
 // __signed rather than as a separate field, because a computation that reports__
 // __"amount payable: 0" for a refund of forty thousand rupees is worse than__
 // __useless.__
-// செலுத்த_வேண்டியது(மொத்த_வரி, மூலப்_பிடித்தம், செலுத்திய_முன்வரி, வட்டிகள்) — இறுதியில் செலுத்த வேண்டிய தொகை
-செயல் செலுத்த_வேண்டியது(மொத்த_வரி, மூலப்_பிடித்தம், செலுத்திய_முன்வரி,
-                           சுய_மதிப்பீட்டு_வரி, வட்டிகள்) {
-    செலுத்தியவை = மூலப்_பிடித்தம் + செலுத்திய_முன்வரி + சுய_மதிப்பீட்டு_வரி;
-    நிகரம் = வட்டமிடு(மொத்த_வரி + வட்டிகள் - செலுத்தியவை, 2);
-    திரும்பு {"மொத்த_வரி": வட்டமிடு(மொத்த_வரி, 2),
-              "வட்டிகள்": வட்டமிடு(வட்டிகள், 2),
-              "செலுத்தியவை": வட்டமிடு(செலுத்தியவை, 2),
-              "நிகரம்": நிகரம்,
-              "திரும்பப்_பெறுவதா": நிகரம் < 0};
+// __celuqqa_vENtiyaqu(மொத்த_வரி, மூலப்_பிடித்தம், செலுத்திய_முன்வரி, வட்டிகள்) — இறுதியில் செலுத்த வேண்டிய தொகை__
+செயல் celuqqa_vENtiyaqu(moqqa_vari, mUlap_pitiqqam, celuqqiya_muZvari,
+                           cuya_maqippIttu_vari, vattikaL) {
+    celuqqiyavY = mUlap_pitiqqam + celuqqiya_muZvari + cuya_maqippIttu_vari;
+    nikaram = வட்டமிடு(moqqa_vari + vattikaL - celuqqiyavY, 2);
+    திரும்பு {"moqqa_vari": வட்டமிடு(moqqa_vari, 2),
+              "vattikaL": வட்டமிடு(vattikaL, 2),
+              "celuqqiyavY": வட்டமிடு(celuqqiyavY, 2),
+              "nikaram": nikaram,
+              "qirumpap_peRuvaqA": nikaram < 0};
 }

@@ -10,17 +10,17 @@
 இறக்கு "../muZvari.qmz";
 இறக்கு "../oqqivari.qmz";
 
-படிகள் = [{"முதல்": 0, "விகிதம்": 0},
-           {"முதல்": 250000, "விகிதம்": 5},
-           {"முதல்": 500000, "விகிதம்": 20}];
+patikaL = [{"muqal": 0, "vikiqam": 0},
+           {"muqal": 250000, "vikiqam": 5},
+           {"muqal": 500000, "vikiqam": 20}];
 
 // __A cliff, not a taper: at the threshold the whole tax is rebated, and a__
 // __rupee above it none of it is.__
 // இது படிப்படியான குறைவு அல்ல, ஒரே பாய்ச்சல்
-அச்சு தள்ளுபடியைக்_கணக்கிடு(அடிப்படை_வரி(500000, படிகள்), 500000, 500000, 12500);
-அச்சு தள்ளுபடியைக்_கணக்கிடு(அடிப்படை_வரி(500010, படிகள்), 500010, 500000, 12500);
+அச்சு qaLLupatiyYk_kaNakkitu(atippatY_vari(500000, patikaL), 500000, 500000, 12500);
+அச்சு qaLLupatiyYk_kaNakkitu(atippatY_vari(500010, patikaL), 500010, 500000, 12500);
 
 // __Which is why an increment of ten rupees can cost twelve thousand, and why__
 // __a bonus paid in March is sometimes worth refusing.__
-// அதனாலேயே பத்து ரூபாய் உயர்வு பன்னிரண்டாயிரம் செலவாகும்
-அச்சு தள்ளுபடியைக்_கணக்கிடு(0, 300000, 500000, 12500);
+// __அதனாலேயே பத்து rUpAy உயர்வு பன்னிரண்டாயிரம் செலவாகும்__
+அச்சு qaLLupatiyYk_kaNakkitu(0, 300000, 500000, 12500);

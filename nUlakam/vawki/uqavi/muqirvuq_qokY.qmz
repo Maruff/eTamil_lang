@@ -9,13 +9,13 @@
 
 // __The principal and the compound interest together — the figure printed on a__
 // __fixed deposit receipt.__
-// அசலும் கூட்டு வட்டியும் சேர்ந்தது; வைப்புச் சீட்டில் அச்சிடப்படுவது இதுவே
-அச்சு முதிர்வுத்_தொகை(100000, 8, 5, 4);
+// __அசலும் kUttu வட்டியும் சேர்ந்தது; வைப்புச் சீட்டில் அச்சிடப்படுவது இதுவே__
+அச்சு muqirvuq_qokY(100000, 8, 5, 4);
 
-// __Which is the principal plus what கூட்டு_வட்டி says, by construction.__
-// இது அசலும் கூட்டு_வட்டி சொல்வதும் சேர்ந்ததே
-அச்சு 100000 + கூட்டு_வட்டி(100000, 8, 5, 4);
+// __Which is the principal plus what kUttu_vatti says, by construction.__
+// __இது அசலும் kUttu_vatti சொல்வதும் சேர்ந்ததே__
+அச்சு 100000 + kUttu_vatti(100000, 8, 5, 4);
 
 // __A deposit not yet started is worth what was put into it.__
 // தொடங்காத வைப்பின் மதிப்பு போட்டதே
-அச்சு முதிர்வுத்_தொகை(100000, 8, 0, 4);
+அச்சு muqirvuq_qokY(100000, 8, 0, 4);

@@ -20,5 +20,5 @@
 // __Written out once so the splitter and the checker cannot disagree about__
 // __whether a full stop ends a word.__
 // ஒரே இடத்தில்; பிரிப்பானும் சோதிப்பானும் வேறுபட முடியாது
-அச்சு நீளம்(பிரிப்பான்கள்()) > 0;
-அச்சு பிரிப்பான்கள்()[0] == " ";
+அச்சு நீளம்(pirippAZkaL()) > 0;
+அச்சு pirippAZkaL()[0] == " ";

@@ -12,13 +12,13 @@
 இறக்கு "../ceyalmuRY.qmz";
 இறக்கு "../niyamam.qmz";
 
-தொகுதி = பொருள்_வேறுபாட்டுத்_தொகுதி(1000, 50, 1100, 48);
+qokuqi = poruL_vERupAttuq_qokuqi(1000, 50, 1100, 48);
 
-அச்சு தொகுதி["வீத_வேறுபாடு"];
-அச்சு தொகுதி["பயன்பாட்டு_வேறுபாடு"];
-அச்சு தொகுதி["மொத்த_வேறுபாடு"];
+அச்சு qokuqi["vIqa_vERupAtu"];
+அச்சு qokuqi["payaZpAttu_vERupAtu"];
+அச்சு qokuqi["moqqa_vERupAtu"];
 
 // __The two add back to the total, which is what makes the split worth__
 // __trusting: a buyer who saved money and a shop floor that wasted it.__
 // இரண்டும் சேர்ந்தால் மொத்தம்; அதுவே இப்பிரிவை நம்பத்தக்கதாக்குகிறது
-அச்சு தொகுதி["வீத_வேறுபாடு"] + தொகுதி["பயன்பாட்டு_வேறுபாடு"];
+அச்சு qokuqi["vIqa_vERupAtu"] + qokuqi["payaZpAttu_vERupAtu"];

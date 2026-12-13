@@ -12,10 +12,10 @@
 இறக்கு "../ceyalmuRY.qmz";
 இறக்கு "../niyamam.qmz";
 
-நிலையங்கள் = [மதிப்பு(நிலையம்_ஆக்கு("P1", "இயந்திரப் பட்டறை", வகை_உற்பத்தி())),
-               மதிப்பு(நிலையம்_ஆக்கு("S1", "பராமரிப்பு", வகை_சேவைத்துறை()))];
+nilYyawkaL = [மதிப்பு(nilYyam_Akku("P1", "இயந்திரப் பட்டறை", vakY_uRpaqqi())),
+               மதிப்பு(nilYyam_Akku("S1", "பராமரிப்பு", vakY_cEvYqquRY()))];
 
 // __The question that decides where re-apportionment has to stop.__
 // மீள்பகிர்வு எங்கே நிற்க வேண்டும் என்பதைத் தீர்மானிக்கும் வினா
-அச்சு உற்பத்தி_நிலையமா(நிலையங்கள்[0]);
-அச்சு உற்பத்தி_நிலையமா(நிலையங்கள்[1]);
+அச்சு uRpaqqi_nilYyamA(nilYyawkaL[0]);
+அச்சு uRpaqqi_nilYyamA(nilYyawkaL[1]);

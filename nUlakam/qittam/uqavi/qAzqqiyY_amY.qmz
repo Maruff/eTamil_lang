@@ -11,10 +11,10 @@
 இறக்கு "../Ittu_maqippu.qmz";
 இறக்கு "../oppanqa_vakY.qmz";
 
-தாழ்த்திகள் = [{"குறி": "P", "தொடக்கம்": 0, "முடிவு": 4}];
+qAzqqikaL = [{"kuRi": "P", "qotakkam": 0, "mutivu": 4}];
 
 // __The mirror image: here the finish is given and the start is derived.__
 // இங்கே முடிவு தரப்பட்டு, தொடக்கம் கணக்கிடப்படுகிறது
-புதியது = தாழ்த்தியை_அமை(தாழ்த்திகள், "P", 10, 4);
-அச்சு முந்தியைப்_பெறு(புதியது, "P", "முடிவு");
-அச்சு முந்தியைப்_பெறு(புதியது, "P", "தொடக்கம்");
+puqiyaqu = qAzqqiyY_amY(qAzqqikaL, "P", 10, 4);
+அச்சு munqiyYp_peRu(puqiyaqu, "P", "mutivu");
+அச்சு munqiyYp_peRu(puqiyaqu, "P", "qotakkam");

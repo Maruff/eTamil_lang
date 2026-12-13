@@ -6,9 +6,9 @@
 இறக்கு "../itar.qmz";
 இறக்கு "../mUZRuppuLLi.qmz";
 
-// __The same question as பதிலளிப்பு_பயனுள்ளதா, answered with a number instead__
+// __The same question as paqilaLippu_payaZuLLaqA, answered with a number instead__
 // __of a yes — which is what a comparison between two responses needs.__
 // அதே வினா, எண்ணாக; இரு பதிலளிப்புகளை ஒப்பிட இதுவே தேவை
-அச்சு பதிலளிப்பு_நிகரம்(100000, 50000);
-அச்சு பதிலளிப்பு_நிகரம்(100000, 150000);
-அச்சு பதிலளிப்பு_நிகரம்(100000, 100000);
+அச்சு paqilaLippu_nikaram(100000, 50000);
+அச்சு paqilaLippu_nikaram(100000, 150000);
+அச்சு paqilaLippu_nikaram(100000, 100000);

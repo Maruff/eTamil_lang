@@ -12,15 +12,15 @@
 இறக்கு "../ceyalmuRY.qmz";
 இறக்கு "../niyamam.qmz";
 
-செயல்பாடுகள் = [செயல்பாடு_ஆக்கு("A1", "அமைத்தல்", 200000, "அமைப்புகள்", 500),
-                 செயல்பாடு_ஆக்கு("A2", "ஆய்வு", 150000, "ஆய்வுகள்", 3000)];
-நுகர்வுகள் = [நுகர்வு_ஆக்கு("A1", 100), நுகர்வு_ஆக்கு("A2", 400)];
+ceyalpAtukaL = [ceyalpAtu_Akku("A1", "அமைத்தல்", 200000, "அமைப்புகள்", 500),
+                 ceyalpAtu_Akku("A2", "ஆய்வு", 150000, "ஆய்வுகள்", 3000)];
+nukarvukaL = [nukarvu_Akku("A1", 100), nukarvu_Akku("A2", 400)];
 
 // __What this product actually caused, rather than its share of a pool.__
 // இந்தத் தயாரிப்பு உண்மையில் உண்டாக்கியது; தொகுப்பின் பங்கு அல்ல
-அச்சு மதிப்பு(தயாரிப்பின்_மேல்நிலை(செயல்பாடுகள், நுகர்வுகள்));
+அச்சு மதிப்பு(qayArippiZ_mElnilY(ceyalpAtukaL, nukarvukaL));
 
 // __A consumption naming an activity nobody defined is a தவறு rather than a__
 // __silent zero.__
 // வரையறுக்கப்படாத செயல்பாட்டை நுகர்ந்ததாகச் சொல்வது தவறே
-அச்சு மதிப்பு(தயாரிப்பின்_மேல்நிலை(செயல்பாடுகள், []));
+அச்சு மதிப்பு(qayArippiZ_mElnilY(ceyalpAtukaL, []));

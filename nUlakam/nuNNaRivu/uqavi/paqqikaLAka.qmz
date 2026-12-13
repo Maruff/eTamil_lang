@@ -17,13 +17,13 @@
 இறக்கு "../urYyAkkam.qmz";
 இறக்கு "../utpoqippu.qmz";
 
-பாடம் = "முதல் பத்தி.\n\nஇரண்டாம் பத்தி,\nஇரு வரிகளில்.\n\n\nமூன்றாம்.";
+pAtam = "முதல் பத்தி.\n\nஇரண்டாம் பத்தி,\nஇரு வரிகளில்.\n\n\nமூன்றாம்.";
 
 // __A paragraph is a unit of meaning, so a chunker that respects them produces__
 // __quotable pieces rather than sentences cut in half.__
 // பத்தி ஒரு பொருள் அலகு; அதை உடைக்காமல் வைப்பது மேற்கோளுக்கு உதவும்
-அச்சு நீளம்(பத்திகளாக(பாடம்));
+அச்சு நீளம்(paqqikaLAka(pAtam));
 
 // __Extra blank lines produce no empty paragraphs.__
 // கூடுதல் வெற்று வரிகள் காலிப் பத்திகளை உருவாக்குவதில்லை
-அச்சு நீளம்(பத்திகளாக("ஒன்று\n\n\n\nஇரண்டு"));
+அச்சு நீளம்(paqqikaLAka("ஒன்று\n\n\n\nஇரண்டு"));

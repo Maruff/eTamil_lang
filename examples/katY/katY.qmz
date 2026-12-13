@@ -23,96 +23,96 @@
 // __கணக்கு_வங்கி() — the bank account code, 1000__
 //
 // __The shop's chart of accounts as functions rather than bare strings, so a mistyped code is a name the compiler does not know instead of a posting that lands nowhere. The numbering follows the usual convention: 1000s assets, 2000s liabilities, 3000s equity, 4000s income, 5000s expense.__
-செயல் கணக்கு_வங்கி()          { திரும்பு "1000"; }
+செயல் kaNakku_vawki()          { திரும்பு "1000"; }
 // __கணக்கு_வாடிக்கையாளர்() — trade receivables, 1100__
 //
 // __What customers owe on a credit sale. An asset, so a sale debits it and a receipt credits it.__
-செயல் கணக்கு_வாடிக்கையாளர்() { திரும்பு "1100"; }
+செயல் kaNakku_vAtikkYyALar() { திரும்பு "1100"; }
 // __கணக்கு_சரக்கிருப்பு() — inventory, 1200__
 //
 // __Goods held for sale. Credited when something is sold, against cost of goods sold — the second of the two entries a sale produces.__
-செயல் கணக்கு_சரக்கிருப்பு()   { திரும்பு "1200"; }
+செயல் kaNakku_carakkiruppu()   { திரும்பு "1200"; }
 // __கணக்கு_வரி_செலுத்த() — GST payable, 2100__
 //
 // __A liability, not income: the tax on a sale is collected for the government and held. Keeping it in its own account is what makes the return a query rather than a reconstruction.__
-செயல் கணக்கு_வரி_செலுத்த()    { திரும்பு "2100"; }
+செயல் kaNakku_vari_celuqqa()    { திரும்பு "2100"; }
 // __கணக்கு_மூலதனம்() — owner's capital, 3000__
 //
 // __What the owner put in. Equity, so it carries a credit balance like the liabilities it ranks behind.__
-செயல் கணக்கு_மூலதனம்()        { திரும்பு "3000"; }
+செயல் kaNakku_mUlaqaZam()        { திரும்பு "3000"; }
 // __கணக்கு_விற்பனை() — sales, 4000__
 //
 // __Income, and the tax-exclusive figure only. Posting the invoice total here would overstate revenue by the GST and understate the liability by the same amount, leaving the ledger balanced and both numbers wrong.__
-செயல் கணக்கு_விற்பனை()        { திரும்பு "4000"; }
+செயல் kaNakku_viRpaZY()        { திரும்பு "4000"; }
 // __கணக்கு_விற்ற_செலவு() — cost of goods sold, 5000__
 //
 // __The other half of a sale: inventory leaves at cost and arrives here. Recording the revenue without this is what makes a shop look profitable while its stock quietly empties.__
-செயல் கணக்கு_விற்ற_செலவு()    { திரும்பு "5000"; }
+செயல் kaNakku_viRRa_celavu()    { திரும்பு "5000"; }
 
 // __கடை_கணக்குகள்() — the shop's whole chart of accounts__
 //
-// __Built through கணக்கு_ஆக்கு so every account is validated against the five IFRS roots as it is created. Seven accounts is enough for a shop that sells, collects and owes tax, and small enough to read in one screen.__
-செயல் கடை_கணக்குகள்() {
+// __Built through kaNakku_Akku so every account is validated against the five IFRS roots as it is created. Seven accounts is enough for a shop that sells, collects and owes tax, and small enough to read in one screen.__
+செயல் katY_kaNakkukaL() {
     திரும்பு [
-        மதிப்பு(கணக்கு_ஆக்கு(கணக்கு_வங்கி(), "வங்கி", "சொத்து", "நடப்பு")),
-        மதிப்பு(கணக்கு_ஆக்கு(கணக்கு_வாடிக்கையாளர்(), "வாடிக்கையாளர்கள்", "சொத்து", "நடப்பு")),
-        மதிப்பு(கணக்கு_ஆக்கு(கணக்கு_சரக்கிருப்பு(), "சரக்கிருப்பு", "சொத்து", "நடப்பு")),
-        மதிப்பு(கணக்கு_ஆக்கு(கணக்கு_வரி_செலுத்த(), "வணிகவரி செலுத்தவேண்டியது", "பொறுப்பு", "நடப்பு")),
-        மதிப்பு(கணக்கு_ஆக்கு(கணக்கு_மூலதனம்(), "மூலதனம்", "பங்கு", "மூலதனம்")),
-        மதிப்பு(கணக்கு_ஆக்கு(கணக்கு_விற்பனை(), "விற்பனை", "வருவாய்", "இயக்கம்")),
-        மதிப்பு(கணக்கு_ஆக்கு(கணக்கு_விற்ற_செலவு(), "விற்ற பொருளின் செலவு", "செலவு", "இயக்கம்"))
+        மதிப்பு(kaNakku_Akku(kaNakku_vawki(), "வங்கி", "சொத்து", "நடப்பு")),
+        மதிப்பு(kaNakku_Akku(kaNakku_vAtikkYyALar(), "vAtikkYyALarkaL", "சொத்து", "நடப்பு")),
+        மதிப்பு(kaNakku_Akku(kaNakku_carakkiruppu(), "சரக்கிருப்பு", "சொத்து", "நடப்பு")),
+        மதிப்பு(kaNakku_Akku(kaNakku_vari_celuqqa(), "வணிகவரி செலுத்தவேண்டியது", "பொறுப்பு", "நடப்பு")),
+        மதிப்பு(kaNakku_Akku(kaNakku_mUlaqaZam(), "மூலதனம்", "பங்கு", "மூலதனம்")),
+        மதிப்பு(kaNakku_Akku(kaNakku_viRpaZY(), "விற்பனை", "வருவாய்", "இயக்கம்")),
+        மதிப்பு(kaNakku_Akku(kaNakku_viRRa_celavu(), "விற்ற பொருளின் செலவு", "செலவு", "இயக்கம்"))
     ];
 }
 
 // __--- The cart -------------------------------------------------------------__
 
 // __வண்டி_ஒரு_வரிசை(...) — one line of a cart__
-செயல் வண்டி_ஒரு_வரிசை(சரக்கு_குறி, பெயர், அலகு_விலை, அளவு, வரி_விகிதம்) {
+செயல் vaNti_oru_varicY(carakku_kuRi, peyar, alaku_vilY, aLavu, vari_vikiqam) {
     திரும்பு {
-        சரக்கு_குறி: சரக்கு_குறி,
-        பெயர்: பெயர்,
-        அலகு_விலை: அலகு_விலை,
-        அளவு: அளவு,
-        வரி_விகிதம்: வரி_விகிதம்
+        carakku_kuRi: carakku_kuRi,
+        peyar: peyar,
+        alaku_vilY: alaku_vilY,
+        aLavu: aLavu,
+        vari_vikiqam: vari_vikiqam
     };
 }
 
 // __ஒரு_வரிசை_அடிப்படை(ஒரு_வரிசை) — the line's value before tax__
-செயல் ஒரு_வரிசை_அடிப்படை(ஒரு_வரிசை) {
-    திரும்பு ஒரு_வரிசை.அலகு_விலை * ஒரு_வரிசை.அளவு;
+செயல் oru_varicY_atippatY(oru_varicY) {
+    திரும்பு oru_varicY.alaku_vilY * oru_varicY.aLavu;
 }
 
-// __வண்டி_கணக்கு(வரிசைகள், உள்_மாநிலமா) — what the customer owes, and how the__
+// __வண்டி_கணக்கு(வரிசைகள், uL_mAnilamA) — what the customer owes, and how the__
 // __tax divides.__
 //
 // __உள்_மாநிலமா decides the split, not the amount: within a state the tax is__
 // __half CGST and half SGST; across states the whole of it is IGST. Getting this__
 // __wrong misfiles the return even when the total is right.__
-செயல் வண்டி_கணக்கு(வண்டி_வரிசைகள், உள்_மாநிலமா) {
-    அடிப்படை_மொத்தம் = 0;
+செயல் vaNti_kaNakku(vaNti_varicYkaL, uL_mAnilamA) {
+    atippatY_moqqam = 0;
     _cgst_மொத்தம் = 0;
     _sgst_மொத்தம் = 0;
     _igst_மொத்தம் = 0;
 
-    ஒவ்வொரு ஒரு_வரிசை இல் வண்டி_வரிசைகள் {
-        வரிசை_அடிப்படை = ஒரு_வரிசை_அடிப்படை(ஒரு_வரிசை);
-        வரிசை_வரி = வட்டமிடு(சதவீதம்(வரிசை_அடிப்படை, ஒரு_வரிசை.வரி_விகிதம்), 2);
-        பிரிப்பு = மாநில_பிரிப்பு(வரிசை_வரி, உள்_மாநிலமா);
+    ஒவ்வொரு oru_varicY இல் vaNti_varicYkaL {
+        varicY_atippatY = oru_varicY_atippatY(oru_varicY);
+        varicY_vari = வட்டமிடு(caqavIqam(varicY_atippatY, oru_varicY.vari_vikiqam), 2);
+        pirippu = mAnila_pirippu(varicY_vari, uL_mAnilamA);
 
-        அடிப்படை_மொத்தம் = அடிப்படை_மொத்தம் + வரிசை_அடிப்படை;
-        _cgst_மொத்தம் = _cgst_மொத்தம் + பிரிப்பு.cgst;
-        _sgst_மொத்தம் = _sgst_மொத்தம் + பிரிப்பு.sgst;
-        _igst_மொத்தம் = _igst_மொத்தம் + பிரிப்பு.igst;
+        atippatY_moqqam = atippatY_moqqam + varicY_atippatY;
+        _cgst_மொத்தம் = _cgst_மொத்தம் + pirippu.cijiesti;
+        _sgst_மொத்தம் = _sgst_மொத்தம் + pirippu.esjiesti;
+        _igst_மொத்தம் = _igst_மொத்தம் + pirippu.Yjiesti;
     }
 
-    வரி_மொத்தம் = _cgst_மொத்தம் + _sgst_மொத்தம் + _igst_மொத்தம்;
+    vari_moqqam = _cgst_மொத்தம் + _sgst_மொத்தம் + _igst_மொத்தம்;
     திரும்பு {
-        அடிப்படை: அடிப்படை_மொத்தம்,
-        cgst: _cgst_மொத்தம்,
-        sgst: _sgst_மொத்தம்,
-        igst: _igst_மொத்தம்,
-        வரி: வரி_மொத்தம்,
-        செலுத்தவேண்டியது: அடிப்படை_மொத்தம் + வரி_மொத்தம்
+        atippatY: atippatY_moqqam,
+        cijiesti: _cgst_மொத்தம்,
+        esjiesti: _sgst_மொத்தம்,
+        Yjiesti: _igst_மொத்தம்,
+        vari: vari_moqqam,
+        celuqqavENtiyaqu: atippatY_moqqam + vari_moqqam
     };
 }
 
@@ -121,33 +121,33 @@
 // __விலைப்பட்டியல்_அச்சிடு(விலைப்பட்டியல்_எண், வாடிக்கையாளர்_பெயர், நாள், வண்டி_வரிசைகள், கணக்கு) — print a GST invoice__
 //
 // __Per-line tax, then the totals, which is the shape a GST invoice legally has to take: an order mixing 5% and 18% cannot be taxed on its sum, and the lines are where the rates live.__
-செயல் விலைப்பட்டியல்_அச்சிடு(விலைப்பட்டியல்_எண், வாடிக்கையாளர்_பெயர்,
-                                நாள், வண்டி_வரிசைகள், கணக்கு) {
+செயல் vilYppattiyal_accitu(vilYppattiyal_eN, vAtikkYyALar_peyar,
+                                nAL, vaNti_varicYkaL, kaNakku) {
     அச்சு "====================================================";
-    அச்சு "  விலைப்பட்டியல் " & விலைப்பட்டியல்_எண் & "        " & நாள்;
-    அச்சு "  வாடிக்கையாளர்: " & வாடிக்கையாளர்_பெயர்;
+    அச்சு "  விலைப்பட்டியல் " & vilYppattiyal_eN & "        " & nAL;
+    அச்சு "  வாடிக்கையாளர்: " & vAtikkYyALar_peyar;
     அச்சு "====================================================";
     அச்சு "  பொருள்                அளவு      விலை       தொகை";
     அச்சு "----------------------------------------------------";
 
-    ஒவ்வொரு ஒரு_வரிசை இல் வண்டி_வரிசைகள் {
-        அச்சு "  " & இடமிருந்து_நிரப்பு(ஒரு_வரிசை.பெயர், 20, " ")
-              & "  " & இடமிருந்து_நிரப்பு(சொல்லாக்கு(ஒரு_வரிசை.அளவு), 4, " ")
-              & "  " & இடமிருந்து_நிரப்பு(ரூபாய்(ஒரு_வரிசை.அலகு_விலை), 12, " ")
-              & "  " & ரூபாய்(ஒரு_வரிசை_அடிப்படை(ஒரு_வரிசை))
-              & "   (" & ஒரு_வரிசை.வரி_விகிதம் & "%)";
+    ஒவ்வொரு oru_varicY இல் vaNti_varicYkaL {
+        அச்சு "  " & itamirunqu_nirappu(oru_varicY.peyar, 20, " ")
+              & "  " & itamirunqu_nirappu(சொல்லாக்கு(oru_varicY.aLavu), 4, " ")
+              & "  " & itamirunqu_nirappu(rUpAy(oru_varicY.alaku_vilY), 12, " ")
+              & "  " & rUpAy(oru_varicY_atippatY(oru_varicY))
+              & "   (" & oru_varicY.vari_vikiqam & "%)";
     }
 
     அச்சு "----------------------------------------------------";
-    அச்சு "  வரிக்கு முன்                    " & ரூபாய்(கணக்கு.அடிப்படை);
-    (கணக்கு.igst > 0) எனில் {
-        அச்சு "  IGST                            " & ரூபாய்(கணக்கு.igst);
+    அச்சு "  வரிக்கு முன்                    " & rUpAy(kaNakku.atippatY);
+    (kaNakku.Yjiesti > 0) எனில் {
+        அச்சு "  IGST                            " & rUpAy(kaNakku.Yjiesti);
     }
     இன்றேல் {
-        அச்சு "  CGST                            " & ரூபாய்(கணக்கு.cgst);
-        அச்சு "  SGST                            " & ரூபாய்(கணக்கு.sgst);
+        அச்சு "  CGST                            " & rUpAy(kaNakku.cijiesti);
+        அச்சு "  SGST                            " & rUpAy(kaNakku.esjiesti);
     }
     அச்சு "====================================================";
-    அச்சு "  செலுத்தவேண்டியது                " & ரூபாய்(கணக்கு.செலுத்தவேண்டியது);
+    அச்சு "  செலுத்தவேண்டியது                " & rUpAy(kaNakku.celuqqavENtiyaqu);
     அச்சு "====================================================";
 }

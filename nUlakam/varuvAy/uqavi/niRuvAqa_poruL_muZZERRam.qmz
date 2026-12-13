@@ -13,10 +13,10 @@
 // __Buying a lift and leaving it in the car park is not progress. A cost method__
 // __that counts it says a job is a third done on the day the goods arrived.__
 // பொருளை வாங்கி வைத்திருப்பது முன்னேற்றம் அல்ல
-அச்சு மதிப்பு(செலவு_முன்னேற்றம்(500000, 1500000));
-அச்சு மதிப்பு(நிறுவாத_பொருள்_முன்னேற்றம்(500000, 1500000, 400000));
+அச்சு மதிப்பு(celavu_muZZERRam(500000, 1500000));
+அச்சு மதிப்பு(niRuvAqa_poruL_muZZERRam(500000, 1500000, 400000));
 
 // __With nothing left once the materials are excluded, there is nothing to__
 // __measure.__
 // பொருட்களை நீக்கியபின் ஒன்றுமில்லையெனில் அளக்க முடியாது
-அச்சு தவறா(நிறுவாத_பொருள்_முன்னேற்றம்(500000, 400000, 400000));
+அச்சு தவறா(niRuvAqa_poruL_muZZERRam(500000, 400000, 400000));

@@ -13,5 +13,5 @@
 // __A tax on the tax, not on the income — which is why a small rise in income__
 // __can produce a large rise in the surcharge.__
 // இது வரியின்மீதான வரி; வருமானத்தின்மீது அல்ல
-அச்சு மேல்வரி_தொகை(1350000, 10);
-அச்சு மேல்வரி_தொகை(1350000, 0);
+அச்சு mElvari_qokY(1350000, 10);
+அச்சு mElvari_qokY(1350000, 0);

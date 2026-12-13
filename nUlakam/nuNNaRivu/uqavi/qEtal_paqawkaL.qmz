@@ -20,10 +20,10 @@
 // __The whole pipeline, and the one a caller should normally use: everything__
 // __else in this file is a step inside it.__
 // முழு வரிசை; வழக்கமாக இதையே அழைக்க வேண்டும்
-ஒவ்வொரு ஒரு_பதம் இல் தேடல்_பதங்கள்("What is the income tax slab rate?") {
-    அச்சு ஒரு_பதம்;
+ஒவ்வொரு oru_paqam இல் qEtal_paqawkaL("What is the income tax slab rate?") {
+    அச்சு oru_paqam;
 }
 
 // __The same question asked twice over gives the same terms.__
 // இரு முறை கேட்டாலும் அதே பதங்களே
-அச்சு நீளம்(தேடல்_பதங்கள்("tax tax TAX"));
+அச்சு நீளம்(qEtal_paqawkaL("tax tax TAX"));

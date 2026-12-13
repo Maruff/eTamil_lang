@@ -18,9 +18,9 @@
 // __The element decides how the account behaves; the sub-type is for grouping__
 // __on a report and changes no arithmetic.__
 // மூலம் நடத்தையைத் தீர்மானிக்கிறது; உள்வகை அறிக்கைக்கானது மட்டுமே
-கணக்குகள் = [மதிப்பு(கணக்கு_ஆக்கு("1000", "வங்கி", வகை_சொத்து(), "நடப்பு")),
-              மதிப்பு(கணக்கு_ஆக்கு("4000", "விற்பனை", வகை_வருவாய்(), "இயக்கம்"))];
+kaNakkukaL = [மதிப்பு(kaNakku_Akku("1000", "வங்கி", vakY_coqqu(), "நடப்பு")),
+              மதிப்பு(kaNakku_Akku("4000", "விற்பனை", vakY_varuvAy(), "இயக்கம்"))];
 
-அச்சு கணக்குகள்[0]["பெயர்"];
-அச்சு கணக்குகள்[0]["கணக்கு_வகை"];
-அச்சு கணக்குகள்[1]["உள்வகை"];
+அச்சு kaNakkukaL[0]["peyar"];
+அச்சு kaNakkukaL[0]["kaNakku_vakY"];
+அச்சு kaNakkukaL[1]["uLvakY"];

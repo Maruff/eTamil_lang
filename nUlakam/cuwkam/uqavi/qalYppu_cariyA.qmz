@@ -7,17 +7,17 @@
 
 // __A chapter is two digits, a heading four, a subheading six, a tariff item__
 // __eight. Nothing in between is a code.__
-// அத்தியாயம் இரண்டு, தலைப்பு நான்கு, உட்தலைப்பு ஆறு, வரிப்பொருள் எட்டு இலக்கம்
-அச்சு தலைப்பு_சரியா("84");
-அச்சு தலைப்பு_சரியா("8471");
-அச்சு தலைப்பு_சரியா("847130");
-அச்சு தலைப்பு_சரியா("84713010");
-அச்சு தலைப்பு_சரியா("847");
+// __aqqiyAyam இரண்டு, தலைப்பு நான்கு, உட்தலைப்பு ஆறு, வரிப்பொருள் எட்டு இலக்கம்__
+அச்சு qalYppu_cariyA("84");
+அச்சு qalYppu_cariyA("8471");
+அச்சு qalYppu_cariyA("847130");
+அச்சு qalYppu_cariyA("84713010");
+அச்சு qalYppu_cariyA("847");
 
 // __A dash or a space is how a spreadsheet mangles one, and letters are not a__
 // __code at all. Each is rejected rather than half-read.__
 // கோடும் இடைவெளியும் விரிதாள் செய்யும் சிதைவு; எழுத்துகள் குறியீடே அல்ல
-அச்சு தலைப்பு_சரியா("84-71");
-அச்சு தலைப்பு_சரியா("84 71");
-அச்சு தலைப்பு_சரியா("ABCD");
-அச்சு தலைப்பு_சரியா("");
+அச்சு qalYppu_cariyA("84-71");
+அச்சு qalYppu_cariyA("84 71");
+அச்சு qalYppu_cariyA("ABCD");
+அச்சு qalYppu_cariyA("");

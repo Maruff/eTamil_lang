@@ -14,9 +14,9 @@
 // __asymmetric, full of exceptions, and changed by statute rather than by__
 // __reasoning.__
 // இவை விதிகளின் அட்டவணையே; நிபந்தனைகளின் சங்கிலி அல்ல
-அச்சு நீளம்(ஈட்டு_விதிகள்());
+அச்சு நீளம்(Ittu_viqikaL());
 
-// __Read through ஈடுசெய்ய_முடியுமா rather than directly.__
-// நேரடியாக அல்ல, ஈடுசெய்ய_முடியுமா வழியாகவே படிக்கப்படுகிறது
-அச்சு ஈட்டு_விதிகள்()[0]["இழப்பு_வகை"];
-அச்சு ஈட்டு_விதிகள்()[0]["வருமான_வகை"];
+// __Read through Ituceyya_mutiyumA rather than directly.__
+// __நேரடியாக அல்ல, Ituceyya_mutiyumA வழியாகவே படிக்கப்படுகிறது__
+அச்சு Ittu_viqikaL()[0]["izappu_vakY"];
+அச்சு Ittu_viqikaL()[0]["varumAZa_vakY"];

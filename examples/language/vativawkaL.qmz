@@ -7,90 +7,90 @@
 // __cannot — a row from a database, a number typed in.__
 //
 // __Functions written inside the வடிவம் are attached to it. One whose first__
-// __parameter is இது is called on a record, க.தவணை_தொகை(), and cannot change__
+// __parameter is இது is called on a record, க.qavaNY_qokY(), and cannot change__
 // __it, as Rust's &self cannot; a change is a new record. One without இது is__
-// __called on the shape itself, கடன்.புதிது(…), like Rust's Loan::new.__
+// __called on the shape itself, கடன்.puqiqu(…), like Rust's Loan::new.__
 
-வடிவம் கடன் {
-    சொல் பெயர்,
-    எண் அசல்,
-    எண் ஆண்டு_வீதம்,
-    எண் மாதங்கள்,
+vativam kataZ {
+    சொல் peyar,
+    எண் acal,
+    எண் ANtu_vIqam,
+    எண் mAqawkaL,
 
     // __புதிது(பெயர், அசல், ஆண்டு_வீதம், மாதங்கள்) கடன் — make one loan__
     //
-    // __A constructor on the shape itself, so a கடன் is only ever made one way and the shape's field checks run every time. Called as கடன்.புதிது(...), without an instance.__
-    செயல் புதிது(பெயர், அசல், ஆண்டு_வீதம், மாதங்கள்) கடன் {
-        திரும்பு கடன்{பெயர்: பெயர், அசல்: அசல், ஆண்டு_வீதம்: ஆண்டு_வீதம், மாதங்கள்: மாதங்கள்};
+    // __A constructor on the shape itself, so a கடன் is only ever made one way and the shape's field checks run every time. Called as கடன்.puqiqu(...), without an instance.__
+    செயல் puqiqu(peyar, acal, ANtu_vIqam, mAqawkaL) kataZ {
+        திரும்பு kataZ{peyar: peyar, acal: acal, ANtu_vIqam: ANtu_vIqam, mAqawkaL: mAqawkaL};
     }
 
     // __மாத_வீதம்(இது) எண் — the monthly rate__
     //
-    // __The annual rate over twelve. Kept as its own method because தவணை_தொகை and anything else that compounds must use the same figure: dividing by 12 in two places is how two calculations on one loan stop agreeing.__
-    செயல் மாத_வீதம்(இது) எண் {
-        திரும்பு இது.ஆண்டு_வீதம் / 12;
+    // __The annual rate over twelve. Kept as its own method because qavaNY_qokY and anything else that compounds must use the same figure: dividing by 12 in two places is how two calculations on one loan stop agreeing.__
+    செயல் mAqa_vIqam(iqu) எண் {
+        திரும்பு iqu.ANtu_vIqam / 12;
     }
 
     // __EMI = P × r × (1 + r)^n / ((1 + r)^n − 1), rounded once at the end__
-    செயல் தவணை_தொகை(இது) எண் {
-        ம = இது.மாத_வீதம்();
-        காரணி = 1;
-        எண்ணி = 0;
-        (எண்ணி < இது.மாதங்கள்) சுற்று {
-            காரணி = காரணி * (1 + ம);
-            எண்ணி = எண்ணி + 1;
+    செயல் qavaNY_qokY(iqu) எண் {
+        ma = iqu.mAqa_vIqam();
+        kAraNi = 1;
+        eNNi = 0;
+        (eNNi < iqu.mAqawkaL) சுற்று {
+            kAraNi = kAraNi * (1 + ma);
+            eNNi = eNNi + 1;
         }
-        திரும்பு வட்டமிடு(இது.அசல் * ம * காரணி / (காரணி - 1), 2);
+        திரும்பு வட்டமிடு(iqu.acal * ma * kAraNi / (kAraNi - 1), 2);
     }
 
     // __மொத்த_வட்டி(இது) எண் — the interest paid over the whole term__
     //
-    // __Every instalment less the principal. Derived from தவணை_தொகை rather than summed separately, so the total cannot disagree with the schedule the borrower is actually shown.__
-    செயல் மொத்த_வட்டி(இது) எண் {
-        திரும்பு வட்டமிடு(இது.தவணை_தொகை() * இது.மாதங்கள் - இது.அசல், 2);
+    // __Every instalment less the principal. Derived from qavaNY_qokY rather than summed separately, so the total cannot disagree with the schedule the borrower is actually shown.__
+    செயல் moqqa_vatti(iqu) எண் {
+        திரும்பு வட்டமிடு(iqu.qavaNY_qokY() * iqu.mAqawkaL - iqu.acal, 2);
     }
 
     // __..இது takes every field not written from the loan it was called on__
-    செயல் முன்செலுத்து(இது, எண் தொகை) கடன் {
-        திரும்பு கடன்{அசல்: இது.அசல் - தொகை, ..இது};
+    செயல் muZceluqqu(iqu, eN qokY) kataZ {
+        திரும்பு kataZ{acal: iqu.acal - qokY, ..iqu};
     }
 }
 
 // __A field can hold a function__
-வடிவம் வரி_நெறி {
-    சொல் பெயர்,
-    செயல் கணி
+vativam vari_neRi {
+    சொல் peyar,
+    செயல் kaNi
 }
 
-நிலை வீட்டுக்_கடன் = கடன்.புதிது("ராஜா", 500000, 9%, 60);
-அச்சு "கடன்: " & வீட்டுக்_கடன்;
-அச்சு "வகை: " & வகை(வீட்டுக்_கடன்);
-அச்சு "மாதத் தவணை: " & வீட்டுக்_கடன்.தவணை_தொகை();
-அச்சு "மொத்த வட்டி: " & வீட்டுக்_கடன்.மொத்த_வட்டி();
+நிலை vIttuk_kataZ = kataZ.puqiqu("ராஜா", 500000, 9%, 60);
+அச்சு "கடன்: " & vIttuk_kataZ;
+அச்சு "வகை: " & வகை(vIttuk_kataZ);
+அச்சு "மாதத் தவணை: " & vIttuk_kataZ.qavaNY_qokY();
+அச்சு "மொத்த வட்டி: " & vIttuk_kataZ.moqqa_vatti();
 
-குறைந்தது = வீட்டுக்_கடன்.முன்செலுத்து(100000);
-அச்சு "முன்செலுத்திய பின் தவணை: " & குறைந்தது.தவணை_தொகை();
-அச்சு "அசல் கடன் மாறவில்லை: " & வீட்டுக்_கடன்.அசல்;
+kuRYnqaqu = vIttuk_kataZ.muZceluqqu(100000);
+அச்சு "முன்செலுத்திய பின் தவணை: " & kuRYnqaqu.qavaNY_qokY();
+அச்சு "அசல் கடன் மாறவில்லை: " & vIttuk_kataZ.acal;
 
 // __Called on the shape, with the loan first — Rust's Loan::interest(&loan)__
-அச்சு "கடன்.மாத_வீதம்(…): " & கடன்.மாத_வீதம்(வீட்டுக்_கடன்);
+அச்சு "கடன்.மாத_வீதம்(…): " & kataZ.mAqa_vIqam(vIttuk_kataZ);
 
 // __A plain record, from a database row or a JSON body, made into a கடன்__
 // __as a result: the shape is checked when the record arrives__
-பதிவு_ = {பெயர்: "மீனா", அசல்: 200000, ஆண்டு_வீதம்: 12%, மாதங்கள்: 24};
-மாற்றம் = கடன்(பதிவு_);
-(சரியா(மாற்றம்)) எனில் {
-    அச்சு "மீனாவின் தவணை: " & மதிப்பு(மாற்றம்).தவணை_தொகை();
+paqivu_ = {peyar: "மீனா", acal: 200000, ANtu_vIqam: 12%, mAqawkaL: 24};
+mARRam = kataZ(paqivu_);
+(சரியா(mARRam)) எனில் {
+    அச்சு "மீனாவின் தவணை: " & மதிப்பு(mARRam).qavaNY_qokY();
 }
-தவறானது = கடன்({பெயர்: "அ", அசல்: "நிறைய", ஆண்டு_வீதம்: 1%, மாதங்கள்: 1});
-அச்சு "ஏற்கப்படவில்லை: " & தவறா(தவறானது);
+qavaRAZaqu = kataZ({peyar: "அ", acal: "நிறைய", ANtu_vIqam: 1%, mAqawkaL: 1});
+அச்சு "ஏற்கப்படவில்லை: " & தவறா(qavaRAZaqu);
 
-ஜிஎஸ்டி = வரி_நெறி{பெயர்: "ஜிஎஸ்டி 18%", கணி: செயல்(தொகை) { திரும்பு தொகை * 18%; }};
-அச்சு ஜிஎஸ்டி.பெயர் & ": " & ஜிஎஸ்டி.கணி(வீட்டுக்_கடன்.தவணை_தொகை());
+jiesti = vari_neRi{peyar: "ஜிஎஸ்டி 18%", kaNi: செயல்(qokY) { திரும்பு qokY * 18%; }};
+அச்சு jiesti.peyar & ": " & jiesti.kaNi(vIttuk_kataZ.qavaNY_qokY());
 
 // __வீட்டுக்_கடன் is bound with நிலை, so the checker knows it is a கடன். These__
 // __would each be refused before anything ran:__
 //   __வீட்டுக்_கடன்.அசால்                     no field அசால்; its fields are listed__
 //   __கடன்{பெயர்: "அ", அசல்: 1}                missing: ஆண்டு_வீதம், மாதங்கள்__
 //   __கடன்{அசல்: "நிறைய", ..வீட்டுக்_கடன்}     கடன்.அசல் is declared எண்__
-//   __வீட்டுக்_கடன்.புதிது("அ", 1, 1%, 1)     புதிது takes no இது__
+//   __வீட்டுக்_கடன்.puqiqu("அ", 1, 1%, 1)     puqiqu takes no இது__

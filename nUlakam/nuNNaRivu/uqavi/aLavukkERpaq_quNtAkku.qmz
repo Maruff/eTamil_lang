@@ -17,16 +17,16 @@
 இறக்கு "../urYyAkkam.qmz";
 இறக்கு "../utpoqippu.qmz";
 
-பாடம் = "0123456789abcdefghij";
+pAtam = "0123456789abcdefghij";
 
 // __The overlap is what stops an answer being cut in half at a chunk boundary:__
 // __a sentence spanning two chunks appears whole in at least one of them.__
 // மேற்பொருந்தல், விடை இரு துண்டுகளுக்கு நடுவே வெட்டுப்படுவதைத் தடுக்கிறது
-துண்டுகள் = அளவுக்கேற்பத்_துண்டாக்கு(பாடம், 8, 3);
-ஒவ்வொரு ஒரு_துண்டு இல் துண்டுகள் { அச்சு ஒரு_துண்டு; }
+quNtukaL = aLavukkERpaq_quNtAkku(pAtam, 8, 3);
+ஒவ்வொரு oru_quNtu இல் quNtukaL { அச்சு oru_quNtu; }
 
 // __An overlap as large as the chunk would never advance, so it is capped one__
 // __short — otherwise this loops for ever.__
 // மேற்பொருந்தல் துண்டின் அளவுக்குச் சமமானால் முன்னேற்றமே இருக்காது
-அச்சு நீளம்(அளவுக்கேற்பத்_துண்டாக்கு(பாடம், 8, 20));
-அச்சு நீளம்(அளவுக்கேற்பத்_துண்டாக்கு(பாடம், 0, 0));
+அச்சு நீளம்(aLavukkERpaq_quNtAkku(pAtam, 8, 20));
+அச்சு நீளம்(aLavukkERpaq_quNtAkku(pAtam, 0, 0));

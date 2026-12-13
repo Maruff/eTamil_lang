@@ -18,7 +18,7 @@
 // __The account travels with the rate, so a sale at 18% and a sale at 5% cannot__
 // __end up in the same control account by accident.__
 // கணக்கு விகிதத்துடனேயே பயணிக்கிறது
-விகிதம் = வரி_விகிதம்_ஆக்கு("ஜிஎஸ்டி 18", 18, "2200");
-அச்சு விகிதம்["பெயர்"];
-அச்சு விகிதம்["விகிதம்"];
-அச்சு விகிதம்["கட்டுப்பாட்டு_கணக்கு"];
+vikiqam = vari_vikiqam_Akku("ஜிஎஸ்டி 18", 18, "2200");
+அச்சு vikiqam["peyar"];
+அச்சு vikiqam["vikiqam"];
+அச்சு vikiqam["kattuppAttu_kaNakku"];

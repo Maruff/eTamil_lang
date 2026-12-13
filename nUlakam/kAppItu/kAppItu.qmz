@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Mohammed Maruff (Esan Maruff) <esan@etamil.in>
 // __nUlakam/kAppItu/kAppItu.qmz — காப்பீடு (insurance): policy, premium, claim__
-// காப்பீடு: பாலிசி, முனைமம், கோரல்
+// __காப்பீடு: பாலிசி, muZYmam, கோரல்__
 //
 // __Insurance arithmetic is mostly small and one rule is famously not: when a__
 // __property is insured for less than it is worth, the insurer pays only the__
@@ -25,53 +25,53 @@
 // __--- premium --------------------------------------------------------------__
 //
 // __முனைமம்(காப்பீட்டுத்_தொகை, விகிதம்) — a premium at a percentage rate__
-// முனைமம்(காப்பீட்டுத்_தொகை, விகிதம்) — சதவீத வீதத்தில் முனைமம்
-செயல் முனைமம்(காப்பீட்டுத்_தொகை, விகிதம்) {
-    திரும்பு வட்டப்_பங்கு(காப்பீட்டுத்_தொகை, விகிதம்);
+// __muZYmam(காப்பீட்டுத்_தொகை, விகிதம்) — சதவீத வீதத்தில் muZYmam__
+செயல் muZYmam(kAppIttuq_qokY, vikiqam) {
+    திரும்பு vattap_pawku(kAppIttuq_qokY, vikiqam);
 }
 
-// ஆயிரத்திற்கு_முனைமம்(காப்பீட்டுத்_தொகை, ஆயிரத்திற்கு)
+// __AyiraqqiRku_muZYmam(காப்பீட்டுத்_தொகை, ஆயிரத்திற்கு)__
 //
 // __Property is quoted per thousand — "one rupee eighty per mille" — not per__
 // __cent. Writing 1.80 into a percentage function charges a hundred times too__
 // __much, and the number looks plausible either way.__
-// ஆயிரத்திற்கு_முனைமம்(காப்பீட்டுத்_தொகை, ஆயிரத்திற்கு) — ஆயிரத்திற்கு இவ்வளவு என்ற வீதத்தில் முனைமம்
-செயல் ஆயிரத்திற்கு_முனைமம்(காப்பீட்டுத்_தொகை, ஆயிரத்திற்கு) {
-    திரும்பு வட்டமிடு(காப்பீட்டுத்_தொகை * ஆயிரத்திற்கு / 1000, 2);
+// __AyiraqqiRku_muZYmam(காப்பீட்டுத்_தொகை, ஆயிரத்திற்கு) — ஆயிரத்திற்கு இவ்வளவு என்ற வீதத்தில் muZYmam__
+செயல் AyiraqqiRku_muZYmam(kAppIttuq_qokY, AyiraqqiRku) {
+    திரும்பு வட்டமிடு(kAppIttuq_qokY * AyiraqqiRku / 1000, 2);
 }
 
-// ஏற்ற_இறக்கத்துடன்(அடிப்படை_முனைமம், ஏற்ற_விகிதம், தள்ளுபடி_விகிதம்)
+// __ERRa_iRakkaqqutaZ(அடிப்படை_முனைமம், ஏற்ற_விகிதம், தள்ளுபடி_விகிதம்)__
 //
 // __A loading for risk, a discount for a claim-free record. Both as percentages__
 // __of the base premium, and the loading is applied before the discount because__
 // __that is the order a schedule states them in.__
-// ஏற்ற_இறக்கத்துடன்(அடிப்படை_முனைமம், ஏற்ற_விகிதம், தள்ளுபடி_விகிதம்) — ஏற்றமும் தள்ளுபடியும் சேர்த்த முனைமம்
-செயல் ஏற்ற_இறக்கத்துடன்(அடிப்படை_முனைமம், ஏற்ற_விகிதம், தள்ளுபடி_விகிதம்) {
-    ஏற்றியது = அடிப்படை_முனைமம் + சதவீதம்(அடிப்படை_முனைமம், ஏற்ற_விகிதம்);
-    திரும்பு வட்டமிடு(ஏற்றியது - சதவீதம்(ஏற்றியது, தள்ளுபடி_விகிதம்), 2);
+// __ERRa_iRakkaqqutaZ(அடிப்படை_முனைமம், ஏற்ற_விகிதம், தள்ளுபடி_விகிதம்) — ஏற்றமும் தள்ளுபடியும் சேர்த்த muZYmam__
+செயல் ERRa_iRakkaqqutaZ(atippatY_muZYmam, ERRa_vikiqam, qaLLupati_vikiqam) {
+    ERRiyaqu = atippatY_muZYmam + caqavIqam(atippatY_muZYmam, ERRa_vikiqam);
+    திரும்பு வட்டமிடு(ERRiyaqu - caqavIqam(ERRiyaqu, qaLLupati_vikiqam), 2);
 }
 
-// குறுகிய_காலம்(ஆண்டு_முனைமம், நாட்கள், ஆண்டு_நாட்கள்)
+// __kuRukiya_kAlam(ஆண்டு_முனைமம், nAtkaL, ஆண்டு_நாட்கள்)__
 //
 // __A policy for part of a year. Pro rata by days, not by months: a policy__
 // __starting on the fifteenth is not half a month's cover.__
-// குறுகிய_காலம்(ஆண்டு_முனைமம், நாட்கள், ஆண்டு_நாட்கள்) — ஆண்டுக்கும் குறைவான காலத்திற்கான முனைமம்
-செயல் குறுகிய_காலம்(ஆண்டு_முனைமம், நாட்கள், ஆண்டு_நாட்கள்) {
-    திரும்பு நாள்_விகிதம்(ஆண்டு_முனைமம், நாட்கள், ஆண்டு_நாட்கள்);
+// __kuRukiya_kAlam(ஆண்டு_முனைமம், nAtkaL, ஆண்டு_நாட்கள்) — ஆண்டுக்கும் குறைவான காலத்திற்கான muZYmam__
+செயல் kuRukiya_kAlam(ANtu_muZYmam, nAtkaL, ANtu_nAtkaL) {
+    திரும்பு nAL_vikiqam(ANtu_muZYmam, nAtkaL, ANtu_nAtkaL);
 }
 
 // __--- the claim ------------------------------------------------------------__
 //
 // __கழிவுக்குப்_பின்(இழப்புத்_தொகை, கழிவு) — the excess the insured bears__
-// கழிவுக்குப்_பின்(இழப்புத்_தொகை, கழிவு) — காப்பீடு செய்தவர் தாங்கும் கழிவுக்குப் பிறகு மிஞ்சுவது
+// __kazivukkup_piZ(இழப்புத்_தொகை, கழிவு) — காப்பீடு செய்தவர் தாங்கும் கழிவுக்குப் பிறகு மிஞ்சுவது__
 //
 // __Applied to the loss before anything else. A loss smaller than the excess is__
 // __not a small payment; it is no payment.__
-செயல் கழிவுக்குப்_பின்(இழப்புத்_தொகை, கழிவு) {
-    திரும்பு குறையாக்_கழி(இழப்புத்_தொகை, கழிவு);
+செயல் kazivukkup_piZ(izappuq_qokY, kazivu) {
+    திரும்பு kuRYyAk_kazi(izappuq_qokY, kazivu);
 }
 
-// சராசரி_விதி(இழப்புத்_தொகை, காப்பீட்டுத்_தொகை, உண்மை_மதிப்பு)
+// __carAcari_viqi(இழப்புத்_தொகை, காப்பீட்டுத்_தொகை, உண்மை_மதிப்பு)__
 //
 // __The average clause, and the rule this module exists for.__
 //
@@ -82,15 +82,15 @@
 // __overpays every under-insured claim.__
 //
 // __Insured for its full value or more, nothing is scaled back.__
-// சராசரி_விதி(இழப்புத்_தொகை, காப்பீட்டுத்_தொகை, உண்மை_மதிப்பு) — குறைவாகக் காப்பீடு செய்தால் விகிதப்படி குறைக்கும் விதி
-செயல் சராசரி_விதி(இழப்புத்_தொகை, காப்பீட்டுத்_தொகை, உண்மை_மதிப்பு) {
-    (உண்மை_மதிப்பு <= 0) எனில் { திரும்பு வட்டமிடு(இழப்புத்_தொகை, 2); }
-    (காப்பீட்டுத்_தொகை >= உண்மை_மதிப்பு) எனில் { திரும்பு வட்டமிடு(இழப்புத்_தொகை, 2); }
-    திரும்பு வட்டமிடு(இழப்புத்_தொகை * காப்பீட்டுத்_தொகை / உண்மை_மதிப்பு, 2);
+// __carAcari_viqi(இழப்புத்_தொகை, காப்பீட்டுத்_தொகை, உண்மை_மதிப்பு) — குறைவாகக் காப்பீடு செய்தால் விகிதப்படி குறைக்கும் விதி__
+செயல் carAcari_viqi(izappuq_qokY, kAppIttuq_qokY, uNmY_maqippu) {
+    (uNmY_maqippu <= 0) எனில் { திரும்பு வட்டமிடு(izappuq_qokY, 2); }
+    (kAppIttuq_qokY >= uNmY_maqippu) எனில் { திரும்பு வட்டமிடு(izappuq_qokY, 2); }
+    திரும்பு வட்டமிடு(izappuq_qokY * kAppIttuq_qokY / uNmY_maqippu, 2);
 }
 
 // __கோரல்_தீர்வு(விவரங்கள்) — what is actually payable__
-// கோரல்_தீர்வு(இழப்புத்_தொகை, பாலிசி) — கழிவும் சராசரி விதியும் சேர்த்த இறுதிக் கோரல் தொகை
+// __kOral_qIrvu(இழப்புத்_தொகை, பாலிசி) — கழிவும் carAcari விதியும் சேர்த்த இறுதிக் கோரல் தொகை__
 //
 // __விவரங்கள் carries what the policy says:__
 //   __இழப்பு       what was lost__
@@ -107,80 +107,80 @@
 //
 // __Answers a record rather than a number, so a settlement letter can say how it__
 // __got there — which is what a policyholder disputing it will ask.__
-// கோரல்_தீர்வு(விவரங்கள்) — சராசரி, விலக்கு, கூட்டுக்கட்டணம், உட்பெல்லை, காப்புத்தொகை என்ற வரிசையில் கோரலைத் தீர்த்து, வந்த வழியைச் சொல்லும் பதிவைத் தரும்
-செயல் கோரல்_தீர்வு(விவரங்கள்) {
-    இழப்பு_மதிப்பு = புலம்_அல்லது(விவரங்கள், "இழப்பு", 0);
-    காப்பீட்டுத்_தொகை = புலம்_அல்லது(விவரங்கள், "காப்பீடு", 0);
-    உண்மை_மதிப்பு = புலம்_அல்லது(விவரங்கள், "உண்மை_மதிப்பு", 0);
-    கழிவு = புலம்_அல்லது(விவரங்கள், "கழிவு", 0);
-    பங்கேற்பு = புலம்_அல்லது(விவரங்கள், "பங்கேற்பு", 0);
-    உட்_வரம்பு = புலம்_அல்லது(விவரங்கள், "உட்_வரம்பு", 0);
+// __kOral_qIrvu(விவரங்கள்) — carAcari, விலக்கு, கூட்டுக்கட்டணம், உட்பெல்லை, காப்புத்தொகை என்ற வரிசையில் கோரலைத் தீர்த்து, வந்த வழியைச் சொல்லும் பதிவைத் தரும்__
+செயல் kOral_qIrvu(vivarawkaL) {
+    izappu_maqippu = புலம்_அல்லது(vivarawkaL, "izappu", 0);
+    kAppIttuq_qokY = புலம்_அல்லது(vivarawkaL, "kAppItu", 0);
+    uNmY_maqippu = புலம்_அல்லது(vivarawkaL, "uNmY_maqippu", 0);
+    kazivu = புலம்_அல்லது(vivarawkaL, "kazivu", 0);
+    pawkERpu = புலம்_அல்லது(vivarawkaL, "pawkERpu", 0);
+    ut_varampu = புலம்_அல்லது(vivarawkaL, "ut_varampu", 0);
 
-    சராசரிக்குப்_பின் = சராசரி_விதி(இழப்பு_மதிப்பு, காப்பீட்டுத்_தொகை, உண்மை_மதிப்பு);
-    கழிவுக்குப்_பின்னது = கழிவுக்குப்_பின்(சராசரிக்குப்_பின், கழிவு);
+    carAcarikkup_piZ = carAcari_viqi(izappu_maqippu, kAppIttuq_qokY, uNmY_maqippu);
+    kazivukkup_piZZaqu = kazivukkup_piZ(carAcarikkup_piZ, kazivu);
 
-    பங்கேற்புத்_தொகை = வட்டமிடு(சதவீதம்(கழிவுக்குப்_பின்னது, பங்கேற்பு), 2);
-    பங்கிற்குப்_பின் = கழிவுக்குப்_பின்னது - பங்கேற்புத்_தொகை;
+    pawkERpuq_qokY = வட்டமிடு(caqavIqam(kazivukkup_piZZaqu, pawkERpu), 2);
+    pawkiRkup_piZ = kazivukkup_piZZaqu - pawkERpuq_qokY;
 
-    வரம்பிற்குப்_பின் = பங்கிற்குப்_பின்;
-    (உட்_வரம்பு > 0 மற்றும் வரம்பிற்குப்_பின் > உட்_வரம்பு) எனில் {
-        வரம்பிற்குப்_பின் = உட்_வரம்பு;
+    varampiRkup_piZ = pawkiRkup_piZ;
+    (ut_varampu > 0 மற்றும் varampiRkup_piZ > ut_varampu) எனில் {
+        varampiRkup_piZ = ut_varampu;
     }
 
     // __Indemnity: the sum insured is a ceiling and not a target. Nothing above__
     // __it is payable however the arithmetic came out.__
-    செலுத்தத்தக்கது = வரம்பிற்குப்_பின்;
-    (காப்பீட்டுத்_தொகை > 0 மற்றும் செலுத்தத்தக்கது > காப்பீட்டுத்_தொகை) எனில் {
-        செலுத்தத்தக்கது = காப்பீட்டுத்_தொகை;
+    celuqqaqqakkaqu = varampiRkup_piZ;
+    (kAppIttuq_qokY > 0 மற்றும் celuqqaqqakkaqu > kAppIttuq_qokY) எனில் {
+        celuqqaqqakkaqu = kAppIttuq_qokY;
     }
-    (செலுத்தத்தக்கது < 0) எனில் { செலுத்தத்தக்கது = 0; }
+    (celuqqaqqakkaqu < 0) எனில் { celuqqaqqakkaqu = 0; }
 
-    திரும்பு {"இழப்பு": வட்டமிடு(இழப்பு_மதிப்பு, 2),
-              "சராசரிக்குப்_பின்": சராசரிக்குப்_பின்,
-              "கழிவு": வட்டமிடு(கழிவு, 2),
-              "பங்கேற்பு": பங்கேற்புத்_தொகை,
-              "செலுத்தத்தக்கது": வட்டமிடு(செலுத்தத்தக்கது, 2),
-              "குறை_காப்பீடா": காப்பீட்டுத்_தொகை < உண்மை_மதிப்பு
-                                 மற்றும் உண்மை_மதிப்பு > 0};
+    திரும்பு {"izappu": வட்டமிடு(izappu_maqippu, 2),
+              "carAcarikkup_piZ": carAcarikkup_piZ,
+              "kazivu": வட்டமிடு(kazivu, 2),
+              "pawkERpu": pawkERpuq_qokY,
+              "celuqqaqqakkaqu": வட்டமிடு(celuqqaqqakkaqu, 2),
+              "kuRY_kAppItA": kAppIttuq_qokY < uNmY_maqippu
+                                 மற்றும் uNmY_maqippu > 0};
 }
 
 // __--- no-claim bonus -------------------------------------------------------__
 //
-// கோரல்_இல்லா_சலுகை(ஆண்டு_முனைமம், தொடர்_ஆண்டுகள், படிகள்)
+// __kOral_illA_calukY(ஆண்டு_முனைமம், தொடர்_ஆண்டுகள், படிகள்)__
 //
 // __The discount for a claim-free record steps up with each year and stops at a__
 // __maximum. Both the steps and the cap are policy terms, so படிகள் is an array__
 // __of {"ஆண்டு": n, "விகிதம்": r} ordered by year.__
-// கோரல்_இல்லா_சலுகை(ஆண்டு_முனைமம், தொடர்_ஆண்டுகள், படிகள்) — கோரல் இல்லாத ஆண்டுகளுக்கான சலுகை
-செயல் கோரல்_இல்லா_சலுகை(ஆண்டு_முனைமம், தொடர்_ஆண்டுகள், படிகள்) {
-    பொருந்தும்_விகிதம் = 0;
-    ஒவ்வொரு ஒரு_படி இல் படிகள் {
-        (தொடர்_ஆண்டுகள் >= ஒரு_படி["ஆண்டு"]) எனில் {
-            பொருந்தும்_விகிதம் = ஒரு_படி["விகிதம்"];
+// __kOral_illA_calukY(ஆண்டு_முனைமம், தொடர்_ஆண்டுகள், படிகள்) — கோரல் இல்லாத ஆண்டுகளுக்கான சலுகை__
+செயல் kOral_illA_calukY(ANtu_muZYmam, qotar_ANtukaL, patikaL) {
+    porunqum_vikiqam = 0;
+    ஒவ்வொரு oru_pati இல் patikaL {
+        (qotar_ANtukaL >= oru_pati["ANtu"]) எனில் {
+            porunqum_vikiqam = oru_pati["vikiqam"];
         }
     }
-    திரும்பு {"விகிதம்": பொருந்தும்_விகிதம்,
-              "சலுகை": வட்டமிடு(சதவீதம்(ஆண்டு_முனைமம், பொருந்தும்_விகிதம்), 2),
-              "செலுத்த": வட்டமிடு(ஆண்டு_முனைமம்
-                                    - சதவீதம்(ஆண்டு_முனைமம், பொருந்தும்_விகிதம்), 2)};
+    திரும்பு {"vikiqam": porunqum_vikiqam,
+              "calukY": வட்டமிடு(caqavIqam(ANtu_muZYmam, porunqum_vikiqam), 2),
+              "celuqqa": வட்டமிடு(ANtu_muZYmam
+                                    - caqavIqam(ANtu_muZYmam, porunqum_vikiqam), 2)};
 }
 
 // __--- outstanding claims ---------------------------------------------------__
 //
 // __நிலுவைக்_கோரல்கள்(கோரல்கள்) — what is reported and not yet paid__
-// நிலுவைக்_கோரல்கள்(கோரல்கள்) — தெரிவிக்கப்பட்டு இன்னும் தீர்க்கப்படாதவை
+// __niluvYk_kOralkaL(கோரல்கள்) — தெரிவிக்கப்பட்டு இன்னும் தீர்க்கப்படாதவை__
 //
 // __An insurer's largest liability is claims it knows about and has not settled.__
 // __Summing them is arithmetic; deciding what to reserve for claims not yet__
 // __reported is actuarial and is not here.__
-செயல் நிலுவைக்_கோரல்கள்(கோரல்கள்) {
-    கூட்டல் = 0;
-    எண்ணிக்கை = 0;
-    ஒவ்வொரு ஒரு_கோரல் இல் கோரல்கள் {
-        (புலம்_அல்லது(ஒரு_கோரல், "தீர்ந்ததா", பொய்) == பொய்) எனில் {
-            கூட்டல் = கூட்டல் + புலம்_அல்லது(ஒரு_கோரல், "மதிப்பிடப்பட்டது", 0);
-            எண்ணிக்கை = எண்ணிக்கை + 1;
+செயல் niluvYk_kOralkaL(kOralkaL) {
+    kUttal = 0;
+    eNNikkY = 0;
+    ஒவ்வொரு oru_kOral இல் kOralkaL {
+        (புலம்_அல்லது(oru_kOral, "qIrnqaqA", பொய்) == பொய்) எனில் {
+            kUttal = kUttal + புலம்_அல்லது(oru_kOral, "maqippitappattaqu", 0);
+            eNNikkY = eNNikkY + 1;
         }
     }
-    திரும்பு {"எண்ணிக்கை": எண்ணிக்கை, "மொத்தம்": வட்டமிடு(கூட்டல், 2)};
+    திரும்பு {"eNNikkY": eNNikkY, "moqqam": வட்டமிடு(kUttal, 2)};
 }

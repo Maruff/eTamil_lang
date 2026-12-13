@@ -9,49 +9,49 @@
 // __இரட்டி(எண் எ) எண் — double a number__
 //
 // __The example's worked case: a named function that is then held in a variable and called through it. Trivial on purpose — what is being shown is that a செயல் is a value, not what this one computes.__
-செயல் இரட்டி(எண் எ) எண் { திரும்பு எ * 2; }
+செயல் iratti(eN e) எண் { திரும்பு e * 2; }
 
 // __A named function, held and called through a variable__
-மாற்று = இரட்டி;
-அச்சு "மாற்று(21) = " & மாற்று(21);
-அச்சு "அது: " & மாற்று;
+mARRu = iratti;
+அச்சு "மாற்று(21) = " & mARRu(21);
+அச்சு "அது: " & mARRu;
 
 // __Higher-order functions: map, filter and fold, from the standard library.__
 // __Each takes the rule it applies as a செயல்.__
 இறக்கு "../../nUlakam/atippatY/aNi.qmz";
 
-விலைகள் = [1200, 450, 3100, 80, 999];
-அச்சு "இரட்டிப்பு: " & ஒவ்வொன்றுக்கும்(விலைகள், இரட்டி);
+vilYkaL = [1200, 450, 3100, 80, 999];
+அச்சு "இரட்டிப்பு: " & ovvoZRukkum(vilYkaL, iratti);
 
 // __Anonymous functions, written where a value goes__
-பெரியவை = வடிகட்டு(விலைகள், செயல்(எ) { திரும்பு எ >= 1000; });
-அச்சு "1000 க்கு மேல்: " & பெரியவை;
-அச்சு "மொத்தம்: " & மடி(விலைகள், 0, செயல்(அ, ஆ) { திரும்பு அ + ஆ; });
+periyavY = vatikattu(vilYkaL, செயல்(e) { திரும்பு e >= 1000; });
+அச்சு "1000 க்கு மேல்: " & periyavY;
+அச்சு "மொத்தம்: " & mati(vilYkaL, 0, செயல்(a, A) { திரும்பு a + A; });
 
 // __A builtin is a value too__
-அச்சு "நீளங்கள்: " & ஒவ்வொன்றுக்கும்(["வரி", "கணக்கு"], நீளம்);
+அச்சு "நீளங்கள்: " & ovvoZRukkum(["வரி", "கணக்கு"], nILam);
 
 // __A function that makes functions: each one carries its own rate__
-செயல் வரி_விதி(வீதம்) செயல் {
-    திரும்பு செயல்(தொகை) { திரும்பு தொகை * வீதம்; };
+செயல் vari_viqi(vIqam) செயல் {
+    திரும்பு செயல்(qokY) { திரும்பு qokY * vIqam; };
 }
-ஜிஎஸ்டி = வரி_விதி(18%);
-டிடிஎஸ் = வரி_விதி(10%);
-அச்சு "ஜிஎஸ்டி(5000) = " & ஜிஎஸ்டி(5000);
-அச்சு "டிடிஎஸ்(5000) = " & டிடிஎஸ்(5000);
+jiesti = vari_viqi(18%);
+tities = vari_viqi(10%);
+அச்சு "ஜிஎஸ்டி(5000) = " & jiesti(5000);
+அச்சு "டிடிஎஸ்(5000) = " & tities(5000);
 
 // __A capture is a copy, taken when the function was made__
-செயல் பிடிப்பு_சோதனை() {
-    அளவு = 1;
-    பார் = செயல்() { திரும்பு அளவு; };
-    அளவு = 2;
-    திரும்பு பார்();
+செயல் pitippu_cOqaZY() {
+    aLavu = 1;
+    pAr = செயல்() { திரும்பு aLavu; };
+    aLavu = 2;
+    திரும்பு pAr();
 }
-அச்சு "பிடிக்கப்பட்ட மதிப்பு: " & பிடிப்பு_சோதனை();
+அச்சு "பிடிக்கப்பட்ட மதிப்பு: " & pitippu_cOqaZY();
 
 // __Functions kept in data, and called straight out of it__
-விதிகள் = [இரட்டி, செயல்(எ) { திரும்பு எ + 1; }];
-அச்சு "விதிகள்[1](9) = " & விதிகள்[1](9);
-கருவிகள் = {முழுமை: செயல்(எ) { திரும்பு வட்டமிடு(எ, 0); }};
-அச்சு "கருவிகள்.முழுமை(2.6) = " & கருவிகள்.முழுமை(2.6);
-அச்சு "வரி_விதி(5%)(200) = " & வரி_விதி(5%)(200);
+viqikaL = [iratti, செயல்(e) { திரும்பு e + 1; }];
+அச்சு "விதிகள்[1](9) = " & viqikaL[1](9);
+karuvikaL = {muzumY: செயல்(e) { திரும்பு வட்டமிடு(e, 0); }};
+அச்சு "கருவிகள்.முழுமை(2.6) = " & karuvikaL.muzumY(2.6);
+அச்சு "வரி_விதி(5%)(200) = " & vari_viqi(5%)(200);

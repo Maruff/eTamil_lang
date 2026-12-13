@@ -5,22 +5,22 @@
 
 இறக்கு "../vAkkuRuqi.qmz";
 
-நழுவியது_ஒன்று = வாக்குறுதி_ஆக்கு("வா-601", "2026-10-15", "2026-11-30", "நழுவியது", "");
+nazuviyaqu_oZRu = vAkkuRuqi_Akku("வா-601", "2026-10-15", "2026-11-30", "நழுவியது", "");
 
 // __Untold before the target is not late yet; untold on it is.__
 // இலக்குக்கு முன் தாமதமல்ல; இலக்கு நாளன்றும் தெரிவிக்காவிடில் தாமதம்
-அச்சு அறிவிப்பு_தாமதமா(நழுவியது_ஒன்று, "2026-10-14");
-அச்சு அறிவிப்பு_தாமதமா(நழுவியது_ஒன்று, "2026-10-15");
+அச்சு aRivippu_qAmaqamA(nazuviyaqu_oZRu, "2026-10-14");
+அச்சு aRivippu_qAmaqamA(nazuviyaqu_oZRu, "2026-10-15");
 
 // __Told on the target day itself counts as in time.__
 // இலக்கு நாளன்றே தெரிவித்தால் உரிய நேரத்தில் தெரிவித்ததாகும்
-அச்சு அறிவிப்பு_தாமதமா(தெரிவித்ததாகப்_பதி(நழுவியது_ஒன்று, "2026-10-15"), "2026-12-01");
+அச்சு aRivippu_qAmaqamA(qeriviqqaqAkap_paqi(nazuviyaqu_oZRu, "2026-10-15"), "2026-12-01");
 
 // __Told a day after is late, and stays late: the answer no longer depends on__
 // __today, because the evidence is the date they were told.__
 // மறுநாள் தெரிவித்தால் தாமதம்; அது என்றும் மாறாது
-அச்சு அறிவிப்பு_தாமதமா(தெரிவித்ததாகப்_பதி(நழுவியது_ஒன்று, "2026-10-16"), "2027-06-01");
+அச்சு aRivippu_qAmaqamA(qeriviqqaqAkap_paqi(nazuviyaqu_oZRu, "2026-10-16"), "2027-06-01");
 
 // __Only slipped commitments can be late in notice.__
 // நழுவியவற்றுக்கு மட்டுமே அறிவிப்புத் தாமதம் உண்டு
-அச்சு அறிவிப்பு_தாமதமா(வாக்குறுதி_ஆக்கு("வா-602", "2026-10-15", "", "கட்டுமானத்தில்", ""), "2026-10-20");
+அச்சு aRivippu_qAmaqamA(vAkkuRuqi_Akku("வா-602", "2026-10-15", "", "கட்டுமானத்தில்", ""), "2026-10-20");

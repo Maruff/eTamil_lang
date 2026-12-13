@@ -17,10 +17,10 @@
 இறக்கு "../urYyAkkam.qmz";
 இறக்கு "../utpoqippu.qmz";
 
-மேற்கோள்கள் = [மேற்கோள்_ஆக்கு("paNam — காசு", "பைசாவாகவே வைக்கப்படுகிறது."),
-                மேற்கோள்_ஆக்கு("vatti — வட்டி", "நாட்களில் எண்ணப்படுகிறது.")];
+mERkOLkaL = [mERkOL_Akku("paNam — காசு", "பைசாவாகவே வைக்கப்படுகிறது."),
+                mERkOL_Akku("vatti — வட்டி", "நாட்களில் எண்ணப்படுகிறது.")];
 
 // __Numbered, so a model can cite [1] and a reader can find it. Only the first__
 // __few are used however many are passed in.__
-// எண்ணிடப்பட்டவை; மாதிரி [1] என்று குறிப்பிடலாம்
-அச்சு பின்புலம்_ஆக்கு(மேற்கோள்கள்);
+// __எண்ணிடப்பட்டவை; mAqiri [1] என்று குறிப்பிடலாம்__
+அச்சு piZpulam_Akku(mERkOLkaL);

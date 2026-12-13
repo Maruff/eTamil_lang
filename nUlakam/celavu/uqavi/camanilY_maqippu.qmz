@@ -15,5 +15,5 @@
 // __For a business that thinks in turnover rather than in units, and for one__
 // __selling a mix where a unit is not a meaningful thing.__
 // வருவாயில் சிந்திக்கும் நிறுவனங்களுக்கு
-அச்சு மதிப்பு(சமநிலை_மதிப்பு(150000, 500, 300));
-அச்சு தவறா(சமநிலை_மதிப்பு(150000, 300, 300));
+அச்சு மதிப்பு(camanilY_maqippu(150000, 500, 300));
+அச்சு தவறா(camanilY_maqippu(150000, 300, 300));

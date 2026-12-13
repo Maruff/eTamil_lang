@@ -15,5 +15,5 @@
 // __Maintenance, stores, the canteen. Real costs that serve production without__
 // __making anything, and the whole of mILpakirvu exists to get them somewhere.__
 // ஒன்றும் உற்பத்தி செய்யாமல் உற்பத்திக்குச் சேவை செய்யும் உண்மைச் செலவுகள்
-அச்சு வகை_சேவைத்துறை();
-அச்சு உற்பத்தி_நிலையமா(மதிப்பு(நிலையம்_ஆக்கு("S1", "பராமரிப்பு", வகை_சேவைத்துறை())));
+அச்சு vakY_cEvYqquRY();
+அச்சு uRpaqqi_nilYyamA(மதிப்பு(nilYyam_Akku("S1", "பராமரிப்பு", vakY_cEvYqquRY())));

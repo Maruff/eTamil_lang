@@ -8,9 +8,9 @@
 இறக்கு "../poruL.qmz";
 இறக்கு "../kaNiqam.qmz";
 
-அச்சு சிறியது(3, 8);
+அச்சு ciRiyaqu(3, 8);
 
 // __Clamping a claim to the sum insured is the same call.__
 // கோரலைக் காப்பீட்டுத் தொகைக்குள் அடக்குவதும் இதே அழைப்பே
-கோரல் = 90000;
-அச்சு சிறியது(கோரல், 50000);
+kOral = 90000;
+அச்சு ciRiyaqu(kOral, 50000);

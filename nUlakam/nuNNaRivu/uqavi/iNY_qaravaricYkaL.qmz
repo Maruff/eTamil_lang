@@ -17,18 +17,18 @@
 இறக்கு "../urYyAkkam.qmz";
 இறக்கு "../utpoqippu.qmz";
 
-சொல்_தேடல் = [{"குறி": "a", "மதிப்பெண்": 9.1},
-               {"குறி": "b", "மதிப்பெண்": 4.0}];
-பொருள்_தேடல் = [{"குறி": "b", "மதிப்பெண்": 0.82},
-                 {"குறி": "c", "மதிப்பெண்": 0.71}];
+vArqqY_qEtal = [{"kuRi": "a", "maqippeN": 9.1},
+               {"kuRi": "b", "maqippeN": 4.0}];
+poruL_qEtal = [{"kuRi": "b", "maqippeN": 0.82},
+                 {"kuRi": "c", "maqippeN": 0.71}];
 
 // __A document both retrievers found rises above one that only a single__
 // __retriever ranked first — which is the whole point of fusing rather than__
 // __picking.__
 // இரு தேடிகளும் கண்டறிந்த ஆவணம் மேலே வரும்
-இணைந்தது = இணை_தரவரிசைகள்([சொல்_தேடல், பொருள்_தேடல்], [1, 1]);
-ஒவ்வொரு ஒன்று இல் இணைந்தது { அச்சு ஒன்று["குறி"]; }
+iNYnqaqu = iNY_qaravaricYkaL([vArqqY_qEtal, poruL_qEtal], [1, 1]);
+ஒவ்வொரு oZRu இல் iNYnqaqu { அச்சு oZRu["kuRi"]; }
 
 // __Everything either retriever found is in the result.__
 // ஏதேனும் ஒரு தேடி கண்டறிந்த அனைத்தும் விடையில் உள்ளன
-அச்சு நீளம்(இணைந்தது);
+அச்சு நீளம்(iNYnqaqu);

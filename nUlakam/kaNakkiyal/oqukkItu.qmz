@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Mohammed Maruff (Esan Maruff) <esan@etamil.in>
-// __nUlakam/kaNakkiyal/oqukkItu.qmz — ஒதுக்கீடு (assignment / clearing)__
+// __nUlakam/kaNakkiyal/oqukkItu.qmz — oqukkItu (assignment / clearing)__
 // ஒதுக்கீடும் நிலுவைத் தீர்வும்
 //
 // __A receipt is assigned against the invoices it settles. Until it is, an__
@@ -14,151 +14,151 @@
 இறக்கு "kAlam.qmz";
 இறக்கு "../atippatY/kaNiqam.qmz";
 
-// ஒதுக்கீடு_ஆக்கு(மூல_எண், இலக்கு_எண், தொகை)
+// __oqukkItu_Akku(மூல_எண், இலக்கு_எண், தொகை)__
 //   __மூல_எண்   — the clearing transaction (a receipt or payment)__
 //   __இலக்கு_எண் — the transaction being cleared (an invoice or bill)__
-// ஒதுக்கீடு_ஆக்கு(மூல_எண், இலக்கு_எண், தொகை) — ஒரு பரிவர்த்தனையை இன்னொன்றுக்கு எதிராக ஒதுக்கும் பதிவு
-செயல் ஒதுக்கீடு_ஆக்கு(மூல_எண், இலக்கு_எண், தொகை_மதிப்பு) {
+// __oqukkItu_Akku(மூல_எண், இலக்கு_எண், தொகை) — ஒரு பரிவர்த்தனையை இன்னொன்றுக்கு எதிராக ஒதுக்கும் பதிவு__
+செயல் oqukkItu_Akku(mUla_eN, ilakku_eN, qokY_maqippu) {
     திரும்பு {
-        மூல_எண்: மூல_எண்,
-        இலக்கு_எண்: இலக்கு_எண்,
-        தொகை_மதிப்பு: தொகை_மதிப்பு
+        mUla_eN: mUla_eN,
+        ilakku_eN: ilakku_eN,
+        qokY_maqippu: qokY_maqippu
     };
 }
 
-// ஒதுக்கப்பட்ட_மொத்தம்(ஒதுக்கீடுகள், பரிவர்த்தனை_எண்)
+// __oqukkappatta_moqqam(ஒதுக்கீடுகள், பரிவர்த்தனை_எண்)__
 // __How much has been cleared against a transaction so far.__
-// ஒதுக்கப்பட்ட_மொத்தம்(ஒதுக்கீடுகள், பரிவர்த்தனை_எண்) — இப்பரிவர்த்தனைக்கு ஒதுக்கப்பட்ட மொத்தம்
-செயல் ஒதுக்கப்பட்ட_மொத்தம்(ஒதுக்கீடுகள், பரிவர்த்தனை_எண்) {
-    மொத்தம் = 0;
-    ஒவ்வொரு ஒன்று இல் ஒதுக்கீடுகள் {
-        (ஒன்று.இலக்கு_எண் == பரிவர்த்தனை_எண்) எனில் {
-            மொத்தம் = மொத்தம் + ஒன்று.தொகை_மதிப்பு;
+// __oqukkappatta_moqqam(ஒதுக்கீடுகள், பரிவர்த்தனை_எண்) — இப்பரிவர்த்தனைக்கு ஒதுக்கப்பட்ட மொத்தம்__
+செயல் oqukkappatta_moqqam(oqukkItukaL, parivarqqaZY_eN) {
+    moqqam = 0;
+    ஒவ்வொரு oZRu இல் oqukkItukaL {
+        (oZRu.ilakku_eN == parivarqqaZY_eN) எனில் {
+            moqqam = moqqam + oZRu.qokY_maqippu;
         }
     }
-    திரும்பு மொத்தம்;
+    திரும்பு moqqam;
 }
 
-// பயன்படுத்தப்பட்டது(ஒதுக்கீடுகள், மூல_எண்)
+// __payaZpatuqqappattaqu(ஒதுக்கீடுகள், மூல_எண்)__
 // __How much of a receipt has already been spread over invoices.__
-// பயன்படுத்தப்பட்டது(ஒதுக்கீடுகள், மூல_எண்) — இம்மூலத்திலிருந்து பயன்படுத்தப்பட்டது
-செயல் பயன்படுத்தப்பட்டது(ஒதுக்கீடுகள், மூல_எண்) {
-    மொத்தம் = 0;
-    ஒவ்வொரு ஒன்று இல் ஒதுக்கீடுகள் {
-        (ஒன்று.மூல_எண் == மூல_எண்) எனில் {
-            மொத்தம் = மொத்தம் + ஒன்று.தொகை_மதிப்பு;
+// __payaZpatuqqappattaqu(ஒதுக்கீடுகள், மூல_எண்) — இம்மூலத்திலிருந்து payaZpatuqqappattaqu__
+செயல் payaZpatuqqappattaqu(oqukkItukaL, mUla_eN) {
+    moqqam = 0;
+    ஒவ்வொரு oZRu இல் oqukkItukaL {
+        (oZRu.mUla_eN == mUla_eN) எனில் {
+            moqqam = moqqam + oZRu.qokY_maqippu;
         }
     }
-    திரும்பு மொத்தம்;
+    திரும்பு moqqam;
 }
 
-// நிலுவைத்_தொகை(பேரேடு, ஒதுக்கீடுகள், பரிவர்த்தனை_எண், கணக்கு, வகை)
+// __niluvYq_qokY(பேரேடு, ஒதுக்கீடுகள், பரிவர்த்தனை_எண், கணக்கு, வகை)__
 // __What is still owed on one transaction.__
-// நிலுவைத்_தொகை(பேரேடு, ஒதுக்கீடுகள், பரிவர்த்தனை_எண், கணக்கு, வகை) — இன்னும் நிலுவையில் உள்ள தொகை
-செயல் நிலுவைத்_தொகை(பேரேடு, ஒதுக்கீடுகள், பரிவர்த்தனை_எண்,
-                      கணக்கு_குறி, கணக்கு_வகை) {
-    மொத்தம் = பரிவர்த்தனை_தொகை(பேரேடு, பரிவர்த்தனை_எண், கணக்கு_குறி, கணக்கு_வகை);
-    திரும்பு மொத்தம் - ஒதுக்கப்பட்ட_மொத்தம்(ஒதுக்கீடுகள், பரிவர்த்தனை_எண்);
+// __niluvYq_qokY(பேரேடு, ஒதுக்கீடுகள், பரிவர்த்தனை_எண், கணக்கு, வகை) — இன்னும் நிலுவையில் உள்ள தொகை__
+செயல் niluvYq_qokY(pErEtu, oqukkItukaL, parivarqqaZY_eN,
+                      kaNakku_kuRi, kaNakku_vakY) {
+    moqqam = parivarqqaZY_qokY(pErEtu, parivarqqaZY_eN, kaNakku_kuRi, kaNakku_vakY);
+    திரும்பு moqqam - oqukkappatta_moqqam(oqukkItukaL, parivarqqaZY_eN);
 }
 
 // __ஒதுக்கு(...) — clear one transaction against another, or refuse__
-// ஒதுக்கு(பேரேடு, ஒதுக்கீடுகள், மூல_எண், இலக்கு_எண், கணக்கு, வகை) — ஒன்றை இன்னொன்றுக்கு எதிராகத் தீர்க்கும், அல்லது மறுக்கும்
+// __oqukku(பேரேடு, ஒதுக்கீடுகள், மூல_எண், இலக்கு_எண், கணக்கு, வகை) — ஒன்றை இன்னொன்றுக்கு எதிராகத் தீர்க்கும், அல்லது மறுக்கும்__
 //
 // __Two things are checked, and both are real accounting errors rather than__
 // __programming mistakes: you cannot clear more than the invoice is worth, and__
 // __you cannot spread a receipt further than the receipt itself.__
-செயல் ஒதுக்கு(ஒதுக்கீடுகள், பேரேடு, மூல_எண், இலக்கு_எண்,
-               தொகை_மதிப்பு, கணக்கு_குறி, கணக்கு_வகை) {
-    (தொகை_மதிப்பு <= 0) எனில் {
+செயல் oqukku(oqukkItukaL, pErEtu, mUla_eN, ilakku_eN,
+               qokY_maqippu, kaNakku_kuRi, kaNakku_vakY) {
+    (qokY_maqippu <= 0) எனில் {
         திரும்பு தவறு("ஒதுக்கீடு நேர்மறையாக இருக்க வேண்டும்");
     }
 
-    மீதம் = நிலுவைத்_தொகை(பேரேடு, ஒதுக்கீடுகள், இலக்கு_எண்,
-                            கணக்கு_குறி, கணக்கு_வகை);
-    (தொகை_மதிப்பு > மீதம்) எனில் {
-        திரும்பு தவறு("நிலுவைக்கு மேல் ஒதுக்க முடியாது: " & இலக்கு_எண்
-                      & " நிலுவை " & மீதம் & ", கேட்டது " & தொகை_மதிப்பு);
+    mIqam = niluvYq_qokY(pErEtu, oqukkItukaL, ilakku_eN,
+                            kaNakku_kuRi, kaNakku_vakY);
+    (qokY_maqippu > mIqam) எனில் {
+        திரும்பு தவறு("நிலுவைக்கு மேல் ஒதுக்க முடியாது: " & ilakku_eN
+                      & " நிலுவை " & mIqam & ", கேட்டது " & qokY_maqippu);
     }
 
-    மூலத்_தொகை = முழுமதிப்பு(
-        பரிவர்த்தனை_தொகை(பேரேடு, மூல_எண், கணக்கு_குறி, கணக்கு_வகை));
-    ஏற்கனவே = பயன்படுத்தப்பட்டது(ஒதுக்கீடுகள், மூல_எண்);
-    (ஏற்கனவே + தொகை_மதிப்பு > மூலத்_தொகை) எனில் {
-        திரும்பு தவறு("பணத்திற்கு மேல் ஒதுக்க முடியாது: " & மூல_எண்
-                      & " தொகை " & மூலத்_தொகை
-                      & ", ஏற்கனவே " & ஏற்கனவே);
+    mUlaq_qokY = muzumaqippu(
+        parivarqqaZY_qokY(pErEtu, mUla_eN, kaNakku_kuRi, kaNakku_vakY));
+    ERkaZavE = payaZpatuqqappattaqu(oqukkItukaL, mUla_eN);
+    (ERkaZavE + qokY_maqippu > mUlaq_qokY) எனில் {
+        திரும்பு தவறு("பணத்திற்கு மேல் ஒதுக்க முடியாது: " & mUla_eN
+                      & " தொகை " & mUlaq_qokY
+                      & ", ஏற்கனவே " & ERkaZavE);
     }
 
-    திரும்பு சரி(இணை(ஒதுக்கீடுகள்,
-        ஒதுக்கீடு_ஆக்கு(மூல_எண், இலக்கு_எண், தொகை_மதிப்பு)));
+    திரும்பு சரி(இணை(oqukkItukaL,
+        oqukkItu_Akku(mUla_eN, ilakku_eN, qokY_maqippu)));
 }
 
 // __நிலுவைப்_பட்டியல்(...) — every transaction on an account still owing__
-// நிலுவைப்_பட்டியல்(பேரேடு, ஒதுக்கீடுகள், கணக்கு, வகை) — ஒரு கணக்கில் இன்னும் நிலுவையில் உள்ளவை
-செயல் நிலுவைப்_பட்டியல்(பேரேடு, ஒதுக்கீடுகள், கணக்கு_குறி, கணக்கு_வகை) {
-    விடை = [];
-    ஒவ்வொரு ஒரு_எண் இல் பரிவர்த்தனை_எண்கள்(பேரேடு, கணக்கு_குறி) {
-        மீதம் = நிலுவைத்_தொகை(பேரேடு, ஒதுக்கீடுகள், ஒரு_எண், கணக்கு_குறி, கணக்கு_வகை);
-        (மீதம் > 0) எனில் {
-            நாள் = மதிப்பு(பரிவர்த்தனை_நாள்(பேரேடு, ஒரு_எண்));
-            விடை = இணை(விடை, {
-                பரிவர்த்தனை_எண்: ஒரு_எண்,
-                நாள்: நாள்,
-                நிலுவை: மீதம்
+// __niluvYp_pattiyal(பேரேடு, ஒதுக்கீடுகள், கணக்கு, வகை) — ஒரு கணக்கில் இன்னும் நிலுவையில் உள்ளவை__
+செயல் niluvYp_pattiyal(pErEtu, oqukkItukaL, kaNakku_kuRi, kaNakku_vakY) {
+    vitY = [];
+    ஒவ்வொரு oru_eN இல் parivarqqaZY_eNkaL(pErEtu, kaNakku_kuRi) {
+        mIqam = niluvYq_qokY(pErEtu, oqukkItukaL, oru_eN, kaNakku_kuRi, kaNakku_vakY);
+        (mIqam > 0) எனில் {
+            nAL = மதிப்பு(parivarqqaZY_nAL(pErEtu, oru_eN));
+            vitY = இணை(vitY, {
+                parivarqqaZY_eN: oru_eN,
+                nAL: nAL,
+                niluvY: mIqam
             });
         }
     }
-    திரும்பு விடை;
+    திரும்பு vitY;
 }
 
 // __வயது_அட்டவணை(...) — an ageing schedule__
-// வயது_அட்டவணை(பேரேடு, ஒதுக்கீடுகள், கணக்கு, வகை, நாள், படிகள்) — நிலுவைகளின் வயது அட்டவணை
+// __vayaqu_attavaNY(பேரேடு, ஒதுக்கீடுகள், கணக்கு, வகை, நாள், படிகள்) — நிலுவைகளின் வயது அட்டவணை__
 //
 // __Buckets follow the usual receivables convention. இன்று is passed in__
 // __rather than read from the clock so a report can be reproduced.__
-செயல் வயது_அட்டவணை(பேரேடு, ஒதுக்கீடுகள், கணக்கு_குறி, கணக்கு_வகை, அன்றைய_நாள்) {
-    நடப்பு = 0;
-    முப்பது = 0;
-    அறுபது = 0;
-    தொண்ணூறு = 0;
-    மேலும் = 0;
+செயல் vayaqu_attavaNY(pErEtu, oqukkItukaL, kaNakku_kuRi, kaNakku_vakY, aZRYya_nAL) {
+    natappu = 0;
+    muppaqu = 0;
+    aRupaqu = 0;
+    qoNNURu = 0;
+    mElum = 0;
 
-    ஒவ்வொரு உருப்படி இல் நிலுவைப்_பட்டியல்(பேரேடு, ஒதுக்கீடுகள்,
-                                              கணக்கு_குறி, கணக்கு_வகை) {
-        வயது = நாள்_வேறுபாடு(உருப்படி.நாள், அன்றைய_நாள்);
-        (வயது <= 30) எனில் { நடப்பு = நடப்பு + உருப்படி.நிலுவை; }
+    ஒவ்வொரு uruppati இல் niluvYp_pattiyal(pErEtu, oqukkItukaL,
+                                              kaNakku_kuRi, kaNakku_vakY) {
+        vayaqu = நாள்_வேறுபாடு(uruppati.nAL, aZRYya_nAL);
+        (vayaqu <= 30) எனில் { natappu = natappu + uruppati.niluvY; }
         இன்றேல் {
-            (வயது <= 60) எனில் { முப்பது = முப்பது + உருப்படி.நிலுவை; }
+            (vayaqu <= 60) எனில் { muppaqu = muppaqu + uruppati.niluvY; }
             இன்றேல் {
-                (வயது <= 90) எனில் { அறுபது = அறுபது + உருப்படி.நிலுவை; }
+                (vayaqu <= 90) எனில் { aRupaqu = aRupaqu + uruppati.niluvY; }
                 இன்றேல் {
-                    (வயது <= 120) எனில் { தொண்ணூறு = தொண்ணூறு + உருப்படி.நிலுவை; }
-                    இன்றேல் { மேலும் = மேலும் + உருப்படி.நிலுவை; }
+                    (vayaqu <= 120) எனில் { qoNNURu = qoNNURu + uruppati.niluvY; }
+                    இன்றேல் { mElum = mElum + uruppati.niluvY; }
                 }
             }
         }
     }
 
     திரும்பு {
-        நடப்பு: நடப்பு,
-        முப்பது: முப்பது,
-        அறுபது: அறுபது,
-        தொண்ணூறு: தொண்ணூறு,
-        மேலும்: மேலும்,
-        மொத்தம்: நடப்பு + முப்பது + அறுபது + தொண்ணூறு + மேலும்
+        natappu: natappu,
+        muppaqu: muppaqu,
+        aRupaqu: aRupaqu,
+        qoNNURu: qoNNURu,
+        mElum: mElum,
+        moqqam: natappu + muppaqu + aRupaqu + qoNNURu + mElum
     };
 }
 
 // __வயது_அட்டவணை_அச்சிடு(அட்டவணை) — print a receivables ageing schedule__
-// வயது_அட்டவணை_அச்சிடு(அட்டவணை) — வயது அட்டவணையை அச்சிடும்
+// __vayaqu_attavaNY_accitu(அட்டவணை) — வயது அட்டவணையை அச்சிடும்__
 //
 // __The standard 30-day buckets, with the total last so it can be checked against the ledger. Printing is kept out of the function that computes the ageing, so the buckets can be tested without asserting on layout.__
-செயல் வயது_அட்டவணை_அச்சிடு(அட்டவணை) {
+செயல் vayaqu_attavaNY_accitu(attavaNY) {
     அச்சு "வயது அட்டவணை";
-    அச்சு "  நடப்பு (0-30)   : " & அட்டவணை.நடப்பு;
-    அச்சு "  31-60           : " & அட்டவணை.முப்பது;
-    அச்சு "  61-90           : " & அட்டவணை.அறுபது;
-    அச்சு "  91-120          : " & அட்டவணை.தொண்ணூறு;
-    அச்சு "  120 மேல்        : " & அட்டவணை.மேலும்;
-    அச்சு "  மொத்த நிலுவை    : " & அட்டவணை.மொத்தம்;
+    அச்சு "  நடப்பு (0-30)   : " & attavaNY.natappu;
+    அச்சு "  31-60           : " & attavaNY.muppaqu;
+    அச்சு "  61-90           : " & attavaNY.aRupaqu;
+    அச்சு "  91-120          : " & attavaNY.qoNNURu;
+    அச்சு "  120 மேல்        : " & attavaNY.mElum;
+    அச்சு "  மொத்த நிலுவை    : " & attavaNY.moqqam;
 }

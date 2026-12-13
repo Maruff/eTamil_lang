@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Mohammed Maruff (Esan Maruff) <esan@etamil.in>
-// __சாதகமா(வேறுபாட்டுத்_தொகை) — is this variance favourable?__
+// __சாதகமா(vERupAttuq_qokY) — is this variance favourable?__
 // இவ்வேறுபாடு சாதகமானதா
 
 இறக்கு "../nilYyam.qmz";
@@ -16,6 +16,6 @@
 // __favourable. Saying it once here means no caller has to remember which__
 // __direction is good news for which figure.__
 // நேர்மறை என்றால் சாதகம்; இது ஒரே இடத்தில் சொல்லப்படுகிறது
-அச்சு சாதகமா(5000);
-அச்சு சாதகமா(0 - 5000);
-அச்சு சாதகமா(0);
+அச்சு cAqakamA(5000);
+அச்சு cAqakamA(0 - 5000);
+அச்சு cAqakamA(0);

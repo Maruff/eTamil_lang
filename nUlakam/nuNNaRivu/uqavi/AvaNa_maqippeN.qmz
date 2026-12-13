@@ -17,13 +17,13 @@
 இறக்கு "../urYyAkkam.qmz";
 இறக்கு "../utpoqippu.qmz";
 
-ஆவணங்கள் = [ஆவணம்_ஆக்கு("vari.md", தேடல்_பதங்கள்("income tax slab rates")),
-              ஆவணம்_ஆக்கு("paNam.md", தேடல்_பதங்கள்("money paise rupees format"))];
-குறியீட்டு = குறியீட்டு_ஆக்கு(ஆவணங்கள்);
-பதங்கள்_தேடல் = தேடல்_பதங்கள்("tax slab");
+AvaNawkaL = [AvaNam_Akku("vari.md", qEtal_paqawkaL("income tax slab rates")),
+              AvaNam_Akku("paNam.md", qEtal_paqawkaL("money paise rupees format"))];
+kuRiyIttu = kuRiyIttu_Akku(AvaNawkaL);
+paqawkaL_qEtal = qEtal_paqawkaL("tax slab");
 
 // __A document that matches scores; one that does not scores nothing at all,__
-// __which is what lets பொருத்தங்கள் drop it rather than rank it last.__
+// __which is what lets poruqqawkaL drop it rather than rank it last.__
 // பொருந்தாத ஆவணத்தின் மதிப்பெண் பூஜ்ஜியமே
-அச்சு ஆவண_மதிப்பெண்(குறியீட்டு, ஆவணங்கள்[0], பதங்கள்_தேடல்) > 0;
-அச்சு ஆவண_மதிப்பெண்(குறியீட்டு, ஆவணங்கள்[1], பதங்கள்_தேடல்);
+அச்சு AvaNa_maqippeN(kuRiyIttu, AvaNawkaL[0], paqawkaL_qEtal) > 0;
+அச்சு AvaNa_maqippeN(kuRiyIttu, AvaNawkaL[1], paqawkaL_qEtal);

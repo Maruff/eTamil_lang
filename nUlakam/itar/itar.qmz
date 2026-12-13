@@ -28,47 +28,47 @@
 // __ஒரு இடர் — one risk__
 // =========================================================================
 //
-// இடர்_ஆக்கு(இடர்க்_குறி, விவரம், நிகழ்தகவு, தாக்கத்_தொகை, இடர்_வகை,
-//             உரிமையாளர்)
+// __itar_Akku(இடர்க்_குறி, விவரம், நிகழ்தகவு, தாக்கத்_தொகை, இடர்_வகை,__
+// __urimYyALar)__
 //
 // __தாக்கத்_தொகை is a **positive magnitude** in both cases, and இடர்_வகை —__
 // __"அச்சுறுத்தல்" or "வாய்ப்பு" — carries the direction. Keeping the sign in__
 // __the kind rather than in the amount means a register can be read without__
 // __knowing which convention its author used, and it makes a threat entered as__
 // __a negative impact obvious instead of silently doubling back to positive.__
-// இடர்_ஆக்கு(இடர்க்_குறி, விவரம், நிகழ்தகவு, தாக்கத்_தொகை, இடர்_வகை, பதிலளிப்பு) — பதிவேட்டில் ஓர் இடரை உருவாக்கும்
-செயல் இடர்_ஆக்கு(இடர்க்_குறி, விவரம், நிகழ்தகவு, தாக்கத்_தொகை, இடர்_வகை,
-                  உரிமையாளர்) {
-    திரும்பு {"குறி": இடர்க்_குறி,
-              "விவரம்": விவரம்,
-              "நிகழ்தகவு": நிகழ்தகவு,
-              "தாக்கம்": தாக்கத்_தொகை,
-              "வகை": இடர்_வகை,
-              "உரிமையாளர்": உரிமையாளர்};
+// __itar_Akku(இடர்க்_குறி, விவரம், நிகழ்தகவு, தாக்கத்_தொகை, இடர்_வகை, பதிலளிப்பு) — பதிவேட்டில் ஓர் இடரை உருவாக்கும்__
+செயல் itar_Akku(itark_kuRi, vivaram, nikazqakavu, qAkkaq_qokY, itar_vakY,
+                  urimYyALar) {
+    திரும்பு {"kuRi": itark_kuRi,
+              "vivaram": vivaram,
+              "nikazqakavu": nikazqakavu,
+              "qAkkam": qAkkaq_qokY,
+              "vakY": itar_vakY,
+              "urimYyALar": urimYyALar};
 }
 
-// இடர்_செல்லுபடியா(ஒரு_இடர்)
+// __itar_cellupatiyA(ஒரு_இடர்)__
 //
 // __A probability outside 0 to 100, a negative impact, or an unknown kind. The__
 // __impact check matters: a threat entered with a negative impact is a threat__
 // __that will be added to the reserve instead of subtracted from it.__
-// இடர்_செல்லுபடியா(ஒரு_இடர்) — இந்த இடர்ப் பதிவு முறையானதா
-செயல் இடர்_செல்லுபடியா(ஒரு_இடர்) {
-    (ஒரு_இடர்["நிகழ்தகவு"] < 0 அல்லது ஒரு_இடர்["நிகழ்தகவு"] > 100) எனில் {
+// __itar_cellupatiyA(ஒரு_இடர்) — இந்த இடர்ப் பதிவு முறையானதா__
+செயல் itar_cellupatiyA(oru_itar) {
+    (oru_itar["nikazqakavu"] < 0 அல்லது oru_itar["nikazqakavu"] > 100) எனில் {
         திரும்பு தவறு("நிகழ்தகவு 0 முதல் 100 வரை இருக்க வேண்டும்  "
                        & "(a probability must be between 0 and 100): "
-                       & சொல்லாக்கு(ஒரு_இடர்["நிகழ்தகவு"]));
+                       & சொல்லாக்கு(oru_itar["nikazqakavu"]));
     }
-    (ஒரு_இடர்["தாக்கம்"] < 0) எனில் {
+    (oru_itar["qAkkam"] < 0) எனில் {
         திரும்பு தவறு("தாக்கம் ஒரு நேர்மறை அளவாக இருக்க வேண்டும்  "
                        & "(impact is a positive magnitude; the direction is "
                        & "carried by the kind, not the sign)");
     }
-    (ஒரு_இடர்["வகை"] != "அச்சுறுத்தல்" மற்றும் ஒரு_இடர்["வகை"] != "வாய்ப்பு") எனில் {
+    (oru_itar["vakY"] != "அச்சுறுத்தல்" மற்றும் oru_itar["vakY"] != "வாய்ப்பு") எனில் {
         திரும்பு தவறு("அறியப்படாத இடர் வகை  (unknown risk kind): "
-                       & சொல்லாக்கு(ஒரு_இடர்["வகை"]));
+                       & சொல்லாக்கு(oru_itar["vakY"]));
     }
-    திரும்பு சரி(ஒரு_இடர்);
+    திரும்பு சரி(oru_itar);
 }
 
 // =========================================================================
@@ -76,7 +76,7 @@
 // =========================================================================
 //
 // __எதிர்பார்ப்பு(ஒரு_இடர்) — probability times impact, signed by kind__
-// எதிர்பார்ப்பு(ஒரு_இடர்) — நிகழ்தகவும் தாக்கமும் பெருக்கியது, வகைக்கேற்ற குறியுடன்
+// __eqirpArppu(ஒரு_இடர்) — நிகழ்தகவும் தாக்கமும் பெருக்கியது, வகைக்கேற்ற குறியுடன்__
 //
 // __Negative for a threat, positive for an opportunity, so a register sums__
 // __without the caller sorting it first.__
@@ -87,49 +87,49 @@
 // __never two. That is what a reserve is for, and it is why a reserve sized from__
 // __expected value is right for a portfolio and merely reasonable for one__
 // __project.__
-// எதிர்பார்ப்பு(ஒரு_இடர்) — இடரின் எதிர்பார்க்கப்படும் மதிப்பு; வாய்ப்பையும் தாக்கத்தையும் பெருக்கியது
-செயல் எதிர்பார்ப்பு(ஒரு_இடர்) {
-    அளவு_மதிப்பு = வட்டமிடு(சதவீதம்(ஒரு_இடர்["தாக்கம்"],
-                                      ஒரு_இடர்["நிகழ்தகவு"]), 2);
-    (ஒரு_இடர்["வகை"] == "அச்சுறுத்தல்") எனில் { திரும்பு 0 - அளவு_மதிப்பு; }
-    திரும்பு அளவு_மதிப்பு;
+// __eqirpArppu(ஒரு_இடர்) — இடரின் எதிர்பார்க்கப்படும் மதிப்பு; வாய்ப்பையும் தாக்கத்தையும் பெருக்கியது__
+செயல் eqirpArppu(oru_itar) {
+    aLavu_maqippu = வட்டமிடு(caqavIqam(oru_itar["qAkkam"],
+                                      oru_itar["nikazqakavu"]), 2);
+    (oru_itar["vakY"] == "அச்சுறுத்தல்") எனில் { திரும்பு 0 - aLavu_maqippu; }
+    திரும்பு aLavu_maqippu;
 }
 
 // __மொத்த_எதிர்பார்ப்பு(இடர்கள்) — the register's net exposure__
-// மொத்த_எதிர்பார்ப்பு(இடர்கள்) — பதிவேட்டின் நிகர வெளிப்பாடு
+// __moqqa_eqirpArppu(இடர்கள்) — பதிவேட்டின் நிகர வெளிப்பாடு__
 //
 // __Threats and opportunities together. A net figure near zero does not mean a__
 // __project without risk; it means the two sides are of similar size, and they__
 // __will not cancel in practice because they are different events.__
-செயல் மொத்த_எதிர்பார்ப்பு(இடர்கள்) {
-    கூட்டல் = 0;
-    ஒவ்வொரு ஒரு_இடர் இல் இடர்கள் {
-        கூட்டல் = கூட்டல் + எதிர்பார்ப்பு(ஒரு_இடர்);
+செயல் moqqa_eqirpArppu(itarkaL) {
+    kUttal = 0;
+    ஒவ்வொரு oru_itar இல் itarkaL {
+        kUttal = kUttal + eqirpArppu(oru_itar);
     }
-    திரும்பு வட்டமிடு(கூட்டல், 2);
+    திரும்பு வட்டமிடு(kUttal, 2);
 }
 
-// வகையால்_எதிர்பார்ப்பு(இடர்கள், இடர்_வகை)
+// __vakYyAl_eqirpArppu(இடர்கள், இடர்_வகை)__
 //
 // __One side of the register on its own. Both are wanted: the threats size the__
 // __contingency reserve, and the opportunities are what a project manager is__
 // __supposed to be chasing rather than merely recording.__
-// வகையால்_எதிர்பார்ப்பு(இடர்கள், இடர்_வகை) — ஒரு வகைக்கு மட்டுமான எதிர்பார்ப்பு
-செயல் வகையால்_எதிர்பார்ப்பு(இடர்கள், இடர்_வகை) {
-    கூட்டல் = 0;
-    ஒவ்வொரு ஒரு_இடர் இல் இடர்கள் {
-        (ஒரு_இடர்["வகை"] == இடர்_வகை) எனில் {
-            கூட்டல் = கூட்டல் + எதிர்பார்ப்பு(ஒரு_இடர்);
+// __vakYyAl_eqirpArppu(இடர்கள், இடர்_வகை) — ஒரு வகைக்கு மட்டுமான eqirpArppu__
+செயல் vakYyAl_eqirpArppu(itarkaL, itar_vakY) {
+    kUttal = 0;
+    ஒவ்வொரு oru_itar இல் itarkaL {
+        (oru_itar["vakY"] == itar_vakY) எனில் {
+            kUttal = kUttal + eqirpArppu(oru_itar);
         }
     }
-    திரும்பு வட்டமிடு(கூட்டல், 2);
+    திரும்பு வட்டமிடு(kUttal, 2);
 }
 
 // =========================================================================
 // __தரவரிசை — qualitative scoring__
 // =========================================================================
 //
-// இடர்_மதிப்பெண்(நிகழ்தகவுத்_தரம், தாக்கத்_தரம்)
+// __itar_maqippeN(நிகழ்தகவுத்_தரம், தாக்கத்_தரம்)__
 //
 // __The probability-and-impact matrix: two ordinal ranks, multiplied.__
 //
@@ -142,25 +142,25 @@
 // __It is kept because it is what a risk workshop can actually produce in an__
 // __afternoon, and because ordering risks roughly is better than not ordering__
 // __them. The components are returned alongside the score so a caller can break__
-// __the tie the way the score cannot, and எதிர்பார்ப்பு is the answer wherever__
+// __the tie the way the score cannot, and eqirpArppu is the answer wherever__
 // __real money is available.__
-// இடர்_மதிப்பெண்(ஒரு_இடர்) — நிகழ்தகவையும் தாக்கத்தையும் சேர்த்த மதிப்பெண்
-செயல் இடர்_மதிப்பெண்(நிகழ்தகவுத்_தரம், தாக்கத்_தரம்) {
-    திரும்பு {"மதிப்பெண்": நிகழ்தகவுத்_தரம் * தாக்கத்_தரம்,
-              "நிகழ்தகவுத்_தரம்": நிகழ்தகவுத்_தரம்,
-              "தாக்கத்_தரம்": தாக்கத்_தரம்};
+// __itar_maqippeN(ஒரு_இடர்) — நிகழ்தகவையும் தாக்கத்தையும் சேர்த்த மதிப்பெண்__
+செயல் itar_maqippeN(nikazqakavuq_qaram, qAkkaq_qaram) {
+    திரும்பு {"maqippeN": nikazqakavuq_qaram * qAkkaq_qaram,
+              "nikazqakavuq_qaram": nikazqakavuq_qaram,
+              "qAkkaq_qaram": qAkkaq_qaram};
 }
 
-// மதிப்பெண்_நிலைமை(மதிப்பெண், உயர்_எல்லை, நடுத்தர_எல்லை)
+// __maqippeN_nilYmY(மதிப்பெண், உயர்_எல்லை, நடுத்தர_எல்லை)__
 //
 // __Banding a score into high, medium and low. The thresholds are parameters__
 // __because they are a matter of appetite rather than of fact, and an__
 // __organisation that treats a score of 12 as high is making a policy statement__
 // __and not a measurement.__
-// மதிப்பெண்_நிலைமை(மதிப்பெண், உயர்_எல்லை, நடுத்தர_எல்லை) — மதிப்பெண்ணை உயர், நடுத்தர, தாழ் என வகுக்கும்
-செயல் மதிப்பெண்_நிலைமை(மதிப்பெண், உயர்_எல்லை, நடுத்தர_எல்லை) {
-    (மதிப்பெண் >= உயர்_எல்லை) எனில் { திரும்பு "உயர்"; }
-    (மதிப்பெண் >= நடுத்தர_எல்லை) எனில் { திரும்பு "நடுத்தரம்"; }
+// __maqippeN_nilYmY(மதிப்பெண், உயர்_எல்லை, நடுத்தர_எல்லை) — மதிப்பெண்ணை உயர், நடுத்தர, தாழ் என வகுக்கும்__
+செயல் maqippeN_nilYmY(maqippeN, uyar_ellY, natuqqara_ellY) {
+    (maqippeN >= uyar_ellY) எனில் { திரும்பு "உயர்"; }
+    (maqippeN >= natuqqara_ellY) எனில் { திரும்பு "நடுத்தரம்"; }
     திரும்பு "தாழ்";
 }
 
@@ -168,7 +168,7 @@
 // __பதிலளிப்பு — responses__
 // =========================================================================
 //
-// பதிலளிப்பு_சரியா(இடர்_வகை, பதிலளிப்பு)
+// __paqilaLippu_cariyA(இடர்_வகை, பதிலளிப்பு)__
 //
 // __The four responses to a threat are avoid, transfer, mitigate and accept. The__
 // __four to an opportunity are exploit, share, enhance and accept. They pair up__
@@ -180,22 +180,22 @@
 // __and reducing an opportunity is the opposite of what is wanted. A register__
 // __that lets any response attach to any risk collects such entries, and nobody__
 // __reviewing it notices because every line has a response.__
-// பதிலளிப்பு_சரியா(இடர்_வகை, பதிலளிப்பு) — இந்த வகை இடருக்கு இந்தப் பதிலளிப்பு பொருந்துமா
-செயல் பதிலளிப்பு_சரியா(இடர்_வகை, பதிலளிப்பு) {
-    (பதிலளிப்பு == "ஏற்பு") எனில் { திரும்பு மெய்; }
+// __paqilaLippu_cariyA(இடர்_வகை, பதிலளிப்பு) — இந்த வகை இடருக்கு இந்தப் பதிலளிப்பு porunqumA__
+செயல் paqilaLippu_cariyA(itar_vakY, paqilaLippu) {
+    (paqilaLippu == "ஏற்பு") எனில் { திரும்பு மெய்; }
 
-    (இடர்_வகை == "அச்சுறுத்தல்") எனில் {
-        திரும்பு பதிலளிப்பு == "தவிர்ப்பு" அல்லது பதிலளிப்பு == "மாற்றல்"
-                 அல்லது பதிலளிப்பு == "தணிப்பு";
+    (itar_vakY == "அச்சுறுத்தல்") எனில் {
+        திரும்பு paqilaLippu == "தவிர்ப்பு" அல்லது paqilaLippu == "மாற்றல்"
+                 அல்லது paqilaLippu == "தணிப்பு";
     }
-    (இடர்_வகை == "வாய்ப்பு") எனில் {
-        திரும்பு பதிலளிப்பு == "பயன்படுத்தல்" அல்லது பதிலளிப்பு == "பகிர்வு"
-                 அல்லது பதிலளிப்பு == "மேம்படுத்தல்";
+    (itar_vakY == "வாய்ப்பு") எனில் {
+        திரும்பு paqilaLippu == "பயன்படுத்தல்" அல்லது paqilaLippu == "பகிர்வு"
+                 அல்லது paqilaLippu == "மேம்படுத்தல்";
     }
     திரும்பு பொய்;
 }
 
-// எஞ்சிய_இடர்(ஒரு_இடர், புதிய_நிகழ்தகவு, புதிய_தாக்கம்)
+// __eWciya_itar(ஒரு_இடர், புதிய_நிகழ்தகவு, புதிய_தாக்கம்)__
 //
 // __What is left after a response. A response changes the probability, the__
 // __impact, or both — avoidance takes the probability to nothing, insurance__
@@ -204,20 +204,20 @@
 //
 // __Answers the residual risk and the reduction in exposure, because the second__
 // __is what the response has to be judged against.__
-// எஞ்சிய_இடர்(ஒரு_இடர், புதிய_நிகழ்தகவு, புதிய_தாக்கம்) — பதிலளித்த பிறகும் எஞ்சும் இடர்
-செயல் எஞ்சிய_இடர்(ஒரு_இடர், புதிய_நிகழ்தகவு, புதிய_தாக்கம்) {
-    மீதி_இடர் = இடர்_ஆக்கு(ஒரு_இடர்["குறி"], ஒரு_இடர்["விவரம்"],
-                            புதிய_நிகழ்தகவு, புதிய_தாக்கம்,
-                            ஒரு_இடர்["வகை"], ஒரு_இடர்["உரிமையாளர்"]);
-    முன்பு = எதிர்பார்ப்பு(ஒரு_இடர்);
-    பின்பு = எதிர்பார்ப்பு(மீதி_இடர்);
-    திரும்பு {"எஞ்சிய_இடர்": மீதி_இடர்,
-              "முன்பு": முன்பு,
-              "பின்பு": பின்பு,
-              "நன்மை": வட்டமிடு(முழுமதிப்பு(முன்பு) - முழுமதிப்பு(பின்பு), 2)};
+// __eWciya_itar(ஒரு_இடர், புதிய_நிகழ்தகவு, புதிய_தாக்கம்) — பதிலளித்த பிறகும் எஞ்சும் இடர்__
+செயல் eWciya_itar(oru_itar, puqiya_nikazqakavu, puqiya_qAkkam) {
+    mIqi_itar = itar_Akku(oru_itar["kuRi"], oru_itar["vivaram"],
+                            puqiya_nikazqakavu, puqiya_qAkkam,
+                            oru_itar["vakY"], oru_itar["urimYyALar"]);
+    muZpu = eqirpArppu(oru_itar);
+    piZpu = eqirpArppu(mIqi_itar);
+    திரும்பு {"eWciya_itar": mIqi_itar,
+              "muZpu": muZpu,
+              "piZpu": piZpu,
+              "naZmY": வட்டமிடு(muzumaqippu(muZpu) - muzumaqippu(piZpu), 2)};
 }
 
-// பதிலளிப்பு_பயனுள்ளதா(நன்மை, பதிலளிப்புச்_செலவு)
+// __paqilaLippu_payaZuLLaqA(நன்மை, பதிலளிப்புச்_செலவு)__
 //
 // __**A response that costs more than the exposure it removes is not a__
 // __response.** Spending ten lakh to remove two lakh of expected value has made__
@@ -228,25 +228,25 @@
 // __The comparison is against the *reduction* in exposure, not against the__
 // __impact. A risk with a 5% chance of costing a crore is worth five lakh of__
 // __prevention, not a crore of it.__
-// பதிலளிப்பு_பயனுள்ளதா(நன்மை, பதிலளிப்புச்_செலவு) — பதிலளிப்பின் நன்மை செலவை விஞ்சுகிறதா
-செயல் பதிலளிப்பு_பயனுள்ளதா(நன்மை, பதிலளிப்புச்_செலவு) {
-    திரும்பு நன்மை > பதிலளிப்புச்_செலவு;
+// __paqilaLippu_payaZuLLaqA(நன்மை, பதிலளிப்புச்_செலவு) — பதிலளிப்பின் நன்மை செலவை விஞ்சுகிறதா__
+செயல் paqilaLippu_payaZuLLaqA(naZmY, paqilaLippuc_celavu) {
+    திரும்பு naZmY > paqilaLippuc_celavu;
 }
 
-// பதிலளிப்பு_நிகரம்(நன்மை, பதிலளிப்புச்_செலவு)
+// __paqilaLippu_nikaram(நன்மை, பதிலளிப்புச்_செலவு)__
 // __பதிலளிப்பு_நிகரம்(நன்மை, பதிலளிப்புச்_செலவு) — what a risk response is worth, net__
-// பதிலளிப்பு_நிகரம்(நன்மை, பதிலளிப்புச்_செலவு) — பதிலளிப்பின் நிகர மதிப்பு
+// __paqilaLippu_nikaram(நன்மை, பதிலளிப்புச்_செலவு) — பதிலளிப்பின் நிகர மதிப்பு__
 //
-// __The reduction in expected loss less what the response costs. Through வட்டக்_கழி so the subtraction rounds once: a mitigation whose net benefit is a rounding artefact should not appear to be worth doing.__
-செயல் பதிலளிப்பு_நிகரம்(நன்மை, பதிலளிப்புச்_செலவு) {
-    திரும்பு வட்டக்_கழி(நன்மை, பதிலளிப்புச்_செலவு);
+// __The reduction in expected loss less what the response costs. Through vattak_kazi so the subtraction rounds once: a mitigation whose net benefit is a rounding artefact should not appear to be worth doing.__
+செயல் paqilaLippu_nikaram(naZmY, paqilaLippuc_celavu) {
+    திரும்பு vattak_kazi(naZmY, paqilaLippuc_celavu);
 }
 
 // =========================================================================
 // __இருப்புகள் — sizing the reserves__
 // =========================================================================
 //
-// தற்செயல்_இருப்பைக்_கணக்கிடு(இடர்கள்)
+// __qaRceyal_iruppYk_kaNakkitu(இடர்கள்)__
 //
 // __The contingency reserve: the expected monetary value of the **threats** on__
 // __the register, as a positive amount to be set aside.__
@@ -256,15 +256,15 @@
 // __benefit that may not, and the two are different events that will not oblige__
 // __by happening together.__
 //
-// __This is the number qittam/kattuppAtu.qmz's நிதித்_தொகுதி_ஆக்கு wants for its__
+// __This is the number qittam/kattuppAtu.qmz's niqiq_qokuqi_Akku wants for its__
 // தற்செயல்_இருப்பு.
-// தற்செயல்_இருப்பைக்_கணக்கிடு(இடர்கள்) — அறியப்பட்ட இடர்களுக்கான தற்செயல் இருப்பு
-செயல் தற்செயல்_இருப்பைக்_கணக்கிடு(இடர்கள்) {
-    அச்சுறுத்தல்_மொத்தம் = வகையால்_எதிர்பார்ப்பு(இடர்கள், "அச்சுறுத்தல்");
-    திரும்பு வட்டமிடு(முழுமதிப்பு(அச்சுறுத்தல்_மொத்தம்), 2);
+// __qaRceyal_iruppYk_kaNakkitu(இடர்கள்) — அறியப்பட்ட இடர்களுக்கான தற்செயல் இருப்பு__
+செயல் qaRceyal_iruppYk_kaNakkitu(itarkaL) {
+    accuRuqqal_moqqam = vakYyAl_eqirpArppu(itarkaL, "அச்சுறுத்தல்");
+    திரும்பு வட்டமிடு(muzumaqippu(accuRuqqal_moqqam), 2);
 }
 
-// மேலாண்மை_இருப்பைக்_கணக்கிடு(அடிப்படை_நிதி, கொள்கை_விகிதம்)
+// __mElANmY_iruppYk_kaNakkitu(அடிப்படை_நிதி, கொள்கை_விகிதம்)__
 //
 // __The management reserve, as a percentage of the baseline.__
 //
@@ -273,55 +273,55 @@
 // __complete as the risk workshop was — which is the one thing it must not__
 // __depend on. So it is a policy percentage, set by whoever carries the__
 // __unknown, and this function takes that percentage rather than inventing one.__
-// மேலாண்மை_இருப்பைக்_கணக்கிடு(அடிப்படை_நிதி, கொள்கை_விகிதம்) — அறியப்படாதவற்றுக்கான மேலாண்மை இருப்பு
-செயல் மேலாண்மை_இருப்பைக்_கணக்கிடு(அடிப்படை_நிதி, கொள்கை_விகிதம்) {
-    திரும்பு வட்டப்_பங்கு(அடிப்படை_நிதி, கொள்கை_விகிதம்);
+// __mElANmY_iruppYk_kaNakkitu(அடிப்படை_நிதி, கொள்கை_விகிதம்) — அறியப்படாதவற்றுக்கான மேலாண்மை இருப்பு__
+செயல் mElANmY_iruppYk_kaNakkitu(atippatY_niqi, koLkY_vikiqam) {
+    திரும்பு vattap_pawku(atippatY_niqi, koLkY_vikiqam);
 }
 
 // =========================================================================
 // __முடிவு மரம் — decision trees__
 // =========================================================================
 //
-// கிளை_ஆக்கு(விவரம், நிகழ்தகவு, விளைவுத்_தொகை)
+// __kiLY_Akku(விவரம், நிகழ்தகவு, விளைவுத்_தொகை)__
 //
 // __One branch of a decision: what happens, how likely, and what it is worth.__
-// கிளை_ஆக்கு(விவரம், நிகழ்தகவு, விளைவுத்_தொகை) — முடிவு மரத்தின் ஒரு கிளையை உருவாக்கும்
-செயல் கிளை_ஆக்கு(விவரம், நிகழ்தகவு, விளைவுத்_தொகை) {
-    திரும்பு {"விவரம்": விவரம்,
-              "நிகழ்தகவு": நிகழ்தகவு,
-              "விளைவு": விளைவுத்_தொகை};
+// __kiLY_Akku(விவரம், நிகழ்தகவு, விளைவுத்_தொகை) — முடிவு மரத்தின் ஒரு கிளையை உருவாக்கும்__
+செயல் kiLY_Akku(vivaram, nikazqakavu, viLYvuq_qokY) {
+    திரும்பு {"vivaram": vivaram,
+              "nikazqakavu": nikazqakavu,
+              "viLYvu": viLYvuq_qokY};
 }
 
-// கிளைகளின்_எதிர்பார்ப்பு(கிளைகள்)
+// __kiLYkaLiZ_eqirpArppu(கிளைகள்)__
 //
 // __The expected value of one decision path: each outcome weighted by its__
 // __probability. The probabilities must total 100, and a set that does not is a__
 // __தவறு rather than a scaled answer — the same refusal__
 // __varuvAy/oppanqam.qmz makes, and for the same reason.__
-// கிளைகளின்_எதிர்பார்ப்பு(கிளைகள்) — எல்லாக் கிளைகளையும் சேர்த்த எதிர்பார்ப்பு
-செயல் கிளைகளின்_எதிர்பார்ப்பு(கிளைகள்) {
-    (நீளம்(கிளைகள்) == 0) எனில் {
+// __kiLYkaLiZ_eqirpArppu(கிளைகள்) — எல்லாக் கிளைகளையும் சேர்த்த eqirpArppu__
+செயல் kiLYkaLiZ_eqirpArppu(kiLYkaL) {
+    (நீளம்(kiLYkaL) == 0) எனில் {
         திரும்பு தவறு("கிளைகள் இல்லை  (no branches)");
     }
-    நிகழ்தகவுக்_கூட்டல் = 0;
-    எடையிட்ட_கூட்டல் = 0;
-    ஒவ்வொரு ஒரு_கிளை இல் கிளைகள் {
-        நிகழ்தகவுக்_கூட்டல் = நிகழ்தகவுக்_கூட்டல் + ஒரு_கிளை["நிகழ்தகவு"];
-        எடையிட்ட_கூட்டல் = எடையிட்ட_கூட்டல்
-                            + சதவீதம்(ஒரு_கிளை["விளைவு"], ஒரு_கிளை["நிகழ்தகவு"]);
+    nikazqakavuk_kUttal = 0;
+    etYyitta_kUttal = 0;
+    ஒவ்வொரு oru_kiLY இல் kiLYkaL {
+        nikazqakavuk_kUttal = nikazqakavuk_kUttal + oru_kiLY["nikazqakavu"];
+        etYyitta_kUttal = etYyitta_kUttal
+                            + caqavIqam(oru_kiLY["viLYvu"], oru_kiLY["nikazqakavu"]);
     }
-    (நிகழ்தகவுக்_கூட்டல் != 100) எனில் {
+    (nikazqakavuk_kUttal != 100) எனில் {
         திரும்பு தவறு("நிகழ்தகவுகள் நூறாகச் சேரவில்லை  "
                        & "(the probabilities total "
-                       & சொல்லாக்கு(நிகழ்தகவுக்_கூட்டல்) & ", not 100)");
+                       & சொல்லாக்கு(nikazqakavuk_kUttal) & ", not 100)");
     }
-    திரும்பு சரி(வட்டமிடு(எடையிட்ட_கூட்டல், 2));
+    திரும்பு சரி(வட்டமிடு(etYyitta_kUttal, 2));
 }
 
-// சிறந்த_முடிவு(வாய்ப்புகள்)
+// __ciRanqa_mutivu(வாய்ப்புகள்)__
 //
 // __The choice with the highest expected value. வாய்ப்புகள் is a list of__
-// __{"பெயர்", "எதிர்பார்ப்பு", "செலவு"} — the cost of taking the option is__
+// __{"பெயர்", "eqirpArppu", "செலவு"} — the cost of taking the option is__
 // __subtracted, because a decision tree that compares outcomes without the price__
 // __of entry recommends whichever option has the most expensive upside.__
 //
@@ -329,28 +329,28 @@
 // __how close the second was. A decision taken on an expected value that beats__
 // __the alternative by one per cent is a decision taken on the estimates rather__
 // __than on the merits.__
-// சிறந்த_முடிவு(வாய்ப்புகள்) — எதிர்பார்ப்பின்படி சிறந்த வாய்ப்பைத் தேர்ந்தெடுக்கும்
-செயல் சிறந்த_முடிவு(வாய்ப்புகள்) {
-    (நீளம்(வாய்ப்புகள்) == 0) எனில் {
+// __ciRanqa_mutivu(வாய்ப்புகள்) — எதிர்பார்ப்பின்படி சிறந்த வாய்ப்பைத் தேர்ந்தெடுக்கும்__
+செயல் ciRanqa_mutivu(vAyppukaL) {
+    (நீளம்(vAyppukaL) == 0) எனில் {
         திரும்பு தவறு("ஒப்பிட வாய்ப்புகள் இல்லை  (no options to compare)");
     }
 
-    தரவரிசை = [];
-    சிறந்த_பெயர் = "";
-    சிறந்த_நிகரம் = 0;
-    முதல்_முறை = மெய்;
+    qaravaricY = [];
+    ciRanqa_peyar = "";
+    ciRanqa_nikaram = 0;
+    muqal_muRY = மெய்;
 
-    ஒவ்வொரு ஒரு_வாய்ப்பு இல் வாய்ப்புகள் {
-        நிகரம் = வட்டமிடு(ஒரு_வாய்ப்பு["எதிர்பார்ப்பு"] - ஒரு_வாய்ப்பு["செலவு"], 2);
-        தரவரிசை = இணை(தரவரிசை, {"பெயர்": ஒரு_வாய்ப்பு["பெயர்"],
-                                  "நிகரம்": நிகரம்});
-        (முதல்_முறை அல்லது நிகரம் > சிறந்த_நிகரம்) எனில் {
-            சிறந்த_பெயர் = ஒரு_வாய்ப்பு["பெயர்"];
-            சிறந்த_நிகரம் = நிகரம்;
-            முதல்_முறை = பொய்;
+    ஒவ்வொரு oru_vAyppu இல் vAyppukaL {
+        nikaram = வட்டமிடு(oru_vAyppu["eqirpArppu"] - oru_vAyppu["celavu"], 2);
+        qaravaricY = இணை(qaravaricY, {"peyar": oru_vAyppu["peyar"],
+                                  "nikaram": nikaram});
+        (muqal_muRY அல்லது nikaram > ciRanqa_nikaram) எனில் {
+            ciRanqa_peyar = oru_vAyppu["peyar"];
+            ciRanqa_nikaram = nikaram;
+            muqal_muRY = பொய்;
         }
     }
-    திரும்பு சரி({"சிறந்தது": சிறந்த_பெயர்,
-                  "நிகரம்": சிறந்த_நிகரம்,
-                  "தரவரிசை": தரவரிசை});
+    திரும்பு சரி({"ciRanqaqu": ciRanqa_peyar,
+                  "nikaram": ciRanqa_nikaram,
+                  "qaravaricY": qaravaricY});
 }

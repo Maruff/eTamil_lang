@@ -8,10 +8,10 @@
 இறக்கு "../poruL.qmz";
 இறக்கு "../kaNiqam.qmz";
 
-செயல் சேர்ப்பு(திரட்டல், உறுப்பு) { திரும்பு திரட்டல் + உறுப்பு; }
+செயல் cErppu(qirattal, uRuppu) { திரும்பு qirattal + uRuppu; }
 
-அச்சு மடி([1, 2, 3, 4], 0, சேர்ப்பு);
+அச்சு mati([1, 2, 3, 4], 0, cErppu);
 
 // __The starting value decides the answer for an empty array.__
 // காலி அணிக்கான விடையைத் தொடக்க மதிப்பே தீர்மானிக்கிறது
-அச்சு மடி([], 100, சேர்ப்பு);
+அச்சு mati([], 100, cErppu);

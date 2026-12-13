@@ -12,10 +12,10 @@
 இறக்கு "../ceyalmuRY.qmz";
 இறக்கு "../niyamam.qmz";
 
-இருப்புகள் = [{"குறி": "P1", "தொகை": 50000},
-               {"குறி": "P2", "தொகை": 30000}];
+iruppukaL = [{"kuRi": "P1", "qokY": 50000},
+               {"kuRi": "P2", "qokY": 30000}];
 
 // __The check that a re-apportionment has not created or destroyed money.__
 // மீள்பகிர்வு பணத்தை உருவாக்கவோ அழிக்கவோ இல்லை என்பதன் சோதனை
-அச்சு இருப்புகளின்_கூட்டல்(இருப்புகள்);
-அச்சு இருப்புகளின்_கூட்டல்([]);
+அச்சு iruppukaLiZ_kUttal(iruppukaL);
+அச்சு iruppukaLiZ_kUttal([]);

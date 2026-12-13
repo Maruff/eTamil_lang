@@ -15,5 +15,5 @@
 // __For the two money bases, where a rate per rupee reads better as a__
 // __percentage: 200% of direct wages rather than 2 per rupee.__
 // பணத்தை அடிப்படையாகக் கொண்ட வகைகளுக்கு இது படிக்க எளிது
-அச்சு மதிப்பு(சதவீத_விகிதம்(600000, 300000));
-அச்சு தவறா(சதவீத_விகிதம்(600000, 0));
+அச்சு மதிப்பு(caqavIqa_vikiqam(600000, 300000));
+அச்சு தவறா(caqavIqa_vikiqam(600000, 0));

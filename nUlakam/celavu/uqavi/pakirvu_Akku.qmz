@@ -12,6 +12,6 @@
 இறக்கு "../ceyalmuRY.qmz";
 இறக்கு "../niyamam.qmz";
 
-பகிர்வு = பகிர்வு_ஆக்கு("P1", 40);
-அச்சு பகிர்வு["க்கு"];
-அச்சு பகிர்வு["விகிதம்"];
+pakirvu = pakirvu_Akku("P1", 40);
+அச்சு pakirvu["kku"];
+அச்சு pakirvu["vikiqam"];

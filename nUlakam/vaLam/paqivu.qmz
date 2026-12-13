@@ -10,14 +10,14 @@
 // __with the accounts only by coincidence.__
 //
 // __Every function here produces a **balanced transaction** in pErEtu.qmz's own__
-// __shape, ready for பதிவிடு. The value is not the arithmetic, which is two__
+// __shape, ready for paqivitu. The value is not the arithmetic, which is two__
 // __lines each. It is that the direction is decided once, here, with a name on__
 // __it. "Debit work in progress, credit wages payable" is easy to get right and__
 // __easy to get backwards, and a reversed entry balances perfectly.__
 //
 // __**Work in progress is one account per control account.** That is what makes__
 // __actual cost readable back out of the ledger per control account, which is__
-// __the whole point — ஈட்டிய_செலவு reads AC from the books rather than from a__
+// __the whole point — Ittiya_celavu reads AC from the books rather than from a__
 // __report. A single project WIP account collects the same money and cannot tell__
 // __anybody where it went.__
 
@@ -38,14 +38,14 @@
 // __கணக்குக் குறி — one WIP account per control account__
 // =========================================================================
 //
-// நடப்புக்_கணக்குக்_குறி(திட்டக்_குறி, கட்டுப்பாட்டுக்_குறி)
+// __natappuk_kaNakkuk_kuRi(திட்டக்_குறி, கட்டுப்பாட்டுக்_குறி)__
 //
 // __The account code project cost is collected in. Built rather than looked up,__
 // __so the mapping is a rule instead of a table somebody has to maintain in step__
 // __with the work breakdown.__
-// நடப்புக்_கணக்குக்_குறி(திட்டக்_குறி, கட்டுப்பாட்டுக்_குறி) — திட்டத்துக்கான நடப்புக் கணக்குக் குறி
-செயல் நடப்புக்_கணக்குக்_குறி(திட்டக்_குறி, கட்டுப்பாட்டுக்_குறி) {
-    திரும்பு "WIP-" & திட்டக்_குறி & "-" & கட்டுப்பாட்டுக்_குறி;
+// __natappuk_kaNakkuk_kuRi(திட்டக்_குறி, கட்டுப்பாட்டுக்_குறி) — திட்டத்துக்கான நடப்புக் கணக்குக் குறி__
+செயல் natappuk_kaNakkuk_kuRi(qittak_kuRi, kattuppAttuk_kuRi) {
+    திரும்பு "WIP-" & qittak_kuRi & "-" & kattuppAttuk_kuRi;
 }
 
 // =========================================================================
@@ -58,7 +58,7 @@
 // __a caller choosing an account name from a parameter will eventually choose__
 // __the wrong one.__
 
-// உழைப்புப்_பதிவு(பரிவர்த்தனை_எண், ஒரு_நாள், விவரம், நடப்புக்_கணக்கு,
+// __uzYppup_paqivu(பரிவர்த்தனை_எண், ஒரு_நாள், விவரம், நடப்புக்_கணக்கு,__
 //                  ஊதியக்_கணக்கு, தொகை_மதிப்பு)
 //
 // __Costed timesheet time. The credit is a payroll clearing account and not the__
@@ -68,48 +68,48 @@
 // __Crediting the bank directly is the shortcut that makes project cost follow__
 // __the payment run instead of the work, and it puts a month's labour in the__
 // __wrong period every time payday falls near a month end.__
-// உழைப்புப்_பதிவு(பரிவர்த்தனை_எண், ஒரு_நாள், விவரம், நடப்புக்_கணக்கு, தொகை) — உழைப்புச் செலவுப் பதிவு
-செயல் உழைப்புப்_பதிவு(பரிவர்த்தனை_எண், ஒரு_நாள், விவரம், நடப்புக்_கணக்கு,
-                        ஊதியக்_கணக்கு, தொகை_மதிப்பு) {
-    திரும்பு பரிவர்த்தனை_ஆக்கு(பரிவர்த்தனை_எண், ஒரு_நாள், விவரம், [
-        பற்று_வரிசை(நடப்புக்_கணக்கு, தொகை_மதிப்பு),
-        வரவு_வரிசை(ஊதியக்_கணக்கு, தொகை_மதிப்பு)
+// __uzYppup_paqivu(பரிவர்த்தனை_எண், ஒரு_நாள், விவரம், நடப்புக்_கணக்கு, தொகை) — உழைப்புச் செலவுப் பதிவு__
+செயல் uzYppup_paqivu(parivarqqaZY_eN, oru_nAL, vivaram, natappuk_kaNakku,
+                        Uqiyak_kaNakku, qokY_maqippu) {
+    திரும்பு parivarqqaZY_Akku(parivarqqaZY_eN, oru_nAL, vivaram, [
+        paRRu_varicY(natappuk_kaNakku, qokY_maqippu),
+        varavu_varicY(Uqiyak_kaNakku, qokY_maqippu)
     ]);
 }
 
 // __பொருள்_பதிவு(...) — material issued from stores to the project__
-// பொருள்_பதிவு(பரிவர்த்தனை_எண், ஒரு_நாள், விவரம், நடப்புக்_கணக்கு, தொகை) — கிடங்கிலிருந்து திட்டத்துக்குக் கொடுத்த பொருள்
+// __poruL_paqivu(பரிவர்த்தனை_எண், ஒரு_நாள், விவரம், நடப்புக்_கணக்கு, தொகை) — கிடங்கிலிருந்து திட்டத்துக்குக் கொடுத்த பொருள்__
 //
 // __The credit is stores, so the cost moves from one asset to another and the__
 // __balance sheet total does not change. Material **purchased** for a project__
 // __and not yet issued is still stores, not project cost — which is the same__
 // __distinction varuvAy/muZZERRam.qmz makes about uninstalled materials, seen__
 // __from the other side.__
-செயல் பொருள்_பதிவு(பரிவர்த்தனை_எண், ஒரு_நாள், விவரம், நடப்புக்_கணக்கு,
-                     கிடங்குக்_கணக்கு, தொகை_மதிப்பு) {
-    திரும்பு பரிவர்த்தனை_ஆக்கு(பரிவர்த்தனை_எண், ஒரு_நாள், விவரம், [
-        பற்று_வரிசை(நடப்புக்_கணக்கு, தொகை_மதிப்பு),
-        வரவு_வரிசை(கிடங்குக்_கணக்கு, தொகை_மதிப்பு)
+செயல் poruL_paqivu(parivarqqaZY_eN, oru_nAL, vivaram, natappuk_kaNakku,
+                     kitawkuk_kaNakku, qokY_maqippu) {
+    திரும்பு parivarqqaZY_Akku(parivarqqaZY_eN, oru_nAL, vivaram, [
+        paRRu_varicY(natappuk_kaNakku, qokY_maqippu),
+        varavu_varicY(kitawkuk_kaNakku, qokY_maqippu)
     ]);
 }
 
 // __துணை_ஒப்பந்தப்_பதிவு(...) — a subcontractor's certified work__
-// துணை_ஒப்பந்தப்_பதிவு(பரிவர்த்தனை_எண், ஒரு_நாள், விவரம், நடப்புக்_கணக்கு, தொகை) — துணை ஒப்பந்தக்காரரின் சான்றளிக்கப்பட்ட பணி
+// __quNY_oppanqap_paqivu(பரிவர்த்தனை_எண், ஒரு_நாள், விவரம், நடப்புக்_கணக்கு, தொகை) — துணை ஒப்பந்தக்காரரின் சான்றளிக்கப்பட்ட பணி__
 //
 // __Credited to a payable, on certification rather than on payment. A__
 // __subcontractor's work is the entity's cost when it is done, and retention__
 // __withheld from the subcontractor is still their money and still the entity's__
 // __cost — it belongs in this credit, not netted out of it.__
-செயல் துணை_ஒப்பந்தப்_பதிவு(பரிவர்த்தனை_எண், ஒரு_நாள், விவரம், நடப்புக்_கணக்கு,
-                             செலுத்தவேண்டிய_கணக்கு, தொகை_மதிப்பு) {
-    திரும்பு பரிவர்த்தனை_ஆக்கு(பரிவர்த்தனை_எண், ஒரு_நாள், விவரம், [
-        பற்று_வரிசை(நடப்புக்_கணக்கு, தொகை_மதிப்பு),
-        வரவு_வரிசை(செலுத்தவேண்டிய_கணக்கு, தொகை_மதிப்பு)
+செயல் quNY_oppanqap_paqivu(parivarqqaZY_eN, oru_nAL, vivaram, natappuk_kaNakku,
+                             celuqqavENtiya_kaNakku, qokY_maqippu) {
+    திரும்பு parivarqqaZY_Akku(parivarqqaZY_eN, oru_nAL, vivaram, [
+        paRRu_varicY(natappuk_kaNakku, qokY_maqippu),
+        varavu_varicY(celuqqavENtiya_kaNakku, qokY_maqippu)
     ]);
 }
 
 // __மேல்நிலைப்_பதிவு(...) — overhead absorbed onto the project__
-// மேல்நிலைப்_பதிவு(பரிவர்த்தனை_எண், ஒரு_நாள், விவரம், நடப்புக்_கணக்கு, தொகை) — திட்டத்தின்மேல் ஏற்றப்பட்ட மேல்நிலைச் செலவு
+// __mElnilYp_paqivu(பரிவர்த்தனை_எண், ஒரு_நாள், விவரம், நடப்புக்_கணக்கு, தொகை) — திட்டத்தின்மேல் ஏற்றப்பட்ட மேல்நிலைச் செலவு__
 //
 // __The credit is an **absorption** account and not the expense accounts the__
 // __overhead was actually incurred in. Those stay where they are; this is the__
@@ -120,12 +120,12 @@
 // __a normal result rather than an error. Crediting the expense accounts__
 // __directly makes that difference disappear and with it the only evidence that__
 // __the absorption rate is wrong.__
-// மேல்நிலைப்_பதிவு(...) — வரவுசெலவுத் திட்டப்படி மேல்நிலைச் செலவின் ஒரு பங்கை வேலைக்கு ஏற்றும் ஈடுபதிவு; உண்மையில் ஆன செலவு அதன் இடத்திலேயே நிற்கும்
-செயல் மேல்நிலைப்_பதிவு(பரிவர்த்தனை_எண், ஒரு_நாள், விவரம், நடப்புக்_கணக்கு,
-                        உள்வாங்கல்_கணக்கு, தொகை_மதிப்பு) {
-    திரும்பு பரிவர்த்தனை_ஆக்கு(பரிவர்த்தனை_எண், ஒரு_நாள், விவரம், [
-        பற்று_வரிசை(நடப்புக்_கணக்கு, தொகை_மதிப்பு),
-        வரவு_வரிசை(உள்வாங்கல்_கணக்கு, தொகை_மதிப்பு)
+// __mElnilYp_paqivu(...) — வரவுசெலவுத் திட்டப்படி மேல்நிலைச் செலவின் ஒரு பங்கை வேலைக்கு ஏற்றும் ஈடுபதிவு; உண்மையில் ஆன செலவு அதன் இடத்திலேயே நிற்கும்__
+செயல் mElnilYp_paqivu(parivarqqaZY_eN, oru_nAL, vivaram, natappuk_kaNakku,
+                        uLvAwkal_kaNakku, qokY_maqippu) {
+    திரும்பு parivarqqaZY_Akku(parivarqqaZY_eN, oru_nAL, vivaram, [
+        paRRu_varicY(natappuk_kaNakku, qokY_maqippu),
+        varavu_varicY(uLvAwkal_kaNakku, qokY_maqippu)
     ]);
 }
 
@@ -134,22 +134,22 @@
 // =========================================================================
 //
 // __வருவாய்ப்_பதிவு(...) — revenue recognised under Ind AS 115__
-// வருவாய்ப்_பதிவு(பரிவர்த்தனை_எண், ஒரு_நாள், விவரம், நடப்புக்_கணக்கு, தொகை) — ஏற்கப்பட்ட வருவாய்ப் பதிவு
+// __varuvAyp_paqivu(பரிவர்த்தனை_எண், ஒரு_நாள், விவரம், நடப்புக்_கணக்கு, தொகை) — ஏற்கப்பட்ட வருவாய்ப் பதிவு__
 //
 // __Debit the contract asset, credit revenue. The debit is **not** a receivable:__
 // __nothing has been invoiced and the right to the money is conditional on__
 // __finishing the work. varuvAy/iruppukaL.qmz draws that distinction and this is__
 // __where it lands in the ledger.__
-செயல் வருவாய்ப்_பதிவு(பரிவர்த்தனை_எண், ஒரு_நாள், விவரம், ஒப்பந்தச்_சொத்துக்_கணக்கு,
-                        வருவாய்க்_கணக்கு, தொகை_மதிப்பு) {
-    திரும்பு பரிவர்த்தனை_ஆக்கு(பரிவர்த்தனை_எண், ஒரு_நாள், விவரம், [
-        பற்று_வரிசை(ஒப்பந்தச்_சொத்துக்_கணக்கு, தொகை_மதிப்பு),
-        வரவு_வரிசை(வருவாய்க்_கணக்கு, தொகை_மதிப்பு)
+செயல் varuvAyp_paqivu(parivarqqaZY_eN, oru_nAL, vivaram, oppanqac_coqquk_kaNakku,
+                        varuvAyk_kaNakku, qokY_maqippu) {
+    திரும்பு parivarqqaZY_Akku(parivarqqaZY_eN, oru_nAL, vivaram, [
+        paRRu_varicY(oppanqac_coqquk_kaNakku, qokY_maqippu),
+        varavu_varicY(varuvAyk_kaNakku, qokY_maqippu)
     ]);
 }
 
 // __விலைப்பட்டியல்_பதிவு(...) — invoicing the customer__
-// விலைப்பட்டியல்_பதிவு(பரிவர்த்தனை_எண், ஒரு_நாள், விவரம், நடப்புக்_கணக்கு, தொகை) — வாடிக்கையாளருக்கு விலைப்பட்டியல் இடுதல்
+// __vilYppattiyal_paqivu(பரிவர்த்தனை_எண், ஒரு_நாள், விவரம், நடப்புக்_கணக்கு, தொகை) — வாடிக்கையாளருக்கு விலைப்பட்டியல் இடுதல்__
 //
 // __Debit the receivable, credit the contract asset. **Invoicing recognises no__
 // __revenue.** It converts a conditional right into an unconditional one, and__
@@ -158,42 +158,42 @@
 // __This is the entry that is most often written as debit receivable, credit__
 // __revenue, which recognises revenue on the invoice date and undoes everything__
 // __Ind AS 115 asks for.__
-// விலைப்பட்டியல்_பதிவு(...) — பெறவேண்டியதற்குப் பற்று, ஒப்பந்தச் சொத்துக்கு வரவு; விலைப்பட்டியல் வருவாயை ஏற்பதில்லை, அது வேலை முடிந்தபோதே ஏற்கப்பட்டது
-செயல் விலைப்பட்டியல்_பதிவு(பரிவர்த்தனை_எண், ஒரு_நாள், விவரம்,
-                             பெறவேண்டிய_கணக்கு, ஒப்பந்தச்_சொத்துக்_கணக்கு,
-                             தொகை_மதிப்பு) {
-    திரும்பு பரிவர்த்தனை_ஆக்கு(பரிவர்த்தனை_எண், ஒரு_நாள், விவரம், [
-        பற்று_வரிசை(பெறவேண்டிய_கணக்கு, தொகை_மதிப்பு),
-        வரவு_வரிசை(ஒப்பந்தச்_சொத்துக்_கணக்கு, தொகை_மதிப்பு)
+// __vilYppattiyal_paqivu(...) — பெறவேண்டியதற்குப் பற்று, ஒப்பந்தச் சொத்துக்கு வரவு; விலைப்பட்டியல் வருவாயை ஏற்பதில்லை, அது வேலை முடிந்தபோதே ஏற்கப்பட்டது__
+செயல் vilYppattiyal_paqivu(parivarqqaZY_eN, oru_nAL, vivaram,
+                             peRavENtiya_kaNakku, oppanqac_coqquk_kaNakku,
+                             qokY_maqippu) {
+    திரும்பு parivarqqaZY_Akku(parivarqqaZY_eN, oru_nAL, vivaram, [
+        paRRu_varicY(peRavENtiya_kaNakku, qokY_maqippu),
+        varavu_varicY(oppanqac_coqquk_kaNakku, qokY_maqippu)
     ]);
 }
 
 // __முன்பணப்_பதிவு(...) — money received before the work is done__
-// முன்பணப்_பதிவு(பரிவர்த்தனை_எண், ஒரு_நாள், விவரம், நடப்புக்_கணக்கு, தொகை) — பணி முடியும் முன் பெற்ற பணம்
+// __muZpaNap_paqivu(பரிவர்த்தனை_எண், ஒரு_நாள், விவரம், நடப்புக்_கணக்கு, தொகை) — பணி முடியும் முன் பெற்ற பணம்__
 //
 // __Debit the bank, credit a **contract liability**. An advance is not revenue__
 // __and it is not a reduction of the receivable; it is money owed back in goods__
 // __or services until the work is performed.__
-செயல் முன்பணப்_பதிவு(பரிவர்த்தனை_எண், ஒரு_நாள், விவரம், வங்கிக்_கணக்கு,
-                       ஒப்பந்தப்_பொறுப்புக்_கணக்கு, தொகை_மதிப்பு) {
-    திரும்பு பரிவர்த்தனை_ஆக்கு(பரிவர்த்தனை_எண், ஒரு_நாள், விவரம், [
-        பற்று_வரிசை(வங்கிக்_கணக்கு, தொகை_மதிப்பு),
-        வரவு_வரிசை(ஒப்பந்தப்_பொறுப்புக்_கணக்கு, தொகை_மதிப்பு)
+செயல் muZpaNap_paqivu(parivarqqaZY_eN, oru_nAL, vivaram, vawkik_kaNakku,
+                       oppanqap_poRuppuk_kaNakku, qokY_maqippu) {
+    திரும்பு parivarqqaZY_Akku(parivarqqaZY_eN, oru_nAL, vivaram, [
+        paRRu_varicY(vawkik_kaNakku, qokY_maqippu),
+        varavu_varicY(oppanqap_poRuppuk_kaNakku, qokY_maqippu)
     ]);
 }
 
 // __நட்ட_ஒதுக்கீட்டுப்_பதிவு(...) — the provision for an onerous contract__
-// நட்ட_ஒதுக்கீட்டுப்_பதிவு(பரிவர்த்தனை_எண், ஒரு_நாள், விவரம், நடப்புக்_கணக்கு, தொகை) — நட்டம் தரும் ஒப்பந்தத்துக்கான ஒதுக்கீடு
+// __natta_oqukkIttup_paqivu(பரிவர்த்தனை_எண், ஒரு_நாள், விவரம், நடப்புக்_கணக்கு, தொகை) — நட்டம் தரும் ஒப்பந்தத்துக்கான oqukkItu__
 //
 // __Debit cost of sales, credit a provision. The whole expected loss at once,__
 // __which is what Ind AS 37 requires and what varuvAy/oppanqac_celavu.qmz__
 // __computes.__
-செயல் நட்ட_ஒதுக்கீட்டுப்_பதிவு(பரிவர்த்தனை_எண், ஒரு_நாள், விவரம்,
-                                 செலவுக்_கணக்கு, ஒதுக்கீட்டுக்_கணக்கு,
-                                 தொகை_மதிப்பு) {
-    திரும்பு பரிவர்த்தனை_ஆக்கு(பரிவர்த்தனை_எண், ஒரு_நாள், விவரம், [
-        பற்று_வரிசை(செலவுக்_கணக்கு, தொகை_மதிப்பு),
-        வரவு_வரிசை(ஒதுக்கீட்டுக்_கணக்கு, தொகை_மதிப்பு)
+செயல் natta_oqukkIttup_paqivu(parivarqqaZY_eN, oru_nAL, vivaram,
+                                 celavuk_kaNakku, oqukkIttuk_kaNakku,
+                                 qokY_maqippu) {
+    திரும்பு parivarqqaZY_Akku(parivarqqaZY_eN, oru_nAL, vivaram, [
+        paRRu_varicY(celavuk_kaNakku, qokY_maqippu),
+        varavu_varicY(oqukkIttuk_kaNakku, qokY_maqippu)
     ]);
 }
 
@@ -201,7 +201,7 @@
 // __மீண்டும் படித்தல் — actual cost, read back from the books__
 // =========================================================================
 //
-// ஈட்டிய_செலவு(பேரேடு, நடப்புக்_கணக்கு)
+// __Ittiya_celavu(பேரேடு, நடப்புக்_கணக்கு)__
 //
 // __**This is AC.** The actual cost of a control account, taken from the general__
 // __ledger, for qittam/Ittu_maqippu.qmz to compute a cost variance against.__
@@ -212,22 +212,22 @@
 // __the spreadsheet disagrees with the plan.__
 //
 // __Work in progress is an asset, so its debit balance is the cost collected.__
-// ஈட்டிய_செலவு(பேரேடு, நடப்புக்_கணக்கு) — இதுவரை ஈட்டிய மொத்தச் செலவு
-செயல் ஈட்டிய_செலவு(பேரேடு, நடப்புக்_கணக்கு) {
-    திரும்பு கணக்கு_இருப்பு(பேரேடு, நடப்புக்_கணக்கு, வகை_சொத்து());
+// __Ittiya_celavu(பேரேடு, நடப்புக்_கணக்கு) — இதுவரை ஈட்டிய மொத்தச் செலவு__
+செயல் Ittiya_celavu(pErEtu, natappuk_kaNakku) {
+    திரும்பு kaNakku_iruppu(pErEtu, natappuk_kaNakku, vakY_coqqu());
 }
 
-// காலம்_வரை_செலவு(பேரேடு, நடப்புக்_கணக்கு, வரம்பு_நாள்)
+// __kAlam_varY_celavu(பேரேடு, நடப்புக்_கணக்கு, வரம்பு_நாள்)__
 //
 // __The same figure as at a date. A cost variance reported at a month end must__
 // __be computed on the ledger as it stood at that month end, and a ledger that__
 // __has since been posted to gives a different answer to the same question.__
-// காலம்_வரை_செலவு(பேரேடு, நடப்புக்_கணக்கு, வரம்பு_நாள்) — சொன்ன நாள் வரையிலான செலவு
-செயல் காலம்_வரை_செலவு(பேரேடு, நடப்புக்_கணக்கு, வரம்பு_நாள்) {
-    திரும்பு ஈட்டிய_செலவு(வரை_வடிகட்டு(பேரேடு, வரம்பு_நாள்), நடப்புக்_கணக்கு);
+// __kAlam_varY_celavu(பேரேடு, நடப்புக்_கணக்கு, வரம்பு_நாள்) — சொன்ன நாள் வரையிலான செலவு__
+செயல் kAlam_varY_celavu(pErEtu, natappuk_kaNakku, varampu_nAL) {
+    திரும்பு Ittiya_celavu(varY_vatikattu(pErEtu, varampu_nAL), natappuk_kaNakku);
 }
 
-// செலவை_ஒப்பிடு(பேரேடு, நடப்புக்_கணக்கு, நேரத்தாள்_தொகை)
+// __celavY_oppitu(பேரேடு, நடப்புக்_கணக்கு, நேரத்தாள்_தொகை)__
 //
 // __The control that makes the whole chain trustworthy: what the ledger holds__
 // __against what the timesheets say.__
@@ -237,12 +237,12 @@
 // __posted. Both are worth knowing and neither shows up in any report that looks__
 // __at one source alone. A project whose books and timesheets disagree has an__
 // __actual cost that depends on who you ask.__
-// செலவை_ஒப்பிடு(பேரேடு, நடப்புக்_கணக்கு, நேரத்தாள்_தொகை) — பேரேட்டுச் செலவையும் நேரத்தாள் தொகையையும் ஒப்பிடும்
-செயல் செலவை_ஒப்பிடு(பேரேடு, நடப்புக்_கணக்கு, நேரத்தாள்_தொகை) {
-    பேரேட்டுத்_தொகை = ஈட்டிய_செலவு(பேரேடு, நடப்புக்_கணக்கு);
-    வேறுபாடு = வட்டமிடு(பேரேட்டுத்_தொகை - நேரத்தாள்_தொகை, 2);
-    திரும்பு {"பேரேடு": வட்டமிடு(பேரேட்டுத்_தொகை, 2),
-              "நேரத்தாள்": வட்டமிடு(நேரத்தாள்_தொகை, 2),
-              "வேறுபாடு": வேறுபாடு,
-              "ஒத்துப்போகிறதா": வேறுபாடு == 0};
+// __celavY_oppitu(பேரேடு, நடப்புக்_கணக்கு, நேரத்தாள்_தொகை) — பேரேட்டுச் செலவையும் நேரத்தாள் தொகையையும் ஒப்பிடும்__
+செயல் celavY_oppitu(pErEtu, natappuk_kaNakku, nEraqqAL_qokY) {
+    pErEttuq_qokY = Ittiya_celavu(pErEtu, natappuk_kaNakku);
+    vERupAtu = வட்டமிடு(pErEttuq_qokY - nEraqqAL_qokY, 2);
+    திரும்பு {"pErEtu": வட்டமிடு(pErEttuq_qokY, 2),
+              "nEraqqAL": வட்டமிடு(nEraqqAL_qokY, 2),
+              "vERupAtu": vERupAtu,
+              "oqquppOkiRaqA": vERupAtu == 0};
 }

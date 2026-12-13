@@ -20,10 +20,10 @@
 // __The local provider gets no authorisation header, so a key that happens to__
 // __be lying around in the configuration is not sent to it.__
 // உள்ளூர் வழங்குநருக்கு அங்கீகாரத் தலைப்பு சேர்க்கப்படுவதில்லை
-உள்ளூர்த்_தலைப்புகள் = தலைப்புகளை_ஆக்கு(உள்ளூர்_வழங்குநர்_ஆக்கு());
-அச்சு புலம்_உள்ளதா(உள்ளூர்த்_தலைப்புகள், "Authorization");
+uLLUrq_qalYppukaL = qalYppukaLY_Akku(uLLUr_vazawkunar_Akku());
+அச்சு புலம்_உள்ளதா(uLLUrq_qalYppukaL, "Authorization");
 
 // __A provider that needs one gets it, and only it.__
 // தேவைப்படும் வழங்குநருக்கு மட்டுமே
-வெளியே = வழங்குநர்_ஆக்கு("other", "https://api.example", "m", "secret");
-அச்சு புலம்_உள்ளதா(தலைப்புகளை_ஆக்கு(வெளியே), "Authorization");
+veLiyE = vazawkunar_Akku("other", "https://api.example", "m", "secret");
+அச்சு புலம்_உள்ளதா(qalYppukaLY_Akku(veLiyE), "Authorization");

@@ -15,10 +15,10 @@
 இறக்கு "../vari.qmz";
 இறக்கு "../vari_vikiqam.qmz";
 
-அச்சு வகை_பொறுப்பு();
+அச்சு vakY_poRuppu();
 
 // __A liability increases on the credit side, which is the opposite of an__
 // __asset — and the whole of double entry is that opposition.__
 // பொறுப்பு வரவால் கூடும்; சொத்துக்கு நேர் எதிர்
-அச்சு பற்று_இயல்பா(வகை_பொறுப்பு());
-அச்சு இருப்புநிலைக்கானதா(வகை_பொறுப்பு());
+அச்சு paRRu_iyalpA(vakY_poRuppu());
+அச்சு iruppunilYkkAZaqA(vakY_poRuppu());

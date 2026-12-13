@@ -20,7 +20,7 @@
 //
 // __**The critical path is not always the riskiest path.** A path one day__
 // __shorter with twice the variance will overrun the critical path often. Nothing__
-// __here picks a path; பாதை_பரவல் is offered so that every path can be measured__
+// __here picks a path; pAqY_paraval is offered so that every path can be measured__
 // __and compared, which is the only way that comparison ever gets made.__
 //
 // __There is no Monte Carlo here. It needs a random source the standard library__
@@ -33,29 +33,29 @@
 // __ஒரு மதிப்பீடு — one three-point estimate__
 // =========================================================================
 //
-// முப்புள்ளி_ஆக்கு(நம்பிக்கை, வாய்ப்பானது, அவநம்பிக்கை)
+// __muppuLLi_Akku(நம்பிக்கை, வாய்ப்பானது, அவநம்பிக்கை)__
 //
 // __Optimistic, most likely, pessimistic. The order is checked, because an__
 // __estimate with the pessimistic case below the most likely produces a negative__
 // __standard deviation, and a negative variance propagates into a square root__
 // __that refuses — a long way from where the mistake was made.__
-// முப்புள்ளி_ஆக்கு(நம்பிக்கை, வாய்ப்பானது, அவநம்பிக்கை) — மூன்று புள்ளி மதிப்பீட்டை உருவாக்கும்
-செயல் முப்புள்ளி_ஆக்கு(நம்பிக்கை, வாய்ப்பானது, அவநம்பிக்கை) {
-    (நம்பிக்கை > வாய்ப்பானது அல்லது வாய்ப்பானது > அவநம்பிக்கை) எனில் {
+// __muppuLLi_Akku(நம்பிக்கை, வாய்ப்பானது, அவநம்பிக்கை) — மூன்று புள்ளி மதிப்பீட்டை உருவாக்கும்__
+செயல் muppuLLi_Akku(nampikkY, vAyppAZaqu, avanampikkY) {
+    (nampikkY > vAyppAZaqu அல்லது vAyppAZaqu > avanampikkY) எனில் {
         திரும்பு தவறு("மூன்று புள்ளிகள் வரிசையில் இல்லை  "
                        & "(the three points must be ordered optimistic ≤ most "
                        & "likely ≤ pessimistic): "
-                       & சொல்லாக்கு(நம்பிக்கை) & ", "
-                       & சொல்லாக்கு(வாய்ப்பானது) & ", "
-                       & சொல்லாக்கு(அவநம்பிக்கை));
+                       & சொல்லாக்கு(nampikkY) & ", "
+                       & சொல்லாக்கு(vAyppAZaqu) & ", "
+                       & சொல்லாக்கு(avanampikkY));
     }
-    திரும்பு சரி({"நம்பிக்கை": நம்பிக்கை,
-                  "வாய்ப்பானது": வாய்ப்பானது,
-                  "அவநம்பிக்கை": அவநம்பிக்கை});
+    திரும்பு சரி({"nampikkY": nampikkY,
+                  "vAyppAZaqu": vAyppAZaqu,
+                  "avanampikkY": avanampikkY});
 }
 
 // __பீட்டா_சராசரி(ஒரு_மதிப்பீடு) — the PERT expected value__
-// பீட்டா_சராசரி(ஒரு_மதிப்பீடு) — வாய்ப்பானதற்கு நான்கு மடங்கு எடை தரும் எதிர்பார்ப்பு
+// __pIttA_carAcari(ஒரு_மதிப்பீடு) — வாய்ப்பானதற்கு நான்கு மடங்கு எடை தரும் eqirpArppu__
 //
 //     __(optimistic + 4 × most likely + pessimistic) ÷ 6__
 //
@@ -63,86 +63,86 @@
 // __The weight of four on the most likely case is what makes it useful: it__
 // __respects the estimator's judgement while letting a long tail pull the answer__
 // __out, which is what actually happens to projects.__
-செயல் பீட்டா_சராசரி(ஒரு_மதிப்பீடு) {
-    திரும்பு வட்டமிடு((ஒரு_மதிப்பீடு["நம்பிக்கை"]
-                        + 4 * ஒரு_மதிப்பீடு["வாய்ப்பானது"]
-                        + ஒரு_மதிப்பீடு["அவநம்பிக்கை"]) / 6, 4);
+செயல் pIttA_carAcari(oru_maqippItu) {
+    திரும்பு வட்டமிடு((oru_maqippItu["nampikkY"]
+                        + 4 * oru_maqippItu["vAyppAZaqu"]
+                        + oru_maqippItu["avanampikkY"]) / 6, 4);
 }
 
 // __முக்கோண_சராசரி(ஒரு_மதிப்பீடு) — the simple average of the three__
-// முக்கோண_சராசரி(ஒரு_மதிப்பீடு) — மூன்றின் எளிய சராசரி
+// __mukkONa_carAcari(ஒரு_மதிப்பீடு) — மூன்றின் எளிய carAcari__
 //
 // __The triangular distribution's mean. It is offered because it is defensible__
 // __where the most likely case is itself a guess — weighting a guess by four__
 // __gives it an authority it has not earned — and because the difference between__
 // __the two is a useful thing to look at. Where they disagree sharply, the__
 // __estimate is skewed, and a skewed estimate is worth a conversation.__
-செயல் முக்கோண_சராசரி(ஒரு_மதிப்பீடு) {
-    திரும்பு வட்டமிடு((ஒரு_மதிப்பீடு["நம்பிக்கை"]
-                        + ஒரு_மதிப்பீடு["வாய்ப்பானது"]
-                        + ஒரு_மதிப்பீடு["அவநம்பிக்கை"]) / 3, 4);
+செயல் mukkONa_carAcari(oru_maqippItu) {
+    திரும்பு வட்டமிடு((oru_maqippItu["nampikkY"]
+                        + oru_maqippItu["vAyppAZaqu"]
+                        + oru_maqippItu["avanampikkY"]) / 3, 4);
 }
 
 // __நியம_விலகல்(ஒரு_மதிப்பீடு) — (pessimistic − optimistic) ÷ 6__
-// நியம_விலகல்(ஒரு_மதிப்பீடு) — அவநம்பிக்கைக்கும் நம்பிக்கைக்கும் உள்ள வேறுபாடு ஆறால் வகுத்தது
+// __niyama_vilakal(ஒரு_மதிப்பீடு) — அவநம்பிக்கைக்கும் நம்பிக்கைக்கும் உள்ள வேறுபாடு ஆறால் வகுத்தது__
 //
 // __Six standard deviations span the range, on the assumption that the two__
 // __extremes are roughly three deviations either side of the mean. The__
 // __assumption is doing real work and it is worth knowing it is there: an__
 // __estimator who gives a pessimistic case they are genuinely certain of, rather__
 // __than a bad-but-plausible one, produces a deviation that is far too wide.__
-செயல் நியம_விலகல்(ஒரு_மதிப்பீடு) {
-    திரும்பு வட்டமிடு((ஒரு_மதிப்பீடு["அவநம்பிக்கை"]
-                        - ஒரு_மதிப்பீடு["நம்பிக்கை"]) / 6, 4);
+செயல் niyama_vilakal(oru_maqippItu) {
+    திரும்பு வட்டமிடு((oru_maqippItu["avanampikkY"]
+                        - oru_maqippItu["nampikkY"]) / 6, 4);
 }
 
 // __பரவல்(ஒரு_மதிப்பீடு) — the variance, the deviation squared__
-// பரவல்(ஒரு_மதிப்பீடு) — விலகலின் வர்க்கம்
+// __paraval(ஒரு_மதிப்பீடு) — விலகலின் வர்க்கம்__
 //
 // __Computed from the raw range rather than from the rounded deviation, so that__
 // __a path of many activities does not accumulate rounding in the one figure__
 // __that gets square-rooted.__
-செயல் பரவல்(ஒரு_மதிப்பீடு) {
-    வீச்சு = (ஒரு_மதிப்பீடு["அவநம்பிக்கை"] - ஒரு_மதிப்பீடு["நம்பிக்கை"]) / 6;
-    திரும்பு வட்டமிடு(வீச்சு * வீச்சு, 6);
+செயல் paraval(oru_maqippItu) {
+    vIccu = (oru_maqippItu["avanampikkY"] - oru_maqippItu["nampikkY"]) / 6;
+    திரும்பு வட்டமிடு(vIccu * vIccu, 6);
 }
 
 // =========================================================================
 // __பாதை — a sequence of activities__
 // =========================================================================
 
-// __பாதை_சராசரி(மதிப்பீடுகள்) — expected durations add__
-// பாதை_சராசரி(மதிப்பீடுகள்) — எதிர்பார்க்கும் காலங்கள் கூடும்
-செயல் பாதை_சராசரி(மதிப்பீடுகள்) {
-    கூட்டல் = 0;
-    ஒவ்வொரு ஒரு_மதிப்பீடு இல் மதிப்பீடுகள் {
-        கூட்டல் = கூட்டல் + பீட்டா_சராசரி(ஒரு_மதிப்பீடு);
+// __பாதை_சராசரி(maqippItukaL) — expected durations add__
+// __pAqY_carAcari(maqippItukaL) — எதிர்பார்க்கும் காலங்கள் கூடும்__
+செயல் pAqY_carAcari(maqippItukaL) {
+    kUttal = 0;
+    ஒவ்வொரு oru_maqippItu இல் maqippItukaL {
+        kUttal = kUttal + pIttA_carAcari(oru_maqippItu);
     }
-    திரும்பு வட்டமிடு(கூட்டல், 4);
+    திரும்பு வட்டமிடு(kUttal, 4);
 }
 
-// __பாதை_பரவல்(மதிப்பீடுகள்) — **variances** add__
-// பாதை_பரவல்(மதிப்பீடுகள்) — கூட வேண்டியது பரவல்களே, விலகல்கள் அல்ல
+// __பாதை_பரவல்(maqippItukaL) — **variances** add__
+// __pAqY_paraval(maqippItukaL) — கூட வேண்டியது பரவல்களே, விலகல்கள் அல்ல__
 //
 // __This is the rule, and it is the whole reason variance is worth carrying__
 // __about rather than just the deviation.__
-செயல் பாதை_பரவல்(மதிப்பீடுகள்) {
-    கூட்டல் = 0;
-    ஒவ்வொரு ஒரு_மதிப்பீடு இல் மதிப்பீடுகள் {
-        கூட்டல் = கூட்டல் + பரவல்(ஒரு_மதிப்பீடு);
+செயல் pAqY_paraval(maqippItukaL) {
+    kUttal = 0;
+    ஒவ்வொரு oru_maqippItu இல் maqippItukaL {
+        kUttal = kUttal + paraval(oru_maqippItu);
     }
-    திரும்பு வட்டமிடு(கூட்டல், 6);
+    திரும்பு வட்டமிடு(kUttal, 6);
 }
 
-// __பாதை_விலகல்(மதிப்பீடுகள்) — the root of the sum of the variances__
-// பாதை_விலகல்(மதிப்பீடுகள்) — பரவல்களின் கூட்டுத்தொகையின் வர்க்கமூலம்
-செயல் பாதை_விலகல்(மதிப்பீடுகள்) {
-    விடை = வர்க்கமூலம்(பாதை_பரவல்(மதிப்பீடுகள்));
-    (தவறா(விடை)) எனில் { திரும்பு விடை; }
-    திரும்பு சரி(வட்டமிடு(மதிப்பு(விடை), 4));
+// __பாதை_விலகல்(maqippItukaL) — the root of the sum of the variances__
+// __pAqY_vilakal(maqippItukaL) — பரவல்களின் கூட்டுத்தொகையின் வர்க்கமூலம்__
+செயல் pAqY_vilakal(maqippItukaL) {
+    vitY = வர்க்கமூலம்(pAqY_paraval(maqippItukaL));
+    (தவறா(vitY)) எனில் { திரும்பு vitY; }
+    திரும்பு சரி(வட்டமிடு(மதிப்பு(vitY), 4));
 }
 
-// தவறாக_விலகல்களைக்_கூட்டினால்(மதிப்பீடுகள்)
+// __qavaRAka_vilakalkaLYk_kUttiZAl(maqippItukaL)__
 //
 // __What adding the standard deviations would give, so the error can be measured__
 // __rather than asserted.__
@@ -151,13 +151,13 @@
 // __size of the overstatement is what makes the rule worth remembering, and__
 // __because the wrong answer is always larger — a schedule made to look less__
 // __certain than it is, which nobody queries.__
-// தவறாக_விலகல்களைக்_கூட்டினால்(மதிப்பீடுகள்) — விலகல்களைக் கூட்டும் தவறு என்ன விளைவைத் தரும் என்பதைக் காட்டும்
-செயல் தவறாக_விலகல்களைக்_கூட்டினால்(மதிப்பீடுகள்) {
-    கூட்டல் = 0;
-    ஒவ்வொரு ஒரு_மதிப்பீடு இல் மதிப்பீடுகள் {
-        கூட்டல் = கூட்டல் + நியம_விலகல்(ஒரு_மதிப்பீடு);
+// __qavaRAka_vilakalkaLYk_kUttiZAl(maqippItukaL) — விலகல்களைக் கூட்டும் தவறு என்ன விளைவைத் தரும் என்பதைக் காட்டும்__
+செயல் qavaRAka_vilakalkaLYk_kUttiZAl(maqippItukaL) {
+    kUttal = 0;
+    ஒவ்வொரு oru_maqippItu இல் maqippItukaL {
+        kUttal = kUttal + niyama_vilakal(oru_maqippItu);
     }
-    திரும்பு வட்டமிடு(கூட்டல், 4);
+    திரும்பு வட்டமிடு(kUttal, 4);
 }
 
 // =========================================================================
@@ -174,8 +174,8 @@
 // __carried to two decimals looks like a measurement, and it rests on a beta__
 // __assumption, a six-sigma range assumption and a normal approximation, any of__
 // __which is a larger source of error than this table.__
-// வளைவு_அட்டவணை() — இயல்நிலை வளைவின் அட்டவணை
-செயல் வளைவு_அட்டவணை() {
+// __vaLYvu_attavaNY() — இயல்நிலை வளைவின் அட்டவணை__
+செயல் vaLYvu_attavaNY() {
     திரும்பு [
         {"z": 0.0, "p": 0.5000}, {"z": 0.1, "p": 0.5398},
         {"z": 0.2, "p": 0.5793}, {"z": 0.3, "p": 0.6179},
@@ -205,27 +205,27 @@
 // __caller from reading a confidence of exactly one hundred per cent off a__
 // __schedule, which no schedule has ever had.__
 // இயல்நிலை வளைவில் ஒரு புள்ளிக்கு உரிய நிகழ்தகவு
-செயல் _நிகழ்தகவு_Z(_z_மதிப்பு) {
-    (_z_மதிப்பு < 0) எனில் {
-        திரும்பு வட்டமிடு(100 - _நிகழ்தகவு_Z(0 - _z_மதிப்பு), 2);
+செயல் nikazqakavu_icat(icat_maqippu) {
+    (icat_maqippu < 0) எனில் {
+        திரும்பு வட்டமிடு(100 - nikazqakavu_icat(0 - icat_maqippu), 2);
     }
 
-    அட்டவணை = வளைவு_அட்டவணை();
-    கடைசி = நீளம்(அட்டவணை) - 1;
-    (_z_மதிப்பு >= அட்டவணை[கடைசி]["z"]) எனில் {
-        திரும்பு வட்டமிடு(அட்டவணை[கடைசி]["p"] * 100, 2);
+    attavaNY = vaLYvu_attavaNY();
+    katYci = நீளம்(attavaNY) - 1;
+    (icat_maqippu >= attavaNY[katYci]["z"]) எனில் {
+        திரும்பு வட்டமிடு(attavaNY[katYci]["p"] * 100, 2);
     }
 
-    குறியீட்டெண் = 0;
-    (குறியீட்டெண் < கடைசி) சுற்று {
-        கீழ் = அட்டவணை[குறியீட்டெண்];
-        மேலே = அட்டவணை[குறியீட்டெண் + 1];
-        (_z_மதிப்பு >= கீழ்["z"] மற்றும் _z_மதிப்பு <= மேலே["z"]) எனில் {
-            இடைப்_பங்கு = (_z_மதிப்பு - கீழ்["z"]) / (மேலே["z"] - கீழ்["z"]);
-            இடைமதிப்பு = கீழ்["p"] + இடைப்_பங்கு * (மேலே["p"] - கீழ்["p"]);
-            திரும்பு வட்டமிடு(இடைமதிப்பு * 100, 2);
+    kuRiyItteN = 0;
+    (kuRiyItteN < katYci) சுற்று {
+        kIz = attavaNY[kuRiyItteN];
+        mElE = attavaNY[kuRiyItteN + 1];
+        (icat_maqippu >= kIz["z"] மற்றும் icat_maqippu <= mElE["z"]) எனில் {
+            itYp_pawku = (icat_maqippu - kIz["z"]) / (mElE["z"] - kIz["z"]);
+            itYmaqippu = kIz["p"] + itYp_pawku * (mElE["p"] - kIz["p"]);
+            திரும்பு வட்டமிடு(itYmaqippu * 100, 2);
         }
-        குறியீட்டெண் = குறியீட்டெண் + 1;
+        kuRiyItteN = kuRiyItteN + 1;
     }
     திரும்பு 50;
 }
@@ -235,33 +235,33 @@
 // __The table read backwards, for the question a sponsor actually asks: not__
 // __"how likely is this date" but "what date can I commit to".__
 // சொன்ன நிகழ்தகவுக்கு உரிய இயல்நிலை வளைவுப் புள்ளி
-செயல் _நம்பிக்கைக்கான_Z(நிகழ்தகவு_சதவீதம்) {
-    (நிகழ்தகவு_சதவீதம் <= 0 அல்லது நிகழ்தகவு_சதவீதம் >= 100) எனில் {
+செயல் nampikkYkkAZa_icat(nikazqakavu_caqavIqam) {
+    (nikazqakavu_caqavIqam <= 0 அல்லது nikazqakavu_caqavIqam >= 100) எனில் {
         திரும்பு தவறு("நம்பிக்கை 0 முதல் 100 வரை இருக்க வேண்டும்  "
                        & "(a confidence must lie strictly between 0 and 100)");
     }
-    (நிகழ்தகவு_சதவீதம் < 50) எனில் {
-        மறுபக்கம் = _நம்பிக்கைக்கான_Z(100 - நிகழ்தகவு_சதவீதம்);
-        (தவறா(மறுபக்கம்)) எனில் { திரும்பு மறுபக்கம்; }
-        திரும்பு சரி(0 - மதிப்பு(மறுபக்கம்));
+    (nikazqakavu_caqavIqam < 50) எனில் {
+        maRupakkam = nampikkYkkAZa_icat(100 - nikazqakavu_caqavIqam);
+        (தவறா(maRupakkam)) எனில் { திரும்பு maRupakkam; }
+        திரும்பு சரி(0 - மதிப்பு(maRupakkam));
     }
 
-    இலக்கு = நிகழ்தகவு_சதவீதம் / 100;
-    அட்டவணை = வளைவு_அட்டவணை();
-    கடைசி = நீளம்(அட்டவணை) - 1;
-    (இலக்கு >= அட்டவணை[கடைசி]["p"]) எனில் {
-        திரும்பு சரி(அட்டவணை[கடைசி]["z"]);
+    ilakku = nikazqakavu_caqavIqam / 100;
+    attavaNY = vaLYvu_attavaNY();
+    katYci = நீளம்(attavaNY) - 1;
+    (ilakku >= attavaNY[katYci]["p"]) எனில் {
+        திரும்பு சரி(attavaNY[katYci]["z"]);
     }
 
-    குறியீட்டெண் = 0;
-    (குறியீட்டெண் < கடைசி) சுற்று {
-        கீழ் = அட்டவணை[குறியீட்டெண்];
-        மேலே = அட்டவணை[குறியீட்டெண் + 1];
-        (இலக்கு >= கீழ்["p"] மற்றும் இலக்கு <= மேலே["p"]) எனில் {
-            இடைப்_பங்கு = (இலக்கு - கீழ்["p"]) / (மேலே["p"] - கீழ்["p"]);
-            திரும்பு சரி(வட்டமிடு(கீழ்["z"] + இடைப்_பங்கு * (மேலே["z"] - கீழ்["z"]), 4));
+    kuRiyItteN = 0;
+    (kuRiyItteN < katYci) சுற்று {
+        kIz = attavaNY[kuRiyItteN];
+        mElE = attavaNY[kuRiyItteN + 1];
+        (ilakku >= kIz["p"] மற்றும் ilakku <= mElE["p"]) எனில் {
+            itYp_pawku = (ilakku - kIz["p"]) / (mElE["p"] - kIz["p"]);
+            திரும்பு சரி(வட்டமிடு(kIz["z"] + itYp_pawku * (mElE["z"] - kIz["z"]), 4));
         }
-        குறியீட்டெண் = குறியீட்டெண் + 1;
+        kuRiyItteN = kuRiyItteN + 1;
     }
     திரும்பு சரி(0);
 }
@@ -270,47 +270,47 @@
 // __கேள்விகள் — the two questions worth asking__
 // =========================================================================
 //
-// இலக்கு_நிகழ்தகவு(இலக்கு_காலம், மதிப்பீடுகள்)
+// __ilakku_nikazqakavu(இலக்கு_காலம், maqippItukaL)__
 //
 // __How likely the path is to finish by a target. A path whose expected duration__
 // __**is** the target has a fifty per cent chance, which surprises people every__
 // __time and is the single most useful thing this module says: committing to the__
 // __expected duration is committing to a coin toss.__
-// இலக்கு_நிகழ்தகவு(இலக்கு_காலம், மதிப்பீடுகள்) — இலக்குக்குள் முடியும் நிகழ்தகவு
-செயல் இலக்கு_நிகழ்தகவு(இலக்கு_காலம், மதிப்பீடுகள்) {
-    விலகல்_விடை = பாதை_விலகல்(மதிப்பீடுகள்);
-    (தவறா(விலகல்_விடை)) எனில் { திரும்பு விலகல்_விடை; }
+// __ilakku_nikazqakavu(இலக்கு_காலம், maqippItukaL) — இலக்குக்குள் முடியும் நிகழ்தகவு__
+செயல் ilakku_nikazqakavu(ilakku_kAlam, maqippItukaL) {
+    vilakal_vitY = pAqY_vilakal(maqippItukaL);
+    (தவறா(vilakal_vitY)) எனில் { திரும்பு vilakal_vitY; }
 
-    விலகல் = மதிப்பு(விலகல்_விடை);
-    சராசரி_காலம் = பாதை_சராசரி(மதிப்பீடுகள்);
+    vilakal = மதிப்பு(vilakal_vitY);
+    carAcari_kAlam = pAqY_carAcari(maqippItukaL);
 
     // __No spread at all: the duration is certain, so the answer is a step.__
-    (விலகல் == 0) எனில் {
-        (இலக்கு_காலம் >= சராசரி_காலம்) எனில் { திரும்பு சரி(100); }
+    (vilakal == 0) எனில் {
+        (ilakku_kAlam >= carAcari_kAlam) எனில் { திரும்பு சரி(100); }
         திரும்பு சரி(0);
     }
 
-    _z_மதிப்பு = (இலக்கு_காலம் - சராசரி_காலம்) / விலகல்;
-    திரும்பு சரி(_நிகழ்தகவு_Z(_z_மதிப்பு));
+    icat_maqippu = (ilakku_kAlam - carAcari_kAlam) / vilakal;
+    திரும்பு சரி(nikazqakavu_icat(icat_maqippu));
 }
 
-// நம்பிக்கை_காலம்(நிகழ்தகவு_சதவீதம், மதிப்பீடுகள்)
+// __nampikkY_kAlam(நிகழ்தகவு_சதவீதம், maqippItukaL)__
 //
 // __The duration that carries a wanted confidence — the date that can be__
 // __committed to. The gap between this and the expected duration is the__
 // __schedule contingency, and it is the same idea as a contingency reserve in__
 // __itar.qmz applied to time instead of money.__
-// நம்பிக்கை_காலம்(நிகழ்தகவு_சதவீதம், மதிப்பீடுகள்) — சொன்ன நிகழ்தகவுக்கு உரிய காலம்
-செயல் நம்பிக்கை_காலம்(நிகழ்தகவு_சதவீதம், மதிப்பீடுகள்) {
-    _z_விடை = _நம்பிக்கைக்கான_Z(நிகழ்தகவு_சதவீதம்);
-    (தவறா(_z_விடை)) எனில் { திரும்பு _z_விடை; }
+// __nampikkY_kAlam(நிகழ்தகவு_சதவீதம், maqippItukaL) — சொன்ன நிகழ்தகவுக்கு உரிய காலம்__
+செயல் nampikkY_kAlam(nikazqakavu_caqavIqam, maqippItukaL) {
+    icat_vitY = nampikkYkkAZa_icat(nikazqakavu_caqavIqam);
+    (தவறா(icat_vitY)) எனில் { திரும்பு icat_vitY; }
 
-    விலகல்_விடை = பாதை_விலகல்(மதிப்பீடுகள்);
-    (தவறா(விலகல்_விடை)) எனில் { திரும்பு விலகல்_விடை; }
+    vilakal_vitY = pAqY_vilakal(maqippItukaL);
+    (தவறா(vilakal_vitY)) எனில் { திரும்பு vilakal_vitY; }
 
-    சராசரி_காலம் = பாதை_சராசரி(மதிப்பீடுகள்);
-    கூடுதல் = வட்டமிடு(மதிப்பு(_z_விடை) * மதிப்பு(விலகல்_விடை), 4);
-    திரும்பு சரி({"காலம்": வட்டமிடு(சராசரி_காலம் + கூடுதல், 4),
-                  "சராசரி": சராசரி_காலம்,
-                  "கால_இருப்பு": கூடுதல்});
+    carAcari_kAlam = pAqY_carAcari(maqippItukaL);
+    kUtuqal = வட்டமிடு(மதிப்பு(icat_vitY) * மதிப்பு(vilakal_vitY), 4);
+    திரும்பு சரி({"kAlam": வட்டமிடு(carAcari_kAlam + kUtuqal, 4),
+                  "carAcari": carAcari_kAlam,
+                  "kAla_iruppu": kUtuqal});
 }

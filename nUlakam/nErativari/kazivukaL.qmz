@@ -37,42 +37,42 @@
 // __ஒரு கழிவு — one deduction__
 // =========================================================================
 //
-// கழிவு_ஆக்கு(பிரிவுக்_குறி, கோரிய_தொகை, உச்ச_வரம்பு, கூட்டுக்குள்ளா)
+// __kazivu_Akku(பிரிவுக்_குறி, கோரிய_தொகை, உச்ச_வரம்பு, கூட்டுக்குள்ளா)__
 //
 // __கூட்டுக்குள்ளா says whether this section counts towards the aggregate__
 // __ceiling. It is a flag and not an inference, because the two cases are__
 // __indistinguishable from the outside: a contribution inside the aggregate and__
 // __an additional contribution outside it can be the same payment, to the same__
 // __fund, on the same day, claimed under two provisions.__
-// கழிவு_ஆக்கு(பிரிவுக்_குறி, கோரிய_தொகை, உச்ச_வரம்பு, கூட்டுக்குள்ளா) — ஒரு கழிவுக் கோரிக்கையை உருவாக்கும்
-செயல் கழிவு_ஆக்கு(பிரிவுக்_குறி, கோரிய_தொகை, உச்ச_வரம்பு, கூட்டுக்குள்ளா) {
-    திரும்பு {"பிரிவு": பிரிவுக்_குறி,
-              "கோரியது": வட்டமிடு(கோரிய_தொகை, 2),
-              "உச்ச_வரம்பு": உச்ச_வரம்பு,
-              "கூட்டுக்குள்ளா": கூட்டுக்குள்ளா};
+// __kazivu_Akku(பிரிவுக்_குறி, கோரிய_தொகை, உச்ச_வரம்பு, கூட்டுக்குள்ளா) — ஒரு கழிவுக் கோரிக்கையை உருவாக்கும்__
+செயல் kazivu_Akku(pirivuk_kuRi, kOriya_qokY, ucca_varampu, kUttukkuLLA) {
+    திரும்பு {"pirivu": pirivuk_kuRi,
+              "kOriyaqu": வட்டமிடு(kOriya_qokY, 2),
+              "ucca_varampu": ucca_varampu,
+              "kUttukkuLLA": kUttukkuLLA};
 }
 
 // __தனி_வரம்பு(ஒரு_கழிவு) — the section's own ceiling, applied__
-// தனி_வரம்பு(ஒரு_கழிவு) — அப்பிரிவுக்கே உரிய உச்ச வரம்பைப் பயன்படுத்தும்
+// __qaZi_varampu(ஒரு_கழிவு) — அப்பிரிவுக்கே உரிய உச்ச வரம்பைப் பயன்படுத்தும்__
 //
 // __A deduction is never more than what was actually paid, which is why the__
 // __claim is the other half of the comparison. A ceiling used as the deduction —__
 // __"the limit is a lakh and a half, so claim a lakh and a half" — is the__
 // __error this exists to make impossible.__
-செயல் தனி_வரம்பு(ஒரு_கழிவு) {
-    கோரியது = ஒரு_கழிவு["கோரியது"];
-    (கோரியது <= 0) எனில் { திரும்பு 0; }
+செயல் qaZi_varampu(oru_kazivu) {
+    kOriyaqu = oru_kazivu["kOriyaqu"];
+    (kOriyaqu <= 0) எனில் { திரும்பு 0; }
 
-    எல்லை = ஒரு_கழிவு["உச்ச_வரம்பு"];
-    (எல்லை > 0 மற்றும் கோரியது > எல்லை) எனில் { திரும்பு வட்டமிடு(எல்லை, 2); }
-    திரும்பு வட்டமிடு(கோரியது, 2);
+    ellY = oru_kazivu["ucca_varampu"];
+    (ellY > 0 மற்றும் kOriyaqu > ellY) எனில் { திரும்பு வட்டமிடு(ellY, 2); }
+    திரும்பு வட்டமிடு(kOriyaqu, 2);
 }
 
 // =========================================================================
 // __கூட்டு வரம்பு — the aggregate ceiling__
 // =========================================================================
 //
-// கூட்டுக்_கழிவுகள்(கழிவுப்_பட்டியல், கூட்டு_உச்ச_வரம்பு)
+// __kUttuk_kazivukaL(கழிவுப்_பட்டியல், கூட்டு_உச்ச_வரம்பு)__
 //
 // __Sections inside the aggregate are first held to their own ceilings, then to__
 // __the shared one; sections outside it pass through untouched. Answers__
@@ -88,48 +88,48 @@
 // __"over and above" the aggregate is worth exactly as much as the aggregate__
 // __room it does not consume, and a library that pools everything silently__
 // __throws that away.__
-// கூட்டுக்_கழிவுகள்(கழிவுப்_பட்டியல்) — ஒரே கூட்டு வரம்புக்குள் வரும் கழிவுகள்
-செயல் கூட்டுக்_கழிவுகள்(கழிவுப்_பட்டியல், கூட்டு_உச்ச_வரம்பு) {
-    உள்ளே_கூட்டல் = 0;
-    வெளியே_கூட்டல் = 0;
+// __kUttuk_kazivukaL(கழிவுப்_பட்டியல்) — ஒரே kUttu வரம்புக்குள் வரும் கழிவுகள்__
+செயல் kUttuk_kazivukaL(kazivup_pattiyal, kUttu_ucca_varampu) {
+    uLLE_kUttal = 0;
+    veLiyE_kUttal = 0;
 
-    ஒவ்வொரு ஒரு_கழிவு இல் கழிவுப்_பட்டியல் {
-        அனுமதித்தது = தனி_வரம்பு(ஒரு_கழிவு);
-        (ஒரு_கழிவு["கூட்டுக்குள்ளா"]) எனில் {
-            உள்ளே_கூட்டல் = உள்ளே_கூட்டல் + அனுமதித்தது;
+    ஒவ்வொரு oru_kazivu இல் kazivup_pattiyal {
+        aZumaqiqqaqu = qaZi_varampu(oru_kazivu);
+        (oru_kazivu["kUttukkuLLA"]) எனில் {
+            uLLE_kUttal = uLLE_kUttal + aZumaqiqqaqu;
         } இன்றேல் {
-            வெளியே_கூட்டல் = வெளியே_கூட்டல் + அனுமதித்தது;
+            veLiyE_kUttal = veLiyE_kUttal + aZumaqiqqaqu;
         }
     }
 
-    (கூட்டு_உச்ச_வரம்பு > 0 மற்றும் உள்ளே_கூட்டல் > கூட்டு_உச்ச_வரம்பு) எனில் {
-        உள்ளே_கூட்டல் = கூட்டு_உச்ச_வரம்பு;
+    (kUttu_ucca_varampu > 0 மற்றும் uLLE_kUttal > kUttu_ucca_varampu) எனில் {
+        uLLE_kUttal = kUttu_ucca_varampu;
     }
 
-    திரும்பு {"கூட்டுக்குள்": வட்டமிடு(உள்ளே_கூட்டல், 2),
-              "கூட்டுக்கு_வெளியே": வட்டமிடு(வெளியே_கூட்டல், 2),
-              "மொத்தம்": வட்டமிடு(உள்ளே_கூட்டல் + வெளியே_கூட்டல், 2)};
+    திரும்பு {"kUttukkuL": வட்டமிடு(uLLE_kUttal, 2),
+              "kUttukku_veLiyE": வட்டமிடு(veLiyE_kUttal, 2),
+              "moqqam": வட்டமிடு(uLLE_kUttal + veLiyE_kUttal, 2)};
 }
 
-// மீதமுள்ள_இடம்(கழிவுப்_பட்டியல், கூட்டு_உச்ச_வரம்பு)
+// __mIqamuLLa_itam(கழிவுப்_பட்டியல், கூட்டு_உச்ச_வரம்பு)__
 //
 // __How much of the aggregate ceiling is still unused. The one number a person__
 // __deciding what to do with a year-end bonus actually wants, and the one a__
 // __return never shows because by then the year is over.__
-// மீதமுள்ள_இடம்(கழிவுப்_பட்டியல், கூட்டு_உச்ச_வரம்பு) — கூட்டு வரம்பில் இன்னும் மிச்சம் உள்ள இடம்
-செயல் மீதமுள்ள_இடம்(கழிவுப்_பட்டியல், கூட்டு_உச்ச_வரம்பு) {
-    (கூட்டு_உச்ச_வரம்பு <= 0) எனில் { திரும்பு 0; }
-    பயன்பட்டது = கூட்டுக்_கழிவுகள்(கழிவுப்_பட்டியல்,
-                                    கூட்டு_உச்ச_வரம்பு)["கூட்டுக்குள்"];
-    (பயன்பட்டது >= கூட்டு_உச்ச_வரம்பு) எனில் { திரும்பு 0; }
-    திரும்பு வட்டமிடு(கூட்டு_உச்ச_வரம்பு - பயன்பட்டது, 2);
+// __mIqamuLLa_itam(கழிவுப்_பட்டியல், கூட்டு_உச்ச_வரம்பு) — kUttu வரம்பில் இன்னும் மிச்சம் உள்ள இடம்__
+செயல் mIqamuLLa_itam(kazivup_pattiyal, kUttu_ucca_varampu) {
+    (kUttu_ucca_varampu <= 0) எனில் { திரும்பு 0; }
+    payaZpattaqu = kUttuk_kazivukaL(kazivup_pattiyal,
+                                    kUttu_ucca_varampu)["kUttukkuL"];
+    (payaZpattaqu >= kUttu_ucca_varampu) எனில் { திரும்பு 0; }
+    திரும்பு வட்டமிடு(kUttu_ucca_varampu - payaZpattaqu, 2);
 }
 
 // =========================================================================
 // __நன்கொடை — a qualifying amount__
 // =========================================================================
 //
-// நன்கொடைக்_கழிவு(நன்கொடைத்_தொகை, தகுதி_விகிதம், சரிசெய்த_வருமானம்,
+// __naZkotYk_kazivu(நன்கொடைத்_தொகை, தகுதி_விகிதம், சரிசெய்த_வருமானம்,__
 //                   எல்லை_விகிதம்)
 //
 // __Donations to most funds are deductible at a percentage — fifty or a hundred__
@@ -144,25 +144,25 @@
 // __answer whenever the income limit bites, which is precisely the case where__
 // __anyone bothers to check. Some funds have no income limit at all; pass 0 as__
 // __எல்லை_விகிதம் for those.__
-// நன்கொடைக்_கழிவு(நன்கொடைத்_தொகை, கழிவு_வீதம், தகுதி_எல்லை) — நன்கொடைக்கு அனுமதிக்கப்படும் கழிவு
-செயல் நன்கொடைக்_கழிவு(நன்கொடைத்_தொகை, தகுதி_விகிதம், சரிசெய்த_வருமானம்,
-                        எல்லை_விகிதம்) {
-    (நன்கொடைத்_தொகை <= 0) எனில் { திரும்பு 0; }
+// __naZkotYk_kazivu(நன்கொடைத்_தொகை, கழிவு_வீதம், தகுதி_எல்லை) — நன்கொடைக்கு அனுமதிக்கப்படும் கழிவு__
+செயல் naZkotYk_kazivu(naZkotYq_qokY, qakuqi_vikiqam, cariceyqa_varumAZam,
+                        ellY_vikiqam) {
+    (naZkotYq_qokY <= 0) எனில் { திரும்பு 0; }
 
-    தகுதியானது = நன்கொடைத்_தொகை;
-    (எல்லை_விகிதம் > 0) எனில் {
-        வருமான_எல்லை = சதவீதம்(சரிசெய்த_வருமானம், எல்லை_விகிதம்);
-        தகுதியானது = சிறியது(நன்கொடைத்_தொகை, வருமான_எல்லை);
+    qakuqiyAZaqu = naZkotYq_qokY;
+    (ellY_vikiqam > 0) எனில் {
+        varumAZa_ellY = caqavIqam(cariceyqa_varumAZam, ellY_vikiqam);
+        qakuqiyAZaqu = ciRiyaqu(naZkotYq_qokY, varumAZa_ellY);
     }
-    (தகுதியானது <= 0) எனில் { திரும்பு 0; }
-    திரும்பு வட்டமிடு(சதவீதம்(தகுதியானது, தகுதி_விகிதம்), 2);
+    (qakuqiyAZaqu <= 0) எனில் { திரும்பு 0; }
+    திரும்பு வட்டமிடு(caqavIqam(qakuqiyAZaqu, qakuqi_vikiqam), 2);
 }
 
 // =========================================================================
 // __மொத்த வருமானம் — total income__
 // =========================================================================
 //
-// கழிவுக்குரிய_வருமானம்(மொத்த_வருமானத்_தொகை, சிறப்பு_வீத_வருமானம்)
+// __kazivukkuriya_varumAZam(மொத்த_வருமானத்_தொகை, சிறப்பு_வீத_வருமானம்)__
 //
 // __Chapter VI-A cannot be set against income charged at a special rate. Capital__
 // __gains taxed concessionally are in gross total income but are not available__
@@ -173,12 +173,12 @@
 // __completely in the ones where it matters: an assessee whose income is almost__
 // __entirely long-term capital gain has a large gross total income and almost no__
 // __room for Chapter VI-A at all.__
-// கழிவுக்குரிய_வருமானம்(மொத்த_வருமானத்_தொகை, சிறப்பு_வீத_வருமானம்) — கழிவுகளைப் பயன்படுத்தக்கூடிய வருமானம்
-செயல் கழிவுக்குரிய_வருமானம்(மொத்த_வருமானத்_தொகை, சிறப்பு_வீத_வருமானம்) {
-    திரும்பு குறையாக்_கழி(மொத்த_வருமானத்_தொகை, சிறப்பு_வீத_வருமானம்);
+// __kazivukkuriya_varumAZam(மொத்த_வருமானத்_தொகை, சிறப்பு_வீத_வருமானம்) — கழிவுகளைப் பயன்படுத்தக்கூடிய வருமானம்__
+செயல் kazivukkuriya_varumAZam(moqqa_varumAZaq_qokY, ciRappu_vIqa_varumAZam) {
+    திரும்பு kuRYyAk_kazi(moqqa_varumAZaq_qokY, ciRappu_vIqa_varumAZam);
 }
 
-// அனுமதிக்கத்தக்க_கழிவு(கோரிய_மொத்தம், கழிவுக்குரியது)
+// __aZumaqikkaqqakka_kazivu(கோரிய_மொத்தம், கழிவுக்குரியது)__
 //
 // __Section 80A(2), and it is absolute: the aggregate of Chapter VI-A deductions__
 // __shall not exceed the gross total income. Deductions cannot produce a loss,__
@@ -187,26 +187,26 @@
 // __This is the rule that makes a deduction worthless in a bad year, and the__
 // __reason a contribution made to save tax on income that then did not arrive__
 // __saves nothing at all.__
-// அனுமதிக்கத்தக்க_கழிவு(கோரிய_மொத்தம், கழிவுக்குரியது) — உண்மையில் அனுமதிக்கப்படும் கழிவு
-செயல் அனுமதிக்கத்தக்க_கழிவு(கோரிய_மொத்தம், கழிவுக்குரியது) {
-    (கோரிய_மொத்தம் <= 0) எனில் { திரும்பு 0; }
-    (கோரிய_மொத்தம் > கழிவுக்குரியது) எனில் { திரும்பு வட்டமிடு(கழிவுக்குரியது, 2); }
-    திரும்பு வட்டமிடு(கோரிய_மொத்தம், 2);
+// __aZumaqikkaqqakka_kazivu(கோரிய_மொத்தம், கழிவுக்குரியது) — உண்மையில் அனுமதிக்கப்படும் கழிவு__
+செயல் aZumaqikkaqqakka_kazivu(kOriya_moqqam, kazivukkuriyaqu) {
+    (kOriya_moqqam <= 0) எனில் { திரும்பு 0; }
+    (kOriya_moqqam > kazivukkuriyaqu) எனில் { திரும்பு வட்டமிடு(kazivukkuriyaqu, 2); }
+    திரும்பு வட்டமிடு(kOriya_moqqam, 2);
 }
 
-// இழந்த_கழிவு(கோரிய_மொத்தம், கழிவுக்குரியது)
+// __izanqa_kazivu(கோரிய_மொத்தம், கழிவுக்குரியது)__
 //
 // __What 80A(2) took away. Nothing in the return shows it, and it is the number__
 // __that tells someone their contribution did no work this year and will do none__
 // __in any other.__
-// இழந்த_கழிவு(கோரிய_மொத்தம், கழிவுக்குரியது) — வருமானம் போதாததால் இழந்த கழிவு
-செயல் இழந்த_கழிவு(கோரிய_மொத்தம், கழிவுக்குரியது) {
-    அனுமதித்தது = அனுமதிக்கத்தக்க_கழிவு(கோரிய_மொத்தம், கழிவுக்குரியது);
-    (கோரிய_மொத்தம் <= அனுமதித்தது) எனில் { திரும்பு 0; }
-    திரும்பு வட்டமிடு(கோரிய_மொத்தம் - அனுமதித்தது, 2);
+// __izanqa_kazivu(கோரிய_மொத்தம், கழிவுக்குரியது) — வருமானம் போதாததால் இழந்த கழிவு__
+செயல் izanqa_kazivu(kOriya_moqqam, kazivukkuriyaqu) {
+    aZumaqiqqaqu = aZumaqikkaqqakka_kazivu(kOriya_moqqam, kazivukkuriyaqu);
+    (kOriya_moqqam <= aZumaqiqqaqu) எனில் { திரும்பு 0; }
+    திரும்பு வட்டமிடு(kOriya_moqqam - aZumaqiqqaqu, 2);
 }
 
-// வருமானத்தை_வட்டமிடு(வருமானத்_தொகை)
+// __varumAZaqqY_vattamitu(வருமானத்_தொகை)__
 //
 // __Section 288A: total income is rounded **down** to the nearest ten rupees__
 // __before tax is computed. Not to the nearest — down.__
@@ -215,13 +215,13 @@
 // __skips it disagrees with the department's by a few rupees on most returns,__
 // __and a few rupees of difference is enough to generate a demand notice, which__
 // __costs very much more than nine rupees to answer.__
-// வருமானத்தை_வட்டமிடு(வருமானத்_தொகை) — சட்டம் சொல்லும்படி வருமானத்தை வட்டமிடும்
-செயல் வருமானத்தை_வட்டமிடு(வருமானத்_தொகை) {
-    (வருமானத்_தொகை <= 0) எனில் { திரும்பு 0; }
-    திரும்பு தரை(வருமானத்_தொகை / 10) * 10;
+// __varumAZaqqY_vattamitu(வருமானத்_தொகை) — சட்டம் சொல்லும்படி வருமானத்தை வட்டமிடும்__
+செயல் varumAZaqqY_vattamitu(varumAZaq_qokY) {
+    (varumAZaq_qokY <= 0) எனில் { திரும்பு 0; }
+    திரும்பு தரை(varumAZaq_qokY / 10) * 10;
 }
 
-// மொத்த_வரிக்குரிய_வருமானம்(மொத்த_வருமானத்_தொகை, சிறப்பு_வீத_வருமானம்,
+// __moqqa_varikkuriya_varumAZam(மொத்த_வருமானத்_தொகை, சிறப்பு_வீத_வருமானம்,__
 //                             கழிவுப்_பட்டியல், கூட்டு_உச்ச_வரம்பு,
 //                             பிற_கழிவுகள்)
 //
@@ -231,24 +231,24 @@
 // __பிற_கழிவுகள் is the total of deductions computed elsewhere — donations, and__
 // __anything whose shape is not a simple ceiling. They are added to the capped__
 // __aggregate and the lot is then held to 80A(2).__
-// மொத்த_வரிக்குரிய_வருமானம்(மொத்த_வருமானத்_தொகை, சிறப்பு_வீத_வருமானம், கழிவுகள்) — கழிவுகளுக்குப் பின் வரிக்குரிய வருமானம்
-செயல் மொத்த_வரிக்குரிய_வருமானம்(மொத்த_வருமானத்_தொகை, சிறப்பு_வீத_வருமானம்,
-                                   கழிவுப்_பட்டியல், கூட்டு_உச்ச_வரம்பு,
-                                   பிற_கழிவுகள்) {
-    கூட்டியவை = கூட்டுக்_கழிவுகள்(கழிவுப்_பட்டியல், கூட்டு_உச்ச_வரம்பு);
-    கோரிய_மொத்தம் = வட்டமிடு(கூட்டியவை["மொத்தம்"] + பிற_கழிவுகள், 2);
+// __moqqa_varikkuriya_varumAZam(மொத்த_வருமானத்_தொகை, சிறப்பு_வீத_வருமானம், கழிவுகள்) — கழிவுகளுக்குப் பின் வரிக்குரிய வருமானம்__
+செயல் moqqa_varikkuriya_varumAZam(moqqa_varumAZaq_qokY, ciRappu_vIqa_varumAZam,
+                                   kazivup_pattiyal, kUttu_ucca_varampu,
+                                   piRa_kazivukaL) {
+    kUttiyavY = kUttuk_kazivukaL(kazivup_pattiyal, kUttu_ucca_varampu);
+    kOriya_moqqam = வட்டமிடு(kUttiyavY["moqqam"] + piRa_kazivukaL, 2);
 
-    கழிவுக்குரியது = கழிவுக்குரிய_வருமானம்(மொத்த_வருமானத்_தொகை,
-                                             சிறப்பு_வீத_வருமானம்);
-    அனுமதித்தது = அனுமதிக்கத்தக்க_கழிவு(கோரிய_மொத்தம், கழிவுக்குரியது);
+    kazivukkuriyaqu = kazivukkuriya_varumAZam(moqqa_varumAZaq_qokY,
+                                             ciRappu_vIqa_varumAZam);
+    aZumaqiqqaqu = aZumaqikkaqqakka_kazivu(kOriya_moqqam, kazivukkuriyaqu);
 
-    மீதி = வட்டமிடு(மொத்த_வருமானத்_தொகை - அனுமதித்தது, 2);
-    (மீதி < 0) எனில் { மீதி = 0; }
+    mIqi = வட்டமிடு(moqqa_varumAZaq_qokY - aZumaqiqqaqu, 2);
+    (mIqi < 0) எனில் { mIqi = 0; }
 
-    திரும்பு {"மொத்த_வருமானம்": வட்டமிடு(மொத்த_வருமானத்_தொகை, 2),
-              "கழிவுக்குரியது": கழிவுக்குரியது,
-              "கோரிய_கழிவு": கோரிய_மொத்தம்,
-              "அனுமதித்த_கழிவு": அனுமதித்தது,
-              "இழந்த_கழிவு": வட்டமிடு(கோரிய_மொத்தம் - அனுமதித்தது, 2),
-              "வரிக்குரிய_வருமானம்": வருமானத்தை_வட்டமிடு(மீதி)};
+    திரும்பு {"moqqa_varumAZam": வட்டமிடு(moqqa_varumAZaq_qokY, 2),
+              "kazivukkuriyaqu": kazivukkuriyaqu,
+              "kOriya_kazivu": kOriya_moqqam,
+              "aZumaqiqqa_kazivu": aZumaqiqqaqu,
+              "izanqa_kazivu": வட்டமிடு(kOriya_moqqam - aZumaqiqqaqu, 2),
+              "varikkuriya_varumAZam": varumAZaqqY_vattamitu(mIqi)};
 }

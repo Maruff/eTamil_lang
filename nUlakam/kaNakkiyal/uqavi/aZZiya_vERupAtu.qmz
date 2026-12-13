@@ -19,16 +19,16 @@
 // __loss account instead. Both accounts are named, because a single__
 // __difference account nets two things that a reader wants to see apart.__
 // ஆதாயமும் இழப்பும் தனித்தனி கணக்குகள்
-ஆதாயம் = மதிப்பு(அன்னிய_வேறுபாடு(1, "2027-03-31", "மாற்று ஆதாயம்",
+AqAyam = மதிப்பு(aZZiya_vERupAtu(1, "2027-03-31", "மாற்று ஆதாயம்",
                            "1100", "4900", "5900", 3300));
-அச்சு சமநிலையா(ஆதாயம்);
+அச்சு camanilYyA(AqAyam);
 
-இழப்பு = மதிப்பு(அன்னிய_வேறுபாடு(2, "2027-03-31", "மாற்று இழப்பு",
+izappu = மதிப்பு(aZZiya_vERupAtu(2, "2027-03-31", "மாற்று இழப்பு",
                            "1100", "4900", "5900", 0 - 3300));
-அச்சு சமநிலையா(இழப்பு);
+அச்சு camanilYyA(izappu);
 
 // __A rate that did not move produces nothing to post, and that is a தவறு__
 // __rather than an entry of zero.__
 // விகிதம் நகரவில்லையெனில் பதிய ஒன்றுமில்லை
-அச்சு தவறா(அன்னிய_வேறுபாடு(3, "2027-03-31", "மாற்றம் இல்லை",
+அச்சு தவறா(aZZiya_vERupAtu(3, "2027-03-31", "மாற்றம் இல்லை",
     "1100", "4900", "5900", 0));

@@ -17,22 +17,22 @@
 இறக்கு "../cOqaZY/cOqaZY.qmz";
 இறக்கு "fabric.qmz";
 
-ஓட்டம் = சோதனை_தொடக்கம்("Fabric நுழைவாயில்");
+Ottam = cOqaZY_qotakkam("Fabric நுழைவாயில்");
 
 // __--- what can be checked without a network --------------------------------__
 
-நு = நுழைவு("https://gw.example/api", "mychannel", "basic", {});
+nu = nuzYvu("https://gw.example/api", "mychannel", "basic", {});
 
-ஓட்டம் = சமம்(ஓட்டம், முழு_முகவரி(நு, நு["வினவல்_பாதை"]),
+Ottam = camam(Ottam, muzu_mukavari(nu, nu["viZaval_pAqY"]),
               "https://gw.example/api/channels/mychannel/chaincodes/basic/query",
               "the channel and chaincode fill the template");
 
-வேறு = பாதையை_அமை(நு, "/q", "/i");
-ஓட்டம் = சமம்(ஓட்டம், முழு_முகவரி(வேறு, வேறு["எழுதும்_பாதை"]),
+vERu = pAqYyY_amY(nu, "/q", "/i");
+Ottam = camam(Ottam, muzu_mukavari(vERu, vERu["ezuqum_pAqY"]),
               "https://gw.example/api/i",
               "and a gateway with different paths is configuration, not a fork");
 
-ஓட்டம் = சமம்(ஓட்டம், உடலைக்_கட்டு("ReadAsset", ["a", "b"]),
+Ottam = camam(Ottam, utalYk_kattu("ReadAsset", ["a", "b"]),
               "{\"args\":[\"a\",\"b\"],\"function\":\"ReadAsset\"}",
               "the body names the function and its arguments, fields in sorted order");
 
@@ -41,69 +41,69 @@
 // __The distinction the retry rests on. Retrying a business refusal turns one__
 // __rejection into several; not retrying a conflict fails a transaction that__
 // __would have succeeded.__
-ஓட்டம் = உறுதிசெய்(ஓட்டம்,
-                    மோதலா({"விவரம்": "transaction invalidated with status MVCC_READ_CONFLICT"}),
+Ottam = uRuqicey(Ottam,
+                    mOqalA({"vivaram": "transaction invalidated with status MVCC_READ_CONFLICT"}),
                     "an MVCC conflict is a conflict");
-ஓட்டம் = உறுதிசெய்(ஓட்டம்,
-                    மோதலா({"விவரம்": "PHANTOM_READ_CONFLICT at validation"}),
+Ottam = uRuqicey(Ottam,
+                    mOqalA({"vivaram": "PHANTOM_READ_CONFLICT at validation"}),
                     "and so is a phantom read");
-ஓட்டம் = உறுதிசெய்(ஓட்டம்,
-                    மோதலா({"விவரம்": "caller is not authorised"}) == பொய்,
+Ottam = uRuqicey(Ottam,
+                    mOqalA({"vivaram": "caller is not authorised"}) == பொய்,
                     "a refusal by the chaincode is not");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், மோதலா("just a string") == பொய்,
+Ottam = uRuqicey(Ottam, mOqalA("just a string") == பொய்,
                     "and neither is something that is not an error record");
 
 // __--- against a running gateway --------------------------------------------__
 
-முகவரி_சூழல் = சூழல்("ETAMIL_FABRIC", "");
+mukavari_cUzal = சூழல்("ETAMIL_FABRIC", "");
 
-// __Branching rather than returning early: சோதனை_முடிவு answers 0 when nothing__
+// __Branching rather than returning early: cOqaZY_mutivu answers 0 when nothing__
 // __failed, and only exits when something did, so calling it in the skip path__
 // __printed a summary and then carried straight on into the tests it was meant__
 // __to skip. There is no way to leave a program early except வெளியேறு, and__
 // __leaving through the summary is what the summary is for.__
-(முகவரி_சூழல் == "") எனில் {
+(mukavari_cUzal == "") எனில் {
     அச்சு "";
     அச்சு "  (ETAMIL_FABRIC is not set, so the gateway tests are skipped)";
 }
 இன்றேல் {
 
-உண்மையான = நுழைவு(முகவரி_சூழல், "mychannel", "basic",
+uNmYyAZa = nuzYvu(mukavari_cUzal, "mychannel", "basic",
                     {"Content-Type": "application/json"});
 
 // __Reading what is there, and what is not.__
-படித்தது = மதிப்பிடு(உண்மையான, "ReadAsset", ["asset1"]);
-ஓட்டம் = உறுதிசெய்(ஓட்டம், சரியா(படித்தது), "an asset that exists reads back");
+patiqqaqu = maqippitu(uNmYyAZa, "ReadAsset", ["asset1"]);
+Ottam = uRuqicey(Ottam, சரியா(patiqqaqu), "an asset that exists reads back");
 
-இல்லாதது = மதிப்பிடு(உண்மையான, "ReadAsset", ["இல்லை"]);
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(இல்லாதது), "one that does not is a தவறு");
-ஓட்டம் = சமம்(ஓட்டம், தவறு_மதிப்பு(இல்லாதது)["வகைப்பாடு"], "நிரல்பொருள்",
+illAqaqu = maqippitu(uNmYyAZa, "ReadAsset", ["இல்லை"]);
+Ottam = uRuqicey(Ottam, தவறா(illAqaqu), "one that does not is a தவறு");
+Ottam = camam(Ottam, தவறு_மதிப்பு(illAqaqu)["vakYppAtu"], "niralporuL",
               "and it says the chaincode refused, not that the network broke");
 
 // __Writing.__
-எழுதியது = சமர்ப்பி(உண்மையான, "CreateAsset", ["asset_new", "குமார்", "700"]);
-ஓட்டம் = உறுதிசெய்(ஓட்டம், சரியா(எழுதியது), "a write is accepted");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், சரியா(மதிப்பிடு(உண்மையான, "ReadAsset", ["asset_new"])),
+ezuqiyaqu = camarppi(uNmYyAZa, "CreateAsset", ["asset_new", "குமார்", "700"]);
+Ottam = uRuqicey(Ottam, சரியா(ezuqiyaqu), "a write is accepted");
+Ottam = uRuqicey(Ottam, சரியா(maqippitu(uNmYyAZa, "ReadAsset", ["asset_new"])),
                     "and what was written can be read");
 
 // __The conflict, and the retry. The gateway fails the first write to this key__
 // __with MVCC_READ_CONFLICT and accepts the second — which is exactly what a__
 // __contended key does on a real network.__
-ஒரே_முயற்சி = சமர்ப்பி(உண்மையான, "CreateAsset", ["asset_busy", "மோதல்", "1"]);
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(ஒரே_முயற்சி),
+orE_muyaRci = camarppi(uNmYyAZa, "CreateAsset", ["asset_busy", "மோதல்", "1"]);
+Ottam = uRuqicey(Ottam, தவறா(orE_muyaRci),
                     "a contended key fails on the first attempt");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், மோதலா(தவறு_மதிப்பு(ஒரே_முயற்சி)),
+Ottam = uRuqicey(Ottam, mOqalA(தவறு_மதிப்பு(orE_muyaRci)),
                     "and fails with a conflict, not a refusal");
 
-மீண்டும் = மீண்டும்_சமர்ப்பி(உண்மையான, "CreateAsset", ["asset_busy", "மோதல்", "1"], 3);
-ஓட்டம் = உறுதிசெய்(ஓட்டம், சரியா(மீண்டும்),
+mINtum = mINtum_camarppi(uNmYyAZa, "CreateAsset", ["asset_busy", "மோதல்", "1"], 3);
+Ottam = uRuqicey(Ottam, சரியா(mINtum),
                     "trying again gets the same transaction committed");
 
 // __A refusal must not be retried, however many attempts are allowed.__
-மறுத்தது = மீண்டும்_சமர்ப்பி(உண்மையான, "RejectMe", [], 5);
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(மறுத்தது),
+maRuqqaqu = mINtum_camarppi(uNmYyAZa, "RejectMe", [], 5);
+Ottam = uRuqicey(Ottam, தவறா(maRuqqaqu),
                     "a chaincode refusal is not retried into a success");
 
 }
 
-சோதனை_முடிவு(ஓட்டம்);
+cOqaZY_mutivu(Ottam);

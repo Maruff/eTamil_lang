@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Mohammed Maruff (Esan Maruff) <esan@etamil.in>
-// __கட்டுப்பாட்டுக்_கணக்கு_ஆக்கு(கணக்குக்_குறி, கணு_குறி, உரிமையாளர்) — a control account: a point in the tree where cost is managed__
+// __கட்டுப்பாட்டுக்_கணக்கு_ஆக்கு(கணக்குக்_குறி, கணு_குறி, urimYyALar) — a control account: a point in the tree where cost is managed__
 // செலவு நிர்வகிக்கப்படும் ஒரு புள்ளி
 
 இறக்கு "../pakuppu.qmz";
@@ -13,10 +13,10 @@
 
 // __An owner, because a control account nobody owns is a budget nobody is__
 // __answerable for.__
-// உரிமையாளர் இல்லாத கணக்கு, யாரும் பொறுப்பேற்காத நிதி
-கணக்குகள் = [கட்டுப்பாட்டுக்_கணக்கு_ஆக்கு("CA-1", "1.1", "பாலமுரளி"),
-              கட்டுப்பாட்டுக்_கணக்கு_ஆக்கு("CA-2", "1.2", "நிரஞ்சனா")];
+// __urimYyALar இல்லாத கணக்கு, யாரும் பொறுப்பேற்காத நிதி__
+kaNakkukaL = [kattuppAttuk_kaNakku_Akku("CA-1", "1.1", "பாலமுரளி"),
+              kattuppAttuk_kaNakku_Akku("CA-2", "1.2", "நிரஞ்சனா")];
 
-அச்சு கணக்குகள்[0]["கணக்குக்_குறி"];
-அச்சு கணக்குகள்[0]["கணு_குறி"];
-அச்சு கணக்குகள்[1]["உரிமையாளர்"];
+அச்சு kaNakkukaL[0]["kaNakkuk_kuRi"];
+அச்சு kaNakkukaL[0]["kaNu_kuRi"];
+அச்சு kaNakkukaL[1]["urimYyALar"];

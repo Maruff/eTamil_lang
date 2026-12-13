@@ -31,30 +31,30 @@
 // __பிரி and ஒன்றிணை left for the same reason.__
 
 // __புலங்கள்(பதிவேடு) — the field names, as an array__
-// புலங்கள்(பதிவேடு) — புலப் பெயர்கள் அணியாக
-செயல் புலங்கள்(பதிவேடு) {
-    விடை = [];
-    ஒவ்வொரு புலப்_பெயர் இல் பதிவேடு {
-        விடை = இணை(விடை, புலப்_பெயர்);
+// __pulawkaL(பதிவேடு) — புலப் பெயர்கள் அணியாக__
+செயல் pulawkaL(paqivEtu) {
+    vitY = [];
+    ஒவ்வொரு pulap_peyar இல் paqivEtu {
+        vitY = இணை(vitY, pulap_peyar);
     }
-    திரும்பு விடை;
+    திரும்பு vitY;
 }
 
 // __மதிப்பீடுகள்(பதிவேடு) — the values, in the same order as புலங்கள்__
-// மதிப்பீடுகள்(பதிவேடு) — மதிப்புகள், புலங்கள் வரிசையிலேயே
+// __maqippItukaL(பதிவேடு) — மதிப்புகள், pulawkaL வரிசையிலேயே__
 //
 // __Not மதிப்புகள்: மதிப்பு is the builtin that opens a result, and a name__
 // __that close to it reads as though this were the plural of that.__
-செயல் மதிப்பீடுகள்(பதிவேடு) {
-    விடை = [];
-    ஒவ்வொரு புலப்_பெயர் இல் பதிவேடு {
-        விடை = இணை(விடை, பதிவேடு[புலப்_பெயர்]);
+செயல் maqippItukaL(paqivEtu) {
+    vitY = [];
+    ஒவ்வொரு pulap_peyar இல் paqivEtu {
+        vitY = இணை(vitY, paqivEtu[pulap_peyar]);
     }
-    திரும்பு விடை;
+    திரும்பு vitY;
 }
 
 // __காலியா_பதிவேடு(பதிவேடு) — no fields at all?__
-// காலியா_பதிவேடு(பதிவேடு) — புலமே இல்லையா
-செயல் காலியா_பதிவேடு(பதிவேடு) {
-    திரும்பு நீளம்(பதிவேடு) == 0;
+// __kAliyA_paqivEtu(பதிவேடு) — புலமே இல்லையா__
+செயல் kAliyA_paqivEtu(paqivEtu) {
+    திரும்பு நீளம்(paqivEtu) == 0;
 }

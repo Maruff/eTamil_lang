@@ -21,60 +21,60 @@
 இறக்கு "paNi.qmz";
 
 // __மாற்றக்_கோரிக்கை_வரைவு() — the change-request lifecycle as a machine__
-// மாற்றக்_கோரிக்கை_வரைவு() — மாற்றக் கோரிக்கையின் நிலை வரைவு
+// __mARRak_kOrikkY_varYvu() — மாற்றக் கோரிக்கையின் நிலை வரைவு__
 //
 // __Each forward step records who took it: மதிப்பாய்ந்தவர், ஒப்புக்கொண்டவர்,__
 // __ஏற்றவர். Rejection and cancellation are recorded by the audit event rather__
 // __than a field, since they can happen at any of three steps.__
-செயல் மாற்றக்_கோரிக்கை_வரைவு() {
-    திரும்பு நிலை_வரைவு_ஆக்கு([
-        நிலை_மாற்றம்_ஆக்கு("கோரியது", ["மதிப்பாய்ந்தது", "மறுத்தது", "கைவிட்டது"]),
-        நிலை_மாற்றம்_ஆக்கு("மதிப்பாய்ந்தது", ["ஒப்புக்கொண்டது", "மறுத்தது", "கைவிட்டது"]),
-        நிலை_மாற்றம்_ஆக்கு("ஒப்புக்கொண்டது", ["ஏற்றது", "மறுத்தது", "கைவிட்டது"]),
-        நிலை_மாற்றம்_ஆக்கு("ஏற்றது", ["திரும்பப்பெற்றது"]),
-        நிலை_மாற்றம்_ஆக்கு("மறுத்தது", []),
-        நிலை_மாற்றம்_ஆக்கு("கைவிட்டது", []),
-        நிலை_மாற்றம்_ஆக்கு("திரும்பப்பெற்றது", [])
+செயல் mARRak_kOrikkY_varYvu() {
+    திரும்பு nilY_varYvu_Akku([
+        nilY_mARRam_Akku("kOriyaqu", ["maqippAynqaqu", "மறுத்தது", "கைவிட்டது"]),
+        nilY_mARRam_Akku("maqippAynqaqu", ["oppukkoNtaqu", "மறுத்தது", "கைவிட்டது"]),
+        nilY_mARRam_Akku("oppukkoNtaqu", ["ERRaqu", "மறுத்தது", "கைவிட்டது"]),
+        nilY_mARRam_Akku("ERRaqu", ["திரும்பப்பெற்றது"]),
+        nilY_mARRam_Akku("மறுத்தது", []),
+        nilY_mARRam_Akku("கைவிட்டது", []),
+        nilY_mARRam_Akku("திரும்பப்பெற்றது", [])
     ], {
-        "மதிப்பாய்ந்தது": "மதிப்பாய்ந்தவர்",
-        "ஒப்புக்கொண்டது": "ஒப்புக்கொண்டவர்",
-        "ஏற்றது": "ஏற்றவர்"
+        "maqippAynqaqu": "maqippAynqavar",
+        "oppukkoNtaqu": "oppukkoNtavar",
+        "ERRaqu": "ERRavar"
     });
 }
 
 // __புதிய_பணிக்கு_அனுமதியா(நோக்கம்_கையொப்பமா, பெற்றோர்_குறி, மாற்றக்_குறி) — may this task be added?__
-// புதிய_பணிக்கு_அனுமதியா(நோக்கம்_கையொப்பமா, பெற்றோர்_குறி, மாற்றக்_குறி) — இப்புதிய பணியைச் சேர்க்கலாமா
+// __puqiya_paNikku_aZumaqiyA(நோக்கம்_கையொப்பமா, பெற்றோர்_குறி, மாற்றக்_குறி) — இப்புதிய பணியைச் சேர்க்கலாமா__
 //
 // __The scope gate. Before scope is signed anything may be added. After, a new__
 // __top-level task is new scope and needs the change request that approved it;__
 // __a sub-task under an existing task is how the team breaks down work it__
 // __already owns and is always allowed. சரி or தவறு with the reason.__
-செயல் புதிய_பணிக்கு_அனுமதியா(நோக்கம்_கையொப்பமா, பெற்றோர்_குறி, மாற்றக்_குறி) {
-    (இல்லை நோக்கம்_கையொப்பமா) எனில் { திரும்பு சரி(மெய்); }
-    (பெற்றோர்_குறி != "") எனில் { திரும்பு சரி(மெய்); }
-    (மாற்றக்_குறி != "") எனில் { திரும்பு சரி(மெய்); }
+செயல் puqiya_paNikku_aZumaqiyA(nOkkam_kYyoppamA, peRROr_kuRi, mARRak_kuRi) {
+    (இல்லை nOkkam_kYyoppamA) எனில் { திரும்பு சரி(மெய்); }
+    (peRROr_kuRi != "") எனில் { திரும்பு சரி(மெய்); }
+    (mARRak_kuRi != "") எனில் { திரும்பு சரி(மெய்); }
     திரும்பு தவறு("நோக்கம் கையொப்பமாகியுள்ளது; புதிய மேல்மட்டப் பணிக்கு மாற்றக் கோரிக்கை தேவை  "
                    & "(scope is signed; a new top-level task needs a change request)");
 }
 
 // __மாற்ற_உருப்படி_ஆக்கு(உருப்படிக்_குறி, பெற்றோர்_குறி, விவரம், மதிப்பீட்டு_மணி) — one piece of work a change request adds__
-// மாற்ற_உருப்படி_ஆக்கு(உருப்படிக்_குறி, பெற்றோர்_குறி, விவரம், மதிப்பீட்டு_மணி) — மாற்றக் கோரிக்கை சேர்க்கும் ஒரு வேலை
+// __mARRa_uruppati_Akku(உருப்படிக்_குறி, பெற்றோர்_குறி, விவரம், மதிப்பீட்டு_மணி) — மாற்றக் கோரிக்கை சேர்க்கும் ஒரு வேலை__
 //
 // __பெற்றோர்_குறி may name another item of the same request or a task that__
 // __already exists — a change often adds sub-tasks under work already planned —__
 // __or "" for new top-level work.__
-செயல் மாற்ற_உருப்படி_ஆக்கு(உருப்படிக்_குறி, பெற்றோர்_குறி, விவரம், மதிப்பீட்டு_மணி) {
-    திரும்பு { உருப்படிக்_குறி: உருப்படிக்_குறி, பெற்றோர்_குறி: பெற்றோர்_குறி,
-              விவரம்: விவரம், மதிப்பீட்டு_மணி: மதிப்பீட்டு_மணி };
+செயல் mARRa_uruppati_Akku(uruppatik_kuRi, peRROr_kuRi, vivaram, maqippIttu_maNi) {
+    திரும்பு { uruppatik_kuRi: uruppatik_kuRi, peRROr_kuRi: peRROr_kuRi,
+              vivaram: vivaram, maqippIttu_maNi: maqippIttu_maNi };
 }
 
 // __மாற்றத்தைப்_பணிகளாக்கு(ஒரு_கோரிக்கை, உருப்படிகள்) — an approved request's items as tasks__
-// மாற்றத்தைப்_பணிகளாக்கு(ஒரு_கோரிக்கை, உருப்படிகள்) — ஏற்ற கோரிக்கையின் உருப்படிகளைப் பணிகளாக்கும்
+// __mARRaqqYp_paNikaLAkku(ஒரு_கோரிக்கை, உருப்படிகள்) — ஏற்ற கோரிக்கையின் உருப்படிகளைப் பணிகளாக்கும்__
 //
 // __The step that makes a change binding: once approved, what it asked for__
 // __becomes planned work. Each item comes back as a paNi.qmz task — to do, 0%,__
 // __with its estimate and description — carrying மாற்றக்_குறி, the request's__
-// __own code, so the scope gate in புதிய_பணிக்கு_அனுமதியா lets it in and anyone__
+// __own code, so the scope gate in puqiya_paNikku_aZumaqiyA lets it in and anyone__
 // __reading the plan can see which change added it. Parents come before their__
 // __children, so a caller creating them one at a time never meets a child whose__
 // __parent does not exist yet.__
@@ -82,18 +82,18 @@
 // __Refused unless the request is in ஏற்றது: materialising a request that is__
 // __only reviewed is how unapproved scope gets built. ஒரு_கோரிக்கை must carry its__
 // __code in மாற்றக்_குறி and its state in நடப்பு_நிலை.__
-செயல் மாற்றத்தைப்_பணிகளாக்கு(ஒரு_கோரிக்கை, உருப்படிகள்) {
-    (ஒரு_கோரிக்கை.நடப்பு_நிலை != "ஏற்றது") எனில் {
-        திரும்பு தவறு("கோரிக்கை ஏற்கப்படவில்லை (" & ஒரு_கோரிக்கை.நடப்பு_நிலை
+செயல் mARRaqqYp_paNikaLAkku(oru_kOrikkY, uruppatikaL) {
+    (oru_kOrikkY.natappu_nilY != "ERRaqu") எனில் {
+        திரும்பு தவறு("கோரிக்கை ஏற்கப்படவில்லை (" & oru_kOrikkY.natappu_nilY
                        & "); பணிகளாக்க முடியாது  (the request is not approved, so it cannot become tasks)");
     }
-    பணிகள் = [];
-    ஒவ்வொரு உருப்படி இல் உருப்படிகள் {
-        புதியது = பணி_ஆக்கு(உருப்படி.உருப்படிக்_குறி, உருப்படி.பெற்றோர்_குறி, "செய்யவேண்டியது", 0,
-                            உருப்படி.மதிப்பீட்டு_மணி, "");
-        புதியது["விவரம்"] = உருப்படி.விவரம்;
-        புதியது["மாற்றக்_குறி"] = ஒரு_கோரிக்கை.மாற்றக்_குறி;
-        பணிகள் = இணை(பணிகள், புதியது);
+    paNikaL = [];
+    ஒவ்வொரு uruppati இல் uruppatikaL {
+        puqiyaqu = paNi_Akku(uruppati.uruppatik_kuRi, uruppati.peRROr_kuRi, "செய்யவேண்டியது", 0,
+                            uruppati.maqippIttu_maNi, "");
+        puqiyaqu["vivaram"] = uruppati.vivaram;
+        puqiyaqu["mARRak_kuRi"] = oru_kOrikkY.mARRak_kuRi;
+        paNikaL = இணை(paNikaL, puqiyaqu);
     }
-    திரும்பு பெற்றோர்_முன்_வரிசை(பணிகள், "பணி_குறி", "பெற்றோர்_குறி");
+    திரும்பு peRROr_muZ_varicY(paNikaL, "paNi_kuRi", "peRROr_kuRi");
 }

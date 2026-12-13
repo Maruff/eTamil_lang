@@ -10,16 +10,16 @@ Task statuses and priorities are the ones in `../qittam/paNi.qmz`. Nothing here 
 
 | File | What it holds | Functions |
 |---|---|---|
-| `aZuppu_varicY.qmz` | அனுப்பு வரிசை: the outbox | `அனுப்பு_உருப்படி_ஆக்கு` `வரிசையில்_உள்ளதா` `அனுப்பத்_தயாரானவை` `அனுப்பியதாகப்_பதி` `தோல்வியைப்_பதி` |
-| `ajUr.qmz` | அஜூர்: the Azure DevOps REST client | `அஜூர்_பதிப்பு` `அஜூர்_இணைப்பு_ஆக்கு` `அஜூர்_தலைப்புகள்` `திட்ட_உரலி` `பணியுருப்படி_உரலி` `அஜூர்_அனுப்பு` `பணியுருப்படியைப்_பெறு` `பணியுருப்படியை_உருவாக்கு` `பணியுருப்படியைத்_திருத்து` `வினாவை_ஓட்டு` |
-| `kYrEkY.qmz` | கைரேகை: fingerprints and idempotency keys | `நிலையான_வடிவம்` `கைரேகை` `ஒருமுறைக்_குறி` `கைரேகை_ஒன்றா` |
-| `mItci.qmz` | மீட்சி: retrying a call that failed | `அதிக_முயற்சிகள்` `மேல்_காத்திருப்பு` `மீள்_முயலத்தக்கதா` `காத்திருப்பு_நொடிகள்` `கைவிடலாமா` |
+| `aZuppu_varicY.qmz` | அனுப்பு வரிசை: the outbox | `aZuppu_uruppati_Akku` `varicYyil_uLLaqA` `aZuppaq_qayArAZavY` `aZuppiyaqAkap_paqi` `qOlviyYp_paqi` |
+| `ajUr.qmz` | அஜூர்: the Azure DevOps REST client | `ajUr_paqippu` `ajUr_iNYppu_Akku` `ajUr_qalYppukaL` `qitta_urali` `paNiyuruppati_urali` `ajUr_aZuppu` `paNiyuruppatiyYp_peRu` `paNiyuruppatiyY_uruvAkku` `paNiyuruppatiyYq_qiruqqu` `viZAvY_Ottu` |
+| `kYrEkY.qmz` | கைரேகை: fingerprints and idempotency keys | `nilYyAZa_vativam` `kYrEkY` `orumuRYk_kuRi` `kYrEkY_oZRA` |
+| `mItci.qmz` | மீட்சி: retrying a call that failed | `aqika_muyaRcikaL` `mEl_kAqqiruppu` `mIL_muyalaqqakkaqA` `kAqqiruppu_notikaL` `kYvitalAmA` |
 | `oruwkiNYppu_cOqaZY.qmz` | tests for the integration modules | — |
-| `ottu.qmz` | ஒட்டு: JSON Patch bodies for work items | `ஒட்டுச்_செயல்` `புல_ஒட்டு` `திருத்தச்_சோதனை` `பெற்றோர்_ஒட்டு` `குறிச்சொற்களை_இணை` `பணி_ஒட்டுகள்` `ஒட்டுகள்_சரியா` |
-| `pula_urimY.qmz` | புல உரிமை: which side owns each field | `புல_உரிமை_ஆக்கு` `இயல்பு_உரிமைகள்` `உரிமையாளர்` `வரவைப்_பிரி` `அனுப்பவேண்டியவை` |
-| `varavu.qmz` | வரவு: service hooks and echoes | `வரவு_முடிவு` `கொக்கிச்_சீட்டு_சரியா` `கொக்கி_நிகழ்வைப்_படி` |
-| `varYpatam.qmz` | வரைபடம்: statuses, priorities, types, progress | `வெளி_நிலை_வேட்பாளர்கள்` `நிலையின்_வகைமை` `வெளி_நிலை` `உள்_நிலை` `முன்னுரிமை_எண்` `எண்ணிலிருந்து_முன்னுரிமை` `வகை_விதி_ஆக்கு` `பணியுருப்படி_வகை` `மணியிலிருந்து_நிறைவு` |
-| `viZA.qmz` | வினா: WIQL for the reconciliation sweep | `தொடக்கத்_தேடல்_நாட்கள்` `வினா_மேற்கோள்` `தேடல்_தொடக்க_நாள்` `மாறியவை_வினா` |
+| `ottu.qmz` | ஒட்டு: JSON Patch bodies for work items | `ottuc_ceyal` `pula_ottu` `qiruqqac_cOqaZY` `peRROr_ottu` `kuRiccoRkaLY_iNY` `paNi_ottukaL` `ottukaL_cariyA` |
+| `pula_urimY.qmz` | புல உரிமை: which side owns each field | `pula_urimY_Akku` `iyalpu_urimYkaL` `urimYyALar` `varavYp_piri` `aZuppavENtiyavY` |
+| `varavu.qmz` | வரவு: service hooks and echoes | `varavu_mutivu` `kokkic_cIttu_cariyA` `kokki_nikazvYp_pati` |
+| `varYpatam.qmz` | வரைபடம்: statuses, priorities, types, progress | `veLi_nilY_vEtpALarkaL` `nilYyiZ_vakYmY` `veLi_nilY` `uL_nilY` `muZZurimY_eN` `eNNilirunqu_muZZurimY` `vakY_viqi_Akku` `paNiyuruppati_vakY` `maNiyilirunqu_niRYvu` |
+| `viZA.qmz` | வினா: WIQL for the reconciliation sweep | `qotakkaq_qEtal_nAtkaL` `viZA_mERkOL` `qEtal_qotakka_nAL` `mARiyavY_viZA` |
 
 ## uqavi — உதவி (worked examples)
 

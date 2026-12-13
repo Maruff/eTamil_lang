@@ -6,23 +6,23 @@
 // __Volume is measured on standard contribution rather than on price, so a__
 // __unit sold does not look more profitable merely because it was sold dear.__
 
-// விற்பனை_வீத_வேறுபாடு(உண்மை_அலகுகள், உண்மை_வீதம், நியம_வீதம்)
+// __viRpaZY_vIqa_vERupAtu(உண்மை_அலகுகள், உண்மை_வீதம், நியம_வீதம்)__
 //
 // __The one variance where the sign flips relative to cost: selling *above*__
 // __standard price is favourable, so this is actual less standard. Stated__
 // __explicitly because it is the exception to the module's rule.__
-// விற்பனை_வீத_வேறுபாடு(உண்மை_அலகுகள், உண்மை_வீதம், நியம_வீதம்) — விற்ற விலை வேறுபட்டதால்
-செயல் விற்பனை_வீத_வேறுபாடு(உண்மை_அலகுகள், உண்மை_வீதம், நியம_வீதம்) {
-    திரும்பு உண்மை_அலகுகள் * (உண்மை_வீதம் - நியம_வீதம்);
+// __viRpaZY_vIqa_vERupAtu(உண்மை_அலகுகள், உண்மை_வீதம், நியம_வீதம்) — விற்ற விலை வேறுபட்டதால்__
+செயல் viRpaZY_vIqa_vERupAtu(uNmY_alakukaL, uNmY_vIqam, niyama_vIqam) {
+    திரும்பு uNmY_alakukaL * (uNmY_vIqam - niyama_vIqam);
 }
 
-// விற்பனை_அளவு_வேறுபாடு(நியம_பங்களிப்பு, மதிப்பிட்ட_அலகுகள், உண்மை_அலகுகள்)
+// __viRpaZY_aLavu_vERupAtu(நியம_பங்களிப்பு, மதிப்பிட்ட_அலகுகள், உண்மை_அலகுகள்)__
 //
 // __Volume valued at standard *contribution*, not standard price — selling one__
 // __more unit does not earn its price, it earns its contribution. Valuing this__
 // __at price is a common and expensive error.__
-// விற்பனை_அளவு_வேறுபாடு(நியம_பங்களிப்பு, மதிப்பிட்ட_அலகுகள், உண்மை_அலகுகள்) — விற்ற அளவு வேறுபட்டதால்
-செயல் விற்பனை_அளவு_வேறுபாடு(நியம_பங்களிப்பு, மதிப்பிட்ட_அலகுகள்,
-                              உண்மை_அலகுகள்) {
-    திரும்பு நியம_பங்களிப்பு * (உண்மை_அலகுகள் - மதிப்பிட்ட_அலகுகள்);
+// __viRpaZY_aLavu_vERupAtu(நியம_பங்களிப்பு, மதிப்பிட்ட_அலகுகள், உண்மை_அலகுகள்) — விற்ற அளவு வேறுபட்டதால்__
+செயல் viRpaZY_aLavu_vERupAtu(niyama_pawkaLippu, maqippitta_alakukaL,
+                              uNmY_alakukaL) {
+    திரும்பு niyama_pawkaLippu * (uNmY_alakukaL - maqippitta_alakukaL);
 }

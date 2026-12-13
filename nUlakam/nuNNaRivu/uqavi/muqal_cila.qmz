@@ -17,15 +17,15 @@
 இறக்கு "../urYyAkkam.qmz";
 இறக்கு "../utpoqippu.qmz";
 
-பட்டியல் = [{"குறி": "a", "மதிப்பெண்": 1.0},
-             {"குறி": "b", "மதிப்பெண்": 4.5},
-             {"குறி": "c", "மதிப்பெண்": 2.2}];
+pattiyal = [{"kuRi": "a", "maqippeN": 1.0},
+             {"kuRi": "b", "maqippeN": 4.5},
+             {"kuRi": "c", "maqippeN": 2.2}];
 
 // __It sorts first, so a caller cannot take the top of an unsorted list by__
 // __accident — which is the mistake that makes a search look random.__
 // முதலில் வரிசைப்படுத்துகிறது; வரிசையிடாத பட்டியலின் தலைப்பகுதி எடுக்கப்படுவதில்லை
-ஒவ்வொரு ஒன்று இல் முதல்_சில(பட்டியல், 2) { அச்சு ஒன்று["குறி"]; }
+ஒவ்வொரு oZRu இல் muqal_cila(pattiyal, 2) { அச்சு oZRu["kuRi"]; }
 
 // __Asking for more than there are gives what there is.__
 // உள்ளதைவிட அதிகம் கேட்டால் உள்ளதே கிடைக்கும்
-அச்சு நீளம்(முதல்_சில(பட்டியல், 10));
+அச்சு நீளம்(muqal_cila(pattiyal, 10));

@@ -5,11 +5,11 @@
 
 இறக்கு "../fabric.qmz";
 
-நு = நுழைவு("https://gw.example/api", "mychannel", "basic", {});
+nu = nuzYvu("https://gw.example/api", "mychannel", "basic", {});
 
 // __The channel and chaincode are substituted into the template. Kept as a__
 // __template rather than joined by hand, so a missing segment shows up in__
 // __something readable instead of disappearing into a string concatenation.__
 // சேனலும் நிரல்பொருளும் படிவத்துள் பொருத்தப்படும்
-அச்சு முழு_முகவரி(நு, நு["வினவல்_பாதை"]);
-அச்சு முழு_முகவரி(நு, நு["எழுதும்_பாதை"]);
+அச்சு muzu_mukavari(nu, nu["viZaval_pAqY"]);
+அச்சு muzu_mukavari(nu, nu["ezuqum_pAqY"]);

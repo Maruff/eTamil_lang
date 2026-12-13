@@ -16,5 +16,5 @@
 // __and a cost sheet built on purchases moves with the buying department's__
 // __timing rather than with production.__
 // வாங்கியது நுகர்ந்தது அல்ல
-அச்சு நுகர்ந்த_பொருட்கள்(50000, 400000, 70000);
-அச்சு நுகர்ந்த_பொருட்கள்(0, 400000, 0);
+அச்சு nukarnqa_porutkaL(50000, 400000, 70000);
+அச்சு nukarnqa_porutkaL(0, 400000, 0);

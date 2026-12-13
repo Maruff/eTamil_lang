@@ -40,361 +40,361 @@
 // __--- Replies ------------------------------------------------------------__
 
 // __விடை_ஆக்கு(நிலைக்_குறி, விடை_உடல்) — a reply: status and body__
-// விடை_ஆக்கு(நிலைக்_குறி, விடை_உடல்) — நிலைக் குறியும் உடலும் கொண்ட விடை
-செயல் விடை_ஆக்கு(நிலைக்_குறி, விடை_உடல்) {
-    திரும்பு { நிலைக்_குறி: நிலைக்_குறி, விடை_உடல்: விடை_உடல் };
+// __vitY_Akku(நிலைக்_குறி, விடை_உடல்) — நிலைக் குறியும் உடலும் கொண்ட விடை__
+செயல் vitY_Akku(nilYk_kuRi, vitY_utal) {
+    திரும்பு { nilYk_kuRi: nilYk_kuRi, vitY_utal: vitY_utal };
 }
 
 // __பிழை_விடை(நிலைக்_குறி, செய்தி) — a refusal, one shape for every failure__
-// பிழை_விடை(நிலைக்_குறி, செய்தி) — எல்லாத் தோல்விக்கும் ஒரே வடிவ மறுப்பு
-செயல் பிழை_விடை(நிலைக்_குறி, செய்தி) {
-    திரும்பு விடை_ஆக்கு(நிலைக்_குறி, { பிழைச்_செய்தி: செய்தி });
+// __pizY_vitY(நிலைக்_குறி, செய்தி) — எல்லாத் தோல்விக்கும் ஒரே வடிவ மறுப்பு__
+செயல் pizY_vitY(nilYk_kuRi, ceyqi) {
+    திரும்பு vitY_Akku(nilYk_kuRi, { pizYc_ceyqi: ceyqi });
 }
 
 // __--- The project as of today --------------------------------------------__
 
 // __திட்ட_நாட்காட்டி(திட்டம்_பதிவு) — the project's working calendar__
-// திட்ட_நாட்காட்டி(திட்டம்_பதிவு) — திட்டத்தின் வேலை நாட்காட்டி
-செயல் திட்ட_நாட்காட்டி(திட்டம்_பதிவு) {
-    திரும்பு நாட்காட்டி_ஆக்கு([0, 6], திட்டம்_பதிவு["விடுமுறைகள்"]);
+// __qitta_nAtkAtti(திட்டம்_பதிவு) — திட்டத்தின் வேலை நாட்காட்டி__
+செயல் qitta_nAtkAtti(qittam_paqivu) {
+    திரும்பு nAtkAtti_Akku([0, 6], qittam_paqivu["vitumuRYkaL"]);
 }
 
 // __திட்ட_நிலைமை(திட்டக்_குறி, இன்றைய_நாள்) — schedule, milestone and health, computed once__
-// திட்ட_நிலைமை(திட்டக்_குறி, இன்றைய_நாள்) — அட்டவணை, மைல்கல், நலம் — ஒரே முறை கணக்கிடும்
+// __qitta_nilYmY(திட்டக்_குறி, இன்றைய_நாள்) — அட்டவணை, மைல்கல், நலம் — ஒரே முறை கணக்கிடும்__
 //
 // __சரி({திட்டம், அட்டவணை, மைல்கல், நலம், பணிகள்}). The go-live milestone's status__
 // __is derived, not stored: on track while the forecast holds the baseline, at__
 // __risk once it slips, and delayed once the baseline date has passed with the__
 // __project still open. பணிகள் are the scheduled tasks, each due on its finish.__
-செயல் திட்ட_நிலைமை(திட்டக்_குறி, இன்றைய_நாள்) {
-    கிடைத்தது = திட்டத்தைப்_பெறு(திட்டக்_குறி);
-    (தவறா(கிடைத்தது)) எனில் { திரும்பு கிடைத்தது; }
-    திட்டம்_பதிவு = மதிப்பு(கிடைத்தது);
-    அட்டவணை_விடை = மறு_அட்டவணையிடு(திட்டப்_பணிகள்(திட்டக்_குறி), திட்டம்_பதிவு["தொடக்க_நாள்"],
-                                   இன்றைய_நாள், திட்ட_நாட்காட்டி(திட்டம்_பதிவு));
-    (தவறா(அட்டவணை_விடை)) எனில் { திரும்பு அட்டவணை_விடை; }
-    அட்டவணை = மதிப்பு(அட்டவணை_விடை);
-    அடிப்படை = திட்டம்_பதிவு["அடிப்படை_முடிவு"];
-    முன்கணிப்பு = அட்டவணை.திட்ட_முடிவு_நாள்;
-    மைல்_நிலை = "சரியாக";
-    (முன்கணிப்பு > அடிப்படை) எனில் { மைல்_நிலை = "இடரில்"; }
-    (முன்கணிப்பு > அடிப்படை மற்றும் இன்றைய_நாள் > அடிப்படை) எனில் { மைல்_நிலை = "தாமதம்"; }
-    மைல்கல் = மைல்கல்_ஆக்கு("நேரலை", அடிப்படை, முன்கணிப்பு, "", மைல்_நிலை);
-    பணிகள் = [];
-    ஒவ்வொரு ஒரு_பணி இல் அட்டவணை.பணிகள் {
-        புதியது = ஒரு_பணி;
-        புதியது["இறுதி_நாள்"] = ஒரு_பணி.முடிவு_நாள்;
-        பணிகள் = இணை(பணிகள், புதியது);
+செயல் qitta_nilYmY(qittak_kuRi, iZRYya_nAL) {
+    kitYqqaqu = qittaqqYp_peRu(qittak_kuRi);
+    (தவறா(kitYqqaqu)) எனில் { திரும்பு kitYqqaqu; }
+    qittam_paqivu = மதிப்பு(kitYqqaqu);
+    attavaNY_vitY = maRu_attavaNYyitu(qittap_paNikaL(qittak_kuRi), qittam_paqivu["qotakka_nAL"],
+                                   iZRYya_nAL, qitta_nAtkAtti(qittam_paqivu));
+    (தவறா(attavaNY_vitY)) எனில் { திரும்பு attavaNY_vitY; }
+    attavaNY = மதிப்பு(attavaNY_vitY);
+    atippatY = qittam_paqivu["atippatY_mutivu"];
+    muZkaNippu = attavaNY.qitta_mutivu_nAL;
+    mYl_nilY = "சரியாக";
+    (muZkaNippu > atippatY) எனில் { mYl_nilY = "இடரில்"; }
+    (muZkaNippu > atippatY மற்றும் iZRYya_nAL > atippatY) எனில் { mYl_nilY = "qAmaqam"; }
+    mYlkal = mYlkal_Akku("நேரலை", atippatY, muZkaNippu, "", mYl_nilY);
+    paNikaL = [];
+    ஒவ்வொரு oru_paNi இல் attavaNY.paNikaL {
+        puqiyaqu = oru_paNi;
+        puqiyaqu["iRuqi_nAL"] = oru_paNi.mutivu_nAL;
+        paNikaL = இணை(paNikaL, puqiyaqu);
     }
-    நலம் = திட்ட_நலம்(திட்டம்_பதிவு["தொடக்க_நாள்"], அடிப்படை, திட்டம்_பதிவு["மூடியதா"],
-                     [மைல்கல்], பணிகள், இன்றைய_நாள்);
-    திரும்பு சரி({ திட்டம்: திட்டம்_பதிவு, அட்டவணை: அட்டவணை, மைல்கல்: மைல்கல்,
-                  நலம்: நலம், பணிகள்: பணிகள் });
+    nalam = qitta_nalam(qittam_paqivu["qotakka_nAL"], atippatY, qittam_paqivu["mUtiyaqA"],
+                     [mYlkal], paNikaL, iZRYya_nAL);
+    திரும்பு சரி({ qittam: qittam_paqivu, attavaNY: attavaNY, mYlkal: mYlkal,
+                  nalam: nalam, paNikaL: paNikaL });
 }
 
 // __அட்டவணை_கையாள்(திட்டக்_குறி, இன்றைய_நாள்) — GET the schedule__
-// அட்டவணை_கையாள்(திட்டக்_குறி, இன்றைய_நாள்) — அட்டவணையைத் தரும்
-செயல் அட்டவணை_கையாள்(திட்டக்_குறி, இன்றைய_நாள்) {
-    நிலைமை = திட்ட_நிலைமை(திட்டக்_குறி, இன்றைய_நாள்);
-    (தவறா(நிலைமை)) எனில் { திரும்பு பிழை_விடை(404, தவறு_மதிப்பு(நிலைமை)); }
-    வரிகள் = [];
-    ஒவ்வொரு ஒரு_பணி இல் மதிப்பு(நிலைமை).பணிகள் {
-        வரிகள் = இணை(வரிகள், { பணி_குறி: ஒரு_பணி.பணி_குறி, விவரம்: புலம்_அல்லது(ஒரு_பணி, "விவரம்", ""),
-                               தொடக்க_நாள்: ஒரு_பணி.தொடக்க_நாள், முடிவு_நாள்: ஒரு_பணி.முடிவு_நாள்,
-                               மிதப்பு: ஒரு_பணி.மிதப்பு, கடும்_பாதையா: ஒரு_பணி.கடும்_பாதையா,
-                               நங்கூரம்: ஒரு_பணி.நங்கூரம் });
+// __attavaNY_kYyAL(திட்டக்_குறி, இன்றைய_நாள்) — அட்டவணையைத் தரும்__
+செயல் attavaNY_kYyAL(qittak_kuRi, iZRYya_nAL) {
+    nilYmY = qitta_nilYmY(qittak_kuRi, iZRYya_nAL);
+    (தவறா(nilYmY)) எனில் { திரும்பு pizY_vitY(404, தவறு_மதிப்பு(nilYmY)); }
+    varikaL = [];
+    ஒவ்வொரு oru_paNi இல் மதிப்பு(nilYmY).paNikaL {
+        varikaL = இணை(varikaL, { paNi_kuRi: oru_paNi.paNi_kuRi, vivaram: புலம்_அல்லது(oru_paNi, "vivaram", ""),
+                               qotakka_nAL: oru_paNi.qotakka_nAL, mutivu_nAL: oru_paNi.mutivu_nAL,
+                               miqappu: oru_paNi.miqappu, katum_pAqYyA: oru_paNi.katum_pAqYyA,
+                               nawkUram: oru_paNi.nawkUram });
     }
-    திரும்பு விடை_ஆக்கு(200, { திட்டக்_குறி: திட்டக்_குறி,
-        அடிப்படை_முடிவு: மதிப்பு(நிலைமை).மைல்கல்.அடிப்படை_நாள்,
-        முன்கணிப்பு: மதிப்பு(நிலைமை).மைல்கல்.முன்கணிப்பு_நாள், பணிகள்: வரிகள் });
+    திரும்பு vitY_Akku(200, { qittak_kuRi: qittak_kuRi,
+        atippatY_mutivu: மதிப்பு(nilYmY).mYlkal.atippatY_nAL,
+        muZkaNippu: மதிப்பு(nilYmY).mYlkal.muZkaNippu_nAL, paNikaL: varikaL });
 }
 
 // __நல_கையாள்(திட்டக்_குறி, இன்றைய_நாள்) — GET the health, with its reasons__
-// நல_கையாள்(திட்டக்_குறி, இன்றைய_நாள்) — நலத்தையும் காரணங்களையும் தரும்
-செயல் நல_கையாள்(திட்டக்_குறி, இன்றைய_நாள்) {
-    நிலைமை = திட்ட_நிலைமை(திட்டக்_குறி, இன்றைய_நாள்);
-    (தவறா(நிலைமை)) எனில் { திரும்பு பிழை_விடை(404, தவறு_மதிப்பு(நிலைமை)); }
-    விடை = மதிப்பு(நிலைமை).நலம்;
-    விடை["மைல்கல்_நிலை"] = மதிப்பு(நிலைமை).மைல்கல்.நடப்பு_நிலை;
-    விடை["நேரலை_முன்கணிப்பு"] = மதிப்பு(நிலைமை).மைல்கல்.முன்கணிப்பு_நாள்;
-    திரும்பு விடை_ஆக்கு(200, விடை);
+// __nala_kYyAL(திட்டக்_குறி, இன்றைய_நாள்) — நலத்தையும் காரணங்களையும் தரும்__
+செயல் nala_kYyAL(qittak_kuRi, iZRYya_nAL) {
+    nilYmY = qitta_nilYmY(qittak_kuRi, iZRYya_nAL);
+    (தவறா(nilYmY)) எனில் { திரும்பு pizY_vitY(404, தவறு_மதிப்பு(nilYmY)); }
+    vitY = மதிப்பு(nilYmY).nalam;
+    vitY["mYlkal_nilY"] = மதிப்பு(nilYmY).mYlkal.natappu_nilY;
+    vitY["nEralY_muZkaNippu"] = மதிப்பு(nilYmY).mYlkal.muZkaNippu_nAL;
+    திரும்பு vitY_Akku(200, vitY);
 }
 
 // __பல_திட்ட_கையாள்(இன்றைய_நாள்) — GET the portfolio__
-// பல_திட்ட_கையாள்(இன்றைய_நாள்) — திட்டத் தொகுப்பின் நிலவரம்
-செயல் பல_திட்ட_கையாள்(இன்றைய_நாள்) {
-    சுருக்கங்கள் = [];
-    ஒவ்வொரு திட்டம்_பதிவு இல் எல்லாத்_திட்டங்களும்() {
-        நிலைமை = திட்ட_நிலைமை(திட்டம்_பதிவு["திட்டக்_குறி"], இன்றைய_நாள்);
-        (சரியா(நிலைமை)) எனில் {
-            சுருக்கங்கள் = இணை(சுருக்கங்கள், திட்டச்_சுருக்கம்(திட்டம்_பதிவு["திட்டக்_குறி"],
-                திட்டம்_பதிவு["வாடிக்கையாளர்"], மதிப்பு(நிலைமை).நலம், மதிப்பு(நிலைமை).பணிகள்));
+// __pala_qitta_kYyAL(இன்றைய_நாள்) — திட்டத் தொகுப்பின் nilavaram__
+செயல் pala_qitta_kYyAL(iZRYya_nAL) {
+    curukkawkaL = [];
+    ஒவ்வொரு qittam_paqivu இல் ellAq_qittawkaLum() {
+        nilYmY = qitta_nilYmY(qittam_paqivu["qittak_kuRi"], iZRYya_nAL);
+        (சரியா(nilYmY)) எனில் {
+            curukkawkaL = இணை(curukkawkaL, qittac_curukkam(qittam_paqivu["qittak_kuRi"],
+                qittam_paqivu["vAtikkYyALar"], மதிப்பு(nilYmY).nalam, மதிப்பு(nilYmY).paNikaL));
         }
     }
-    திரும்பு விடை_ஆக்கு(200, { மொத்தம்: பல_திட்ட_நிலவரம்(சுருக்கங்கள்),
-        வாடிக்கையாளர்கள்: வாடிக்கையாளர்_வாரியாக(சுருக்கங்கள்), திட்டங்கள்: சுருக்கங்கள் });
+    திரும்பு vitY_Akku(200, { moqqam: pala_qitta_nilavaram(curukkawkaL),
+        vAtikkYyALarkaL: vAtikkYyALar_vAriyAka(curukkawkaL), qittawkaL: curukkawkaL });
 }
 
 // __--- The outbox ---------------------------------------------------------__
 
 // __பணியின்_ஆழம்(பணிகள், ஒரு_பணி) — how many ancestors a task has__
-// பணியின்_ஆழம்(பணிகள், ஒரு_பணி) — ஒரு பணிக்கு எத்தனை முன்னோர்
-செயல் பணியின்_ஆழம்(பணிகள், ஒரு_பணி) {
-    ஆழம் = 0;
-    பெற்றோர் = ஒரு_பணி.பெற்றோர்_குறி;
-    (பெற்றோர் != "" மற்றும் ஆழம் < 50) சுற்று {
-        ஆழம் = ஆழம் + 1;
-        அடுத்தது = "";
-        ஒவ்வொரு ஒன்று இல் பணிகள் { (ஒன்று.பணி_குறி == பெற்றோர்) எனில் { அடுத்தது = ஒன்று.பெற்றோர்_குறி; } }
-        பெற்றோர் = அடுத்தது;
+// __paNiyiZ_Azam(பணிகள், ஒரு_பணி) — ஒரு பணிக்கு எத்தனை முன்னோர்__
+செயல் paNiyiZ_Azam(paNikaL, oru_paNi) {
+    Azam = 0;
+    peRROr = oru_paNi.peRROr_kuRi;
+    (peRROr != "" மற்றும் Azam < 50) சுற்று {
+        Azam = Azam + 1;
+        atuqqaqu = "";
+        ஒவ்வொரு oZRu இல் paNikaL { (oZRu.paNi_kuRi == peRROr) எனில் { atuqqaqu = oZRu.peRROr_kuRi; } }
+        peRROr = atuqqaqu;
     }
-    திரும்பு ஆழம்;
+    திரும்பு Azam;
 }
 
 // __அனுப்பும்_வடிவம்(ஒரு_பணி) — a task as the fields that go to Azure DevOps__
-// அனுப்பும்_வடிவம்(ஒரு_பணி) — அஜூருக்குச் செல்லும் புலங்களுடன் பணி
-செயல் அனுப்பும்_வடிவம்(ஒரு_பணி) {
-    புதியது = ஒரு_பணி;
-    புதியது["தலைப்பு"] = ஒரு_பணி.பணி_குறி & " " & புலம்_அல்லது(ஒரு_பணி, "விவரம்", "");
-    திரும்பு புதியது;
+// __aZuppum_vativam(ஒரு_பணி) — அஜூருக்குச் செல்லும் புலங்களுடன் பணி__
+செயல் aZuppum_vativam(oru_paNi) {
+    puqiyaqu = oru_paNi;
+    puqiyaqu["qalYppu"] = oru_paNi.paNi_kuRi & " " & புலம்_அல்லது(oru_paNi, "vivaram", "");
+    திரும்பு puqiyaqu;
 }
 
 // __வரிசையில்_சேர்(திட்டக்_குறி, ஒரு_பணி, பணிகள், ரகசிய_விசை) — queue a task for Azure DevOps__
-// வரிசையில்_சேர்(திட்டக்_குறி, ஒரு_பணி, பணிகள், ரகசிய_விசை) — ஒரு பணியை அஜூருக்கு வரிசைப்படுத்தும்
+// __varicYyil_cEr(திட்டக்_குறி, ஒரு_பணி, பணிகள், ரகசிய_விசை) — ஒரு பணியை அஜூருக்கு வரிசைப்படுத்தும்__
 //
 // __The key is the fingerprint of what this side owns, so a change to a field__
 // __Azure DevOps owns — progress — queues nothing, and queueing the same state__
 // __twice is one row. மெய் when a row was queued.__
-செயல் வரிசையில்_சேர்(திட்டக்_குறி, ஒரு_பணி, பணிகள், ரகசிய_விசை) {
-    தொகுப்பு_புலங்கள் = அனுப்பவேண்டியவை(இயல்பு_உரிமைகள்(), அனுப்பும்_வடிவம்(ஒரு_பணி));
-    குறி_ = ஒருமுறைக்_குறி(திட்டக்_குறி, "பணி", ஒரு_பணி.பணி_குறி, தொகுப்பு_புலங்கள், ரகசிய_விசை);
-    (வரிசையில்_உள்ளதா(வரிசை_உருப்படிகள்(), குறி_)) எனில் { திரும்பு பொய்; }
-    உருப்படி = அனுப்பு_உருப்படி_ஆக்கு(ஒரு_பணி.பணி_குறி, "பணி", "ஒத்திசை",
-                                    பணியின்_ஆழம்(பணிகள், ஒரு_பணி), குறி_);
-    உருப்படி["திட்டக்_குறி"] = திட்டக்_குறி;
-    வரிசை_உருப்படியைச்_சேமி(உருப்படி);
+செயல் varicYyil_cEr(qittak_kuRi, oru_paNi, paNikaL, rakaciya_vicY) {
+    qokuppu_pulawkaL = aZuppavENtiyavY(iyalpu_urimYkaL(), aZuppum_vativam(oru_paNi));
+    kuRi_ = orumuRYk_kuRi(qittak_kuRi, "paNi", oru_paNi.paNi_kuRi, qokuppu_pulawkaL, rakaciya_vicY);
+    (varicYyil_uLLaqA(varicY_uruppatikaL(), kuRi_)) எனில் { திரும்பு பொய்; }
+    uruppati = aZuppu_uruppati_Akku(oru_paNi.paNi_kuRi, "paNi", "ஒத்திசை",
+                                    paNiyiZ_Azam(paNikaL, oru_paNi), kuRi_);
+    uruppati["qittak_kuRi"] = qittak_kuRi;
+    varicY_uruppatiyYc_cEmi(uruppati);
     திரும்பு மெய்;
 }
 
-// __வரிசையை_அனுப்பு(இப்போது, நடுக்கம், செயல் அனுப்புவி) — send what is due, parents first__
-// வரிசையை_அனுப்பு(இப்போது, நடுக்கம், செயல் அனுப்புவி) — அனுப்ப வேண்டியவற்றைப் பெற்றோர் முதலாக அனுப்பும்
+// __வரிசையை_அனுப்பு(இப்போது, நடுக்கம், செயல் aZuppuvi) — send what is due, parents first__
+// __varicYyY_aZuppu(இப்போது, நடுக்கம், செயல் aZuppuvi) — அனுப்ப வேண்டியவற்றைப் பெற்றோர் முதலாக அனுப்பும்__
 //
-// __அனுப்புவி(பணியுருப்படி_வகை, பணியுருப்படி_எண், பெற்றோர்_எண், ஒட்டுகள்) makes the__
+// __அனுப்புவி(paNiyuruppati_vakY, பணியுருப்படி_எண், பெற்றோர்_எண், ஒட்டுகள்) makes the__
 // __call — a create when பணியுருப்படி_எண் is 0, an update otherwise — and returns__
 // __சரி({பணியுருப்படி_எண், திருத்தம்}) or ajUr.qmz's one failure shape. Each row re-reads its__
 // __task, so what is sent is what the task says now. A child whose parent has no__
 // __work item yet waits for a later round. {அனுப்பியவை, தோல்விகள், தள்ளியவை}.__
-செயல் வரிசையை_அனுப்பு(இப்போது, நடுக்கம், செயல் அனுப்புவி) {
-    அனுப்பியவை = 0;
-    தோல்விகள் = 0;
-    தள்ளியவை = 0;
-    வகையின்_நிலைகள் = [{"name": "New", "category": "Proposed"}, {"name": "Active", "category": "InProgress"},
+செயல் varicYyY_aZuppu(ippOqu, natukkam, ceyal aZuppuvi) {
+    aZuppiyavY = 0;
+    qOlvikaL = 0;
+    qaLLiyavY = 0;
+    vakYyiZ_nilYkaL = [{"name": "New", "category": "Proposed"}, {"name": "Active", "category": "InProgress"},
                        {"name": "Resolved", "category": "Resolved"}, {"name": "Closed", "category": "Completed"},
                        {"name": "Removed", "category": "Removed"}];
-    புல_வரைபடம் = {"தலைப்பு": "System.Title", "விவரம்": "System.Description",
-                   "மதிப்பீட்டு_மணி": "Microsoft.VSTS.Scheduling.OriginalEstimate"};
-    ஒவ்வொரு உருப்படி இல் அனுப்பத்_தயாரானவை(வரிசை_உருப்படிகள்(), இப்போது) {
-        பணிகள் = திட்டப்_பணிகள்(உருப்படி["திட்டக்_குறி"]);
-        ஒரு_பணி = இன்மை;
-        பெற்றோர்_எண் = 0;
-        ஒவ்வொரு ஒன்று இல் பணிகள் { (ஒன்று.பணி_குறி == உருப்படி.பொருள்_குறி) எனில் { ஒரு_பணி = ஒன்று; } }
-        ஒவ்வொரு ஒன்று இல் பணிகள் {
-            (ஒரு_பணி != இன்மை மற்றும் ஒன்று.பணி_குறி == புலம்_அல்லது(ஒரு_பணி, "பெற்றோர்_குறி", "")) எனில் {
-                பெற்றோர்_எண் = புலம்_அல்லது(ஒன்று, "பணியுருப்படி_எண்", 0);
+    pula_varYpatam = {"qalYppu": "System.Title", "vivaram": "System.Description",
+                   "maqippIttu_maNi": "Microsoft.VSTS.Scheduling.OriginalEstimate"};
+    ஒவ்வொரு uruppati இல் aZuppaq_qayArAZavY(varicY_uruppatikaL(), ippOqu) {
+        paNikaL = qittap_paNikaL(uruppati["qittak_kuRi"]);
+        oru_paNi = இன்மை;
+        peRROr_eN = 0;
+        ஒவ்வொரு oZRu இல் paNikaL { (oZRu.paNi_kuRi == uruppati.poruL_kuRi) எனில் { oru_paNi = oZRu; } }
+        ஒவ்வொரு oZRu இல் paNikaL {
+            (oru_paNi != இன்மை மற்றும் oZRu.paNi_kuRi == புலம்_அல்லது(oru_paNi, "peRROr_kuRi", "")) எனில் {
+                peRROr_eN = புலம்_அல்லது(oZRu, "paNiyuruppati_eN", 0);
             }
         }
-        (ஒரு_பணி == இன்மை) எனில் {
-            வரிசை_உருப்படியைச்_சேமி(தோல்வியைப்_பதி(உருப்படி, 404, "பணி இல்லை", இப்போது, நடுக்கம், 0));
-            தோல்விகள் = தோல்விகள் + 1;
+        (oru_paNi == இன்மை) எனில் {
+            varicY_uruppatiyYc_cEmi(qOlviyYp_paqi(uruppati, 404, "பணி இல்லை", ippOqu, natukkam, 0));
+            qOlvikaL = qOlvikaL + 1;
         } இன்றேல் {
-            (ஒரு_பணி.பெற்றோர்_குறி != "" மற்றும் பெற்றோர்_எண் == 0) எனில் {
-                தள்ளியவை = தள்ளியவை + 1;
+            (oru_paNi.peRROr_kuRi != "" மற்றும் peRROr_eN == 0) எனில் {
+                qaLLiyavY = qaLLiyavY + 1;
             } இன்றேல் {
-                எண்_இப்போது = புலம்_அல்லது(ஒரு_பணி, "பணியுருப்படி_எண்", 0);
-                ஒட்டுகள் = பணி_ஒட்டுகள்(அனுப்பும்_வடிவம்(ஒரு_பணி), புல_வரைபடம்,
-                                        புலம்_அல்லது(ஒரு_பணி, "அனுப்பிய_திருத்தம்", 0));
-                ஒட்டுகள் = இணை(ஒட்டுகள், புல_ஒட்டு("System.State",
-                    மதிப்பு(வெளி_நிலை(ஒரு_பணி.நடப்பு_நிலை, வகையின்_நிலைகள்))));
-                வகை_ = "User Story";
-                (ஒரு_பணி.பெற்றோர்_குறி != "") எனில் { வகை_ = "Task"; }
-                (ஒரு_பணி.கால_அளவு == 0) எனில் { வகை_ = "Feature"; }
-                விளைவு = அனுப்புவி(வகை_, எண்_இப்போது, பெற்றோர்_எண், ஒட்டுகள்);
-                (சரியா(விளைவு)) எனில் {
-                    புதியது = ஒரு_பணி;
-                    புதியது["பணியுருப்படி_எண்"] = மதிப்பு(விளைவு).பணியுருப்படி_எண்;
-                    புதியது["அனுப்பிய_திருத்தம்"] = மதிப்பு(விளைவு).திருத்தம்;
-                    பணியைச்_சேமி(உருப்படி["திட்டக்_குறி"], புதியது);
-                    வரிசை_உருப்படியைச்_சேமி(அனுப்பியதாகப்_பதி(உருப்படி));
-                    அனுப்பியவை = அனுப்பியவை + 1;
+                eN_ippOqu = புலம்_அல்லது(oru_paNi, "paNiyuruppati_eN", 0);
+                ottukaL = paNi_ottukaL(aZuppum_vativam(oru_paNi), pula_varYpatam,
+                                        புலம்_அல்லது(oru_paNi, "aZuppiya_qiruqqam", 0));
+                ottukaL = இணை(ottukaL, pula_ottu("System.State",
+                    மதிப்பு(veLi_nilY(oru_paNi.natappu_nilY, vakYyiZ_nilYkaL))));
+                vakY_ = "User Story";
+                (oru_paNi.peRROr_kuRi != "") எனில் { vakY_ = "Task"; }
+                (oru_paNi.kAla_aLavu == 0) எனில் { vakY_ = "Feature"; }
+                viLYvu = aZuppuvi(vakY_, eN_ippOqu, peRROr_eN, ottukaL);
+                (சரியா(viLYvu)) எனில் {
+                    puqiyaqu = oru_paNi;
+                    puqiyaqu["paNiyuruppati_eN"] = மதிப்பு(viLYvu).paNiyuruppati_eN;
+                    puqiyaqu["aZuppiya_qiruqqam"] = மதிப்பு(viLYvu).qiruqqam;
+                    paNiyYc_cEmi(uruppati["qittak_kuRi"], puqiyaqu);
+                    varicY_uruppatiyYc_cEmi(aZuppiyaqAkap_paqi(uruppati));
+                    aZuppiyavY = aZuppiyavY + 1;
                 } இன்றேல் {
-                    தோல்வி = தவறு_மதிப்பு(விளைவு);
-                    வரிசை_உருப்படியைச்_சேமி(தோல்வியைப்_பதி(உருப்படி, தோல்வி.நிலைக்_குறி,
-                        சொல்லாக்கு(தோல்வி.செய்தி), இப்போது, நடுக்கம், தோல்வி.மீண்டும்_முயல்_நொடிகள்));
-                    தோல்விகள் = தோல்விகள் + 1;
+                    qOlvi = தவறு_மதிப்பு(viLYvu);
+                    varicY_uruppatiyYc_cEmi(qOlviyYp_paqi(uruppati, qOlvi.nilYk_kuRi,
+                        சொல்லாக்கு(qOlvi.ceyqi), ippOqu, natukkam, qOlvi.mINtum_muyal_notikaL));
+                    qOlvikaL = qOlvikaL + 1;
                 }
             }
         }
     }
-    திரும்பு { அனுப்பியவை: அனுப்பியவை, தோல்விகள்: தோல்விகள், தள்ளியவை: தள்ளியவை };
+    திரும்பு { aZuppiyavY: aZuppiyavY, qOlvikaL: qOlvikaL, qaLLiyavY: qaLLiyavY };
 }
 
 // __--- Changes to the plan -------------------------------------------------__
 
 // __முன்னேற்ற_கையாள்(திட்டக்_குறி, பணிக்_குறி, உடலுரை, இன்றைய_நாள், ரகசிய_விசை) — POST progress on a task__
-// முன்னேற்ற_கையாள்(திட்டக்_குறி, பணிக்_குறி, உடலுரை, இன்றைய_நாள், ரகசிய_விசை) — ஒரு பணியின் முன்னேற்றத்தைப் பதியும்
+// __muZZERRa_kYyAL(திட்டக்_குறி, பணிக்_குறி, உடலுரை, இன்றைய_நாள், ரகசிய_விசை) — ஒரு பணியின் முன்னேற்றத்தைப் பதியும்__
 //
 // __The body is a JSON record of the fields to change. On a baselined project only__
 // __the fields paNi.qmz lets move are accepted — anything else is a 409 that names__
 // __the field, because it needs a change request. A status with no percentage__
 // __takes the one the status implies. The change is audited and, when it touches__
 // __a field this side owns, queued for Azure DevOps.__
-செயல் முன்னேற்ற_கையாள்(திட்டக்_குறி, பணிக்_குறி, உடலுரை, இன்றைய_நாள், ரகசிய_விசை) {
-    படித்தது = ஜேசான்_படி(உடலுரை);
-    (தவறா(படித்தது) அல்லது வகை(மதிப்பு(படித்தது)) != "a record") எனில் {
-        திரும்பு பிழை_விடை(400, "உடல் ஒரு ஜேசான் பதிவாக இருக்க வேண்டும்  (the body must be a JSON record)");
+செயல் muZZERRa_kYyAL(qittak_kuRi, paNik_kuRi, utalurY, iZRYya_nAL, rakaciya_vicY) {
+    patiqqaqu = ஜேசான்_படி(utalurY);
+    (தவறா(patiqqaqu) அல்லது வகை(மதிப்பு(patiqqaqu)) != "a record") எனில் {
+        திரும்பு pizY_vitY(400, "உடல் ஒரு ஜேசான் பதிவாக இருக்க வேண்டும்  (the body must be a JSON record)");
     }
-    மாற்றங்கள் = மதிப்பு(படித்தது);
-    கிடைத்தது = திட்டத்தைப்_பெறு(திட்டக்_குறி);
-    (தவறா(கிடைத்தது)) எனில் { திரும்பு பிழை_விடை(404, தவறு_மதிப்பு(கிடைத்தது)); }
-    (மூடியதா_திட்டம்(மதிப்பு(கிடைத்தது))) எனில் { திரும்பு மூடிய_திட்ட_விடை(); }
-    பணிகள் = திட்டப்_பணிகள்(திட்டக்_குறி);
-    ஒரு_பணி = இன்மை;
-    ஒவ்வொரு ஒன்று இல் பணிகள் { (ஒன்று.பணி_குறி == பணிக்_குறி) எனில் { ஒரு_பணி = ஒன்று; } }
-    (ஒரு_பணி == இன்மை) எனில் { திரும்பு பிழை_விடை(404, "பணி இல்லை: " & பணிக்_குறி); }
-    (மதிப்பு(கிடைத்தது)["பூட்டியதா"]) எனில் {
-        பூட்டு = பூட்டிய_மாற்றம்_சரியா(மாற்றங்கள்);
-        (தவறா(பூட்டு)) எனில் { திரும்பு பிழை_விடை(409, தவறு_மதிப்பு(பூட்டு)); }
+    mARRawkaL = மதிப்பு(patiqqaqu);
+    kitYqqaqu = qittaqqYp_peRu(qittak_kuRi);
+    (தவறா(kitYqqaqu)) எனில் { திரும்பு pizY_vitY(404, தவறு_மதிப்பு(kitYqqaqu)); }
+    (mUtiyaqA_qittam(மதிப்பு(kitYqqaqu))) எனில் { திரும்பு mUtiya_qitta_vitY(); }
+    paNikaL = qittap_paNikaL(qittak_kuRi);
+    oru_paNi = இன்மை;
+    ஒவ்வொரு oZRu இல் paNikaL { (oZRu.paNi_kuRi == paNik_kuRi) எனில் { oru_paNi = oZRu; } }
+    (oru_paNi == இன்மை) எனில் { திரும்பு pizY_vitY(404, "பணி இல்லை: " & paNik_kuRi); }
+    (மதிப்பு(kitYqqaqu)["pUttiyaqA"]) எனில் {
+        pUttu = pUttiya_mARRam_cariyA(mARRawkaL);
+        (தவறா(pUttu)) எனில் { திரும்பு pizY_vitY(409, தவறு_மதிப்பு(pUttu)); }
     }
-    (புலம்_உள்ளதா(மாற்றங்கள், "நடப்பு_நிலை")) எனில் {
-        (இல்லை உள்ளதா(பணி_நிலைகள்(), மாற்றங்கள்["நடப்பு_நிலை"])) எனில் {
-            திரும்பு பிழை_விடை(400, "அறியாத பணி நிலை: " & சொல்லாக்கு(மாற்றங்கள்["நடப்பு_நிலை"]));
+    (புலம்_உள்ளதா(mARRawkaL, "natappu_nilY")) எனில் {
+        (இல்லை uLLaqA(paNi_nilYkaL(), mARRawkaL["natappu_nilY"])) எனில் {
+            திரும்பு pizY_vitY(400, "அறியாத பணி நிலை: " & சொல்லாக்கு(mARRawkaL["natappu_nilY"]));
         }
-        (இல்லை புலம்_உள்ளதா(மாற்றங்கள், "நிறைவு")) எனில் {
-            மாற்றங்கள்["நிறைவு"] = நிலைக்கான_நிறைவு(மாற்றங்கள்["நடப்பு_நிலை"], ஒரு_பணி.நிறைவு);
+        (இல்லை புலம்_உள்ளதா(mARRawkaL, "niRYvu")) எனில் {
+            mARRawkaL["niRYvu"] = nilYkkAZa_niRYvu(mARRawkaL["natappu_nilY"], oru_paNi.niRYvu);
         }
     }
-    புதியது = ஒரு_பணி;
-    ஒவ்வொரு புலப்_பெயர் இல் மாற்றங்கள் { புதியது[புலப்_பெயர்] = மாற்றங்கள்[புலப்_பெயர்]; }
-    பணியைச்_சேமி(திட்டக்_குறி, புதியது);
-    நிகழ்வைப்_பதி(திட்டக்_குறி & "/" & பணிக்_குறி,
-                  { நிகழ்வு_வகை: "முன்னேற்றம்", மாற்றங்கள்: மாற்றங்கள், நாள்: இன்றைய_நாள் });
-    வரிசைப்பட்டதா = வரிசையில்_சேர்(திட்டக்_குறி, புதியது, பணிகள், ரகசிய_விசை);
-    திரும்பு விடை_ஆக்கு(200, { பணி: புதியது, வரிசைப்பட்டதா: வரிசைப்பட்டதா });
+    puqiyaqu = oru_paNi;
+    ஒவ்வொரு pulap_peyar இல் mARRawkaL { puqiyaqu[pulap_peyar] = mARRawkaL[pulap_peyar]; }
+    paNiyYc_cEmi(qittak_kuRi, puqiyaqu);
+    nikazvYp_paqi(qittak_kuRi & "/" & paNik_kuRi,
+                  { nikazvu_vakY: "muZZERRam", mARRawkaL: mARRawkaL, nAL: iZRYya_nAL });
+    varicYppattaqA = varicYyil_cEr(qittak_kuRi, puqiyaqu, paNikaL, rakaciya_vicY);
+    திரும்பு vitY_Akku(200, { paNi: puqiyaqu, varicYppattaqA: varicYppattaqA });
 }
 
 // __மாற்ற_நகர்வு_கையாள்(மாற்றக்_குறி, உடலுரை, இன்றைய_நாள், ரகசிய_விசை) — POST a move of a change request__
-// மாற்ற_நகர்வு_கையாள்(மாற்றக்_குறி, உடலுரை, இன்றைய_நாள், ரகசிய_விசை) — மாற்றக் கோரிக்கையை அடுத்த நிலைக்கு நகர்த்தும்
+// __mARRa_nakarvu_kYyAL(மாற்றக்_குறி, உடலுரை, இன்றைய_நாள், ரகசிய_விசை) — மாற்றக் கோரிக்கையை அடுத்த நிலைக்கு நகர்த்தும்__
 //
 // __The body is {புதிய_நிலை, செய்தவர்}. A move the lifecycle does not allow is a__
 // __409. On approval the request's items become tasks, with durations from their__
 // __estimates and the predecessors they name; the tasks each item's__
 // __பின்வருபவை lists are made to wait for it; and the new work is queued.__
-செயல் மாற்ற_நகர்வு_கையாள்(மாற்றக்_குறி, உடலுரை, இன்றைய_நாள், ரகசிய_விசை) {
-    படித்தது = ஜேசான்_படி(உடலுரை);
-    (தவறா(படித்தது)) எனில் { திரும்பு பிழை_விடை(400, "செல்லாத ஜேசான்  (invalid JSON)"); }
-    கேட்டது = மதிப்பு(படித்தது);
-    (இல்லை புலம்_உள்ளதா(கேட்டது, "புதிய_நிலை") அல்லது இல்லை புலம்_உள்ளதா(கேட்டது, "செய்தவர்")) எனில் {
-        திரும்பு பிழை_விடை(400, "புதிய_நிலை, செய்தவர் இரண்டும் தேவை  (புதிய_நிலை and செய்தவர் are required)");
+செயல் mARRa_nakarvu_kYyAL(mARRak_kuRi, utalurY, iZRYya_nAL, rakaciya_vicY) {
+    patiqqaqu = ஜேசான்_படி(utalurY);
+    (தவறா(patiqqaqu)) எனில் { திரும்பு pizY_vitY(400, "செல்லாத ஜேசான்  (invalid JSON)"); }
+    kEttaqu = மதிப்பு(patiqqaqu);
+    (இல்லை புலம்_உள்ளதா(kEttaqu, "puqiya_nilY") அல்லது இல்லை புலம்_உள்ளதா(kEttaqu, "ceyqavar")) எனில் {
+        திரும்பு pizY_vitY(400, "புதிய_நிலை, செய்தவர் இரண்டும் தேவை  (புதிய_நிலை and செய்தவர் are required)");
     }
-    கிடைத்தது = மாற்றத்தைப்_பெறு(மாற்றக்_குறி);
-    (தவறா(கிடைத்தது)) எனில் { திரும்பு பிழை_விடை(404, தவறு_மதிப்பு(கிடைத்தது)); }
-    உரிய_திட்டம் = திட்டத்தைப்_பெறு(புலம்_அல்லது(மதிப்பு(கிடைத்தது), "திட்டக்_குறி", ""));
-    (சரியா(உரிய_திட்டம்) மற்றும் மூடியதா_திட்டம்(மதிப்பு(உரிய_திட்டம்))) எனில் { திரும்பு மூடிய_திட்ட_விடை(); }
-    நகர்வு = நிலையை_நகர்த்து(மதிப்பு(கிடைத்தது), மாற்றக்_கோரிக்கை_வரைவு(), கேட்டது["புதிய_நிலை"],
-                             கேட்டது["செய்தவர்"], இன்றைய_நாள்);
-    (தவறா(நகர்வு)) எனில் { திரும்பு பிழை_விடை(409, தவறு_மதிப்பு(நகர்வு)); }
-    மாற்றம் = மதிப்பு(நகர்வு).புதிய_பதிவு;
-    மாற்றத்தைச்_சேமி(மாற்றம்);
-    நிகழ்வைப்_பதி(மாற்றக்_குறி, மதிப்பு(நகர்வு).நிகழ்வு);
+    kitYqqaqu = mARRaqqYp_peRu(mARRak_kuRi);
+    (தவறா(kitYqqaqu)) எனில் { திரும்பு pizY_vitY(404, தவறு_மதிப்பு(kitYqqaqu)); }
+    uriya_qittam = qittaqqYp_peRu(புலம்_அல்லது(மதிப்பு(kitYqqaqu), "qittak_kuRi", ""));
+    (சரியா(uriya_qittam) மற்றும் mUtiyaqA_qittam(மதிப்பு(uriya_qittam))) எனில் { திரும்பு mUtiya_qitta_vitY(); }
+    nakarvu = nilYyY_nakarqqu(மதிப்பு(kitYqqaqu), mARRak_kOrikkY_varYvu(), kEttaqu["puqiya_nilY"],
+                             kEttaqu["ceyqavar"], iZRYya_nAL);
+    (தவறா(nakarvu)) எனில் { திரும்பு pizY_vitY(409, தவறு_மதிப்பு(nakarvu)); }
+    mARRam = மதிப்பு(nakarvu).puqiya_paqivu;
+    mARRaqqYc_cEmi(mARRam);
+    nikazvYp_paqi(mARRak_kuRi, மதிப்பு(nakarvu).nikazvu);
 
-    புதிய_பணிகள் = [];
-    (மாற்றம்.நடப்பு_நிலை == "ஏற்றது") எனில் {
-        திட்டக்_குறி = மாற்றம்["திட்டக்_குறி"];
-        ஆனவை = மதிப்பு(மாற்றத்தைப்_பணிகளாக்கு(மாற்றம், மாற்றம்["உருப்படிகள்"]));
-        இருப்பவை = திட்டப்_பணிகள்(திட்டக்_குறி);
-        ஒவ்வொரு உருப்படி இல் மாற்றம்["உருப்படிகள்"] {
-            ஒவ்வொரு பின்_குறி இல் புலம்_அல்லது(உருப்படி, "பின்வருபவை", []) {
-                ஒவ்வொரு ஒன்று இல் இருப்பவை {
-                    (ஒன்று.பணி_குறி == பின்_குறி) எனில் {
-                        காத்திருப்பவை = ஒன்று;
-                        காத்திருப்பவை["முன்னோடிகள்"] = இணை(ஒன்று.முன்னோடிகள், உருப்படி.உருப்படிக்_குறி);
-                        பணியைச்_சேமி(திட்டக்_குறி, காத்திருப்பவை);
+    puqiya_paNikaL = [];
+    (mARRam.natappu_nilY == "ERRaqu") எனில் {
+        qittak_kuRi = mARRam["qittak_kuRi"];
+        AZavY = மதிப்பு(mARRaqqYp_paNikaLAkku(mARRam, mARRam["uruppatikaL"]));
+        iruppavY = qittap_paNikaL(qittak_kuRi);
+        ஒவ்வொரு uruppati இல் mARRam["uruppatikaL"] {
+            ஒவ்வொரு piZ_kuRi இல் புலம்_அல்லது(uruppati, "piZvarupavY", []) {
+                ஒவ்வொரு oZRu இல் iruppavY {
+                    (oZRu.paNi_kuRi == piZ_kuRi) எனில் {
+                        kAqqiruppavY = oZRu;
+                        kAqqiruppavY["muZZOtikaL"] = இணை(oZRu.muZZOtikaL, uruppati.uruppatik_kuRi);
+                        paNiyYc_cEmi(qittak_kuRi, kAqqiruppavY);
                     }
                 }
             }
         }
-        ஒவ்வொரு புதிய_பணி இல் ஆனவை {
-            முன்னோடிகள் = [];
-            ஒவ்வொரு உருப்படி இல் மாற்றம்["உருப்படிகள்"] {
-                (உருப்படி.உருப்படிக்_குறி == புதிய_பணி.பணி_குறி) எனில் {
-                    முன்னோடிகள் = புலம்_அல்லது(உருப்படி, "முன்னோடிகள்", []);
+        ஒவ்வொரு puqiya_paNi இல் AZavY {
+            muZZOtikaL = [];
+            ஒவ்வொரு uruppati இல் mARRam["uruppatikaL"] {
+                (uruppati.uruppatik_kuRi == puqiya_paNi.paNi_kuRi) எனில் {
+                    muZZOtikaL = புலம்_அல்லது(uruppati, "muZZOtikaL", []);
                 }
             }
-            அமைந்தது = அட்டவணைக்கு_அமை(புதிய_பணி, மணியிலிருந்து_நாட்கள்(புதிய_பணி.மதிப்பீட்டு_மணி, 8), முன்னோடிகள்);
-            பணியைச்_சேமி(திட்டக்_குறி, அமைந்தது);
-            புதிய_பணிகள் = இணை(புதிய_பணிகள், அமைந்தது);
+            amYnqaqu = attavaNYkku_amY(puqiya_paNi, maNiyilirunqu_nAtkaL(puqiya_paNi.maqippIttu_maNi, 8), muZZOtikaL);
+            paNiyYc_cEmi(qittak_kuRi, amYnqaqu);
+            puqiya_paNikaL = இணை(puqiya_paNikaL, amYnqaqu);
         }
-        எல்லாம் = திட்டப்_பணிகள்(திட்டக்_குறி);
-        ஒவ்வொரு புதிய_பணி இல் புதிய_பணிகள் { வரிசையில்_சேர்(திட்டக்_குறி, புதிய_பணி, எல்லாம், ரகசிய_விசை); }
+        ellAm = qittap_paNikaL(qittak_kuRi);
+        ஒவ்வொரு puqiya_paNi இல் puqiya_paNikaL { varicYyil_cEr(qittak_kuRi, puqiya_paNi, ellAm, rakaciya_vicY); }
     }
-    திரும்பு விடை_ஆக்கு(200, { மாற்றம்: மாற்றம், புதிய_பணிகள்: புதிய_பணிகள் });
+    திரும்பு vitY_Akku(200, { mARRam: mARRam, puqiya_paNikaL: puqiya_paNikaL });
 }
 
 // __--- What Azure DevOps sends back --------------------------------------__
 
-// __கொக்கி_கையாள்(வந்த_சீட்டு, உடலுரை, பதிந்த_கைரேகை, ரகசிய_விசை, எங்கள்_அடையாளம், செயல் பெறுவி) — POST a service hook__
-// கொக்கி_கையாள்(வந்த_சீட்டு, உடலுரை, பதிந்த_கைரேகை, ரகசிய_விசை, எங்கள்_அடையாளம், செயல் பெறுவி) — ஒரு சேவைக் கொக்கியைக் கையாளும்
+// __கொக்கி_கையாள்(வந்த_சீட்டு, உடலுரை, பதிந்த_கைரேகை, ரகசிய_விசை, எங்கள்_அடையாளம், செயல் peRuvi) — POST a service hook__
+// __kokki_kYyAL(வந்த_சீட்டு, உடலுரை, பதிந்த_கைரேகை, ரகசிய_விசை, எங்கள்_அடையாளம், செயல் peRuvi) — ஒரு சேவைக் கொக்கியைக் கையாளும்__
 //
 // __The token in the url is checked first; a wrong one is a 401 with no detail.__
 // __The hook names a work item; the task it belongs to is found by the number the__
-// __outbox recorded, and the item itself is fetched again with பெறுவி(உருப்படி_எண்), which__
+// __outbox recorded, and the item itself is fetched again with peRuvi(உருப்படி_எண்), which__
 // __returns சரி({திருத்தம், மாற்றியவர், நிலைப்_பெயர், நிலை_வகைமை, முடிந்த_மணி,__
 // __மீதி_மணி, தலைப்பு}) — the hook's own body is never trusted for content. What__
 // __comes back passes the echo brakes, then field ownership: their status and__
 // __progress are applied, an edit to our title is refused and logged.__
-செயல் கொக்கி_கையாள்(வந்த_சீட்டு, உடலுரை, பதிந்த_கைரேகை, ரகசிய_விசை, எங்கள்_அடையாளம், செயல் பெறுவி) {
-    (இல்லை கொக்கிச்_சீட்டு_சரியா(வந்த_சீட்டு, பதிந்த_கைரேகை, ரகசிய_விசை)) எனில் {
-        திரும்பு பிழை_விடை(401, "அனுமதி இல்லை  (not authorised)");
+செயல் kokki_kYyAL(vanqa_cIttu, utalurY, paqinqa_kYrEkY, rakaciya_vicY, ewkaL_atYyALam, ceyal peRuvi) {
+    (இல்லை kokkic_cIttu_cariyA(vanqa_cIttu, paqinqa_kYrEkY, rakaciya_vicY)) எனில் {
+        திரும்பு pizY_vitY(401, "அனுமதி இல்லை  (not authorised)");
     }
-    படித்தது = கொக்கி_நிகழ்வைப்_படி(உடலுரை);
-    (தவறா(படித்தது)) எனில் { திரும்பு பிழை_விடை(400, தவறு_மதிப்பு(படித்தது)); }
-    உருப்படி_எண் = மதிப்பு(படித்தது).பணியுருப்படி_எண்;
+    patiqqaqu = kokki_nikazvYp_pati(utalurY);
+    (தவறா(patiqqaqu)) எனில் { திரும்பு pizY_vitY(400, தவறு_மதிப்பு(patiqqaqu)); }
+    uruppati_eN = மதிப்பு(patiqqaqu).paNiyuruppati_eN;
 
-    திட்டக்_குறி = "";
-    ஒரு_பணி = இன்மை;
-    ஒவ்வொரு திட்டம்_பதிவு இல் எல்லாத்_திட்டங்களும்() {
-        ஒவ்வொரு ஒன்று இல் திட்டப்_பணிகள்(திட்டம்_பதிவு["திட்டக்_குறி"]) {
-            (புலம்_அல்லது(ஒன்று, "பணியுருப்படி_எண்", 0) == உருப்படி_எண்) எனில் {
-                ஒரு_பணி = ஒன்று;
-                திட்டக்_குறி = திட்டம்_பதிவு["திட்டக்_குறி"];
+    qittak_kuRi = "";
+    oru_paNi = இன்மை;
+    ஒவ்வொரு qittam_paqivu இல் ellAq_qittawkaLum() {
+        ஒவ்வொரு oZRu இல் qittap_paNikaL(qittam_paqivu["qittak_kuRi"]) {
+            (புலம்_அல்லது(oZRu, "paNiyuruppati_eN", 0) == uruppati_eN) எனில் {
+                oru_paNi = oZRu;
+                qittak_kuRi = qittam_paqivu["qittak_kuRi"];
             }
         }
     }
-    (ஒரு_பணி == இன்மை) எனில் { திரும்பு விடை_ஆக்கு(200, { முடிவு: "தெரியாதது", பணியுருப்படி_எண்: உருப்படி_எண் }); }
+    (oru_paNi == இன்மை) எனில் { திரும்பு vitY_Akku(200, { mutivu: "தெரியாதது", paNiyuruppati_eN: uruppati_eN }); }
 
-    பெற்றது = பெறுவி(உருப்படி_எண்);
-    (தவறா(பெற்றது)) எனில் { திரும்பு பிழை_விடை(502, சொல்லாக்கு(தவறு_மதிப்பு(பெற்றது))); }
-    உருப்படி = மதிப்பு(பெற்றது);
-    வரவுப்_புலங்கள் = { நடப்பு_நிலை: உள்_நிலை(உருப்படி.நிலைப்_பெயர், உருப்படி.நிலை_வகைமை) };
-    நிறைவு = மணியிலிருந்து_நிறைவு(உருப்படி.முடிந்த_மணி, உருப்படி.மீதி_மணி);
-    (நிறைவு != இன்மை) எனில் { வரவுப்_புலங்கள்["நிறைவு"] = நிறைவு; }
-    (உருப்படி["தலைப்பு"] != அனுப்பும்_வடிவம்(ஒரு_பணி)["தலைப்பு"]) எனில் { வரவுப்_புலங்கள்["தலைப்பு"] = உருப்படி["தலைப்பு"]; }
-    வரவுக்_கைரேகை = கைரேகை(வரவுப்_புலங்கள், ரகசிய_விசை);
-    முடிவு = வரவு_முடிவு(உருப்படி.திருத்தம், புலம்_அல்லது(ஒரு_பணி, "அனுப்பிய_திருத்தம்", 0),
-                          உருப்படி.மாற்றியவர், எங்கள்_அடையாளம், வரவுக்_கைரேகை,
-                          புலம்_அல்லது(ஒரு_பணி, "பதிந்த_கைரேகை", ""));
-    (முடிவு != "ஏற்கலாம்") எனில் { திரும்பு விடை_ஆக்கு(200, { முடிவு: முடிவு, பணியுருப்படி_எண்: உருப்படி_எண் }); }
+    peRRaqu = peRuvi(uruppati_eN);
+    (தவறா(peRRaqu)) எனில் { திரும்பு pizY_vitY(502, சொல்லாக்கு(தவறு_மதிப்பு(peRRaqu))); }
+    uruppati = மதிப்பு(peRRaqu);
+    varavup_pulawkaL = { natappu_nilY: uL_nilY(uruppati.nilYp_peyar, uruppati.nilY_vakYmY) };
+    niRYvu = maNiyilirunqu_niRYvu(uruppati.mutinqa_maNi, uruppati.mIqi_maNi);
+    (niRYvu != இன்மை) எனில் { varavup_pulawkaL["niRYvu"] = niRYvu; }
+    (uruppati["qalYppu"] != aZuppum_vativam(oru_paNi)["qalYppu"]) எனில் { varavup_pulawkaL["qalYppu"] = uruppati["qalYppu"]; }
+    varavuk_kYrEkY = kYrEkY(varavup_pulawkaL, rakaciya_vicY);
+    mutivu = varavu_mutivu(uruppati.qiruqqam, புலம்_அல்லது(oru_paNi, "aZuppiya_qiruqqam", 0),
+                          uruppati.mARRiyavar, ewkaL_atYyALam, varavuk_kYrEkY,
+                          புலம்_அல்லது(oru_paNi, "paqinqa_kYrEkY", ""));
+    (mutivu != "ஏற்கலாம்") எனில் { திரும்பு vitY_Akku(200, { mutivu: mutivu, paNiyuruppati_eN: uruppati_eN }); }
 
-    பிரிப்பு = வரவைப்_பிரி(இயல்பு_உரிமைகள்(), வரவுப்_புலங்கள்);
-    புதியது = ஒரு_பணி;
-    ஒவ்வொரு புலப்_பெயர் இல் பிரிப்பு.ஏற்பவை { புதியது[புலப்_பெயர்] = பிரிப்பு.ஏற்பவை[புலப்_பெயர்]; }
-    புதியது["பதிந்த_கைரேகை"] = வரவுக்_கைரேகை;
-    பணியைச்_சேமி(திட்டக்_குறி, புதியது);
-    நிகழ்வைப்_பதி(திட்டக்_குறி & "/" & ஒரு_பணி.பணி_குறி,
-                  { நிகழ்வு_வகை: "அஜூர்_வரவு", திருத்தம்: உருப்படி.திருத்தம், ஏற்பவை: பிரிப்பு.ஏற்பவை,
-                    மறுப்பவை: பிரிப்பு.மறுப்பவை });
-    திரும்பு விடை_ஆக்கு(200, { முடிவு: முடிவு, பணியுருப்படி_எண்: உருப்படி_எண், ஏற்பவை: பிரிப்பு.ஏற்பவை,
-                              மறுப்பவை: பிரிப்பு.மறுப்பவை });
+    pirippu = varavYp_piri(iyalpu_urimYkaL(), varavup_pulawkaL);
+    puqiyaqu = oru_paNi;
+    ஒவ்வொரு pulap_peyar இல் pirippu.ERpavY { puqiyaqu[pulap_peyar] = pirippu.ERpavY[pulap_peyar]; }
+    puqiyaqu["paqinqa_kYrEkY"] = varavuk_kYrEkY;
+    paNiyYc_cEmi(qittak_kuRi, puqiyaqu);
+    nikazvYp_paqi(qittak_kuRi & "/" & oru_paNi.paNi_kuRi,
+                  { nikazvu_vakY: "அஜூர்_வரவு", qiruqqam: uruppati.qiruqqam, ERpavY: pirippu.ERpavY,
+                    maRuppavY: pirippu.maRuppavY });
+    திரும்பு vitY_Akku(200, { mutivu: mutivu, paNiyuruppati_eN: uruppati_eN, ERpavY: pirippu.ERpavY,
+                              maRuppavY: pirippu.maRuppavY });
 }
 
 // __--- Who is asking -----------------------------------------------------__
@@ -406,42 +406,42 @@
 // __every request after it carries as "Authorization: Bearer <token>".__
 
 // __பயனரை_ஆக்கு(பயனர்_பெயர், கடவுச்சொல், பயனர்_பங்கு) — create or replace a user__
-// பயனரை_ஆக்கு(பயனர்_பெயர், கடவுச்சொல், பயனர்_பங்கு) — ஒரு பயனரை உருவாக்கும்
-செயல் பயனரை_ஆக்கு(பயனர்_பெயர், கடவுச்சொல், பயனர்_பங்கு) {
-    மறையீடு = கடவுச்சொல்_மறை(கடவுச்சொல்);
-    (வகை(மறையீடு) == "a result") எனில் {
-        (தவறா(மறையீடு)) எனில் { திரும்பு மறையீடு; }
-        மறையீடு = மதிப்பு(மறையீடு);
+// __payaZarY_Akku(பயனர்_பெயர், கடவுச்சொல், பயனர்_பங்கு) — ஒரு பயனரை உருவாக்கும்__
+செயல் payaZarY_Akku(payaZar_peyar, katavuccol, payaZar_pawku) {
+    maRYyItu = கடவுச்சொல்_மறை(katavuccol);
+    (வகை(maRYyItu) == "a result") எனில் {
+        (தவறா(maRYyItu)) எனில் { திரும்பு maRYyItu; }
+        maRYyItu = மதிப்பு(maRYyItu);
     }
-    பயனரைச்_சேமி({ பயனர்_பெயர்: பயனர்_பெயர், மறையீடு: மறையீடு, பயனர்_பங்கு: பயனர்_பங்கு });
-    திரும்பு சரி(பயனர்_பெயர்);
+    payaZarYc_cEmi({ payaZar_peyar: payaZar_peyar, maRYyItu: maRYyItu, payaZar_pawku: payaZar_pawku });
+    திரும்பு சரி(payaZar_peyar);
 }
 
 // __உள்நுழைவு_கையாள்(உடலுரை) — POST a sign-in; the reply carries the token__
-// உள்நுழைவு_கையாள்(உடலுரை) — உள்நுழைவு; விடையில் சீட்டு
+// __uLnuzYvu_kYyAL(உடலுரை) — உள்நுழைவு; விடையில் சீட்டு__
 //
 // __{பயனர்_பெயர், கடவுச்சொல்} in; {சீட்டு, பயனர்_பங்கு, நொடிகள்} out, the token good for__
 // __eight hours. An unknown user and a wrong password give the same 401, so the__
 // __reply does not say which names exist.__
-செயல் உள்நுழைவு_கையாள்(உடலுரை) {
-    படித்தது = ஜேசான்_படி(உடலுரை);
-    (தவறா(படித்தது)) எனில் { திரும்பு பிழை_விடை(400, "செல்லாத ஜேசான்  (invalid JSON)"); }
-    கேட்டது = மதிப்பு(படித்தது);
-    கிடைத்தது = பயனரைப்_பெறு(சொல்லாக்கு(புலம்_அல்லது(கேட்டது, "பயனர்_பெயர்", "")));
-    சரியானதா = சரியா(கிடைத்தது);
-    (சரியானதா) எனில் {
-        சரியானதா = கடவுச்சொல்_சரியா(சொல்லாக்கு(புலம்_அல்லது(கேட்டது, "கடவுச்சொல்", "")),
-                                    மதிப்பு(கிடைத்தது).மறையீடு);
+செயல் uLnuzYvu_kYyAL(utalurY) {
+    patiqqaqu = ஜேசான்_படி(utalurY);
+    (தவறா(patiqqaqu)) எனில் { திரும்பு pizY_vitY(400, "செல்லாத ஜேசான்  (invalid JSON)"); }
+    kEttaqu = மதிப்பு(patiqqaqu);
+    kitYqqaqu = payaZarYp_peRu(சொல்லாக்கு(புலம்_அல்லது(kEttaqu, "payaZar_peyar", "")));
+    cariyAZaqA = சரியா(kitYqqaqu);
+    (cariyAZaqA) எனில் {
+        cariyAZaqA = கடவுச்சொல்_சரியா(சொல்லாக்கு(புலம்_அல்லது(kEttaqu, "katavuccol", "")),
+                                    மதிப்பு(kitYqqaqu).maRYyItu);
     }
-    (இல்லை சரியானதா) எனில் { திரும்பு பிழை_விடை(401, "பெயரோ கடவுச்சொல்லோ தவறு  (wrong name or password)"); }
-    பயனர் = மதிப்பு(கிடைத்தது);
-    சீட்டு = சீட்டு_ஆக்கு(ஜேசான்_ஆக்கு({ பயனர்_பெயர்: பயனர்.பயனர்_பெயர், பயனர்_பங்கு: பயனர்.பயனர்_பங்கு,
-                                     சீட்டுப்_பதிப்பு: புலம்_அல்லது(பயனர், "சீட்டுப்_பதிப்பு", 0) }), 28800);
-    திரும்பு விடை_ஆக்கு(200, { சீட்டு: சீட்டு, பயனர்_பங்கு: பயனர்.பயனர்_பங்கு, நொடிகள்: 28800 });
+    (இல்லை cariyAZaqA) எனில் { திரும்பு pizY_vitY(401, "பெயரோ கடவுச்சொல்லோ தவறு  (wrong name or password)"); }
+    payaZar = மதிப்பு(kitYqqaqu);
+    cIttu = சீட்டு_ஆக்கு(ஜேசான்_ஆக்கு({ payaZar_peyar: payaZar.payaZar_peyar, payaZar_pawku: payaZar.payaZar_pawku,
+                                     cIttup_paqippu: புலம்_அல்லது(payaZar, "cIttup_paqippu", 0) }), 28800);
+    திரும்பு vitY_Akku(200, { cIttu: cIttu, payaZar_pawku: payaZar.payaZar_pawku, notikaL: 28800 });
 }
 
 // __அனுமதி_பெறு(அனுமதித்_தலைப்பு, பங்குகள்) — who is asking, and may they?__
-// அனுமதி_பெறு(அனுமதித்_தலைப்பு, பங்குகள்) — கேட்பவர் யார், அவருக்கு அனுமதி உண்டா
+// __aZumaqi_peRu(அனுமதித்_தலைப்பு, பங்குகள்) — கேட்பவர் யார், அவருக்கு அனுமதி உண்டா__
 //
 // __அனுமதித்_தலைப்பு is the request's Authorization header; பங்குகள் the roles the__
 // __route admits. சரி with {பயனர்_பெயர், பயனர்_பங்கு}, or தவறு with the reply to send —__
@@ -451,127 +451,127 @@
 // __The role is read from the user's record, not the token, so a change of role__
 // __holds from the next request; and a token from before a password reset is__
 // __refused, because the reset moved the record's சீட்டுப்_பதிப்பு past it.__
-செயல் அனுமதி_பெறு(அனுமதித்_தலைப்பு, பங்குகள்) {
-    உரை_ = சொல்லாக்கு(அனுமதித்_தலைப்பு);
-    (இல்லை தொடங்குகிறதா(உரை_, "Bearer ")) எனில் {
-        திரும்பு தவறு(பிழை_விடை(401, "உள்நுழைய வேண்டும்  (sign in first)"));
+செயல் aZumaqi_peRu(aZumaqiq_qalYppu, pawkukaL) {
+    urY_ = சொல்லாக்கு(aZumaqiq_qalYppu);
+    (இல்லை qotawkukiRaqA(urY_, "Bearer ")) எனில் {
+        திரும்பு தவறு(pizY_vitY(401, "உள்நுழைய வேண்டும்  (sign in first)"));
     }
-    உரிமைகள்_ = சீட்டு_சரிபார்(துண்டு(உரை_, 7, நீளம்(உரை_) - 7));
-    (தவறா(உரிமைகள்_)) எனில் { திரும்பு தவறு(பிழை_விடை(401, "சீட்டு செல்லாது  (the token is not valid)")); }
-    படித்த_உரிமை = ஜேசான்_படி(மதிப்பு(உரிமைகள்_));
-    (தவறா(படித்த_உரிமை)) எனில் { திரும்பு தவறு(பிழை_விடை(401, "சீட்டு செல்லாது  (the token is not valid)")); }
-    கோருபவர் = மதிப்பு(படித்த_உரிமை);
-    பதிந்தவர் = பயனரைப்_பெறு(சொல்லாக்கு(புலம்_அல்லது(கோருபவர், "பயனர்_பெயர்", "")));
-    (தவறா(பதிந்தவர்)) எனில் { திரும்பு தவறு(பிழை_விடை(401, "சீட்டு செல்லாது  (the token is not valid)")); }
-    பயனர் = மதிப்பு(பதிந்தவர்);
-    (புலம்_அல்லது(பயனர், "சீட்டுப்_பதிப்பு", 0) != புலம்_அல்லது(கோருபவர், "சீட்டுப்_பதிப்பு", 0)) எனில் {
-        திரும்பு தவறு(பிழை_விடை(401, "கடவுச்சொல் மாறியது; மீண்டும் உள்நுழைக  (the password changed; sign in again)"));
+    urimYkaL_ = சீட்டு_சரிபார்(quNtu(urY_, 7, நீளம்(urY_) - 7));
+    (தவறா(urimYkaL_)) எனில் { திரும்பு தவறு(pizY_vitY(401, "சீட்டு செல்லாது  (the token is not valid)")); }
+    patiqqa_urimY = ஜேசான்_படி(மதிப்பு(urimYkaL_));
+    (தவறா(patiqqa_urimY)) எனில் { திரும்பு தவறு(pizY_vitY(401, "சீட்டு செல்லாது  (the token is not valid)")); }
+    kOrupavar = மதிப்பு(patiqqa_urimY);
+    paqinqavar = payaZarYp_peRu(சொல்லாக்கு(புலம்_அல்லது(kOrupavar, "payaZar_peyar", "")));
+    (தவறா(paqinqavar)) எனில் { திரும்பு தவறு(pizY_vitY(401, "சீட்டு செல்லாது  (the token is not valid)")); }
+    payaZar = மதிப்பு(paqinqavar);
+    (புலம்_அல்லது(payaZar, "cIttup_paqippu", 0) != புலம்_அல்லது(kOrupavar, "cIttup_paqippu", 0)) எனில் {
+        திரும்பு தவறு(pizY_vitY(401, "கடவுச்சொல் மாறியது; மீண்டும் உள்நுழைக  (the password changed; sign in again)"));
     }
-    (இல்லை உள்ளதா(பங்குகள், பயனர்.பயனர்_பங்கு)) எனில் {
-        திரும்பு தவறு(பிழை_விடை(403, "இப்பங்குக்கு அனுமதி இல்லை  (this role may not do that)"));
+    (இல்லை uLLaqA(pawkukaL, payaZar.payaZar_pawku)) எனில் {
+        திரும்பு தவறு(pizY_vitY(403, "இப்பங்குக்கு அனுமதி இல்லை  (this role may not do that)"));
     }
-    திரும்பு சரி({ பயனர்_பெயர்: பயனர்.பயனர்_பெயர், பயனர்_பங்கு: பயனர்.பயனர்_பங்கு });
+    திரும்பு சரி({ payaZar_peyar: payaZar.payaZar_peyar, payaZar_pawku: payaZar.payaZar_pawku });
 }
 
 // __படிப்போர்() — the roles that may read__
-// படிப்போர்() — படிக்க அனுமதியுள்ள பங்குகள்
-செயல் படிப்போர்() { திரும்பு ["மேலாளர்", "உறுப்பினர்", "பார்வையாளர்"]; }
+// __patippOr() — படிக்க அனுமதியுள்ள பங்குகள்__
+செயல் patippOr() { திரும்பு ["mElALar", "உறுப்பினர்", "பார்வையாளர்"]; }
 
 // __பதிவோர்() — the roles that may record progress__
-// பதிவோர்() — முன்னேற்றம் பதிய அனுமதியுள்ள பங்குகள்
-செயல் பதிவோர்() { திரும்பு ["மேலாளர்", "உறுப்பினர்"]; }
+// __paqivOr() — முன்னேற்றம் பதிய அனுமதியுள்ள பங்குகள்__
+செயல் paqivOr() { திரும்பு ["mElALar", "உறுப்பினர்"]; }
 
 // __மேலாளர்கள்() — the roles that may change the plan__
-// மேலாளர்கள்() — திட்டத்தை மாற்ற அனுமதியுள்ள பங்குகள்
-செயல் மேலாளர்கள்() { திரும்பு ["மேலாளர்"]; }
+// __mElALarkaL() — திட்டத்தை மாற்ற அனுமதியுள்ள பங்குகள்__
+செயல் mElALarkaL() { திரும்பு ["mElALar"]; }
 
 // __--- Users -------------------------------------------------------------__
 // __A manager adds people, changes what they may do and resets a forgotten__
 // __password; the routes admit no one else. No reply carries a password hash.__
 
 // __பயனர்_பட்டியல்_கையாள்() — GET the users: names and roles only__
-// பயனர்_பட்டியல்_கையாள்() — பயனர்களின் பெயரும் பங்கும் மட்டும்
-செயல் பயனர்_பட்டியல்_கையாள்() {
-    விடை = [];
-    ஒவ்வொரு ஒருவர் இல் எல்லாப்_பயனர்களும்() {
-        விடை = இணை(விடை, { பயனர்_பெயர்: ஒருவர்.பயனர்_பெயர், பயனர்_பங்கு: ஒருவர்.பயனர்_பங்கு });
+// __payaZar_pattiyal_kYyAL() — பயனர்களின் பெயரும் பங்கும் மட்டும்__
+செயல் payaZar_pattiyal_kYyAL() {
+    vitY = [];
+    ஒவ்வொரு oruvar இல் ellAp_payaZarkaLum() {
+        vitY = இணை(vitY, { payaZar_peyar: oruvar.payaZar_peyar, payaZar_pawku: oruvar.payaZar_pawku });
     }
-    திரும்பு விடை_ஆக்கு(200, { பயனர்கள்: விடை });
+    திரும்பு vitY_Akku(200, { payaZarkaL: vitY });
 }
 
 // __கடவுச்சொல்_குறை(கடவுச்சொல்) — what is wrong with a new password, or ""__
-// கடவுச்சொல்_குறை(கடவுச்சொல்) — புதிய கடவுச்சொல்லின் குறை; இல்லையெனில் ""
-செயல் கடவுச்சொல்_குறை(கடவுச்சொல்) {
-    (நீளம்(கடவுச்சொல்) < 12) எனில் { திரும்பு "கடவுச்சொல் குறைந்தது 12 எழுத்து  (a password needs at least 12 characters)"; }
+// __katavuccol_kuRY(கடவுச்சொல்) — புதிய கடவுச்சொல்லின் குறை; இல்லையெனில் ""__
+செயல் katavuccol_kuRY(katavuccol) {
+    (நீளம்(katavuccol) < 12) எனில் { திரும்பு "கடவுச்சொல் குறைந்தது 12 எழுத்து  (a password needs at least 12 characters)"; }
     திரும்பு "";
 }
 
 // __பயனர்_சேர்_கையாள்(உடலுரை) — POST a new user: {பயனர்_பெயர், கடவுச்சொல், பயனர்_பங்கு}__
-// பயனர்_சேர்_கையாள்(உடலுரை) — புதிய பயனரைச் சேர்க்கும்
+// __payaZar_cEr_kYyAL(உடலுரை) — புதிய பயனரைச் சேர்க்கும்__
 //
 // __A name already taken is a 409, so adding someone never overwrites someone.__
-செயல் பயனர்_சேர்_கையாள்(உடலுரை) {
-    படித்தது = ஜேசான்_படி(உடலுரை);
-    (தவறா(படித்தது)) எனில் { திரும்பு பிழை_விடை(400, "செல்லாத ஜேசான்  (invalid JSON)"); }
-    கேட்டது = மதிப்பு(படித்தது);
-    பெயர்_ = சொல்லாக்கு(புலம்_அல்லது(கேட்டது, "பயனர்_பெயர்", ""));
-    பங்கு_ = சொல்லாக்கு(புலம்_அல்லது(கேட்டது, "பயனர்_பங்கு", ""));
-    கடவுச்சொல்_ = சொல்லாக்கு(புலம்_அல்லது(கேட்டது, "கடவுச்சொல்", ""));
-    (பெயர்_ == "") எனில் { திரும்பு பிழை_விடை(400, "பெயர் தேவை  (a name is needed)"); }
-    (இல்லை உள்ளதா(படிப்போர்(), பங்கு_)) எனில் { திரும்பு பிழை_விடை(400, "அறியாத பங்கு  (unknown role): " & பங்கு_); }
-    குறை = கடவுச்சொல்_குறை(கடவுச்சொல்_);
-    (குறை != "") எனில் { திரும்பு பிழை_விடை(400, குறை); }
-    (சரியா(பயனரைப்_பெறு(பெயர்_))) எனில் { திரும்பு பிழை_விடை(409, "இப்பெயர் ஏற்கெனவே உள்ளது  (that name is taken)"); }
-    ஆக்கியது = பயனரை_ஆக்கு(பெயர்_, கடவுச்சொல்_, பங்கு_);
-    (தவறா(ஆக்கியது)) எனில் { திரும்பு பிழை_விடை(500, தவறு_மதிப்பு(ஆக்கியது)); }
-    திரும்பு விடை_ஆக்கு(201, { பயனர்_பெயர்: பெயர்_, பயனர்_பங்கு: பங்கு_ });
+செயல் payaZar_cEr_kYyAL(utalurY) {
+    patiqqaqu = ஜேசான்_படி(utalurY);
+    (தவறா(patiqqaqu)) எனில் { திரும்பு pizY_vitY(400, "செல்லாத ஜேசான்  (invalid JSON)"); }
+    kEttaqu = மதிப்பு(patiqqaqu);
+    peyar_ = சொல்லாக்கு(புலம்_அல்லது(kEttaqu, "payaZar_peyar", ""));
+    pawku_ = சொல்லாக்கு(புலம்_அல்லது(kEttaqu, "payaZar_pawku", ""));
+    katavuccol_ = சொல்லாக்கு(புலம்_அல்லது(kEttaqu, "katavuccol", ""));
+    (peyar_ == "") எனில் { திரும்பு pizY_vitY(400, "பெயர் தேவை  (a name is needed)"); }
+    (இல்லை uLLaqA(patippOr(), pawku_)) எனில் { திரும்பு pizY_vitY(400, "அறியாத பங்கு  (unknown role): " & pawku_); }
+    kuRY = katavuccol_kuRY(katavuccol_);
+    (kuRY != "") எனில் { திரும்பு pizY_vitY(400, kuRY); }
+    (சரியா(payaZarYp_peRu(peyar_))) எனில் { திரும்பு pizY_vitY(409, "இப்பெயர் ஏற்கெனவே உள்ளது  (that name is taken)"); }
+    Akkiyaqu = payaZarY_Akku(peyar_, katavuccol_, pawku_);
+    (தவறா(Akkiyaqu)) எனில் { திரும்பு pizY_vitY(500, தவறு_மதிப்பு(Akkiyaqu)); }
+    திரும்பு vitY_Akku(201, { payaZar_peyar: peyar_, payaZar_pawku: pawku_ });
 }
 
 // __பங்கு_மாற்று_கையாள்(பயனர்_பெயர், உடலுரை) — POST a user's new role: {பயனர்_பங்கு}__
-// பங்கு_மாற்று_கையாள்(பயனர்_பெயர், உடலுரை) — பயனரின் பங்கை மாற்றும்
+// __pawku_mARRu_kYyAL(பயனர்_பெயர், உடலுரை) — பயனரின் பங்கை மாற்றும்__
 //
 // __The last manager cannot be made anything else — that would leave no one able__
 // __to manage users, this route included.__
-செயல் பங்கு_மாற்று_கையாள்(பயனர்_பெயர், உடலுரை) {
-    படித்தது = ஜேசான்_படி(உடலுரை);
-    (தவறா(படித்தது)) எனில் { திரும்பு பிழை_விடை(400, "செல்லாத ஜேசான்  (invalid JSON)"); }
-    புதிய_பங்கு = சொல்லாக்கு(புலம்_அல்லது(மதிப்பு(படித்தது), "பயனர்_பங்கு", ""));
-    (இல்லை உள்ளதா(படிப்போர்(), புதிய_பங்கு)) எனில் { திரும்பு பிழை_விடை(400, "அறியாத பங்கு  (unknown role): " & புதிய_பங்கு); }
-    கிடைத்தது = பயனரைப்_பெறு(பயனர்_பெயர்);
-    (தவறா(கிடைத்தது)) எனில் { திரும்பு பிழை_விடை(404, தவறு_மதிப்பு(கிடைத்தது)); }
-    பயனர் = மதிப்பு(கிடைத்தது);
-    மேலாளர்_எண்ணிக்கை = 0;
-    ஒவ்வொரு ஒருவர் இல் எல்லாப்_பயனர்களும்() {
-        (ஒருவர்.பயனர்_பங்கு == "மேலாளர்") எனில் { மேலாளர்_எண்ணிக்கை = மேலாளர்_எண்ணிக்கை + 1; }
+செயல் pawku_mARRu_kYyAL(payaZar_peyar, utalurY) {
+    patiqqaqu = ஜேசான்_படி(utalurY);
+    (தவறா(patiqqaqu)) எனில் { திரும்பு pizY_vitY(400, "செல்லாத ஜேசான்  (invalid JSON)"); }
+    puqiya_pawku = சொல்லாக்கு(புலம்_அல்லது(மதிப்பு(patiqqaqu), "payaZar_pawku", ""));
+    (இல்லை uLLaqA(patippOr(), puqiya_pawku)) எனில் { திரும்பு pizY_vitY(400, "அறியாத பங்கு  (unknown role): " & puqiya_pawku); }
+    kitYqqaqu = payaZarYp_peRu(payaZar_peyar);
+    (தவறா(kitYqqaqu)) எனில் { திரும்பு pizY_vitY(404, தவறு_மதிப்பு(kitYqqaqu)); }
+    payaZar = மதிப்பு(kitYqqaqu);
+    mElALar_eNNikkY = 0;
+    ஒவ்வொரு oruvar இல் ellAp_payaZarkaLum() {
+        (oruvar.payaZar_pawku == "mElALar") எனில் { mElALar_eNNikkY = mElALar_eNNikkY + 1; }
     }
-    (பயனர்.பயனர்_பங்கு == "மேலாளர்" மற்றும் புதிய_பங்கு != "மேலாளர்" மற்றும் மேலாளர்_எண்ணிக்கை == 1) எனில் {
-        திரும்பு பிழை_விடை(409, "கடைசி மேலாளரை மாற்ற முடியாது  (the last manager must stay a manager)");
+    (payaZar.payaZar_pawku == "mElALar" மற்றும் puqiya_pawku != "mElALar" மற்றும் mElALar_eNNikkY == 1) எனில் {
+        திரும்பு pizY_vitY(409, "கடைசி மேலாளரை மாற்ற முடியாது  (the last manager must stay a manager)");
     }
-    பயனர்["பயனர்_பங்கு"] = புதிய_பங்கு;
-    பயனரைச்_சேமி(பயனர்);
-    திரும்பு விடை_ஆக்கு(200, { பயனர்_பெயர்: பயனர்_பெயர், பயனர்_பங்கு: புதிய_பங்கு });
+    payaZar["payaZar_pawku"] = puqiya_pawku;
+    payaZarYc_cEmi(payaZar);
+    திரும்பு vitY_Akku(200, { payaZar_peyar: payaZar_peyar, payaZar_pawku: puqiya_pawku });
 }
 
 // __கடவுச்சொல்_மாற்று_கையாள்(பயனர்_பெயர், உடலுரை) — POST a user's new password: {கடவுச்சொல்}__
-// கடவுச்சொல்_மாற்று_கையாள்(பயனர்_பெயர், உடலுரை) — பயனரின் கடவுச்சொல்லை மாற்றும்
+// __katavuccol_mARRu_kYyAL(பயனர்_பெயர், உடலுரை) — பயனரின் கடவுச்சொல்லை மாற்றும்__
 //
 // __Every token the user already holds stops working: the reset moves__
-// __சீட்டுப்_பதிப்பு on, and அனுமதி_பெறு refuses a token that carries an old one.__
-செயல் கடவுச்சொல்_மாற்று_கையாள்(பயனர்_பெயர், உடலுரை) {
-    படித்தது = ஜேசான்_படி(உடலுரை);
-    (தவறா(படித்தது)) எனில் { திரும்பு பிழை_விடை(400, "செல்லாத ஜேசான்  (invalid JSON)"); }
-    கடவுச்சொல்_ = சொல்லாக்கு(புலம்_அல்லது(மதிப்பு(படித்தது), "கடவுச்சொல்", ""));
-    குறை = கடவுச்சொல்_குறை(கடவுச்சொல்_);
-    (குறை != "") எனில் { திரும்பு பிழை_விடை(400, குறை); }
-    கிடைத்தது = பயனரைப்_பெறு(பயனர்_பெயர்);
-    (தவறா(கிடைத்தது)) எனில் { திரும்பு பிழை_விடை(404, தவறு_மதிப்பு(கிடைத்தது)); }
-    பழையவர் = மதிப்பு(கிடைத்தது);
-    ஆக்கியது = பயனரை_ஆக்கு(பயனர்_பெயர், கடவுச்சொல்_, பழையவர்.பயனர்_பங்கு);
-    (தவறா(ஆக்கியது)) எனில் { திரும்பு பிழை_விடை(500, தவறு_மதிப்பு(ஆக்கியது)); }
-    புதியவர் = மதிப்பு(பயனரைப்_பெறு(பயனர்_பெயர்));
-    புதியவர்["சீட்டுப்_பதிப்பு"] = புலம்_அல்லது(பழையவர், "சீட்டுப்_பதிப்பு", 0) + 1;
-    பயனரைச்_சேமி(புதியவர்);
-    திரும்பு விடை_ஆக்கு(200, { பயனர்_பெயர்: பயனர்_பெயர் });
+// __சீட்டுப்_பதிப்பு on, and aZumaqi_peRu refuses a token that carries an old one.__
+செயல் katavuccol_mARRu_kYyAL(payaZar_peyar, utalurY) {
+    patiqqaqu = ஜேசான்_படி(utalurY);
+    (தவறா(patiqqaqu)) எனில் { திரும்பு pizY_vitY(400, "செல்லாத ஜேசான்  (invalid JSON)"); }
+    katavuccol_ = சொல்லாக்கு(புலம்_அல்லது(மதிப்பு(patiqqaqu), "katavuccol", ""));
+    kuRY = katavuccol_kuRY(katavuccol_);
+    (kuRY != "") எனில் { திரும்பு pizY_vitY(400, kuRY); }
+    kitYqqaqu = payaZarYp_peRu(payaZar_peyar);
+    (தவறா(kitYqqaqu)) எனில் { திரும்பு pizY_vitY(404, தவறு_மதிப்பு(kitYqqaqu)); }
+    pazYyavar = மதிப்பு(kitYqqaqu);
+    Akkiyaqu = payaZarY_Akku(payaZar_peyar, katavuccol_, pazYyavar.payaZar_pawku);
+    (தவறா(Akkiyaqu)) எனில் { திரும்பு pizY_vitY(500, தவறு_மதிப்பு(Akkiyaqu)); }
+    puqiyavar = மதிப்பு(payaZarYp_peRu(payaZar_peyar));
+    puqiyavar["cIttup_paqippu"] = புலம்_அல்லது(pazYyavar, "cIttup_paqippu", 0) + 1;
+    payaZarYc_cEmi(puqiyavar);
+    திரும்பு vitY_Akku(200, { payaZar_peyar: payaZar_peyar });
 }
 
 // __--- Projects ----------------------------------------------------------__
@@ -581,158 +581,158 @@
 // __dates by rescheduling on actuals, so this refuses to move them by hand.__
 
 // __திட்டத்_தகவல்கள்() — the fields that describe a project and may change at any time__
-// திட்டத்_தகவல்கள்() — எப்போதும் மாற்றக்கூடிய திட்ட விவரப் புலங்கள்
-செயல் திட்டத்_தகவல்கள்() { திரும்பு ["பெயர்", "வாடிக்கையாளர்", "அனுசரணையாளர்", "குறிக்கோள்"]; }
+// __qittaq_qakavalkaL() — எப்போதும் மாற்றக்கூடிய திட்ட விவரப் pulawkaL__
+செயல் qittaq_qakavalkaL() { திரும்பு ["peyar", "vAtikkYyALar", "aZucaraNYyALar", "kuRikkOL"]; }
 
 // __மூடியதா_திட்டம்(திட்டம்_பதிவு) — has this project been closed?__
-// மூடியதா_திட்டம்(திட்டம்_பதிவு) — இத்திட்டம் மூடப்பட்டதா
-செயல் மூடியதா_திட்டம்(திட்டம்_பதிவு) { திரும்பு புலம்_அல்லது(திட்டம்_பதிவு, "மூடியதா", பொய்) == மெய்; }
+// __mUtiyaqA_qittam(திட்டம்_பதிவு) — இத்திட்டம் மூடப்பட்டதா__
+செயல் mUtiyaqA_qittam(qittam_paqivu) { திரும்பு புலம்_அல்லது(qittam_paqivu, "mUtiyaqA", பொய்) == மெய்; }
 
 // __மூடிய_திட்ட_விடை() — the reply to anything that would change a closed project__
-// மூடிய_திட்ட_விடை() — மூடிய திட்டத்தை மாற்ற முயலும் கோரிக்கைக்கான விடை
+// __mUtiya_qitta_vitY() — மூடிய திட்டத்தை மாற்ற முயலும் கோரிக்கைக்கான விடை__
 //
 // __Every route that writes to a project sends this once it is closed: its record,__
 // __its progress, its scope and its change requests all stop moving together.__
-செயல் மூடிய_திட்ட_விடை() { திரும்பு பிழை_விடை(409, "திட்டம் மூடப்பட்டது  (the project is closed)"); }
+செயல் mUtiya_qitta_vitY() { திரும்பு pizY_vitY(409, "திட்டம் மூடப்பட்டது  (the project is closed)"); }
 
 // __நாட்களின்_குறை(கேட்டது) — what is wrong with the dates in a request, or ""__
-// நாட்களின்_குறை(கேட்டது) — கோரிக்கையின் நாட்களில் உள்ள குறை; இல்லையெனில் ""
-செயல் நாட்களின்_குறை(கேட்டது) {
-    ஒவ்வொரு புலப்_பெயர் இல் ["தொடக்க_நாள்", "அடிப்படை_முடிவு"] {
-        (புலம்_உள்ளதா(கேட்டது, புலப்_பெயர்) மற்றும் இல்லை நாள்_செல்லுபடியா(கேட்டது[புலப்_பெயர்])) எனில் {
-            திரும்பு "செல்லாத நாள்  (not a valid date, expected YYYY-MM-DD): " & புலப்_பெயர்;
+// __nAtkaLiZ_kuRY(கேட்டது) — கோரிக்கையின் நாட்களில் உள்ள குறை; இல்லையெனில் ""__
+செயல் nAtkaLiZ_kuRY(kEttaqu) {
+    ஒவ்வொரு pulap_peyar இல் ["qotakka_nAL", "atippatY_mutivu"] {
+        (புலம்_உள்ளதா(kEttaqu, pulap_peyar) மற்றும் இல்லை nAL_cellupatiyA(kEttaqu[pulap_peyar])) எனில் {
+            திரும்பு "செல்லாத நாள்  (not a valid date, expected YYYY-MM-DD): " & pulap_peyar;
         }
     }
-    ஒவ்வொரு விடுமுறை_ இல் புலம்_அல்லது(கேட்டது, "விடுமுறைகள்", []) {
-        (இல்லை நாள்_செல்லுபடியா(விடுமுறை_)) எனில் {
-            திரும்பு "செல்லாத விடுமுறை நாள்  (not a valid holiday date): " & சொல்லாக்கு(விடுமுறை_);
+    ஒவ்வொரு vitumuRY_ இல் புலம்_அல்லது(kEttaqu, "vitumuRYkaL", []) {
+        (இல்லை nAL_cellupatiyA(vitumuRY_)) எனில் {
+            திரும்பு "செல்லாத விடுமுறை நாள்  (not a valid holiday date): " & சொல்லாக்கு(vitumuRY_);
         }
     }
     திரும்பு "";
 }
 
 // __திட்டம்_சேர்_கையாள்(உடலுரை) — POST a new project__
-// திட்டம்_சேர்_கையாள்(உடலுரை) — புதிய திட்டத்தைத் தொடங்கும்
+// __qittam_cEr_kYyAL(உடலுரை) — புதிய திட்டத்தைத் தொடங்கும்__
 //
 // __{திட்டக்_குறி, பெயர், தொடக்க_நாள்} are needed; வாடிக்கையாளர், அனுசரணையாளர்,__
 // __குறிக்கோள், விடுமுறைகள் and a target அடிப்படை_முடிவு may come too. The code goes__
 // __into urls and file names, so it may not hold a character that would change__
 // __either. A code already taken is a 409.__
-செயல் திட்டம்_சேர்_கையாள்(உடலுரை) {
-    படித்தது = ஜேசான்_படி(உடலுரை);
-    (தவறா(படித்தது)) எனில் { திரும்பு பிழை_விடை(400, "செல்லாத ஜேசான்  (invalid JSON)"); }
-    கேட்டது = மதிப்பு(படித்தது);
-    குறி_ = சொல்லாக்கு(புலம்_அல்லது(கேட்டது, "திட்டக்_குறி", ""));
-    (குறி_ == "" அல்லது சொல்லாக்கு(புலம்_அல்லது(கேட்டது, "பெயர்", "")) == ""
-        அல்லது இல்லை புலம்_உள்ளதா(கேட்டது, "தொடக்க_நாள்")) எனில் {
-        திரும்பு பிழை_விடை(400, "திட்டக்_குறி, பெயர், தொடக்க_நாள் தேவை  (a code, a name and a start date are needed)");
+செயல் qittam_cEr_kYyAL(utalurY) {
+    patiqqaqu = ஜேசான்_படி(utalurY);
+    (தவறா(patiqqaqu)) எனில் { திரும்பு pizY_vitY(400, "செல்லாத ஜேசான்  (invalid JSON)"); }
+    kEttaqu = மதிப்பு(patiqqaqu);
+    kuRi_ = சொல்லாக்கு(புலம்_அல்லது(kEttaqu, "qittak_kuRi", ""));
+    (kuRi_ == "" அல்லது சொல்லாக்கு(புலம்_அல்லது(kEttaqu, "peyar", "")) == ""
+        அல்லது இல்லை புலம்_உள்ளதா(kEttaqu, "qotakka_nAL")) எனில் {
+        திரும்பு pizY_vitY(400, "திட்டக்_குறி, பெயர், தொடக்க_நாள் தேவை  (a code, a name and a start date are needed)");
     }
-    ஒவ்வொரு எழுத்து_ இல் ["/", "\\", ".", "\"", " ", "?", "#", "%"] {
-        (ஆவணத்தில்_உள்ளதா(குறி_, எழுத்து_)) எனில் {
-            திரும்பு பிழை_விடை(400, "திட்டக் குறியில் இவ்வெழுத்து கூடாது  (the code may not contain): " & எழுத்து_);
+    ஒவ்வொரு ezuqqu_ இல் ["/", "\\", ".", "\"", " ", "?", "#", "%"] {
+        (AvaNaqqil_uLLaqA(kuRi_, ezuqqu_)) எனில் {
+            திரும்பு pizY_vitY(400, "திட்டக் குறியில் இவ்வெழுத்து கூடாது  (the code may not contain): " & ezuqqu_);
         }
     }
-    குறை = நாட்களின்_குறை(கேட்டது);
-    (குறை != "") எனில் { திரும்பு பிழை_விடை(400, குறை); }
-    (சரியா(திட்டத்தைப்_பெறு(குறி_))) எனில் { திரும்பு பிழை_விடை(409, "இக்குறி ஏற்கெனவே உள்ளது  (that code is taken)"); }
-    திட்டம்_பதிவு = { திட்டக்_குறி: குறி_, தொடக்க_நாள்: கேட்டது["தொடக்க_நாள்"],
-                      அடிப்படை_முடிவு: புலம்_அல்லது(கேட்டது, "அடிப்படை_முடிவு", கேட்டது["தொடக்க_நாள்"]),
-                      விடுமுறைகள்: புலம்_அல்லது(கேட்டது, "விடுமுறைகள்", []), மூடியதா: பொய், பூட்டியதா: பொய் };
-    ஒவ்வொரு புலப்_பெயர் இல் திட்டத்_தகவல்கள்() {
-        திட்டம்_பதிவு[புலப்_பெயர்] = சொல்லாக்கு(புலம்_அல்லது(கேட்டது, புலப்_பெயர், ""));
+    kuRY = nAtkaLiZ_kuRY(kEttaqu);
+    (kuRY != "") எனில் { திரும்பு pizY_vitY(400, kuRY); }
+    (சரியா(qittaqqYp_peRu(kuRi_))) எனில் { திரும்பு pizY_vitY(409, "இக்குறி ஏற்கெனவே உள்ளது  (that code is taken)"); }
+    qittam_paqivu = { qittak_kuRi: kuRi_, qotakka_nAL: kEttaqu["qotakka_nAL"],
+                      atippatY_mutivu: புலம்_அல்லது(kEttaqu, "atippatY_mutivu", kEttaqu["qotakka_nAL"]),
+                      vitumuRYkaL: புலம்_அல்லது(kEttaqu, "vitumuRYkaL", []), mUtiyaqA: பொய், pUttiyaqA: பொய் };
+    ஒவ்வொரு pulap_peyar இல் qittaq_qakavalkaL() {
+        qittam_paqivu[pulap_peyar] = சொல்லாக்கு(புலம்_அல்லது(kEttaqu, pulap_peyar, ""));
     }
-    திட்டத்தைச்_சேமி(திட்டம்_பதிவு);
-    நிகழ்வைப்_பதி(குறி_, { நிகழ்வு_வகை: "தொடக்கம்" });
-    திரும்பு விடை_ஆக்கு(201, திட்டம்_பதிவு);
+    qittaqqYc_cEmi(qittam_paqivu);
+    nikazvYp_paqi(kuRi_, { nikazvu_vakY: "qotakkam" });
+    திரும்பு vitY_Akku(201, qittam_paqivu);
 }
 
 // __திட்டப்_பதிவு_கையாள்(திட்டக்_குறி) — GET a project's record, and how many tasks it has__
-// திட்டப்_பதிவு_கையாள்(திட்டக்_குறி) — ஒரு திட்டத்தின் பதிவும் பணி எண்ணிக்கையும்
-செயல் திட்டப்_பதிவு_கையாள்(திட்டக்_குறி) {
-    கிடைத்தது = திட்டத்தைப்_பெறு(திட்டக்_குறி);
-    (தவறா(கிடைத்தது)) எனில் { திரும்பு பிழை_விடை(404, தவறு_மதிப்பு(கிடைத்தது)); }
-    திரும்பு விடை_ஆக்கு(200, { திட்டம்: மதிப்பு(கிடைத்தது), பணி_எண்ணிக்கை: நீளம்(திட்டப்_பணிகள்(திட்டக்_குறி)) });
+// __qittap_paqivu_kYyAL(திட்டக்_குறி) — ஒரு திட்டத்தின் பதிவும் பணி எண்ணிக்கையும்__
+செயல் qittap_paqivu_kYyAL(qittak_kuRi) {
+    kitYqqaqu = qittaqqYp_peRu(qittak_kuRi);
+    (தவறா(kitYqqaqu)) எனில் { திரும்பு pizY_vitY(404, தவறு_மதிப்பு(kitYqqaqu)); }
+    திரும்பு vitY_Akku(200, { qittam: மதிப்பு(kitYqqaqu), paNi_eNNikkY: நீளம்(qittap_paNikaL(qittak_kuRi)) });
 }
 
 // __திட்டம்_திருத்து_கையாள்(திட்டக்_குறி, உடலுரை) — POST changes to a project's record__
-// திட்டம்_திருத்து_கையாள்(திட்டக்_குறி, உடலுரை) — திட்டப் பதிவைத் திருத்தும்
+// __qittam_qiruqqu_kYyAL(திட்டக்_குறி, உடலுரை) — திட்டப் பதிவைத் திருத்தும்__
 //
-// __The fields of திட்டத்_தகவல்கள்() at any time before the project closes; the__
+// __The fields of qittaq_qakavalkaL() at any time before the project closes; the__
 // __start, target end and holidays only before the baseline (409 after it). A__
 // __field this does not know is a 400, so a typo is not silently dropped.__
-செயல் திட்டம்_திருத்து_கையாள்(திட்டக்_குறி, உடலுரை) {
-    படித்தது = ஜேசான்_படி(உடலுரை);
-    (தவறா(படித்தது)) எனில் { திரும்பு பிழை_விடை(400, "செல்லாத ஜேசான்  (invalid JSON)"); }
-    கேட்டது = மதிப்பு(படித்தது);
-    கிடைத்தது = திட்டத்தைப்_பெறு(திட்டக்_குறி);
-    (தவறா(கிடைத்தது)) எனில் { திரும்பு பிழை_விடை(404, தவறு_மதிப்பு(கிடைத்தது)); }
-    திட்டம்_பதிவு = மதிப்பு(கிடைத்தது);
-    (மூடியதா_திட்டம்(திட்டம்_பதிவு)) எனில் { திரும்பு மூடிய_திட்ட_விடை(); }
-    நாள்_புலங்கள் = ["தொடக்க_நாள்", "அடிப்படை_முடிவு", "விடுமுறைகள்"];
-    ஒவ்வொரு புலப்_பெயர் இல் கேட்டது {
-        (உள்ளதா(நாள்_புலங்கள், புலப்_பெயர்)) எனில் {
-            (திட்டம்_பதிவு["பூட்டியதா"]) எனில் {
-                திரும்பு பிழை_விடை(409, "அடிப்படைக்குப் பின் நாட்கள் கையால் மாறாது  (after the baseline the dates move by rescheduling)");
+செயல் qittam_qiruqqu_kYyAL(qittak_kuRi, utalurY) {
+    patiqqaqu = ஜேசான்_படி(utalurY);
+    (தவறா(patiqqaqu)) எனில் { திரும்பு pizY_vitY(400, "செல்லாத ஜேசான்  (invalid JSON)"); }
+    kEttaqu = மதிப்பு(patiqqaqu);
+    kitYqqaqu = qittaqqYp_peRu(qittak_kuRi);
+    (தவறா(kitYqqaqu)) எனில் { திரும்பு pizY_vitY(404, தவறு_மதிப்பு(kitYqqaqu)); }
+    qittam_paqivu = மதிப்பு(kitYqqaqu);
+    (mUtiyaqA_qittam(qittam_paqivu)) எனில் { திரும்பு mUtiya_qitta_vitY(); }
+    nAL_pulawkaL = ["qotakka_nAL", "atippatY_mutivu", "vitumuRYkaL"];
+    ஒவ்வொரு pulap_peyar இல் kEttaqu {
+        (uLLaqA(nAL_pulawkaL, pulap_peyar)) எனில் {
+            (qittam_paqivu["pUttiyaqA"]) எனில் {
+                திரும்பு pizY_vitY(409, "அடிப்படைக்குப் பின் நாட்கள் கையால் மாறாது  (after the baseline the dates move by rescheduling)");
             }
         } இன்றேல் {
-            (இல்லை உள்ளதா(திட்டத்_தகவல்கள்(), புலப்_பெயர்)) எனில் {
-                திரும்பு பிழை_விடை(400, "அறியாத புலம்  (unknown field): " & புலப்_பெயர்);
+            (இல்லை uLLaqA(qittaq_qakavalkaL(), pulap_peyar)) எனில் {
+                திரும்பு pizY_vitY(400, "அறியாத புலம்  (unknown field): " & pulap_peyar);
             }
         }
     }
-    குறை = நாட்களின்_குறை(கேட்டது);
-    (குறை != "") எனில் { திரும்பு பிழை_விடை(400, குறை); }
-    ஒவ்வொரு புலப்_பெயர் இல் கேட்டது { திட்டம்_பதிவு[புலப்_பெயர்] = கேட்டது[புலப்_பெயர்]; }
-    திட்டத்தைச்_சேமி(திட்டம்_பதிவு);
-    திரும்பு விடை_ஆக்கு(200, திட்டம்_பதிவு);
+    kuRY = nAtkaLiZ_kuRY(kEttaqu);
+    (kuRY != "") எனில் { திரும்பு pizY_vitY(400, kuRY); }
+    ஒவ்வொரு pulap_peyar இல் kEttaqu { qittam_paqivu[pulap_peyar] = kEttaqu[pulap_peyar]; }
+    qittaqqYc_cEmi(qittam_paqivu);
+    திரும்பு vitY_Akku(200, qittam_paqivu);
 }
 
 // __அடிப்படையிடு_கையாள்(திட்டக்_குறி) — POST the baseline: schedule the scope and lock it__
-// அடிப்படையிடு_கையாள்(திட்டக்_குறி) — நோக்கத்தை அட்டவணையிட்டு அடிப்படையாகப் பூட்டும்
+// __atippatYyitu_kYyAL(திட்டக்_குறி) — நோக்கத்தை அட்டவணையிட்டு அடிப்படையாகப் பூட்டும்__
 //
 // __The tasks are laid onto the project's calendar from its start, and the end__
 // __they reach becomes the baseline every forecast is measured against. A project__
 // __with no tasks has nothing to baseline, and one already baselined keeps the__
 // __baseline it has.__
-செயல் அடிப்படையிடு_கையாள்(திட்டக்_குறி) {
-    கிடைத்தது = திட்டத்தைப்_பெறு(திட்டக்_குறி);
-    (தவறா(கிடைத்தது)) எனில் { திரும்பு பிழை_விடை(404, தவறு_மதிப்பு(கிடைத்தது)); }
-    திட்டம்_பதிவு = மதிப்பு(கிடைத்தது);
-    (மூடியதா_திட்டம்(திட்டம்_பதிவு)) எனில் { திரும்பு மூடிய_திட்ட_விடை(); }
-    (திட்டம்_பதிவு["பூட்டியதா"]) எனில் { திரும்பு பிழை_விடை(409, "ஏற்கெனவே அடிப்படையிடப்பட்டது  (already baselined)"); }
-    பணிகள் = திட்டப்_பணிகள்(திட்டக்_குறி);
-    (நீளம்(பணிகள்) == 0) எனில் { திரும்பு பிழை_விடை(409, "பணிகள் இல்லை; முதலில் நோக்கம்  (no tasks yet; set the scope first)"); }
-    அட்டவணை_ = மறு_அட்டவணையிடு(பணிகள், திட்டம்_பதிவு["தொடக்க_நாள்"], திட்டம்_பதிவு["தொடக்க_நாள்"],
-                                நாட்காட்டி_ஆக்கு([0, 6], திட்டம்_பதிவு["விடுமுறைகள்"]));
-    (தவறா(அட்டவணை_)) எனில் { திரும்பு பிழை_விடை(409, தவறு_மதிப்பு(அட்டவணை_)); }
-    திட்டம்_பதிவு["அடிப்படை_முடிவு"] = மதிப்பு(அட்டவணை_).திட்ட_முடிவு_நாள்;
-    திட்டம்_பதிவு["பூட்டியதா"] = மெய்;
-    திட்டத்தைச்_சேமி(திட்டம்_பதிவு);
-    நிகழ்வைப்_பதி(திட்டக்_குறி, { நிகழ்வு_வகை: "அடிப்படை", அடிப்படை_முடிவு: திட்டம்_பதிவு["அடிப்படை_முடிவு"] });
-    திரும்பு விடை_ஆக்கு(200, { அடிப்படை_முடிவு: திட்டம்_பதிவு["அடிப்படை_முடிவு"], பணிகள்: நீளம்(பணிகள்) });
+செயல் atippatYyitu_kYyAL(qittak_kuRi) {
+    kitYqqaqu = qittaqqYp_peRu(qittak_kuRi);
+    (தவறா(kitYqqaqu)) எனில் { திரும்பு pizY_vitY(404, தவறு_மதிப்பு(kitYqqaqu)); }
+    qittam_paqivu = மதிப்பு(kitYqqaqu);
+    (mUtiyaqA_qittam(qittam_paqivu)) எனில் { திரும்பு mUtiya_qitta_vitY(); }
+    (qittam_paqivu["pUttiyaqA"]) எனில் { திரும்பு pizY_vitY(409, "ஏற்கெனவே அடிப்படையிடப்பட்டது  (already baselined)"); }
+    paNikaL = qittap_paNikaL(qittak_kuRi);
+    (நீளம்(paNikaL) == 0) எனில் { திரும்பு pizY_vitY(409, "பணிகள் இல்லை; முதலில் நோக்கம்  (no tasks yet; set the scope first)"); }
+    attavaNY_ = maRu_attavaNYyitu(paNikaL, qittam_paqivu["qotakka_nAL"], qittam_paqivu["qotakka_nAL"],
+                                nAtkAtti_Akku([0, 6], qittam_paqivu["vitumuRYkaL"]));
+    (தவறா(attavaNY_)) எனில் { திரும்பு pizY_vitY(409, தவறு_மதிப்பு(attavaNY_)); }
+    qittam_paqivu["atippatY_mutivu"] = மதிப்பு(attavaNY_).qitta_mutivu_nAL;
+    qittam_paqivu["pUttiyaqA"] = மெய்;
+    qittaqqYc_cEmi(qittam_paqivu);
+    nikazvYp_paqi(qittak_kuRi, { nikazvu_vakY: "atippatY", atippatY_mutivu: qittam_paqivu["atippatY_mutivu"] });
+    திரும்பு vitY_Akku(200, { atippatY_mutivu: qittam_paqivu["atippatY_mutivu"], paNikaL: நீளம்(paNikaL) });
 }
 
 // __மூடு_கையாள்(திட்டக்_குறி, இன்றைய_நாள்) — POST the close of a project__
-// மூடு_கையாள்(திட்டக்_குறி, இன்றைய_நாள்) — திட்டத்தை மூடும்
+// __mUtu_kYyAL(திட்டக்_குறி, இன்றைய_நாள்) — திட்டத்தை மூடும்__
 //
 // __Closed is final here: the record stops taking changes, and the health reads it__
 // __as closed from then on.__
-செயல் மூடு_கையாள்(திட்டக்_குறி, இன்றைய_நாள்) {
-    கிடைத்தது = திட்டத்தைப்_பெறு(திட்டக்_குறி);
-    (தவறா(கிடைத்தது)) எனில் { திரும்பு பிழை_விடை(404, தவறு_மதிப்பு(கிடைத்தது)); }
-    திட்டம்_பதிவு = மதிப்பு(கிடைத்தது);
-    (திட்டம்_பதிவு["மூடியதா"]) எனில் { திரும்பு பிழை_விடை(409, "ஏற்கெனவே மூடப்பட்டது  (already closed)"); }
-    திட்டம்_பதிவு["மூடியதா"] = மெய்;
-    திட்டம்_பதிவு["மூடிய_நாள்"] = இன்றைய_நாள்;
-    திட்டத்தைச்_சேமி(திட்டம்_பதிவு);
-    நிகழ்வைப்_பதி(திட்டக்_குறி, { நிகழ்வு_வகை: "மூடல்", நாள்: இன்றைய_நாள் });
-    திரும்பு விடை_ஆக்கு(200, { திட்டக்_குறி: திட்டக்_குறி, மூடிய_நாள்: இன்றைய_நாள் });
+செயல் mUtu_kYyAL(qittak_kuRi, iZRYya_nAL) {
+    kitYqqaqu = qittaqqYp_peRu(qittak_kuRi);
+    (தவறா(kitYqqaqu)) எனில் { திரும்பு pizY_vitY(404, தவறு_மதிப்பு(kitYqqaqu)); }
+    qittam_paqivu = மதிப்பு(kitYqqaqu);
+    (qittam_paqivu["mUtiyaqA"]) எனில் { திரும்பு pizY_vitY(409, "ஏற்கெனவே மூடப்பட்டது  (already closed)"); }
+    qittam_paqivu["mUtiyaqA"] = மெய்;
+    qittam_paqivu["mUtiya_nAL"] = iZRYya_nAL;
+    qittaqqYc_cEmi(qittam_paqivu);
+    nikazvYp_paqi(qittak_kuRi, { nikazvu_vakY: "மூடல்", nAL: iZRYya_nAL });
+    திரும்பு vitY_Akku(200, { qittak_kuRi: qittak_kuRi, mUtiya_nAL: iZRYya_nAL });
 }
 
 // __--- Scope, documents, commitments ------------------------------------__
 
 // __நோக்க_கையாள்(திட்டக்_குறி, உடலுரை, ரகசிய_விசை) — POST the scope, and rebuild the tasks from it__
-// நோக்க_கையாள்(திட்டக்_குறி, உடலுரை, ரகசிய_விசை) — நோக்கத்தைப் பதிந்து பணிகளை மீளமைக்கும்
+// __nOkka_kYyAL(திட்டக்_குறி, உடலுரை, ரகசிய_விசை) — நோக்கத்தைப் பதிந்து பணிகளை மீளமைக்கும்__
 //
 // __The body is {வரிகள், தேர்ந்த_அம்சங்கள், விளைவுகள்} as nOkkam.qmz reads them;__
 // __each row and each பணி_சேர் impact may also name its முன்னோடிகள். Refused with__
@@ -740,245 +740,245 @@
 // __request. A task that stays keeps its status, progress and actuals and takes__
 // __the new estimate; one that leaves scope is deleted, or cancelled if it is__
 // __already a work item, because deleting it here would orphan the item there.__
-செயல் நோக்க_கையாள்(திட்டக்_குறி, உடலுரை, ரகசிய_விசை) {
-    படித்தது = ஜேசான்_படி(உடலுரை);
-    (தவறா(படித்தது)) எனில் {
-        திரும்பு பிழை_விடை(400, "உடல் ஒரு ஜேசான் பதிவாக இருக்க வேண்டும்  (the body must be a JSON record)");
+செயல் nOkka_kYyAL(qittak_kuRi, utalurY, rakaciya_vicY) {
+    patiqqaqu = ஜேசான்_படி(utalurY);
+    (தவறா(patiqqaqu)) எனில் {
+        திரும்பு pizY_vitY(400, "உடல் ஒரு ஜேசான் பதிவாக இருக்க வேண்டும்  (the body must be a JSON record)");
     }
-    (வகை(மதிப்பு(படித்தது)) != "a record") எனில் {
-        திரும்பு பிழை_விடை(400, "உடல் ஒரு ஜேசான் பதிவாக இருக்க வேண்டும்  (the body must be a JSON record)");
+    (வகை(மதிப்பு(patiqqaqu)) != "a record") எனில் {
+        திரும்பு pizY_vitY(400, "உடல் ஒரு ஜேசான் பதிவாக இருக்க வேண்டும்  (the body must be a JSON record)");
     }
-    கேட்டது = மதிப்பு(படித்தது);
-    கிடைத்தது = திட்டத்தைப்_பெறு(திட்டக்_குறி);
-    (தவறா(கிடைத்தது)) எனில் { திரும்பு பிழை_விடை(404, தவறு_மதிப்பு(கிடைத்தது)); }
-    (மூடியதா_திட்டம்(மதிப்பு(கிடைத்தது))) எனில் { திரும்பு மூடிய_திட்ட_விடை(); }
-    (மதிப்பு(கிடைத்தது)["பூட்டியதா"]) எனில் {
-        திரும்பு பிழை_விடை(409, "அடிப்படைத் திட்டம் பூட்டியுள்ளது; நோக்கம் மாற்றக் கோரிக்கையால் மட்டுமே மாறும்  "
+    kEttaqu = மதிப்பு(patiqqaqu);
+    kitYqqaqu = qittaqqYp_peRu(qittak_kuRi);
+    (தவறா(kitYqqaqu)) எனில் { திரும்பு pizY_vitY(404, தவறு_மதிப்பு(kitYqqaqu)); }
+    (mUtiyaqA_qittam(மதிப்பு(kitYqqaqu))) எனில் { திரும்பு mUtiya_qitta_vitY(); }
+    (மதிப்பு(kitYqqaqu)["pUttiyaqA"]) எனில் {
+        திரும்பு pizY_vitY(409, "அடிப்படைத் திட்டம் பூட்டியுள்ளது; நோக்கம் மாற்றக் கோரிக்கையால் மட்டுமே மாறும்  "
                                   & "(the baseline is locked; scope changes by change request)");
     }
-    வரிகள் = புலம்_அல்லது(கேட்டது, "வரிகள்", []);
-    விளைவுகள் = புலம்_அல்லது(கேட்டது, "விளைவுகள்", []);
-    நோக்கம் = நோக்கத்தைப்_பயன்படுத்து(வரிகள், புலம்_அல்லது(கேட்டது, "தேர்ந்த_அம்சங்கள்", []), விளைவுகள்);
-    (தவறா(நோக்கம்)) எனில் { திரும்பு பிழை_விடை(400, தவறு_மதிப்பு(நோக்கம்)); }
+    varikaL = புலம்_அல்லது(kEttaqu, "varikaL", []);
+    viLYvukaL = புலம்_அல்லது(kEttaqu, "viLYvukaL", []);
+    nOkkam = nOkkaqqYp_payaZpatuqqu(varikaL, புலம்_அல்லது(kEttaqu, "qErnqa_amcawkaL", []), viLYvukaL);
+    (தவறா(nOkkam)) எனில் { திரும்பு pizY_vitY(400, தவறு_மதிப்பு(nOkkam)); }
 
-    முன்னோடி_வரைபடம் = {};
-    ஒவ்வொரு ஒன்று இல் வரிகள் { முன்னோடி_வரைபடம்[ஒன்று["பகுப்புக்_குறி"]] = புலம்_அல்லது(ஒன்று, "முன்னோடிகள்", []); }
-    ஒவ்வொரு ஒன்று இல் விளைவுகள் { முன்னோடி_வரைபடம்[ஒன்று["பகுப்புக்_குறி"]] = புலம்_அல்லது(ஒன்று, "முன்னோடிகள்", []); }
-    இருப்பவை = {};
-    ஒவ்வொரு ஒன்று இல் திட்டப்_பணிகள்(திட்டக்_குறி) { இருப்பவை[ஒன்று.பணி_குறி] = ஒன்று; }
+    muZZOti_varYpatam = {};
+    ஒவ்வொரு oZRu இல் varikaL { muZZOti_varYpatam[oZRu["pakuppuk_kuRi"]] = புலம்_அல்லது(oZRu, "muZZOtikaL", []); }
+    ஒவ்வொரு oZRu இல் viLYvukaL { muZZOti_varYpatam[oZRu["pakuppuk_kuRi"]] = புலம்_அல்லது(oZRu, "muZZOtikaL", []); }
+    iruppavY = {};
+    ஒவ்வொரு oZRu இல் qittap_paNikaL(qittak_kuRi) { iruppavY[oZRu.paNi_kuRi] = oZRu; }
 
-    புதிய_குறிகள் = {};
-    புதியவை = [];
-    ஒவ்வொரு ஒரு_பணி இல் மதிப்பு(நோக்கம்).பணிகள் {
-        அமைந்தது = அட்டவணைக்கு_அமை(ஒரு_பணி, மணியிலிருந்து_நாட்கள்(ஒரு_பணி.மதிப்பீட்டு_மணி, 8),
-                                   புலம்_அல்லது(முன்னோடி_வரைபடம், ஒரு_பணி.பணி_குறி, []));
-        (புலம்_உள்ளதா(இருப்பவை, ஒரு_பணி.பணி_குறி)) எனில் {
-            பழையது = இருப்பவை[ஒரு_பணி.பணி_குறி];
-            ஒவ்வொரு புலப்_பெயர் இல் ["நடப்பு_நிலை", "நிறைவு", "உண்மைத்_தொடக்கம்", "முடிந்த_நாள்",
-                                     "பணியுருப்படி_எண்", "அனுப்பிய_திருத்தம்", "பதிந்த_கைரேகை"] {
-                (புலம்_உள்ளதா(பழையது, புலப்_பெயர்)) எனில் { அமைந்தது[புலப்_பெயர்] = பழையது[புலப்_பெயர்]; }
+    puqiya_kuRikaL = {};
+    puqiyavY = [];
+    ஒவ்வொரு oru_paNi இல் மதிப்பு(nOkkam).paNikaL {
+        amYnqaqu = attavaNYkku_amY(oru_paNi, maNiyilirunqu_nAtkaL(oru_paNi.maqippIttu_maNi, 8),
+                                   புலம்_அல்லது(muZZOti_varYpatam, oru_paNi.paNi_kuRi, []));
+        (புலம்_உள்ளதா(iruppavY, oru_paNi.paNi_kuRi)) எனில் {
+            pazYyaqu = iruppavY[oru_paNi.paNi_kuRi];
+            ஒவ்வொரு pulap_peyar இல் ["natappu_nilY", "niRYvu", "uNmYq_qotakkam", "mutinqa_nAL",
+                                     "paNiyuruppati_eN", "aZuppiya_qiruqqam", "paqinqa_kYrEkY"] {
+                (புலம்_உள்ளதா(pazYyaqu, pulap_peyar)) எனில் { amYnqaqu[pulap_peyar] = pazYyaqu[pulap_peyar]; }
             }
         }
-        பணியைச்_சேமி(திட்டக்_குறி, அமைந்தது);
-        புதிய_குறிகள்[அமைந்தது.பணி_குறி] = மெய்;
-        புதியவை = இணை(புதியவை, அமைந்தது);
+        paNiyYc_cEmi(qittak_kuRi, amYnqaqu);
+        puqiya_kuRikaL[amYnqaqu.paNi_kuRi] = மெய்;
+        puqiyavY = இணை(puqiyavY, amYnqaqu);
     }
-    நீக்கியவை = [];
-    கைவிட்டவை = [];
-    ஒவ்வொரு குறி_ இல் இருப்பவை {
-        (இல்லை புலம்_உள்ளதா(புதிய_குறிகள், குறி_)) எனில் {
-            பழையது = இருப்பவை[குறி_];
-            (புலம்_அல்லது(பழையது, "பணியுருப்படி_எண்", 0) != 0) எனில் {
-                பழையது["நடப்பு_நிலை"] = "கைவிட்டது";
-                பணியைச்_சேமி(திட்டக்_குறி, பழையது);
-                கைவிட்டவை = இணை(கைவிட்டவை, குறி_);
-                புதியவை = இணை(புதியவை, பழையது);
+    nIkkiyavY = [];
+    kYvittavY = [];
+    ஒவ்வொரு kuRi_ இல் iruppavY {
+        (இல்லை புலம்_உள்ளதா(puqiya_kuRikaL, kuRi_)) எனில் {
+            pazYyaqu = iruppavY[kuRi_];
+            (புலம்_அல்லது(pazYyaqu, "paNiyuruppati_eN", 0) != 0) எனில் {
+                pazYyaqu["natappu_nilY"] = "கைவிட்டது";
+                paNiyYc_cEmi(qittak_kuRi, pazYyaqu);
+                kYvittavY = இணை(kYvittavY, kuRi_);
+                puqiyavY = இணை(puqiyavY, pazYyaqu);
             } இன்றேல் {
-                பணியை_நீக்கு(திட்டக்_குறி, குறி_);
-                நீக்கியவை = இணை(நீக்கியவை, குறி_);
+                paNiyY_nIkku(qittak_kuRi, kuRi_);
+                nIkkiyavY = இணை(nIkkiyavY, kuRi_);
             }
         }
     }
-    எல்லாம் = திட்டப்_பணிகள்(திட்டக்_குறி);
-    ஒவ்வொரு ஒரு_பணி இல் புதியவை { வரிசையில்_சேர்(திட்டக்_குறி, ஒரு_பணி, எல்லாம், ரகசிய_விசை); }
-    நிகழ்வைப்_பதி(திட்டக்_குறி, { நிகழ்வு_வகை: "நோக்கம்", பணிகள்: நீளம்(மதிப்பு(நோக்கம்).பணிகள்),
-                                 நீக்கியவை: நீக்கியவை, கைவிட்டவை: கைவிட்டவை });
-    திரும்பு விடை_ஆக்கு(200, { பணிகள்: நீளம்(மதிப்பு(நோக்கம்).பணிகள்), விலக்குகள்: மதிப்பு(நோக்கம்).விலக்குகள்,
-                              நீக்கியவை: நீக்கியவை, கைவிட்டவை: கைவிட்டவை });
+    ellAm = qittap_paNikaL(qittak_kuRi);
+    ஒவ்வொரு oru_paNi இல் puqiyavY { varicYyil_cEr(qittak_kuRi, oru_paNi, ellAm, rakaciya_vicY); }
+    nikazvYp_paqi(qittak_kuRi, { nikazvu_vakY: "நோக்கம்", paNikaL: நீளம்(மதிப்பு(nOkkam).paNikaL),
+                                 nIkkiyavY: nIkkiyavY, kYvittavY: kYvittavY });
+    திரும்பு vitY_Akku(200, { paNikaL: நீளம்(மதிப்பு(nOkkam).paNikaL), vilakkukaL: மதிப்பு(nOkkam).vilakkukaL,
+                              nIkkiyavY: nIkkiyavY, kYvittavY: kYvittavY });
 }
 
 // __அறிக்கை_வார்ப்பு() — the status report template the service renders__
-// அறிக்கை_வார்ப்பு() — சேவை நிரப்பும் நிலை அறிக்கை வார்ப்புரு
+// __aRikkY_vArppu() — சேவை நிரப்பும் நிலை அறிக்கை வார்ப்புரு__
 //
 // __The body of a .docx, the part AvaNam.qmz fills, for the JSON reply. The__
 // __document a person opens is filled from vArppukaL/aRikkY.docx instead, which__
 // __is edited in Word; this one is here so the JSON route needs no file.__
-செயல் அறிக்கை_வார்ப்பு() {
-    திரும்பு "<w:body><w:tr>{{ திட்டம்.பெயர் }} — {{ காலம்.தொடக்கம் }} முதல் {{ காலம்.முடிவு }}</w:tr>"
-          & "<w:tr>நிலை: {{ நலம்.நிறம் }}; நிறைவு {{ நலம்.நிறைவு }}%, காலம் {{ நலம்.கழிந்தது }}%</w:tr>"
-          & "<w:tr>{%tr for சாதனை in சாதனைகள் %}</w:tr><w:tr>சாதனை: {{ சாதனை.விவரம் }}</w:tr><w:tr>{%tr endfor %}</w:tr>"
-          & "<w:tr>{%tr for தடை in தடைகள் %}</w:tr><w:tr>தடை: {{ தடை.விவரம் }}</w:tr><w:tr>{%tr endfor %}</w:tr>"
-          & "<w:tr>{%tr for அடுத்தது in அடுத்தவை %}</w:tr><w:tr>அடுத்து: {{ அடுத்தது.விவரம் }}</w:tr><w:tr>{%tr endfor %}</w:tr>"
-          & "<w:tr>{%tr for காரணம் in காரணங்கள் %}</w:tr><w:tr>ஏன்: {{ காரணம்.காரண_உரை }}</w:tr><w:tr>{%tr endfor %}</w:tr></w:body>";
+செயல் aRikkY_vArppu() {
+    திரும்பு "<w:body><w:tr>{{ qittam.peyar }} — {{ kAlam.qotakkam }} முதல் {{ kAlam.mutivu }}</w:tr>"
+          & "<w:tr>நிலை: {{ nalam.niRam }}; நிறைவு {{ nalam.niRYvu }}%, காலம் {{ nalam.kazinqaqu }}%</w:tr>"
+          & "<w:tr>{%tr for cAqaZY in cAqaZYkaL %}</w:tr><w:tr>சாதனை: {{ cAqaZY.vivaram }}</w:tr><w:tr>{%tr endfor %}</w:tr>"
+          & "<w:tr>{%tr for qatY in qatYkaL %}</w:tr><w:tr>தடை: {{ qatY.vivaram }}</w:tr><w:tr>{%tr endfor %}</w:tr>"
+          & "<w:tr>{%tr for atuqqaqu in atuqqavY %}</w:tr><w:tr>அடுத்து: {{ atuqqaqu.vivaram }}</w:tr><w:tr>{%tr endfor %}</w:tr>"
+          & "<w:tr>{%tr for kAraNam in kAraNawkaL %}</w:tr><w:tr>ஏன்: {{ kAraNam.kAraNa_urY }}</w:tr><w:tr>{%tr endfor %}</w:tr></w:body>";
 }
 
 // __பணிக்_குறிகள்(பணிகள்) — the codes of some tasks__
-// பணிக்_குறிகள்(பணிகள்) — பணிகளின் குறிகள்
-செயல் பணிக்_குறிகள்(பணிகள்) {
-    விடை = [];
-    ஒவ்வொரு ஒன்று இல் பணிகள் { விடை = இணை(விடை, ஒன்று.பணி_குறி); }
-    திரும்பு விடை;
+// __paNik_kuRikaL(பணிகள்) — பணிகளின் குறிகள்__
+செயல் paNik_kuRikaL(paNikaL) {
+    vitY = [];
+    ஒவ்வொரு oZRu இல் paNikaL { vitY = இணை(vitY, oZRu.paNi_kuRi); }
+    திரும்பு vitY;
 }
 
 // __வார்ப்பைத்_தேர்(படிவக்_கோப்பு, உள்_வார்ப்பு) — the Word template's body when it is installed, or the one in the code__
-// வார்ப்பைத்_தேர்(படிவக்_கோப்பு, உள்_வார்ப்பு) — வேர்டு வார்ப்புரு இருந்தால் அதன் உடல்; இல்லையெனில் நிரலில் உள்ளது
+// __vArppYq_qEr(படிவக்_கோப்பு, உள்_வார்ப்பு) — வேர்டு வார்ப்புரு இருந்தால் அதன் உடல்; இல்லையெனில் நிரலில் உள்ளது__
 //
 // __{வார்ப்பு_மூலம், வார்ப்பு_உடல்}: "கோப்பு" and the template's document.xml, with__
 // __any placeholder Word split rejoined, or "நிரல்" and உள்_வார்ப்பு — so an edit in__
 // __Word shows in the JSON reply as well as the download.__
-செயல் வார்ப்பைத்_தேர்(படிவக்_கோப்பு, உள்_வார்ப்பு) {
-    படித்தது = பொதி_படி(படிவக்_கோப்பு, _DOCX_வடிவம்["உறுப்பு"]);
-    (தவறா(படித்தது)) எனில் { திரும்பு { வார்ப்பு_மூலம்: "நிரல்", வார்ப்பு_உடல்: உள்_வார்ப்பு }; }
-    திரும்பு { வார்ப்பு_மூலம்: "கோப்பு", வார்ப்பு_உடல்: பிளந்த_குறிகளை_இணை(மதிப்பு(படித்தது)) };
+செயல் vArppYq_qEr(pativak_kOppu, uL_vArppu) {
+    patiqqaqu = பொதி_படி(pativak_kOppu, tAks_vativam["uRuppu"]);
+    (தவறா(patiqqaqu)) எனில் { திரும்பு { vArppu_mUlam: "நிரல்", vArppu_utal: uL_vArppu }; }
+    திரும்பு { vArppu_mUlam: "கோப்பு", vArppu_utal: piLanqa_kuRikaLY_iNY(மதிப்பு(patiqqaqu)) };
 }
 
 // __அறிக்கை_கையாள்(திட்டக்_குறி, முந்தைய_அறிக்கை_நாள், இன்றைய_நாள், படிவக்_கோப்பு) — GET the status report, drafted and rendered__
-// அறிக்கை_கையாள்(திட்டக்_குறி, முந்தைய_அறிக்கை_நாள், இன்றைய_நாள், படிவக்_கோப்பு) — நிலை அறிக்கையை வரைந்து நிரப்பித் தரும்
+// __aRikkY_kYyAL(திட்டக்_குறி, முந்தைய_அறிக்கை_நாள், இன்றைய_நாள், படிவக்_கோப்பு) — நிலை அறிக்கையை வரைந்து நிரப்பித் தரும்__
 //
 // __The period runs from the day after the previous report ("" for the first);__
 // __the achievements, blockers and next steps come from the tasks, the colour and__
 // __its reasons from the health. Returns them, and the document body rendered from__
-// __the Word template at படிவக்_கோப்பு, or from அறிக்கை_வார்ப்பு() when there is none.__
-செயல் அறிக்கை_கையாள்(திட்டக்_குறி, முந்தைய_அறிக்கை_நாள், இன்றைய_நாள், படிவக்_கோப்பு) {
-    பெற்ற_தரவு = அறிக்கைத்_தரவு(திட்டக்_குறி, முந்தைய_அறிக்கை_நாள், இன்றைய_நாள்);
-    (தவறா(பெற்ற_தரவு)) எனில் { திரும்பு தவறு_மதிப்பு(பெற்ற_தரவு); }
-    அறிக்கை_ = மதிப்பு(பெற்ற_தரவு);
-    வேட்பாளர்கள் = அறிக்கை_.வேட்பாளர்கள்;
-    வார்ப்பு = வார்ப்பைத்_தேர்(படிவக்_கோப்பு, அறிக்கை_வார்ப்பு());
-    திரும்பு விடை_ஆக்கு(200, { காலம்: அறிக்கை_.காலம், நிறம்: அறிக்கை_.நிறம்,
-        சாதனைகள்: பணிக்_குறிகள்(வேட்பாளர்கள்.சாதனைகள்), தடைகள்: பணிக்_குறிகள்(வேட்பாளர்கள்.தடைகள்),
-        அடுத்தவை: பணிக்_குறிகள்(வேட்பாளர்கள்.அடுத்தவை), வார்ப்பு_மூலம்: வார்ப்பு.வார்ப்பு_மூலம்,
-        ஆவண_உடல்: ஆவணம்_நிரப்பு(வார்ப்பு.வார்ப்பு_உடல், _DOCX_வடிவம், அறிக்கை_.ஆவணச்_சூழல்.மதிப்புகள்,
-                                 அறிக்கை_.ஆவணச்_சூழல்.தொகுதிகள்) });
+// __the Word template at படிவக்_கோப்பு, or from aRikkY_vArppu() when there is none.__
+செயல் aRikkY_kYyAL(qittak_kuRi, munqYya_aRikkY_nAL, iZRYya_nAL, pativak_kOppu) {
+    peRRa_qaravu = aRikkYq_qaravu(qittak_kuRi, munqYya_aRikkY_nAL, iZRYya_nAL);
+    (தவறா(peRRa_qaravu)) எனில் { திரும்பு தவறு_மதிப்பு(peRRa_qaravu); }
+    aRikkY_ = மதிப்பு(peRRa_qaravu);
+    vEtpALarkaL = aRikkY_.vEtpALarkaL;
+    vArppu = vArppYq_qEr(pativak_kOppu, aRikkY_vArppu());
+    திரும்பு vitY_Akku(200, { kAlam: aRikkY_.kAlam, niRam: aRikkY_.niRam,
+        cAqaZYkaL: paNik_kuRikaL(vEtpALarkaL.cAqaZYkaL), qatYkaL: paNik_kuRikaL(vEtpALarkaL.qatYkaL),
+        atuqqavY: paNik_kuRikaL(vEtpALarkaL.atuqqavY), vArppu_mUlam: vArppu.vArppu_mUlam,
+        AvaNa_utal: AvaNam_nirappu(vArppu.vArppu_utal, tAks_vativam, aRikkY_.AvaNac_cUzal.maqippukaL,
+                                 aRikkY_.AvaNac_cUzal.qokuqikaL) });
 }
 
 // __அறிக்கைத்_தரவு(திட்டக்_குறி, முந்தைய_அறிக்கை_நாள், இன்றைய_நாள்) — what the report says, before it is rendered__
-// அறிக்கைத்_தரவு(திட்டக்_குறி, முந்தைய_அறிக்கை_நாள், இன்றைய_நாள்) — நிரப்பும் முன் அறிக்கையின் தரவு
+// __aRikkYq_qaravu(திட்டக்_குறி, முந்தைய_அறிக்கை_நாள், இன்றைய_நாள்) — நிரப்பும் முன் அறிக்கையின் தரவு__
 //
 // __சரி with {காலம், நிறம், வேட்பாளர்கள், ஆவணச்_சூழல்}, or தவறு with the 404 to send.__
-செயல் அறிக்கைத்_தரவு(திட்டக்_குறி, முந்தைய_அறிக்கை_நாள், இன்றைய_நாள்) {
-    நிலைமை = திட்ட_நிலைமை(திட்டக்_குறி, இன்றைய_நாள்);
-    (தவறா(நிலைமை)) எனில் { திரும்பு தவறு(பிழை_விடை(404, தவறு_மதிப்பு(நிலைமை))); }
-    காலம் = அறிக்கைக்_காலம்(முந்தைய_அறிக்கை_நாள், இன்றைய_நாள்);
-    வேட்பாளர்கள் = அறிக்கை_வேட்பாளர்கள்(மதிப்பு(நிலைமை).பணிகள், காலம், இன்றைய_நாள்);
-    திரும்பு சரி({ காலம்: காலம், நிறம்: மதிப்பு(நிலைமை).நலம்.நிறம், வேட்பாளர்கள்: வேட்பாளர்கள்,
-        ஆவணச்_சூழல்: நிலை_அறிக்கைச்_சூழல்(மதிப்பு(நிலைமை).திட்டம்["பெயர்"], காலம், மதிப்பு(நிலைமை).நலம், வேட்பாளர்கள்) });
+செயல் aRikkYq_qaravu(qittak_kuRi, munqYya_aRikkY_nAL, iZRYya_nAL) {
+    nilYmY = qitta_nilYmY(qittak_kuRi, iZRYya_nAL);
+    (தவறா(nilYmY)) எனில் { திரும்பு தவறு(pizY_vitY(404, தவறு_மதிப்பு(nilYmY))); }
+    kAlam = aRikkYk_kAlam(munqYya_aRikkY_nAL, iZRYya_nAL);
+    vEtpALarkaL = aRikkY_vEtpALarkaL(மதிப்பு(nilYmY).paNikaL, kAlam, iZRYya_nAL);
+    திரும்பு சரி({ kAlam: kAlam, niRam: மதிப்பு(nilYmY).nalam.niRam, vEtpALarkaL: vEtpALarkaL,
+        AvaNac_cUzal: nilY_aRikkYc_cUzal(மதிப்பு(nilYmY).qittam["peyar"], kAlam, மதிப்பு(nilYmY).nalam, vEtpALarkaL) });
 }
 
-// __அறிக்கைக்_கோப்பு_கையாள்(திட்டக்_குறி, முந்தைய_அறிக்கை_நாள், இன்றைய_நாள், படிவக்_கோப்பு, விளைவுக்_கோப்பு) — GET the status report as a .docx__
-// அறிக்கைக்_கோப்பு_கையாள்(திட்டக்_குறி, முந்தைய_அறிக்கை_நாள், இன்றைய_நாள், படிவக்_கோப்பு, விளைவுக்_கோப்பு) — நிலை அறிக்கை வேர்டு கோப்பாக
-செயல் அறிக்கைக்_கோப்பு_கையாள்(திட்டக்_குறி, முந்தைய_அறிக்கை_நாள், இன்றைய_நாள், படிவக்_கோப்பு, விளைவுக்_கோப்பு) {
-    பெற்ற_தரவு = அறிக்கைத்_தரவு(திட்டக்_குறி, முந்தைய_அறிக்கை_நாள், இன்றைய_நாள்);
-    (தவறா(பெற்ற_தரவு)) எனில் { திரும்பு தவறு_மதிப்பு(பெற்ற_தரவு); }
-    திரும்பு கோப்பை_நிரப்பு(படிவக்_கோப்பு, விளைவுக்_கோப்பு, மதிப்பு(பெற்ற_தரவு).ஆவணச்_சூழல்);
+// __அறிக்கைக்_கோப்பு_கையாள்(திட்டக்_குறி, முந்தைய_அறிக்கை_நாள், இன்றைய_நாள், படிவக்_கோப்பு, viLYvuk_kOppu) — GET the status report as a .docx__
+// __aRikkYk_kOppu_kYyAL(திட்டக்_குறி, முந்தைய_அறிக்கை_நாள், இன்றைய_நாள், படிவக்_கோப்பு, viLYvuk_kOppu) — நிலை அறிக்கை வேர்டு கோப்பாக__
+செயல் aRikkYk_kOppu_kYyAL(qittak_kuRi, munqYya_aRikkY_nAL, iZRYya_nAL, pativak_kOppu, viLYvuk_kOppu) {
+    peRRa_qaravu = aRikkYq_qaravu(qittak_kuRi, munqYya_aRikkY_nAL, iZRYya_nAL);
+    (தவறா(peRRa_qaravu)) எனில் { திரும்பு தவறு_மதிப்பு(peRRa_qaravu); }
+    திரும்பு kOppY_nirappu(pativak_kOppu, viLYvuk_kOppu, மதிப்பு(peRRa_qaravu).AvaNac_cUzal);
 }
 
-// __கோப்பை_நிரப்பு(படிவக்_கோப்பு, விளைவுக்_கோப்பு, ஆவணச்_சூழல்) — fill a Word template into a new file__
-// கோப்பை_நிரப்பு(படிவக்_கோப்பு, விளைவுக்_கோப்பு, ஆவணச்_சூழல்) — வேர்டு வார்ப்புருவை நிரப்பிப் புதுக் கோப்பாக்கும்
+// __கோப்பை_நிரப்பு(படிவக்_கோப்பு, viLYvuk_kOppu, ஆவணச்_சூழல்) — fill a Word template into a new file__
+// __kOppY_nirappu(படிவக்_கோப்பு, viLYvuk_kOppu, ஆவணச்_சூழல்) — வேர்டு வார்ப்புருவை நிரப்பிப் புதுக் கோப்பாக்கும்__
 //
 // __Only word/document.xml changes; the template's styles, fonts and pictures are__
 // __copied across as they are. 200 with {கோப்புப்_பாதை} for the route to send, or 503__
 // __when the template is not where the service was told to look.__
-செயல் கோப்பை_நிரப்பு(படிவக்_கோப்பு, விளைவுக்_கோப்பு, ஆவணச்_சூழல்) {
-    நிரப்பியது = பொதியை_நிரப்பு(படிவக்_கோப்பு, விளைவுக்_கோப்பு, _DOCX_வடிவம், ஆவணச்_சூழல்.மதிப்புகள்,
-                                 ஆவணச்_சூழல்.தொகுதிகள்);
-    (தவறா(நிரப்பியது)) எனில் { திரும்பு பிழை_விடை(503, "வார்ப்புரு கிடைக்கவில்லை  (the template is not installed)"); }
-    திரும்பு விடை_ஆக்கு(200, { கோப்புப்_பாதை: விளைவுக்_கோப்பு });
+செயல் kOppY_nirappu(pativak_kOppu, viLYvuk_kOppu, AvaNac_cUzal) {
+    nirappiyaqu = poqiyY_nirappu(pativak_kOppu, viLYvuk_kOppu, tAks_vativam, AvaNac_cUzal.maqippukaL,
+                                 AvaNac_cUzal.qokuqikaL);
+    (தவறா(nirappiyaqu)) எனில் { திரும்பு pizY_vitY(503, "வார்ப்புரு கிடைக்கவில்லை  (the template is not installed)"); }
+    திரும்பு vitY_Akku(200, { kOppup_pAqY: viLYvuk_kOppu });
 }
 
 // __சாசன_கையாள்(திட்டக்_குறி, படிவக்_கோப்பு) — GET the charter: how ready it is, and the rendered body__
-// சாசன_கையாள்(திட்டக்_குறி, படிவக்_கோப்பு) — சாசனத் தயார்நிலையும் நிரப்பிய உடலும்
+// __cAcaZa_kYyAL(திட்டக்_குறி, படிவக்_கோப்பு) — சாசனத் தயார்நிலையும் நிரப்பிய உடலும்__
 //
 // __Readiness first: a charter with a required field missing is reported as not__
 // __ready, with the missing paths, and rendered anyway so the gaps can be seen in__
 // __place — from the Word template at படிவக்_கோப்பு, or the one below without it.__
-செயல் சாசன_கையாள்(திட்டக்_குறி, படிவக்_கோப்பு) {
-    பெற்ற_தரவு = சாசனத்_தரவு(திட்டக்_குறி);
-    (தவறா(பெற்ற_தரவு)) எனில் { திரும்பு தவறு_மதிப்பு(பெற்ற_தரவு); }
-    சாசனம்_ = மதிப்பு(பெற்ற_தரவு);
-    வார்ப்பு = வார்ப்பைத்_தேர்(படிவக்_கோப்பு,
-        "<w:body><w:tr>{{ திட்டம்.பெயர் }} — {{ திட்டம்.வாடிக்கையாளர் }}</w:tr>"
-        & "<w:tr>அனுசரணை: {{ திட்டம்.அனுசரணையாளர் }}; குறிக்கோள்: {{ திட்டம்.குறிக்கோள் }}</w:tr>"
-        & "<w:tr>முயற்சி: {{ முயற்சி.நபர்_நாட்கள் }} நபர்-நாட்கள்</w:tr></w:body>");
-    திரும்பு விடை_ஆக்கு(200, { தயார்நிலை: சாசனம்_.தயார்.சதவீதம், இல்லாதவை: சாசனம்_.தயார்.இல்லாதவை,
-        வார்ப்பு_மூலம்: வார்ப்பு.வார்ப்பு_மூலம்,
-        ஆவண_உடல்: ஆவணம்_நிரப்பு(வார்ப்பு.வார்ப்பு_உடல், _DOCX_வடிவம், சாசனம்_.ஆவணச்_சூழல்.மதிப்புகள்,
-                                 சாசனம்_.ஆவணச்_சூழல்.தொகுதிகள்) });
+செயல் cAcaZa_kYyAL(qittak_kuRi, pativak_kOppu) {
+    peRRa_qaravu = cAcaZaq_qaravu(qittak_kuRi);
+    (தவறா(peRRa_qaravu)) எனில் { திரும்பு தவறு_மதிப்பு(peRRa_qaravu); }
+    cAcaZam_ = மதிப்பு(peRRa_qaravu);
+    vArppu = vArppYq_qEr(pativak_kOppu,
+        "<w:body><w:tr>{{ qittam.peyar }} — {{ qittam.vAtikkYyALar }}</w:tr>"
+        & "<w:tr>அனுசரணை: {{ qittam.aZucaraNYyALar }}; குறிக்கோள்: {{ qittam.kuRikkOL }}</w:tr>"
+        & "<w:tr>முயற்சி: {{ muyaRci.napar_nAtkaL }} நபர்-நாட்கள்</w:tr></w:body>");
+    திரும்பு vitY_Akku(200, { qayArnilY: cAcaZam_.qayAr.caqavIqam, illAqavY: cAcaZam_.qayAr.illAqavY,
+        vArppu_mUlam: vArppu.vArppu_mUlam,
+        AvaNa_utal: AvaNam_nirappu(vArppu.vArppu_utal, tAks_vativam, cAcaZam_.AvaNac_cUzal.maqippukaL,
+                                 cAcaZam_.AvaNac_cUzal.qokuqikaL) });
 }
 
-// __சாசனக்_கோப்பு_கையாள்(திட்டக்_குறி, படிவக்_கோப்பு, விளைவுக்_கோப்பு) — GET the charter as a .docx__
-// சாசனக்_கோப்பு_கையாள்(திட்டக்_குறி, படிவக்_கோப்பு, விளைவுக்_கோப்பு) — சாசனம் வேர்டு கோப்பாக
+// __சாசனக்_கோப்பு_கையாள்(திட்டக்_குறி, படிவக்_கோப்பு, viLYvuk_kOppu) — GET the charter as a .docx__
+// __cAcaZak_kOppu_kYyAL(திட்டக்_குறி, படிவக்_கோப்பு, viLYvuk_kOppu) — சாசனம் வேர்டு கோப்பாக__
 //
 // __Filled whether or not it is ready, as the JSON body is: an empty field shows__
 // __as its placeholder, which is where the gap is.__
-செயல் சாசனக்_கோப்பு_கையாள்(திட்டக்_குறி, படிவக்_கோப்பு, விளைவுக்_கோப்பு) {
-    பெற்ற_தரவு = சாசனத்_தரவு(திட்டக்_குறி);
-    (தவறா(பெற்ற_தரவு)) எனில் { திரும்பு தவறு_மதிப்பு(பெற்ற_தரவு); }
-    திரும்பு கோப்பை_நிரப்பு(படிவக்_கோப்பு, விளைவுக்_கோப்பு, மதிப்பு(பெற்ற_தரவு).ஆவணச்_சூழல்);
+செயல் cAcaZak_kOppu_kYyAL(qittak_kuRi, pativak_kOppu, viLYvuk_kOppu) {
+    peRRa_qaravu = cAcaZaq_qaravu(qittak_kuRi);
+    (தவறா(peRRa_qaravu)) எனில் { திரும்பு தவறு_மதிப்பு(peRRa_qaravu); }
+    திரும்பு kOppY_nirappu(pativak_kOppu, viLYvuk_kOppu, மதிப்பு(peRRa_qaravu).AvaNac_cUzal);
 }
 
 // __சாசனத்_தரவு(திட்டக்_குறி) — how ready the charter is, and what it says__
-// சாசனத்_தரவு(திட்டக்_குறி) — சாசனத் தயார்நிலையும் அதன் தரவும்
+// __cAcaZaq_qaravu(திட்டக்_குறி) — சாசனத் தயார்நிலையும் அதன் தரவும்__
 //
 // __சரி with {தயார், ஆவணச்_சூழல்}, or தவறு with the 404 to send.__
-செயல் சாசனத்_தரவு(திட்டக்_குறி) {
-    கிடைத்தது = திட்டத்தைப்_பெறு(திட்டக்_குறி);
-    (தவறா(கிடைத்தது)) எனில் { திரும்பு தவறு(பிழை_விடை(404, தவறு_மதிப்பு(கிடைத்தது))); }
-    திட்டம்_பதிவு = மதிப்பு(கிடைத்தது);
-    பணிகள் = திட்டப்_பணிகள்(திட்டக்_குறி);
-    மைல்கற்கள் = [மைல்கல்_ஆக்கு("நேரலை", திட்டம்_பதிவு["அடிப்படை_முடிவு"], திட்டம்_பதிவு["அடிப்படை_முடிவு"], "", "சரியாக")];
-    தயார் = வார்ப்புத்_தயார்நிலை([பிணைப்பு_ஆக்கு("திட்டம்.பெயர்", மெய், "மதிப்பு"),
-                                  பிணைப்பு_ஆக்கு("திட்டம்.அனுசரணையாளர்", மெய், "மதிப்பு"),
-                                  பிணைப்பு_ஆக்கு("திட்டம்.குறிக்கோள்", மெய், "மதிப்பு"),
-                                  பிணைப்பு_ஆக்கு("பணிகள்", மெய், "பட்டியல்")],
-                                 { திட்டம்: திட்டம்_பதிவு, பணிகள்: பணிகள் });
-    திரும்பு சரி({ தயார்: தயார், ஆவணச்_சூழல்: சாசனச்_சூழல்(திட்டம்_பதிவு, பணிகள், மைல்கற்கள்) });
+செயல் cAcaZaq_qaravu(qittak_kuRi) {
+    kitYqqaqu = qittaqqYp_peRu(qittak_kuRi);
+    (தவறா(kitYqqaqu)) எனில் { திரும்பு தவறு(pizY_vitY(404, தவறு_மதிப்பு(kitYqqaqu))); }
+    qittam_paqivu = மதிப்பு(kitYqqaqu);
+    paNikaL = qittap_paNikaL(qittak_kuRi);
+    mYlkaRkaL = [mYlkal_Akku("நேரலை", qittam_paqivu["atippatY_mutivu"], qittam_paqivu["atippatY_mutivu"], "", "சரியாக")];
+    qayAr = vArppuq_qayArnilY([piNYppu_Akku("qittam.peyar", மெய், "மதிப்பு"),
+                                  piNYppu_Akku("qittam.aZucaraNYyALar", மெய், "மதிப்பு"),
+                                  piNYppu_Akku("qittam.kuRikkOL", மெய், "மதிப்பு"),
+                                  piNYppu_Akku("paNikaL", மெய், "பட்டியல்")],
+                                 { qittam: qittam_paqivu, paNikaL: paNikaL });
+    திரும்பு சரி({ qayAr: qayAr, AvaNac_cUzal: cAcaZac_cUzal(qittam_paqivu, paNikaL, mYlkaRkaL) });
 }
 
 // __வாக்குறுதி_பலகை_கையாள்(இன்றைய_நாள்) — GET the customer-commitment dashboard__
-// வாக்குறுதி_பலகை_கையாள்(இன்றைய_நாள்) — வாக்குறுதிப் பலகை
-செயல் வாக்குறுதி_பலகை_கையாள்(இன்றைய_நாள்) {
-    வாக்குகள் = எல்லா_வாக்குறுதிகளும்();
-    வரிகள் = [];
-    ஒவ்வொரு ஒன்று இல் வாக்குகள் {
-        வரிகள் = இணை(வரிகள், { வாக்குறுதிக்_குறி: ஒன்று.வாக்குறுதிக்_குறி, உரிய_நாள்: உரிய_நாள்(ஒன்று),
-            நடப்பு_நிலை: ஒன்று.நடப்பு_நிலை, கடந்ததா: வாக்குறுதி_கடந்ததா(ஒன்று, இன்றைய_நாள்),
-            அறிவிப்பு_தேவையா: அறிவிப்பு_தேவையா(ஒன்று, இன்றைய_நாள்),
-            அறிவிப்பு_தாமதமா: அறிவிப்பு_தாமதமா(ஒன்று, இன்றைய_நாள்) });
+// __vAkkuRuqi_palakY_kYyAL(இன்றைய_நாள்) — வாக்குறுதிப் palakY__
+செயல் vAkkuRuqi_palakY_kYyAL(iZRYya_nAL) {
+    vAkkukaL = ellA_vAkkuRuqikaLum();
+    varikaL = [];
+    ஒவ்வொரு oZRu இல் vAkkukaL {
+        varikaL = இணை(varikaL, { vAkkuRuqik_kuRi: oZRu.vAkkuRuqik_kuRi, uriya_nAL: uriya_nAL(oZRu),
+            natappu_nilY: oZRu.natappu_nilY, katanqaqA: vAkkuRuqi_katanqaqA(oZRu, iZRYya_nAL),
+            aRivippu_qEvYyA: aRivippu_qEvYyA(oZRu, iZRYya_nAL),
+            aRivippu_qAmaqamA: aRivippu_qAmaqamA(oZRu, iZRYya_nAL) });
     }
-    திரும்பு விடை_ஆக்கு(200, { எண்ணிக்கைகள்: வாக்குறுதி_எண்ணிக்கைகள்(வாக்குகள், இன்றைய_நாள்), வாக்குறுதிகள்: வரிகள் });
+    திரும்பு vitY_Akku(200, { eNNikkYkaL: vAkkuRuqi_eNNikkYkaL(vAkkukaL, iZRYya_nAL), vAkkuRuqikaL: varikaL });
 }
 
 // __தெரிவிப்பு_கையாள்(வாக்குறுதிக்_குறி, இன்றைய_நாள்) — POST that the customer has been told__
-// தெரிவிப்பு_கையாள்(வாக்குறுதிக்_குறி, இன்றைய_நாள்) — வாடிக்கையாளருக்குத் தெரிவித்ததைப் பதியும்
+// __qerivippu_kYyAL(வாக்குறுதிக்_குறி, இன்றைய_நாள்) — வாடிக்கையாளருக்குத் தெரிவித்ததைப் பதியும்__
 //
 // __Only the first notice is dated; telling them again leaves the date alone.__
-செயல் தெரிவிப்பு_கையாள்(வாக்குறுதிக்_குறி, இன்றைய_நாள்) {
-    ஒவ்வொரு ஒன்று இல் எல்லா_வாக்குறுதிகளும்() {
-        (ஒன்று.வாக்குறுதிக்_குறி == வாக்குறுதிக்_குறி) எனில் {
-            புதியது = தெரிவித்ததாகப்_பதி(ஒன்று, இன்றைய_நாள்);
-            வாக்குறுதியைச்_சேமி(புதியது);
-            நிகழ்வைப்_பதி(வாக்குறுதிக்_குறி, { நிகழ்வு_வகை: "தெரிவிப்பு", நாள்: புதியது.தெரிவித்த_நாள் });
-            திரும்பு விடை_ஆக்கு(200, புதியது);
+செயல் qerivippu_kYyAL(vAkkuRuqik_kuRi, iZRYya_nAL) {
+    ஒவ்வொரு oZRu இல் ellA_vAkkuRuqikaLum() {
+        (oZRu.vAkkuRuqik_kuRi == vAkkuRuqik_kuRi) எனில் {
+            puqiyaqu = qeriviqqaqAkap_paqi(oZRu, iZRYya_nAL);
+            vAkkuRuqiyYc_cEmi(puqiyaqu);
+            nikazvYp_paqi(vAkkuRuqik_kuRi, { nikazvu_vakY: "தெரிவிப்பு", nAL: puqiyaqu.qeriviqqa_nAL });
+            திரும்பு vitY_Akku(200, puqiyaqu);
         }
     }
-    திரும்பு பிழை_விடை(404, "வாக்குறுதி இல்லை: " & வாக்குறுதிக்_குறி);
+    திரும்பு pizY_vitY(404, "வாக்குறுதி இல்லை: " & vAkkuRuqik_kuRi);
 }
 
 // __--- A project to start from -------------------------------------------__
 
 // __மாதிரித்_திட்டத்தை_விதை(ரகசிய_விசை) — the demo project, saved and queued__
-// மாதிரித்_திட்டத்தை_விதை(ரகசிய_விசை) — மாதிரித் திட்டத்தைச் சேமித்து வரிசைப்படுத்தும்
+// __mAqiriq_qittaqqY_viqY(ரகசிய_விசை) — மாதிரித் திட்டத்தைச் சேமித்து வரிசைப்படுத்தும்__
 //
 // __வாசல், as in aluvalakam.qmz: scope and the SSO feature become tasks, the plan is__
 // __baselined, and change request CR-3 waits at requested with the PDF export it__
@@ -986,46 +986,46 @@
 // __Three demo users, one per role, all with the password demo-password — change__
 // __them before the service is reachable by anyone else — and two customer__
 // __commitments, one of them slipped.__
-செயல் மாதிரித்_திட்டத்தை_விதை(ரகசிய_விசை) {
-    நோக்கம் = மதிப்பு(நோக்கத்தைப்_பயன்படுத்து([
-        நோக்க_வரி_ஆக்கு("1.1", "தேவைப் பகுப்பாய்வு", 32, "உள்ளே"),
-        நோக்க_வரி_ஆக்கு("1.2", "வடிவமைப்பு", 40, "உள்ளே"),
-        நோக்க_வரி_ஆக்கு("1.3", "உருவாக்கம்", 120, "உள்ளே"),
-        நோக்க_வரி_ஆக்கு("1.4", "சோதனை", 48, "உள்ளே")],
-        ["SSO"], [அம்ச_விளைவு_ஆக்கு("SSO", "மணி_கூட்டு", "1.3", 16, ""),
-                  அம்ச_விளைவு_ஆக்கு("SSO", "பணி_சேர்", "1.7", 8, "Entra அமைப்பு")]));
-    முன்னோடி_வரைபடம் = {"1.1": [], "1.2": ["1.1"], "1.3": ["1.2"], "1.7": ["1.2"], "1.4": ["1.3", "1.7"]};
-    பணிகள் = [];
-    ஒவ்வொரு ஒரு_பணி இல் நோக்கம்.பணிகள் {
-        பணிகள் = இணை(பணிகள், அட்டவணைக்கு_அமை(ஒரு_பணி,
-            மணியிலிருந்து_நாட்கள்(ஒரு_பணி.மதிப்பீட்டு_மணி, 8), முன்னோடி_வரைபடம்[ஒரு_பணி.பணி_குறி]));
+செயல் mAqiriq_qittaqqY_viqY(rakaciya_vicY) {
+    nOkkam = மதிப்பு(nOkkaqqYp_payaZpatuqqu([
+        nOkka_vari_Akku("1.1", "தேவைப் பகுப்பாய்வு", 32, "உள்ளே"),
+        nOkka_vari_Akku("1.2", "வடிவமைப்பு", 40, "உள்ளே"),
+        nOkka_vari_Akku("1.3", "உருவாக்கம்", 120, "உள்ளே"),
+        nOkka_vari_Akku("1.4", "சோதனை", 48, "உள்ளே")],
+        ["SSO"], [amca_viLYvu_Akku("SSO", "மணி_கூட்டு", "1.3", 16, ""),
+                  amca_viLYvu_Akku("SSO", "பணி_சேர்", "1.7", 8, "Entra அமைப்பு")]));
+    muZZOti_varYpatam = {"1.1": [], "1.2": ["1.1"], "1.3": ["1.2"], "1.7": ["1.2"], "1.4": ["1.3", "1.7"]};
+    paNikaL = [];
+    ஒவ்வொரு oru_paNi இல் nOkkam.paNikaL {
+        paNikaL = இணை(paNikaL, attavaNYkku_amY(oru_paNi,
+            maNiyilirunqu_nAtkaL(oru_paNi.maqippIttu_maNi, 8), muZZOti_varYpatam[oru_paNi.paNi_kuRi]));
     }
-    நேரலை = பணி_ஆக்கு("M", "", "செய்யவேண்டியது", 0, 0, "");
-    நேரலை["விவரம்"] = "நேரலை";
-    பணிகள் = இணை(பணிகள், அட்டவணைக்கு_அமை(நேரலை, 0, ["1.4"]));
-    விடுமுறைகள் = ["2026-10-02"];
-    அடிப்படைத்_திட்டம் = மதிப்பு(மறு_அட்டவணையிடு(பணிகள், "2026-09-28", "2026-09-28",
-                                                நாட்காட்டி_ஆக்கு([0, 6], விடுமுறைகள்)));
-    திட்டத்தைச்_சேமி({ திட்டக்_குறி: "BK-ACM-0007", பெயர்: "வாசல்", வாடிக்கையாளர்: "ACME",
-                       தொடக்க_நாள்: "2026-09-28", அடிப்படை_முடிவு: அடிப்படைத்_திட்டம்.திட்ட_முடிவு_நாள்,
-                       விடுமுறைகள்: விடுமுறைகள், மூடியதா: பொய், பூட்டியதா: மெய் });
-    ஒவ்வொரு ஒரு_பணி இல் பணிகள் { பணியைச்_சேமி("BK-ACM-0007", ஒரு_பணி); }
-    ஒவ்வொரு ஒரு_பணி இல் பணிகள் { வரிசையில்_சேர்("BK-ACM-0007", ஒரு_பணி, பணிகள், ரகசிய_விசை); }
-    மாற்றத்தைச்_சேமி({ மாற்றக்_குறி: "CR-3", திட்டக்_குறி: "BK-ACM-0007", நடப்பு_நிலை: "கோரியது",
-        உருப்படிகள்: [{ உருப்படிக்_குறி: "1.3.1", பெற்றோர்_குறி: "1.3", விவரம்: "PDF ஏற்றுமதி",
-                        மதிப்பீட்டு_மணி: 12, முன்னோடிகள்: ["1.2"], பின்வருபவை: ["1.4"] }] });
+    nEralY = paNi_Akku("M", "", "செய்யவேண்டியது", 0, 0, "");
+    nEralY["vivaram"] = "நேரலை";
+    paNikaL = இணை(paNikaL, attavaNYkku_amY(nEralY, 0, ["1.4"]));
+    vitumuRYkaL = ["2026-10-02"];
+    atippatYq_qittam = மதிப்பு(maRu_attavaNYyitu(paNikaL, "2026-09-28", "2026-09-28",
+                                                nAtkAtti_Akku([0, 6], vitumuRYkaL)));
+    qittaqqYc_cEmi({ qittak_kuRi: "BK-ACM-0007", peyar: "வாசல்", vAtikkYyALar: "ACME",
+                       qotakka_nAL: "2026-09-28", atippatY_mutivu: atippatYq_qittam.qitta_mutivu_nAL,
+                       vitumuRYkaL: vitumuRYkaL, mUtiyaqA: பொய், pUttiyaqA: மெய் });
+    ஒவ்வொரு oru_paNi இல் paNikaL { paNiyYc_cEmi("BK-ACM-0007", oru_paNi); }
+    ஒவ்வொரு oru_paNi இல் paNikaL { varicYyil_cEr("BK-ACM-0007", oru_paNi, paNikaL, rakaciya_vicY); }
+    mARRaqqYc_cEmi({ mARRak_kuRi: "CR-3", qittak_kuRi: "BK-ACM-0007", natappu_nilY: "kOriyaqu",
+        uruppatikaL: [{ uruppatik_kuRi: "1.3.1", peRROr_kuRi: "1.3", vivaram: "PDF ஏற்றுமதி",
+                        maqippIttu_maNi: 12, muZZOtikaL: ["1.2"], piZvarupavY: ["1.4"] }] });
 
-    சிறியது = அட்டவணைக்கு_அமை(பணி_ஆக்கு("2.1", "", "நடப்பில்", 90, 400, ""), 50, []);
-    சிறியது["விவரம்"] = "அறிக்கைத் தளம்";
-    சிறியது["உண்மைத்_தொடக்கம்"] = "2026-08-03";
-    திட்டத்தைச்_சேமி({ திட்டக்_குறி: "BK-ACM-0004", பெயர்: "அறிக்கைகள்", வாடிக்கையாளர்: "ACME",
-                       தொடக்க_நாள்: "2026-08-03", அடிப்படை_முடிவு: "2026-10-30",
-                       விடுமுறைகள்: விடுமுறைகள், மூடியதா: பொய், பூட்டியதா: மெய் });
-    பணியைச்_சேமி("BK-ACM-0004", சிறியது);
+    ciRiyaqu = attavaNYkku_amY(paNi_Akku("2.1", "", "நடப்பில்", 90, 400, ""), 50, []);
+    ciRiyaqu["vivaram"] = "அறிக்கைத் தளம்";
+    ciRiyaqu["uNmYq_qotakkam"] = "2026-08-03";
+    qittaqqYc_cEmi({ qittak_kuRi: "BK-ACM-0004", peyar: "அறிக்கைகள்", vAtikkYyALar: "ACME",
+                       qotakka_nAL: "2026-08-03", atippatY_mutivu: "2026-10-30",
+                       vitumuRYkaL: vitumuRYkaL, mUtiyaqA: பொய், pUttiyaqA: மெய் });
+    paNiyYc_cEmi("BK-ACM-0004", ciRiyaqu);
 
-    பயனரை_ஆக்கு("meena", "demo-password", "மேலாளர்");
-    பயனரை_ஆக்கு("arun", "demo-password", "உறுப்பினர்");
-    பயனரை_ஆக்கு("ravi", "demo-password", "பார்வையாளர்");
-    வாக்குறுதியைச்_சேமி(வாக்குறுதி_ஆக்கு("ACME-PDF", "2026-11-30", "", "உறுதியளித்தது", ""));
-    வாக்குறுதியைச்_சேமி(வாக்குறுதி_ஆக்கு("ACME-SSO", "2026-10-15", "", "நழுவியது", ""));
+    payaZarY_Akku("meena", "demo-password", "mElALar");
+    payaZarY_Akku("arun", "demo-password", "உறுப்பினர்");
+    payaZarY_Akku("ravi", "demo-password", "பார்வையாளர்");
+    vAkkuRuqiyYc_cEmi(vAkkuRuqi_Akku("ACME-PDF", "2026-11-30", "", "உறுதியளித்தது", ""));
+    vAkkuRuqiyYc_cEmi(vAkkuRuqi_Akku("ACME-SSO", "2026-10-15", "", "நழுவியது", ""));
 }

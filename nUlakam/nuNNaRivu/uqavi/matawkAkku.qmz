@@ -17,9 +17,9 @@
 இறக்கு "../urYyAkkam.qmz";
 இறக்கு "../utpoqippu.qmz";
 
-அச்சு மடங்காக்கு([1, 2, 3], 2)[2];
+அச்சு matawkAkku([1, 2, 3], 2)[2];
 
 // __Scaling does not change direction, so the similarity to anything is__
 // __unchanged — which is exactly why normalising is safe.__
 // அளவிடுதல் திசையை மாற்றாது; ஒற்றுமையும் மாறாது
-அச்சு மதிப்பு(கோசைன்_ஒற்றுமை([1, 2, 3], மடங்காக்கு([1, 2, 3], 10)));
+அச்சு மதிப்பு(kOcYZ_oRRumY([1, 2, 3], matawkAkku([1, 2, 3], 10)));

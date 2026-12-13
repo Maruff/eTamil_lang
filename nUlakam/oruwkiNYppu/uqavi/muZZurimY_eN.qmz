@@ -7,12 +7,12 @@
 
 // __Azure DevOps priorities run 1 to 4, and 1 is the most urgent.__
 // அஜூர் முன்னுரிமை 1 முதல் 4; 1 மிக அவசரம்
-அச்சு முன்னுரிமை_எண்("மிக_உயர்");
-அச்சு முன்னுரிமை_எண்("உயர்");
-அச்சு முன்னுரிமை_எண்("குறைவு");
+அச்சு muZZurimY_eN("மிக_உயர்");
+அச்சு muZZurimY_eN("உயர்");
+அச்சு muZZurimY_eN("kuRYvu");
 
 // __An unset or unknown priority is sent as 3, the middle. Sending 1 for a__
 // __priority nobody chose would put the task on top of somebody's board.__
 // அமைக்காத அல்லது அறியாத முன்னுரிமை 3 ஆக அனுப்பப்படும்
-அச்சு முன்னுரிமை_எண்("");
-அச்சு முன்னுரிமை_எண்("அவசரம்");
+அச்சு muZZurimY_eN("");
+அச்சு muZZurimY_eN("அவசரம்");

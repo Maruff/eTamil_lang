@@ -66,7 +66,7 @@ mod tests {
     #[test]
     fn an_embedded_module_carries_its_source() {
         let source = source("nUlakam/paNam/paNam.qmz").expect("paNam.qmz");
-        assert!(source.contains("ரூபாய்"), "paNam.qmz should define ரூபாய்");
+        assert!(source.contains("rUpAy"), "paNam.qmz should define rUpAy");
     }
 
     #[test]

@@ -12,14 +12,14 @@
 இறக்கு "../ceyalmuRY.qmz";
 இறக்கு "../niyamam.qmz";
 
-சேவைகள் = [சேவை_நிலையம்_ஆக்கு("S1", 100000,
-               [பகிர்வு_ஆக்கு("P1", 50), பகிர்வு_ஆக்கு("P2", 30),
-                பகிர்வு_ஆக்கு("S2", 20)]),
-            சேவை_நிலையம்_ஆக்கு("S2", 60000,
-               [பகிர்வு_ஆக்கு("P1", 40), பகிர்வு_ஆக்கு("P2", 60)])];
+cEvYkaL = [cEvY_nilYyam_Akku("S1", 100000,
+               [pakirvu_Akku("P1", 50), pakirvu_Akku("P2", 30),
+                pakirvu_Akku("S2", 20)]),
+            cEvY_nilYyam_Akku("S2", 60000,
+               [pakirvu_Akku("P1", 40), pakirvu_Akku("P2", 60)])];
 
 // __Simpler than the repeated method and it answers a slightly different__
 // __question, because a centre already apportioned receives nothing back.__
 // ஏற்கெனவே பகிர்ந்த நிலையத்திற்கு மீண்டும் ஒன்றும் வருவதில்லை
-விடை = படிநிலைப்_பகிர்வு(சேவைகள், ["P1", "P2"]);
-அச்சு உற்பத்திக்கு_மொத்தம்(விடை);
+vitY = patinilYp_pakirvu(cEvYkaL, ["P1", "P2"]);
+அச்சு uRpaqqikku_moqqam(vitY);

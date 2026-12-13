@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Mohammed Maruff (Esan Maruff) <esan@etamil.in>
-// __கொள்முதல்_பரிவர்த்தனை(பரிவர்த்தனை_எண், நாள், விவரம், விற்பனையாளர்_கணக்கு, செலவு_கணக்கு, வரி_கணக்கு, அடிப்படை, விகிதம்) — a credit purchase, with recoverable input tax__
+// __கொள்முதல்_பரிவர்த்தனை(பரிவர்த்தனை_எண், நாள், விவரம், விற்பனையாளர்_கணக்கு, செலவு_கணக்கு, vari_kaNakku, அடிப்படை, விகிதம்) — a credit purchase, with recoverable input tax__
 // மீட்கக்கூடிய உள்ளீட்டு வரியுடன் கடன் கொள்முதல்
 
 இறக்கு "../kaNakkukaL.qmz";
@@ -19,7 +19,7 @@
 // __comes back. Treating it as a cost overstates expenses by the tax on every__
 // __purchase.__
 // உள்ளீட்டு வரி ஒரு சொத்து; அது திரும்பக் கிடைக்கும்
-கொள்முதல் = கொள்முதல்_பரிவர்த்தனை(1, "2026-04-01", "கொள்முதல் 1",
+koLmuqal = koLmuqal_parivarqqaZY(1, "2026-04-01", "கொள்முதல் 1",
                                     "2100", "5000", "1200", 10000, 18);
-அச்சு சமநிலையா(கொள்முதல்);
-அச்சு நீளம்(கொள்முதல்["வரிசைகள்"]);
+அச்சு camanilYyA(koLmuqal);
+அச்சு நீளம்(koLmuqal["varicYkaL"]);

@@ -17,6 +17,6 @@
 // __it is the absorption rate being wrong, and reporting it as a cost__
 // __variance is how a factory is blamed for a sales forecast.__
 // இது பணம் சேமித்ததோ இழந்ததோ அல்ல; உள்வாங்கல் விகிதத்தின் விளைவே
-அச்சு நிலையான_மேல்நிலை_கொள்திறன்_வேறுபாடு(60, 10000, 9000);
-அச்சு நிலையான_மேல்நிலை_கொள்திறன்_வேறுபாடு(60, 10000, 11000);
-அச்சு நிலையான_மேல்நிலை_கொள்திறன்_வேறுபாடு(60, 10000, 10000);
+அச்சு nilYyAZa_mElnilY_koLqiRaZ_vERupAtu(60, 10000, 9000);
+அச்சு nilYyAZa_mElnilY_koLqiRaZ_vERupAtu(60, 10000, 11000);
+அச்சு nilYyAZa_mElnilY_koLqiRaZ_vERupAtu(60, 10000, 10000);

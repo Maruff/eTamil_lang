@@ -17,17 +17,17 @@
 இறக்கு "../urYyAkkam.qmz";
 இறக்கு "../utpoqippu.qmz";
 
-தரவரிசை = [{"குறி": "a.md", "மதிப்பெண்": 4.0},
-             {"குறி": "b.qmz", "மதிப்பெண்": 3.5}];
-வகைகள் = {"a.md": "docs", "b.qmz": "code"};
+qaravaricY = [{"kuRi": "a.md", "maqippeN": 4.0},
+             {"kuRi": "b.qmz", "maqippeN": 3.5}];
+vakYkaL = {"a.md": "docs", "b.qmz": "code"};
 
 // __A question about how to call something is better answered from__
 // __documentation than from source, and the other way round for a question__
 // __about what something actually does.__
 // கேள்வியின் தன்மைக்கேற்ப ஆவணமோ மூலக் குறியீடோ சிறந்தது
-புதியது = வகை_எடை_பயன்படுத்து(தரவரிசை, வகைகள், {"docs": 1.5, "code": 1.0});
-ஒவ்வொரு ஒன்று இல் புதியது { அச்சு ஒன்று["குறி"]; }
+puqiyaqu = vakY_etY_payaZpatuqqu(qaravaricY, vakYkaL, {"docs": 1.5, "code": 1.0});
+ஒவ்வொரு oZRu இல் puqiyaqu { அச்சு oZRu["kuRi"]; }
 
 // __A kind with no weight given is left at one.__
 // எடை சொல்லப்படாத வகை ஒன்றாகவே இருக்கும்
-அச்சு நீளம்(வகை_எடை_பயன்படுத்து(தரவரிசை, வகைகள், {}));
+அச்சு நீளம்(vakY_etY_payaZpatuqqu(qaravaricY, vakYkaL, {}));

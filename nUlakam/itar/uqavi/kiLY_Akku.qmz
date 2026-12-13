@@ -9,9 +9,9 @@
 // __Unlike a register entry, a branch's outcome carries its own sign: a branch__
 // __is one thing that might happen, and it may be good or bad on its own terms.__
 // கிளையின் விளைவு தன் குறியைத் தானே சுமக்கிறது
-வெற்றி = கிளை_ஆக்கு("வெற்றி", 60, 1000000);
-தோல்வி = கிளை_ஆக்கு("தோல்வி", 40, 0 - 200000);
+veRRi = kiLY_Akku("veRRi", 60, 1000000);
+qOlvi = kiLY_Akku("qOlvi", 40, 0 - 200000);
 
-அச்சு வெற்றி["விவரம்"];
-அச்சு வெற்றி["நிகழ்தகவு"];
-அச்சு தோல்வி["விளைவு"];
+அச்சு veRRi["vivaram"];
+அச்சு veRRi["nikazqakavu"];
+அச்சு qOlvi["viLYvu"];

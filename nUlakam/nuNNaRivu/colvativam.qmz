@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Mohammed Maruff (Esan Maruff) <esan@etamil.in>
 // __nUlakam/nuNNaRivu/colvativam.qmz — சொல்வடிவம், the other spellings of a name__
-// சொல்வடிவம்: ஒரு பெயரின் மற்ற எழுத்து வடிவங்கள்
+// __சொல்வடிவம்: ஒரு பெயரின் மற்ற ezuqqu வடிவங்கள்__
 //
 // __eTamil accepts a name under up to three spellings — Tamil script,__
 // __romanized, and an English alias — and `அச்சு`, `accu` and `_print` are one__
@@ -33,25 +33,25 @@
 // __Idempotent: the table is dropped and rebuilt, so calling it twice leaves__
 // __one copy rather than two of everything. An index on the spelling is what__
 // __makes the lookup a lookup instead of a scan.__
-// அட்டவணையை_நிரப்பு() — திறந்துள்ள தரவுத்தளத்தில் தேடல் அட்டவணையைக் கட்டும்
-செயல் அட்டவணையை_நிரப்பு() {
+// __attavaNYyY_nirappu() — திறந்துள்ள தரவுத்தளத்தில் தேடல் அட்டவணையைக் கட்டும்__
+செயல் attavaNYyY_nirappu() {
     தளம்_செய் "DROP TABLE IF EXISTS colvativam", [];
     தளம்_செய் "CREATE TABLE colvativam (vativam TEXT NOT NULL,
                                         kIz TEXT NOT NULL,
                                         kuzu INTEGER NOT NULL)", [];
 
-    குழு_எண் = 0;
-    ஒவ்வொரு ஒரு_குழு இல் வடிவக்_குழுக்கள்() {
-        ஒவ்வொரு ஒரு_வடிவம் இல் ஒரு_குழு {
+    kuzu_eN = 0;
+    ஒவ்வொரு oru_kuzu இல் vativak_kuzukkaL() {
+        ஒவ்வொரு oru_vativam இல் oru_kuzu {
             தளம்_செய் "INSERT INTO colvativam (vativam, kIz, kuzu)
                        VALUES (?, LOWER(?), ?)",
-                      [ஒரு_வடிவம், ஒரு_வடிவம், குழு_எண்];
+                      [oru_vativam, oru_vativam, kuzu_eN];
         }
-        குழு_எண் = குழு_எண் + 1;
+        kuzu_eN = kuzu_eN + 1;
     }
 
     தளம்_செய் "CREATE INDEX colvativam_kIz ON colvativam (kIz)", [];
-    திரும்பு சரி(குழு_எண்);
+    திரும்பு சரி(kuzu_eN);
 }
 
 // __வேறு_வடிவங்கள்(சொல்) — every spelling of the name this word is__
@@ -59,48 +59,48 @@
 // __Answers the word itself and nothing else when it is not a name, so a__
 // __caller can expand every word of a question without first asking which of__
 // __them are names.__
-// வேறு_வடிவங்கள்(சொல்) — இச்சொல் குறிக்கும் பெயரின் எல்லா வடிவங்களும்
-செயல் வேறு_வடிவங்கள்(ஒரு_சொல்) {
-    தளம்_வினா "SELECT ஆ.vativam AS வ
-                 FROM colvativam அ JOIN colvativam ஆ ON அ.kuzu = ஆ.kuzu
-                WHERE அ.kIz = LOWER(?)", [ஒரு_சொல்], கிடைத்தவை;
+// __vERu_vativawkaL(சொல்) — இச்சொல் குறிக்கும் பெயரின் எல்லா வடிவங்களும்__
+செயல் vERu_vativawkaL(oru_vArqqY) {
+    தளம்_வினா "SELECT A.vativam AS va
+                 FROM colvativam a JOIN colvativam A ON a.kuzu = A.kuzu
+                WHERE a.kIz = LOWER(?)", [oru_vArqqY], kitYqqavY;
 
-    (நீளம்(கிடைத்தவை) == 0) எனில் { திரும்பு [ஒரு_சொல்]; }
+    (நீளம்(kitYqqavY) == 0) எனில் { திரும்பு [oru_vArqqY]; }
 
     // __The word as typed leads, so a ranking that favours earlier terms__
     // __favours what was actually asked rather than whichever spelling the__
     // __table happened to hold first.__
     // கேட்ட சொல்லே முதலில்
-    விடை = [ஒரு_சொல்];
-    ஒவ்வொரு ஒன்று இல் கிடைத்தவை {
-        (ஒன்று["வ"] != ஒரு_சொல்) எனில் { விடை = இணை(விடை, ஒன்று["வ"]); }
+    vitY = [oru_vArqqY];
+    ஒவ்வொரு oZRu இல் kitYqqavY {
+        (oZRu["va"] != oru_vArqqY) எனில் { vitY = இணை(vitY, oZRu["va"]); }
     }
-    திரும்பு விடை;
+    திரும்பு vitY;
 }
 
-// __விரிந்த_பதங்கள்(பதங்கள்) — the words asked for, plus the other spellings__
+// __விரிந்த_பதங்கள்(paqawkaL) — the words asked for, plus the other spellings__
 //
 // __Order matters: what was actually typed comes first in its group, so a__
 // __ranking that favours earlier terms still favours the user's own words.__
 // __Nothing appears twice, because two words of a question can be spellings of__
 // __the same name and searching for it twice would weight it double.__
-// விரிந்த_பதங்கள்(பதங்கள்) — கேட்ட சொற்களும், அவற்றின் மற்ற வடிவங்களும்
-செயல் விரிந்த_பதங்கள்(பதங்கள்) {
-    விடை = [];
-    ஒவ்வொரு ஒரு_பதம் இல் பதங்கள் {
-        ஒவ்வொரு ஒரு_வடிவம் இல் வேறு_வடிவங்கள்(ஒரு_பதம்) {
-            (உள்ளதா(விடை, ஒரு_வடிவம்) == பொய்) எனில் {
-                விடை = இணை(விடை, ஒரு_வடிவம்);
+// __virinqa_paqawkaL(paqawkaL) — கேட்ட சொற்களும், அவற்றின் மற்ற வடிவங்களும்__
+செயல் virinqa_paqawkaL(paqawkaL) {
+    vitY = [];
+    ஒவ்வொரு oru_paqam இல் paqawkaL {
+        ஒவ்வொரு oru_vativam இல் vERu_vativawkaL(oru_paqam) {
+            (uLLaqA(vitY, oru_vativam) == பொய்) எனில் {
+                vitY = இணை(vitY, oru_vativam);
             }
         }
     }
-    திரும்பு விடை;
+    திரும்பு vitY;
 }
 
 // __பெயரா(சொல்) — is this word a name the language knows under another spelling?__
-// பெயரா(சொல்) — இச்சொல் மொழி அறிந்த, வேறு வடிவமும் உள்ள பெயரா
-செயல் பெயரா(ஒரு_சொல்) {
-    தளம்_வினா "SELECT 1 AS உ FROM colvativam WHERE kIz = LOWER(?) LIMIT 1",
-              [ஒரு_சொல்], கிடைத்தவை;
-    திரும்பு நீளம்(கிடைத்தவை) > 0;
+// __peyarA(சொல்) — இச்சொல் மொழி அறிந்த, வேறு வடிவமும் உள்ள peyarA__
+செயல் peyarA(oru_vArqqY) {
+    தளம்_வினா "SELECT 1 AS u FROM colvativam WHERE kIz = LOWER(?) LIMIT 1",
+              [oru_vArqqY], kitYqqavY;
+    திரும்பு நீளம்(kitYqqavY) > 0;
 }

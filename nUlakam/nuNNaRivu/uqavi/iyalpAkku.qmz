@@ -19,10 +19,10 @@
 
 // __One pass that makes everything after it a matter of splitting on spaces.__
 // இதற்குப் பின் எல்லாமே இடைவெளியில் பிரிப்பதுதான்
-அச்சு இயல்பாக்கு("Hello, World!");
-அச்சு இயல்பாக்கு("கடமை_ஆக்கு(குறி, விவரம்)");
+அச்சு iyalpAkku("Hello, World!");
+அச்சு iyalpAkku("கடமை_ஆக்கு(குறி, விவரம்)");
 
 // __Tamil has no case, so lower-casing leaves it alone — which is what makes__
 // __the same pipeline work for both scripts.__
 // தமிழுக்குப் பேரெழுத்து-சிற்றெழுத்து வேறுபாடு இல்லை
-அச்சு இயல்பாக்கு("வணக்கம் உலகம்");
+அச்சு iyalpAkku("வணக்கம் உலகம்");

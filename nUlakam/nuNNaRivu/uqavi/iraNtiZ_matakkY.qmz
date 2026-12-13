@@ -20,4 +20,4 @@
 // __Computed once rather than at every call, because it is a constant and the__
 // __scoring asks for it a great many times.__
 // இது மாறிலி; ஒவ்வொரு முறையும் கணக்கிடப்படுவதில்லை
-அச்சு வட்டமிடு(இரண்டின்_மடக்கை(), 6);
+அச்சு வட்டமிடு(iraNtiZ_matakkY(), 6);

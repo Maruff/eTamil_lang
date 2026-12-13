@@ -15,5 +15,5 @@
 // __Evaporation, offcuts, spoilage that cannot be avoided. It is part of the__
 // __cost of the good output rather than a loss to be reported.__
 // இது நல்ல வெளியீட்டின் செலவின் பகுதியே; தனியே அறிவிக்கப்படும் இழப்பு அல்ல
-அச்சு இயல்பு_இழப்பு_அலகுகள்(10000, 5);
-அச்சு இயல்பு_இழப்பு_அலகுகள்(10000, 0);
+அச்சு iyalpu_izappu_alakukaL(10000, 5);
+அச்சு iyalpu_izappu_alakukaL(10000, 0);

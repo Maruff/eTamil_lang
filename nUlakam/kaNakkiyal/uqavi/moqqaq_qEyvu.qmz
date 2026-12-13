@@ -18,6 +18,6 @@
 // __Which must be cost less residual, however the schedule got there. The check__
 // __worth making on any depreciation method.__
 // எந்த முறையானாலும் இது கொள்முதல் போக எஞ்சிய மதிப்பே
-அச்சு மொத்தத்_தேய்வு(நேர்கோட்டு_அட்டவணை(500000, 50000, 5));
-அச்சு மொத்தத்_தேய்வு(குறையும்_அட்டவணை(500000, 20, 50000, 5));
-அச்சு மொத்தத்_தேய்வு([]);
+அச்சு moqqaq_qEyvu(nErkOttu_attavaNY(500000, 50000, 5));
+அச்சு moqqaq_qEyvu(kuRYyum_attavaNY(500000, 20, 50000, 5));
+அச்சு moqqaq_qEyvu([]);

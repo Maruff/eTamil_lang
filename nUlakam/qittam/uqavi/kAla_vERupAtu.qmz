@@ -15,8 +15,8 @@
 // __and still be late, because value earned early on cheap work offsets value__
 // __not earned on the critical path.__
 // இது பணத்தில்; காலத்தில் அல்ல. சாதகமாக இருந்தும் திட்டம் தாமதமாகலாம்
-அச்சு கால_வேறுபாடு(250000, 300000);
-அச்சு கால_வேறுபாடு(300000, 250000);
+அச்சு kAla_vERupAtu(250000, 300000);
+அச்சு kAla_vERupAtu(300000, 250000);
 
 // __Which is the single most misread number in project reporting, and the__
 // __reason a schedule variance is never enough on its own.__

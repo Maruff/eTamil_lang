@@ -13,177 +13,177 @@
 
 இறக்கு "../atippatY/col.qmz";
 
-// --- caripArppu: validation that does not stop at the first failure ---
+// __--- caripArppu: validation that does not stop at the first failure ---__
 
-// atiqqaLam_சரிபார்ப்பு_புதிது() — an empty validation
-செயல் atiqqaLam_சரிபார்ப்பு_புதிது() { திரும்பு { பிழைகள்: [] }; }
+// __atiqqaLam_caripArppu_puqiqu() — an empty validation__
+செயல் atiqqaLam_caripArppu_puqiqu() { திரும்பு { pizYkaL: [] }; }
 
-// atiqqaLam_பிழை_சேர்(சரிபார்ப்பு, புலம், குறி, செய்தி) — a new validation with one more error
+// __atiqqaLam_pizY_cEr(சரிபார்ப்பு, புலம், குறி, செய்தி) — a new validation with one more error__
 // __the input is not modified; each error carries a field, a stable code and a bilingual message__
-செயல் atiqqaLam_பிழை_சேர்(சரிபார்ப்பு, புலம், குறி, செய்தி) {
-    திரும்பு { பிழைகள்: இணை(சரிபார்ப்பு.பிழைகள், { புலம்: புலம், குறி: குறி, செய்தி: செய்தி }) };
+செயல் atiqqaLam_pizY_cEr(caripArppu, pulam, kuRi, ceyqi) {
+    திரும்பு { pizYkaL: இணை(caripArppu.pizYkaL, { pulam: pulam, kuRi: kuRi, ceyqi: ceyqi }) };
 }
 
-// atiqqaLam_தேவை(சரிபார்ப்பு, புலம், மதிப்பு_உள்ளது, செய்தி) — adds a "required" error when the value is missing
-செயல் atiqqaLam_தேவை(சரிபார்ப்பு, புலம், மதிப்பு_உள்ளது, செய்தி) {
-    (மதிப்பு_உள்ளது == இன்மை அல்லது மதிப்பு_உள்ளது == "") எனில் {
-        திரும்பு atiqqaLam_பிழை_சேர்(சரிபார்ப்பு, புலம், "required", செய்தி);
+// __atiqqaLam_qEvY(சரிபார்ப்பு, புலம், மதிப்பு_உள்ளது, செய்தி) — adds a "required" error when the value is missing__
+செயல் atiqqaLam_qEvY(caripArppu, pulam, maqippu_uLLaqu, ceyqi) {
+    (maqippu_uLLaqu == இன்மை அல்லது maqippu_uLLaqu == "") எனில் {
+        திரும்பு atiqqaLam_pizY_cEr(caripArppu, pulam, "required", ceyqi);
     }
-    திரும்பு சரிபார்ப்பு;
+    திரும்பு caripArppu;
 }
 
-// atiqqaLam_சரியா(சரிபார்ப்பு) — no errors
-செயல் atiqqaLam_சரியா(சரிபார்ப்பு) { திரும்பு நீளம்(சரிபார்ப்பு.பிழைகள்) == 0; }
+// __atiqqaLam_cariyA(சரிபார்ப்பு) — no errors__
+செயல் atiqqaLam_cariyA(caripArppu) { திரும்பு நீளம்(caripArppu.pizYkaL) == 0; }
 
-// atiqqaLam_முழு_எண்ணா(மதிப்பு_) — a NUMBER that is whole. A string, record, null or fraction is not.
+// __atiqqaLam_muzu_eNNA(மதிப்பு_) — a NUMBER that is whole. A string, record, null or fraction is not.__
 // __a request can put any JSON in any field; arithmetic on the wrong type stops the whole program, so the type is checked first.__
-செயல் atiqqaLam_முழு_எண்ணா(மதிப்பு_) {
-    (இல்லை (வகை(மதிப்பு_) == "a number")) எனில் { திரும்பு பொய்; }
-    திரும்பு தரை(மதிப்பு_) == மதிப்பு_;
+செயல் atiqqaLam_muzu_eNNA(maqippu_) {
+    (இல்லை (வகை(maqippu_) == "a number")) எனில் { திரும்பு பொய்; }
+    திரும்பு தரை(maqippu_) == maqippu_;
 }
 
-// atiqqaLam_உரையா(மதிப்பு_) — a string
-செயல் atiqqaLam_உரையா(மதிப்பு_) { திரும்பு வகை(மதிப்பு_) == "a string"; }
+// __atiqqaLam_urYyA(மதிப்பு_) — a string__
+செயல் atiqqaLam_urYyA(maqippu_) { திரும்பு வகை(maqippu_) == "a string"; }
 
-// atiqqaLam_எண்ணா(மதிப்பு_) — a number (whole or not)
-செயல் atiqqaLam_எண்ணா(மதிப்பு_) { திரும்பு வகை(மதிப்பு_) == "a number"; }
+// __atiqqaLam_eNNA(மதிப்பு_) — a number (whole or not)__
+செயல் atiqqaLam_eNNA(maqippu_) { திரும்பு வகை(maqippu_) == "a number"; }
 
-// atiqqaLam_உரையிலிருந்து_முழு_எண்(உரை_) — சரி(n) for text made only of digits (1 to 9 of them), else தவறு
+// __atiqqaLam_urYyilirunqu_muzu_eN(உரை_) — சரி(n) for text made only of digits (1 to 9 of them), else தவறு__
 // __a URL query string is text; "1e2", " 5", "-3" and "" are not numbers a report should accept.__
-செயல் atiqqaLam_உரையிலிருந்து_முழு_எண்(உரை_) {
-    (இல்லை atiqqaLam_உரையா(உரை_)) எனில் { திரும்பு தவறு("எண் உரையாக வர வேண்டும்  (a number must arrive as text)"); }
-    (நீளம்(உரை_) < 1 அல்லது நீளம்(உரை_) > 9) எனில் { திரும்பு தவறு("எண்ணில் 1 முதல் 9 இலக்கங்கள்  (1 to 9 digits)"); }
-    ஒவ்வொரு எ_இடம் இல் [0, 1, 2, 3, 4, 5, 6, 7, 8] {
-        (எ_இடம் < நீளம்(உரை_)) எனில் { (இல்லை atiqqaLam_இலக்கமா(துண்டு(உரை_, எ_இடம், 1))) எனில் { திரும்பு தவறு("இலக்கங்கள் மட்டும்  (digits only)"); } }
+செயல் atiqqaLam_urYyilirunqu_muzu_eN(urY_) {
+    (இல்லை atiqqaLam_urYyA(urY_)) எனில் { திரும்பு தவறு("எண் உரையாக வர வேண்டும்  (a number must arrive as text)"); }
+    (நீளம்(urY_) < 1 அல்லது நீளம்(urY_) > 9) எனில் { திரும்பு தவறு("எண்ணில் 1 முதல் 9 இலக்கங்கள்  (1 to 9 digits)"); }
+    ஒவ்வொரு e_itam இல் [0, 1, 2, 3, 4, 5, 6, 7, 8] {
+        (e_itam < நீளம்(urY_)) எனில் { (இல்லை atiqqaLam_ilakkamA(quNtu(urY_, e_itam, 1))) எனில் { திரும்பு தவறு("இலக்கங்கள் மட்டும்  (digits only)"); } }
     }
-    திரும்பு எண்ணாக்கு(உரை_);
+    திரும்பு எண்ணாக்கு(urY_);
 }
 
-// --- naL: dates arrive as text and a bad one must be refused, not crash the request ---
+// __--- naL: dates arrive as text and a bad one must be refused, not crash the request ---__
 
-// atiqqaLam_இலக்கமா(எழுத்து) — one character, 0 to 9
-செயல் atiqqaLam_இலக்கமா(எழுத்து) {
-    ஒவ்வொரு ஒன்று இல் ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"] { (ஒன்று == எழுத்து) எனில் { திரும்பு மெய்; } }
+// __atiqqaLam_ilakkamA(ezuqqu) — one character, 0 to 9__
+செயல் atiqqaLam_ilakkamA(ezuqqu) {
+    ஒவ்வொரு oZRu இல் ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"] { (oZRu == ezuqqu) எனில் { திரும்பு மெய்; } }
     திரும்பு பொய்;
 }
 
-// atiqqaLam_நாள்_சரியா(உரை) — a real calendar date written YYYY-MM-DD (leap years included)
+// __atiqqaLam_nAL_cariyA(உரை) — a real calendar date written YYYY-MM-DD (leap years included)__
 // __eTamil stops the whole program on a date it cannot read, so every date that came from a request is checked here first.__
-செயல் atiqqaLam_நாள்_சரியா(நாள்_உரை) {
-    (நீளம்(சொல்லாக்கு(நாள்_உரை)) != 10) எனில் { திரும்பு பொய்; }
-    உ = சொல்லாக்கு(நாள்_உரை);
-    (துண்டு(உ, 4, 1) != "-" அல்லது துண்டு(உ, 7, 1) != "-") எனில் { திரும்பு பொய்; }
-    ஒவ்வொரு எழுத்து_இடம் இல் [0, 1, 2, 3, 5, 6, 8, 9] { (இல்லை atiqqaLam_இலக்கமா(துண்டு(உ, எழுத்து_இடம், 1))) எனில் { திரும்பு பொய்; } }
-    ஆ = மதிப்பு(எண்ணாக்கு(துண்டு(உ, 0, 4)));
-    மா = மதிப்பு(எண்ணாக்கு(துண்டு(உ, 5, 2)));
-    நா = மதிப்பு(எண்ணாக்கு(துண்டு(உ, 8, 2)));
-    (ஆ < 1 அல்லது மா < 1 அல்லது மா > 12 அல்லது நா < 1) எனில் { திரும்பு பொய்; }
-    நாட்கள் = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-    எல்லை = நாட்கள்[மா - 1];
-    நெட்டை = (ஆ - தரை(ஆ / 4) * 4 == 0) மற்றும் (இல்லை (ஆ - தரை(ஆ / 100) * 100 == 0) அல்லது ஆ - தரை(ஆ / 400) * 400 == 0);
-    (மா == 2 மற்றும் நெட்டை) எனில் { எல்லை = 29; }
-    திரும்பு நா <= எல்லை;
+செயல் atiqqaLam_nAL_cariyA(nAL_urY) {
+    (நீளம்(சொல்லாக்கு(nAL_urY)) != 10) எனில் { திரும்பு பொய்; }
+    u = சொல்லாக்கு(nAL_urY);
+    (quNtu(u, 4, 1) != "-" அல்லது quNtu(u, 7, 1) != "-") எனில் { திரும்பு பொய்; }
+    ஒவ்வொரு ezuqqu_itam இல் [0, 1, 2, 3, 5, 6, 8, 9] { (இல்லை atiqqaLam_ilakkamA(quNtu(u, ezuqqu_itam, 1))) எனில் { திரும்பு பொய்; } }
+    A = மதிப்பு(எண்ணாக்கு(quNtu(u, 0, 4)));
+    mA = மதிப்பு(எண்ணாக்கு(quNtu(u, 5, 2)));
+    nA = மதிப்பு(எண்ணாக்கு(quNtu(u, 8, 2)));
+    (A < 1 அல்லது mA < 1 அல்லது mA > 12 அல்லது nA < 1) எனில் { திரும்பு பொய்; }
+    nAtkaL = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    ellY = nAtkaL[mA - 1];
+    nettY = (A - தரை(A / 4) * 4 == 0) மற்றும் (இல்லை (A - தரை(A / 100) * 100 == 0) அல்லது A - தரை(A / 400) * 400 == 0);
+    (mA == 2 மற்றும் nettY) எனில் { ellY = 29; }
+    திரும்பு nA <= ellY;
 }
 
-// --- qotareN: document numbers ---
+// __--- qotareN: document numbers ---__
 
-// atiqqaLam_நிதியாண்டு(நாள், தொடக்க_மாதம்) — "2026-27" for 2026-12-13 with an April start; "2025-26" for 2026-02-01
-செயல் atiqqaLam_நிதியாண்டு(நாள், தொடக்க_மாதம்) {
-    ஆண்டு = மதிப்பு(எண்ணாக்கு(துண்டு(நாள், 0, 4)));
-    மாதம் = மதிப்பு(எண்ணாக்கு(துண்டு(நாள், 5, 2)));
-    (தொடக்க_மாதம் == 1) எனில் { திரும்பு "" & ஆண்டு; }
-    தொடக்கம் = ஆண்டு;
-    (மாதம் < தொடக்க_மாதம்) எனில் { தொடக்கம் = ஆண்டு - 1; }
-    முடிவு = (தொடக்கம் + 1) - தரை((தொடக்கம் + 1) / 100) * 100;
-    திரும்பு "" & தொடக்கம் & "-" & இடமிருந்து_நிரப்பு("" & முடிவு, 2, "0");
+// __atiqqaLam_niqiyANtu(நாள், தொடக்க_மாதம்) — "2026-27" for 2026-12-13 with an April start; "2025-26" for 2026-02-01__
+செயல் atiqqaLam_niqiyANtu(nAL, qotakka_mAqam) {
+    ANtu = மதிப்பு(எண்ணாக்கு(quNtu(nAL, 0, 4)));
+    mAqam = மதிப்பு(எண்ணாக்கு(quNtu(nAL, 5, 2)));
+    (qotakka_mAqam == 1) எனில் { திரும்பு "" & ANtu; }
+    qotakkam = ANtu;
+    (mAqam < qotakka_mAqam) எனில் { qotakkam = ANtu - 1; }
+    mutivu = (qotakkam + 1) - தரை((qotakkam + 1) / 100) * 100;
+    திரும்பு "" & qotakkam & "-" & itamirunqu_nirappu("" & mutivu, 2, "0");
 }
 
-// atiqqaLam_ஆவண_எண்(முன்னொட்டு, நிதியாண்டு, தொடர்) — "SI/2026-27/000007"
+// __atiqqaLam_AvaNa_eN(முன்னொட்டு, நிதியாண்டு, தொடர்) — "SI/2026-27/000007"__
 // __the next number is the caller's counter plus one, held in the database under a lock, so this only formats__
-செயல் atiqqaLam_ஆவண_எண்(முன்னொட்டு, நிதியாண்டு, தொடர்) {
-    (தொடர் != தரை(தொடர்) அல்லது தொடர் < 1) எனில் { திரும்பு தவறு("தொடர் எண் முழு எண்ணாக இருக்க வேண்டும்  (the counter must be a whole number >= 1)"); }
-    திரும்பு சரி(முன்னொட்டு & "/" & நிதியாண்டு & "/" & இடமிருந்து_நிரப்பு("" & தொடர், 6, "0"));
+செயல் atiqqaLam_AvaNa_eN(muZZottu, niqiyANtu, qotar) {
+    (qotar != தரை(qotar) அல்லது qotar < 1) எனில் { திரும்பு தவறு("தொடர் எண் முழு எண்ணாக இருக்க வேண்டும்  (the counter must be a whole number >= 1)"); }
+    திரும்பு சரி(muZZottu & "/" & niqiyANtu & "/" & itamirunqu_nirappu("" & qotar, 6, "0"));
 }
 
-// --- aZumaqi: who may do what ---
+// __--- aZumaqi: who may do what ---__
 
-// atiqqaLam_அனுமதி_உண்டா(பாத்திரங்கள்_வரைபடம், பயனர், அனுமதி)
+// __atiqqaLam_aZumaqi_uNtA(பாத்திரங்கள்_வரைபடம், பயனர், அனுமதி)__
 // __பாத்திரங்கள்_வரைபடம் maps a role name to a list of permissions; "*" grants all. A user with no role can do nothing.__
-செயல் atiqqaLam_அனுமதி_உண்டா(பாத்திரங்கள்_வரைபடம், பயனர், அனுமதி) {
-    ஒவ்வொரு ஒரு_பாத்திரம் இல் பயனர்.பாத்திரங்கள் {
-        (புலம்_உள்ளதா(பாத்திரங்கள்_வரைபடம், ஒரு_பாத்திரம்)) எனில் {
-            ஒவ்வொரு ஓர்_அனுமதி இல் பாத்திரங்கள்_வரைபடம்[ஒரு_பாத்திரம்] {
-                (ஓர்_அனுமதி == "*" அல்லது ஓர்_அனுமதி == அனுமதி) எனில் { திரும்பு மெய்; }
+செயல் atiqqaLam_aZumaqi_uNtA(pAqqirawkaL_varYpatam, payaZar, aZumaqi) {
+    ஒவ்வொரு oru_pAqqiram இல் payaZar.pAqqirawkaL {
+        (புலம்_உள்ளதா(pAqqirawkaL_varYpatam, oru_pAqqiram)) எனில் {
+            ஒவ்வொரு Or_aZumaqi இல் pAqqirawkaL_varYpatam[oru_pAqqiram] {
+                (Or_aZumaqi == "*" அல்லது Or_aZumaqi == aZumaqi) எனில் { திரும்பு மெய்; }
             }
         }
     }
     திரும்பு பொய்;
 }
 
-// atiqqaLam_பதிவு_உரிமை(பயனர், பதிவு) — the record belongs to the user's tenant and company (the record rule)
-செயல் atiqqaLam_பதிவு_உரிமை(பயனர், பதிவு) {
-    திரும்பு பதிவு.குத்தகை == பயனர்.குத்தகை மற்றும் பதிவு.நிறுவனம் == பயனர்.நிறுவனம்;
+// __atiqqaLam_paqivu_urimY(பயனர், பதிவு) — the record belongs to the user's tenant and company (the record rule)__
+செயல் atiqqaLam_paqivu_urimY(payaZar, paqivu) {
+    திரும்பு paqivu.kuqqakY == payaZar.kuqqakY மற்றும் paqivu.niRuvaZam == payaZar.niRuvaZam;
 }
 
-// atiqqaLam_கடைசி_மேலாளர்(பயனர்கள், மாற்றப்படும்_பயனர்) — would demoting this person leave NO manager?
+// __atiqqaLam_katYci_mElALar(பயனர்கள், மாற்றப்படும்_பயனர்) — would demoting this person leave NO manager?__
 // __the last manager cannot be demoted or archived__
-செயல் atiqqaLam_கடைசி_மேலாளர்(பயனர்கள், மாற்றப்படும்_பயனர்) {
-    மற்றவர்கள் = 0;
-    ஒவ்வொரு ஒரு_பயனர் இல் பயனர்கள் {
-        (ஒரு_பயனர்.குறி != மாற்றப்படும்_பயனர் மற்றும் ஒரு_பயனர்.மேலாளர் மற்றும் ஒரு_பயனர்.செயலில்) எனில் { மற்றவர்கள் = மற்றவர்கள் + 1; }
+செயல் atiqqaLam_katYci_mElALar(payaZarkaL, mARRappatum_payaZar) {
+    maRRavarkaL = 0;
+    ஒவ்வொரு oru_payaZar இல் payaZarkaL {
+        (oru_payaZar.kuRi != mARRappatum_payaZar மற்றும் oru_payaZar.mElALar மற்றும் oru_payaZar.ceyalil) எனில் { maRRavarkaL = maRRavarkaL + 1; }
     }
-    திரும்பு மற்றவர்கள் == 0;
+    திரும்பு maRRavarkaL == 0;
 }
 
-// --- vatikattal: a list query that cannot forget the tenant ---
+// __--- vatikattal: a list query that cannot forget the tenant ---__
 
-// atiqqaLam_வடிகட்டி(புலம், செயல்குறி, மதிப்பு_தரவு) — one filter; the operator is one of eq, ge, le, like
-செயல் atiqqaLam_வடிகட்டி(புலம், செயல்குறி, மதிப்பு_தரவு) {
-    திரும்பு { புலம்: புலம், செயல்குறி: செயல்குறி, மதிப்பு: மதிப்பு_தரவு };
+// __atiqqaLam_vatikatti(புலம், செயல்குறி, மதிப்பு_தரவு) — one filter; the operator is one of eq, ge, le, like__
+செயல் atiqqaLam_vatikatti(pulam, ceyalkuRi, maqippu_qaravu) {
+    திரும்பு { pulam: pulam, ceyalkuRi: ceyalkuRi, maqippu: maqippu_qaravu };
 }
 
-// atiqqaLam_வினா_ஆக்கு(அட்டவணை, அனுமதிக்கப்பட்ட_நெடுவரிசைகள், வடிகட்டிகள், வரிசை_புலம், இறங்கு, பக்கம், பக்க_அளவு, குத்தகை, நிறுவனம்)
+// __atiqqaLam_viZA_Akku(அட்டவணை, அனுமதிக்கப்பட்ட_நெடுவரிசைகள், வடிகட்டிகள், வரிசை_புலம், இறங்கு, பக்கம், பக்க_அளவு, குத்தகை, நிறுவனம்)__
 // __builds {வினா, எண்ணிக்கை_வினா, அளவுருக்கள்}. Columns and operators are checked against allow-lists, so a caller__
 // __cannot inject a column name; values only ever travel in the parameter list. The tenant and company predicates are__
 // __added HERE and nowhere else, which is the point of routing every list through this one function.__
 // __It SELECTs the allow-listed columns, never *: the eTamil 2.0.1 PostgreSQL driver cannot read uuid, timestamptz or numeric, so a caller lists only readable columns (or a view that casts them to text/bigint).__
 // __Returns a தவறு for an unknown column or operator, a page below 1, or a page size above 500.__
-செயல் atiqqaLam_வினா_ஆக்கு(அட்டவணை, அனுமதிக்கப்பட்ட_நெடுவரிசைகள், வடிகட்டிகள், வரிசை_புலம், இறங்கு, பக்கம், பக்க_அளவு, குத்தகை, நிறுவனம்) {
-    (பக்கம் < 1 அல்லது பக்க_அளவு < 1 அல்லது பக்க_அளவு > 500) எனில் {
+செயல் atiqqaLam_viZA_Akku(attavaNY, aZumaqikkappatta_netuvaricYkaL, vatikattikaL, varicY_pulam, iRawku, pakkam, pakka_aLavu, kuqqakY, niRuvaZam) {
+    (pakkam < 1 அல்லது pakka_aLavu < 1 அல்லது pakka_aLavu > 500) எனில் {
         திரும்பு தவறு("பக்கம் அல்லது அளவு செல்லாதது  (invalid page or page size)");
     }
-    (இல்லை atiqqaLam_நெடுவரிசை_உண்டா(அனுமதிக்கப்பட்ட_நெடுவரிசைகள், வரிசை_புலம்)) எனில் {
-        திரும்பு தவறு("வரிசைப்படுத்த முடியாத நெடுவரிசை: " & வரிசை_புலம்  & "  (cannot sort by this column)");
+    (இல்லை atiqqaLam_netuvaricY_uNtA(aZumaqikkappatta_netuvaricYkaL, varicY_pulam)) எனில் {
+        திரும்பு தவறு("வரிசைப்படுத்த முடியாத நெடுவரிசை: " & varicY_pulam  & "  (cannot sort by this column)");
     }
-    நிபந்தனை = "tenant_id = $1 AND company_id = $2";
-    அளவுருக்கள் = [குத்தகை, நிறுவனம்];
-    ஒவ்வொரு ஒரு_வடிகட்டி இல் வடிகட்டிகள் {
-        (இல்லை atiqqaLam_நெடுவரிசை_உண்டா(அனுமதிக்கப்பட்ட_நெடுவரிசைகள், ஒரு_வடிகட்டி.புலம்)) எனில் {
-            திரும்பு தவறு("வடிகட்ட முடியாத நெடுவரிசை: " & ஒரு_வடிகட்டி.புலம்  & "  (cannot filter by this column)");
+    nipanqaZY = "\"kuqqakY_kuRi\" = $1 AND \"niRuvaZam_kuRi\" = $2";
+    aLavurukkaL = [kuqqakY, niRuvaZam];
+    ஒவ்வொரு oru_vatikatti இல் vatikattikaL {
+        (இல்லை atiqqaLam_netuvaricY_uNtA(aZumaqikkappatta_netuvaricYkaL, oru_vatikatti.pulam)) எனில் {
+            திரும்பு தவறு("வடிகட்ட முடியாத நெடுவரிசை: " & oru_vatikatti.pulam  & "  (cannot filter by this column)");
         }
-        குறி = "";
-        (ஒரு_வடிகட்டி.செயல்குறி == "eq") எனில் { குறி = " = @"; }
-        (ஒரு_வடிகட்டி.செயல்குறி == "ge") எனில் { குறி = " >= @"; }
-        (ஒரு_வடிகட்டி.செயல்குறி == "le") எனில் { குறி = " <= @"; }
-        (ஒரு_வடிகட்டி.செயல்குறி == "like") எனில் { குறி = " ILIKE @"; }
-        (குறி == "") எனில் { திரும்பு தவறு("தெரியாத செயல்குறி  (unknown operator)"); }
-        அளவுருக்கள் = இணை(அளவுருக்கள், ஒரு_வடிகட்டி.மதிப்பு);
-        நிபந்தனை = நிபந்தனை & " AND " & ஒரு_வடிகட்டி.புலம் & மாற்று(குறி, "@", "$" & நீளம்(அளவுருக்கள்));
+        kuRi = "";
+        (oru_vatikatti.ceyalkuRi == "eq") எனில் { kuRi = " = @"; }
+        (oru_vatikatti.ceyalkuRi == "ge") எனில் { kuRi = " >= @"; }
+        (oru_vatikatti.ceyalkuRi == "le") எனில் { kuRi = " <= @"; }
+        (oru_vatikatti.ceyalkuRi == "like") எனில் { kuRi = " ILIKE @"; }
+        (kuRi == "") எனில் { திரும்பு தவறு("தெரியாத செயல்குறி  (unknown operator)"); }
+        aLavurukkaL = இணை(aLavurukkaL, oru_vatikatti.maqippu);
+        nipanqaZY = nipanqaZY & " AND \"" & oru_vatikatti.pulam & "\"" & மாற்று(kuRi, "@", "$" & நீளம்(aLavurukkaL));
     }
-    திசை = " ASC";
-    (இறங்கு) எனில் { திசை = " DESC"; }
-    எல்லாம் = அட்டவணை & " WHERE " & நிபந்தனை;
-    நெடுவரிசைப்_பட்டியல் = "";
-    ஒவ்வொரு ஒரு_நெடுவரிசை இல் அனுமதிக்கப்பட்ட_நெடுவரிசைகள் {
-        (நெடுவரிசைப்_பட்டியல் != "") எனில் { நெடுவரிசைப்_பட்டியல் = நெடுவரிசைப்_பட்டியல் & ", "; }
-        நெடுவரிசைப்_பட்டியல் = நெடுவரிசைப்_பட்டியல் & ஒரு_நெடுவரிசை;
+    qicY = " ASC";
+    (iRawku) எனில் { qicY = " DESC"; }
+    ellAm = "\"" & attavaNY & "\" WHERE " & nipanqaZY;
+    netuvaricYp_pattiyal = "";
+    ஒவ்வொரு oru_netuvaricY இல் aZumaqikkappatta_netuvaricYkaL {
+        (netuvaricYp_pattiyal != "") எனில் { netuvaricYp_pattiyal = netuvaricYp_pattiyal & ", "; }
+        netuvaricYp_pattiyal = netuvaricYp_pattiyal & "\"" & oru_netuvaricY & "\"";
     }
-    வினா = "SELECT " & நெடுவரிசைப்_பட்டியல் & " FROM " & எல்லாம் & " ORDER BY " & வரிசை_புலம் & திசை & " LIMIT " & பக்க_அளவு & " OFFSET " & ((பக்கம் - 1) * பக்க_அளவு);
-    திரும்பு சரி({ வினா: வினா, எண்ணிக்கை_வினா: "SELECT COUNT(*) AS total FROM " & எல்லாம், அளவுருக்கள்: அளவுருக்கள் });
+    viZA = "SELECT " & netuvaricYp_pattiyal & " FROM " & ellAm & " ORDER BY \"" & varicY_pulam & "\"" & qicY & " LIMIT " & pakka_aLavu & " OFFSET " & ((pakkam - 1) * pakka_aLavu);
+    திரும்பு சரி({ viZA: viZA, eNNikkY_viZA: "SELECT COUNT(*) AS \"moqqam\" FROM " & ellAm, aLavurukkaL: aLavurukkaL });
 }
 
-// atiqqaLam_நெடுவரிசை_உண்டா(பட்டியல், பெயர்) — is this column on the allow-list
-செயல் atiqqaLam_நெடுவரிசை_உண்டா(பட்டியல், பெயர்) {
-    ஒவ்வொரு ஒன்று இல் பட்டியல் { (ஒன்று == பெயர்) எனில் { திரும்பு மெய்; } }
+// __atiqqaLam_netuvaricY_uNtA(பட்டியல், பெயர்) — is this column on the allow-list__
+செயல் atiqqaLam_netuvaricY_uNtA(pattiyal, peyar) {
+    ஒவ்வொரு oZRu இல் pattiyal { (oZRu == peyar) எனில் { திரும்பு மெய்; } }
     திரும்பு பொய்;
 }

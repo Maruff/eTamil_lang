@@ -24,94 +24,94 @@
 
 // __--- Rung 1: prime cost --------------------------------------------------__
 
-// முதன்மைச்_செலவு(நேரடிப்_பொருட்கள், நேரடி_ஊதியம், நேரடிச்_செலவுகள்)
+// __muqaZmYc_celavu(நேரடிப்_பொருட்கள், நேரடி_ஊதியம், நேரடிச்_செலவுகள்)__
 // __முதன்மைச்_செலவு(நேரடிப்_பொருட்கள், நேரடி_ஊதியம், நேரடிச்_செலவுகள்) — prime cost__
-// முதன்மைச்_செலவு(நேரடிப்_பொருட்கள், நேரடி_ஊதியம், நேரடிச்_செலவுகள்) — முதன்மைச் செலவு
+// __muqaZmYc_celavu(நேரடிப்_பொருட்கள், நேரடி_ஊதியம், நேரடிச்_செலவுகள்) — முதன்மைச் செலவு__
 //
 // __The bottom rung: everything traceable to the product and no overhead at all. Direct expenses are the forgotten third — a royalty per unit, a hired mould for one job — and leaving them out understates prime cost and overstates the overhead recovery rate built on it.__
-செயல் முதன்மைச்_செலவு(நேரடிப்_பொருட்கள், நேரடி_ஊதியம், நேரடிச்_செலவுகள்) {
-    திரும்பு நேரடிப்_பொருட்கள் + நேரடி_ஊதியம் + நேரடிச்_செலவுகள்;
+செயல் muqaZmYc_celavu(nEratip_porutkaL, nErati_Uqiyam, nEratic_celavukaL) {
+    திரும்பு nEratip_porutkaL + nErati_Uqiyam + nEratic_celavukaL;
 }
 
-// நுகர்ந்த_பொருட்கள்(ஆரம்பப்_பொருட்கள், வாங்கியவை, இறுதிப்_பொருட்கள்)
+// __nukarnqa_porutkaL(ஆரம்பப்_பொருட்கள், வாங்கியவை, இறுதிப்_பொருட்கள்)__
 //
 // __Raw material consumed, which is what enters prime cost — not purchases.__
 // __Opening stock plus purchases less closing stock.__
-// நுகர்ந்த_பொருட்கள்(ஆரம்பப்_பொருட்கள், வாங்கியவை, இறுதிப்_பொருட்கள்) — காலத்தில் நுகரப்பட்ட பொருட்கள்
-செயல் நுகர்ந்த_பொருட்கள்(ஆரம்பப்_பொருட்கள், வாங்கியவை, இறுதிப்_பொருட்கள்) {
-    திரும்பு இருப்பு_ஓட்டம்(வாங்கியவை, ஆரம்பப்_பொருட்கள், இறுதிப்_பொருட்கள்);
+// __nukarnqa_porutkaL(ஆரம்பப்_பொருட்கள், வாங்கியவை, இறுதிப்_பொருட்கள்) — காலத்தில் நுகரப்பட்ட பொருட்கள்__
+செயல் nukarnqa_porutkaL(Arampap_porutkaL, vAwkiyavY, iRuqip_porutkaL) {
+    திரும்பு iruppu_Ottam(vAwkiyavY, Arampap_porutkaL, iRuqip_porutkaL);
 }
 
 // __--- Rung 2: works or factory cost --------------------------------------__
 
-// தொழிற்சாலைச்_செலவு(முதன்மை, தொழிற்சாலை_மேல்நிலை, ஆரம்ப_நிறைவேறாதவை,
+// __qoziRcAlYc_celavu(முதன்மை, தொழிற்சாலை_மேல்நிலை, ஆரம்ப_நிறைவேறாதவை,__
 //                    இறுதி_நிறைவேறாதவை)
 //
 // __Opening WIP is work already begun, so it is added; closing WIP is work not__
 // __finished, so it is taken out. Pass 0 for both when there is no WIP.__
-// தொழிற்சாலைச்_செலவு(முதன்மை, தொழிற்சாலை_மேல்நிலை, ஆரம்ப_நிறைவேறாதவை, இறுதி_நிறைவேறாதவை) — தொழிற்சாலைச் செலவு
-செயல் தொழிற்சாலைச்_செலவு(முதன்மை, தொழிற்சாலை_மேல்நிலை,
-                          ஆரம்ப_நிறைவேறாதவை, இறுதி_நிறைவேறாதவை) {
-    திரும்பு முதன்மை + தொழிற்சாலை_மேல்நிலை
-             + ஆரம்ப_நிறைவேறாதவை - இறுதி_நிறைவேறாதவை;
+// __qoziRcAlYc_celavu(முதன்மை, தொழிற்சாலை_மேல்நிலை, ஆரம்ப_நிறைவேறாதவை, இறுதி_நிறைவேறாதவை) — தொழிற்சாலைச் செலவு__
+செயல் qoziRcAlYc_celavu(muqaZmY, qoziRcAlY_mElnilY,
+                          Arampa_niRYvERAqavY, iRuqi_niRYvERAqavY) {
+    திரும்பு muqaZmY + qoziRcAlY_mElnilY
+             + Arampa_niRYvERAqavY - iRuqi_niRYvERAqavY;
 }
 
 // __--- Rung 3: cost of production and cost of goods sold ------------------__
 
 // __உற்பத்திச்_செலவு(தொழிற்சாலை, நிர்வாக_மேல்நிலை) — cost of production__
-// உற்பத்திச்_செலவு(தொழிற்சாலை, நிர்வாக_மேல்நிலை) — உற்பத்திச் செலவு
+// __uRpaqqic_celavu(தொழிற்சாலை, நிர்வாக_மேல்நிலை) — உற்பத்திச் செலவு__
 //
 // __Factory cost plus administrative overhead. The rung where policies differ: some carry administration to the period instead, and a cost sheet that changes convention between months is not comparable with itself.__
-செயல் உற்பத்திச்_செலவு(தொழிற்சாலை, நிர்வாக_மேல்நிலை) {
-    திரும்பு தொழிற்சாலை + நிர்வாக_மேல்நிலை;
+செயல் uRpaqqic_celavu(qoziRcAlY, nirvAka_mElnilY) {
+    திரும்பு qoziRcAlY + nirvAka_mElnilY;
 }
 
-// விற்ற_பொருட்களின்_செலவு(உற்பத்தி, ஆரம்ப_முடிந்தவை, இறுதி_முடிந்தவை)
+// __viRRa_porutkaLiZ_celavu(உற்பத்தி, ஆரம்ப_முடிந்தவை, இறுதி_முடிந்தவை)__
 //
 // __Finished-goods stock adjusts here, after production is complete and before__
 // __selling overhead is added — selling cost attaches to what was sold, never to__
 // __what is still in the warehouse.__
-// விற்ற_பொருட்களின்_செலவு(உற்பத்தி, ஆரம்ப_முடிந்தவை, இறுதி_முடிந்தவை) — விற்ற பொருட்களின் செலவு
-செயல் விற்ற_பொருட்களின்_செலவு(உற்பத்தி, ஆரம்ப_முடிந்தவை, இறுதி_முடிந்தவை) {
-    திரும்பு இருப்பு_ஓட்டம்(உற்பத்தி, ஆரம்ப_முடிந்தவை, இறுதி_முடிந்தவை);
+// __viRRa_porutkaLiZ_celavu(உற்பத்தி, ஆரம்ப_முடிந்தவை, இறுதி_முடிந்தவை) — விற்ற பொருட்களின் செலவு__
+செயல் viRRa_porutkaLiZ_celavu(uRpaqqi, Arampa_mutinqavY, iRuqi_mutinqavY) {
+    திரும்பு iruppu_Ottam(uRpaqqi, Arampa_mutinqavY, iRuqi_mutinqavY);
 }
 
 // __--- Rung 4: cost of sales, and what is left ----------------------------__
 
 // __விற்பனைச்_செலவு(விற்றவை_செலவு, விற்பனை_மேல்நிலை) — cost of sales__
-// விற்பனைச்_செலவு(விற்றவை_செலவு, விற்பனை_மேல்நிலை) — விற்பனைச் செலவு
+// __viRpaZYc_celavu(விற்றவை_செலவு, விற்பனை_மேல்நிலை) — விற்பனைச் செலவு__
 //
 // __The top rung, and the only total that may be set against revenue. Selling overhead is added last because it attaches to units sold rather than units made, which is why the rung below adjusts for finished stock first.__
-செயல் விற்பனைச்_செலவு(விற்றவை_செலவு, விற்பனை_மேல்நிலை) {
-    திரும்பு விற்றவை_செலவு + விற்பனை_மேல்நிலை;
+செயல் viRpaZYc_celavu(viRRavY_celavu, viRpaZY_mElnilY) {
+    திரும்பு viRRavY_celavu + viRpaZY_mElnilY;
 }
 
-// லாபம்_ஈட்டியது(விற்பனை_வருவாய், விற்பனைச்_செலவு_மொத்தம்)
+// __lApam_Ittiyaqu(விற்பனை_வருவாய், விற்பனைச்_செலவு_மொத்தம்)__
 // __லாபம்_ஈட்டியது(விற்பனை_வருவாய், விற்பனைச்_செலவு_மொத்தம்) — profit on the cost sheet__
-// லாபம்_ஈட்டியது(விற்பனை_வருவாய், விற்பனைச்_செலவு_மொத்தம்) — செலவுத் தாளில் காட்டும் லாபம்
+// __lApam_Ittiyaqu(விற்பனை_வருவாய், விற்பனைச்_செலவு_மொத்தம்) — செலவுத் தாளில் காட்டும் lApam__
 //
 // __Revenue less cost of sales. Agrees with the income statement only when every rung was built on the same units: cost priced on production against revenue earned on sales differs by the stock movement, which the ladder handles and a shortcut does not.__
-செயல் லாபம்_ஈட்டியது(விற்பனை_வருவாய், விற்பனைச்_செலவு_மொத்தம்) {
-    திரும்பு விற்பனை_வருவாய் - விற்பனைச்_செலவு_மொத்தம்;
+செயல் lApam_Ittiyaqu(viRpaZY_varuvAy, viRpaZYc_celavu_moqqam) {
+    திரும்பு viRpaZY_varuvAy - viRpaZYc_celavu_moqqam;
 }
 
 // __--- Per unit ------------------------------------------------------------__
 
-// அலகுக்குச்_செலவு(மொத்தச்_செலவு, அலகுகள்)
-// __அலகுக்குச்_செலவு(மொத்தச்_செலவு, அலகுகள்) — cost per unit__
-// அலகுக்குச்_செலவு(மொத்தச்_செலவு, அலகுகள்) — ஓர் அலகுக்கான செலவு
+// __alakukkuc_celavu(moqqac_celavu, அலகுகள்)__
+// __அலகுக்குச்_செலவு(moqqac_celavu, அலகுகள்) — cost per unit__
+// __alakukkuc_celavu(moqqac_celavu, அலகுகள்) — ஓர் அலகுக்கான செலவு__
 //
 // __தவறு when there are no units rather than zero: dividing a real cost by nothing has no answer, and a unit cost of zero reported against a month with no output is the kind of figure that gets quoted later.__
-செயல் அலகுக்குச்_செலவு(மொத்தச்_செலவு, அலகுகள்) {
-    (அலகுகள் <= 0) எனில் {
+செயல் alakukkuc_celavu(moqqac_celavu, alakukaL) {
+    (alakukaL <= 0) எனில் {
         திரும்பு தவறு("அலகுகள் பூஜ்யம்: அலகுச் செலவு இல்லை");
     }
-    திரும்பு சரி(மொத்தச்_செலவு / அலகுகள்);
+    திரும்பு சரி(moqqac_celavu / alakukaL);
 }
 
 // __--- The whole sheet ----------------------------------------------------__
 
-// செலவுத்_தாள்_ஆக்கு(தரவுத்_தொகுதி)
+// __celavuq_qAL_Akku(தரவுத்_தொகுதி)__
 //
 // __One record in, one record out, carrying every rung so a caller can print the__
 // __sheet or read a single level. The input is a record rather than fourteen__
@@ -124,62 +124,62 @@
 //   ஆரம்ப_நிறைவேறாதவை இறுதி_நிறைவேறாதவை
 //   ஆரம்ப_முடிந்தவை இறுதி_முடிந்தவை
 //   விற்பனை_வருவாய் அலகுகள்
-// செலவுத்_தாள்_ஆக்கு(தரவுத்_தொகுதி) — முழுச் செலவுத் தாளை உருவாக்கும்
-செயல் செலவுத்_தாள்_ஆக்கு(தரவுத்_தொகுதி) {
-    முதன்மை = முதன்மைச்_செலவு(தரவுத்_தொகுதி.நேரடிப்_பொருட்கள்,
-                               தரவுத்_தொகுதி.நேரடி_ஊதியம்,
-                               தரவுத்_தொகுதி.நேரடிச்_செலவுகள்);
+// __celavuq_qAL_Akku(தரவுத்_தொகுதி) — முழுச் செலவுத் தாளை உருவாக்கும்__
+செயல் celavuq_qAL_Akku(qaravuq_qokuqi) {
+    muqaZmY = muqaZmYc_celavu(qaravuq_qokuqi.nEratip_porutkaL,
+                               qaravuq_qokuqi.nErati_Uqiyam,
+                               qaravuq_qokuqi.nEratic_celavukaL);
 
-    தொழிற்சாலை = தொழிற்சாலைச்_செலவு(முதன்மை,
-                                     தரவுத்_தொகுதி.தொழிற்சாலை_மேல்நிலை,
-                                     தரவுத்_தொகுதி.ஆரம்ப_நிறைவேறாதவை,
-                                     தரவுத்_தொகுதி.இறுதி_நிறைவேறாதவை);
+    qoziRcAlY = qoziRcAlYc_celavu(muqaZmY,
+                                     qaravuq_qokuqi.qoziRcAlY_mElnilY,
+                                     qaravuq_qokuqi.Arampa_niRYvERAqavY,
+                                     qaravuq_qokuqi.iRuqi_niRYvERAqavY);
 
-    உற்பத்தி = உற்பத்திச்_செலவு(தொழிற்சாலை, தரவுத்_தொகுதி.நிர்வாக_மேல்நிலை);
+    uRpaqqi = uRpaqqic_celavu(qoziRcAlY, qaravuq_qokuqi.nirvAka_mElnilY);
 
-    விற்றவை = விற்ற_பொருட்களின்_செலவு(உற்பத்தி,
-                                       தரவுத்_தொகுதி.ஆரம்ப_முடிந்தவை,
-                                       தரவுத்_தொகுதி.இறுதி_முடிந்தவை);
+    viRRavY = viRRa_porutkaLiZ_celavu(uRpaqqi,
+                                       qaravuq_qokuqi.Arampa_mutinqavY,
+                                       qaravuq_qokuqi.iRuqi_mutinqavY);
 
-    விற்பனை_மொத்தம் = விற்பனைச்_செலவு(விற்றவை,
-                                        தரவுத்_தொகுதி.விற்பனை_மேல்நிலை);
+    viRpaZY_moqqam = viRpaZYc_celavu(viRRavY,
+                                        qaravuq_qokuqi.viRpaZY_mElnilY);
 
-    ஈட்டியது = லாபம்_ஈட்டியது(தரவுத்_தொகுதி.விற்பனை_வருவாய், விற்பனை_மொத்தம்);
+    Ittiyaqu = lApam_Ittiyaqu(qaravuq_qokuqi.viRpaZY_varuvAy, viRpaZY_moqqam);
 
     திரும்பு {
-        முதன்மைச்_செலவு: முதன்மை,
-        தொழிற்சாலைச்_செலவு: தொழிற்சாலை,
-        உற்பத்திச்_செலவு: உற்பத்தி,
-        விற்றவை_செலவு: விற்றவை,
-        விற்பனைச்_செலவு: விற்பனை_மொத்தம்,
-        ஈட்டிய_லாபம்: ஈட்டியது,
-        அலகுகள்: தரவுத்_தொகுதி.அலகுகள்
+        muqaZmYc_celavu: muqaZmY,
+        qoziRcAlYc_celavu: qoziRcAlY,
+        uRpaqqic_celavu: uRpaqqi,
+        viRRavY_celavu: viRRavY,
+        viRpaZYc_celavu: viRpaZY_moqqam,
+        Ittiya_lApam: Ittiyaqu,
+        alakukaL: qaravuq_qokuqi.alakukaL
     };
 }
 
 // __தாளை_அச்சிடு(தாள்) — the sheet as a costing department would read it__
-// தாளை_அச்சிடு(தாள்) — செலவுத் துறை படிக்கும் வடிவில் தாளை அச்சிடும்
-செயல் தாளை_அச்சிடு(தாள்) {
+// __qALY_accitu(தாள்) — செலவுத் துறை படிக்கும் வடிவில் தாளை அச்சிடும்__
+செயல் qALY_accitu(qAL) {
     அச்சு "── செலவுத் தாள் (cost sheet) ──";
-    அச்சு "  முதன்மைச் செலவு    (prime)      : " & தாள்.முதன்மைச்_செலவு;
-    அச்சு "  தொழிற்சாலைச் செலவு (works)      : " & தாள்.தொழிற்சாலைச்_செலவு;
-    அச்சு "  உற்பத்திச் செலவு   (production) : " & தாள்.உற்பத்திச்_செலவு;
-    அச்சு "  விற்றவை செலவு     (goods sold) : " & தாள்.விற்றவை_செலவு;
-    அச்சு "  விற்பனைச் செலவு    (sales)      : " & தாள்.விற்பனைச்_செலவு;
-    அச்சு "  ஈட்டிய லாபம்       (profit)     : " & தாள்.ஈட்டிய_லாபம்;
-    விடை = அலகுக்குச்_செலவு(தாள்.விற்பனைச்_செலவு, தாள்.அலகுகள்);
-    (சரியா(விடை)) எனில் {
-        அச்சு "  அலகுக்குச் செலவு  (per unit)   : " & மதிப்பு(விடை);
+    அச்சு "  முதன்மைச் செலவு    (prime)      : " & qAL.muqaZmYc_celavu;
+    அச்சு "  தொழிற்சாலைச் செலவு (works)      : " & qAL.qoziRcAlYc_celavu;
+    அச்சு "  உற்பத்திச் செலவு   (production) : " & qAL.uRpaqqic_celavu;
+    அச்சு "  விற்றவை செலவு     (goods sold) : " & qAL.viRRavY_celavu;
+    அச்சு "  விற்பனைச் செலவு    (sales)      : " & qAL.viRpaZYc_celavu;
+    அச்சு "  ஈட்டிய லாபம்       (profit)     : " & qAL.Ittiya_lApam;
+    vitY = alakukkuc_celavu(qAL.viRpaZYc_celavu, qAL.alakukaL);
+    (சரியா(vitY)) எனில் {
+        அச்சு "  அலகுக்குச் செலவு  (per unit)   : " & மதிப்பு(vitY);
     }
-    திரும்பு தாள்;
+    திரும்பு qAL;
 }
 
-// __இருப்பு_ஓட்டம்(உள்வரவு, தொடக்க_இருப்பு, இறுதி_இருப்பு) — what left the store__
-// இருப்பு_ஓட்டம்(உள்வரவு, தொடக்க_இருப்பு, இறுதி_இருப்பு) — கிடங்கிலிருந்து வெளியேறியது
+// __இருப்பு_ஓட்டம்(உள்வரவு, qotakka_iruppu, இறுதி_இருப்பு) — what left the store__
+// __iruppu_Ottam(உள்வரவு, qotakka_iruppu, இறுதி_இருப்பு) — கிடங்கிலிருந்து வெளியேறியது__
 //
 // __The inventory identity, and it holds at every stage: materials consumed is__
 // __purchases plus opening less closing, and cost of goods sold is production__
 // __plus opening finished goods less closing. One identity, so one function.__
-செயல் இருப்பு_ஓட்டம்(உள்வரவு, தொடக்க_இருப்பு, இறுதி_இருப்பு) {
-    திரும்பு உள்வரவு + தொடக்க_இருப்பு - இறுதி_இருப்பு;
+செயல் iruppu_Ottam(uLvaravu, qotakka_iruppu, iRuqi_iruppu) {
+    திரும்பு uLvaravu + qotakka_iruppu - iRuqi_iruppu;
 }

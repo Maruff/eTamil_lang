@@ -12,19 +12,19 @@
 இறக்கு "../ceyalmuRY.qmz";
 இறக்கு "../niyamam.qmz";
 
-தொகுதி = {"நேரடிப்_பொருட்கள்": 400000, "நேரடி_ஊதியம்": 250000,
-           "நேரடிச்_செலவுகள்": 30000, "தொழிற்சாலை_மேல்நிலை": 150000,
-           "ஆரம்ப_நிறைவேறாதவை": 40000, "இறுதி_நிறைவேறாதவை": 60000,
-           "நிர்வாக_மேல்நிலை": 90000, "ஆரம்ப_முடிந்தவை": 80000,
-           "இறுதி_முடிந்தவை": 120000, "விற்பனை_மேல்நிலை": 70000,
-           "விற்பனை_வருவாய்": 1200000, "அலகுகள்": 5000};
+qokuqi = {"nEratip_porutkaL": 400000, "nErati_Uqiyam": 250000,
+           "nEratic_celavukaL": 30000, "qoziRcAlY_mElnilY": 150000,
+           "Arampa_niRYvERAqavY": 40000, "iRuqi_niRYvERAqavY": 60000,
+           "nirvAka_mElnilY": 90000, "Arampa_mutinqavY": 80000,
+           "iRuqi_mutinqavY": 120000, "viRpaZY_mElnilY": 70000,
+           "viRpaZY_varuvAy": 1200000, "alakukaL": 5000};
 
 // __Every stage kept, not just the total. A cost sheet is read for where the__
 // __cost went rather than for what it came to.__
 // ஒவ்வொரு படியும் தக்கவைக்கப்படுகிறது; மொத்தம் மட்டுமல்ல
-தாள் = செலவுத்_தாள்_ஆக்கு(தொகுதி);
-அச்சு தாள்["முதன்மைச்_செலவு"];
-அச்சு தாள்["தொழிற்சாலைச்_செலவு"];
-அச்சு தாள்["உற்பத்திச்_செலவு"];
-அச்சு தாள்["விற்பனைச்_செலவு"];
-அச்சு தாள்["ஈட்டிய_லாபம்"];
+qAL = celavuq_qAL_Akku(qokuqi);
+அச்சு qAL["muqaZmYc_celavu"];
+அச்சு qAL["qoziRcAlYc_celavu"];
+அச்சு qAL["uRpaqqic_celavu"];
+அச்சு qAL["viRpaZYc_celavu"];
+அச்சு qAL["Ittiya_lApam"];

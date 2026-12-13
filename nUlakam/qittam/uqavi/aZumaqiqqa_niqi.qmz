@@ -11,11 +11,11 @@
 இறக்கு "../Ittu_maqippu.qmz";
 இறக்கு "../oppanqa_vakY.qmz";
 
-தொகுதி = நிதித்_தொகுதி_ஆக்கு(1000000, 150000, 100000);
+qokuqi = niqiq_qokuqi_Akku(1000000, 150000, 100000);
 
 // __The number the sponsor knows, and the one the project manager does not__
 // __measure against — which is why the two of them so often disagree about how__
 // __much money a project has.__
 // ஆதரவாளர் அறிந்த எண்; திட்ட மேலாளர் அளக்கும் எண் அல்ல
-அச்சு அனுமதித்த_நிதி(தொகுதி);
-அச்சு அளவீட்டு_அடிப்படை(தொகுதி);
+அச்சு aZumaqiqqa_niqi(qokuqi);
+அச்சு aLavIttu_atippatY(qokuqi);

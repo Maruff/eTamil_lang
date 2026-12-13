@@ -6,12 +6,12 @@
 இறக்கு "../kAcu.qmz";
 இறக்கு "../paNam.qmz";
 
-வரிகள் = [ரூபாயும்_பைசாவும்(249, 50),
-           ரூபாயும்_பைசாவும்(100, 75),
-           ரூபாயும்_பைசாவும்(50, 25)];
-அச்சு காசு_உரை(காசு_கூட்டல்(வரிகள்));
+varikaL = [rUpAyum_pYcAvum(249, 50),
+           rUpAyum_pYcAvum(100, 75),
+           rUpAyum_pYcAvum(50, 25)];
+அச்சு kAcu_urY(kAcu_kUttal(varikaL));
 
 // __An empty invoice totals nothing rather than failing, so a page with no__
 // __lines on it still prints.__
 // வரிகளே இல்லாத பட்டியலின் கூட்டல் பூஜ்ஜியம்; தவறு அல்ல
-அச்சு காசு_உரை(காசு_கூட்டல்([]));
+அச்சு kAcu_urY(kAcu_kUttal([]));

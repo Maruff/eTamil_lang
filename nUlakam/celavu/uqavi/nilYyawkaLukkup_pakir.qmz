@@ -16,9 +16,9 @@
 // __the whole exactly. An overhead pool that does not fully apportion leaves a__
 // __few paise in no cost centre at all.__
 // பைசாவில்; கடைசி நிலையம் மிச்சத்தை எடுக்கும், எனவே கூட்டல் சரியாகப் பொருந்தும்
-பங்குகள் = நிலையங்களுக்குப்_பகிர்(100000000, [50, 30, 20]);
-ஒவ்வொரு ஒரு_பங்கு இல் பங்குகள் { அச்சு ஒரு_பங்கு; }
+pawkukaL = nilYyawkaLukkup_pakir(100000000, [50, 30, 20]);
+ஒவ்வொரு oru_pawku இல் pawkukaL { அச்சு oru_pawku; }
 
 // __Weights that add to nothing give nothing to apportion on.__
 // எடைகள் பூஜ்ஜியமெனில் பகிர அடிப்படையே இல்லை
-அச்சு நீளம்(நிலையங்களுக்குப்_பகிர்(100000000, [0, 0]));
+அச்சு நீளம்(nilYyawkaLukkup_pakir(100000000, [0, 0]));

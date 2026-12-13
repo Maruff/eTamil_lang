@@ -11,16 +11,16 @@
 இறக்கு "../Ittu_maqippu.qmz";
 இறக்கு "../oppanqa_vakY.qmz";
 
-செயல்கள் = [செயல்_ஆக்கு("A", 3, []), செயல்_ஆக்கு("B", 4, ["A"])];
-கணக்கிட்டவை = மதிப்பு(வலையைக்_கணக்கிடு(செயல்கள்))["செயல்கள்"];
+ceyalkaL = [ceyal_Akku("A", 3, []), ceyal_Akku("B", 4, ["A"])];
+kaNakkittavY = மதிப்பு(valYyYk_kaNakkitu(ceyalkaL))["ceyalkaL"];
 
 // __The four dates, by name.__
 // நான்கு நாள்களும், பெயரால்
-அச்சு பெறு_புலம்(கணக்கிட்டவை, "B", "முந்தைய_தொடக்கம்");
-அச்சு பெறு_புலம்(கணக்கிட்டவை, "B", "முந்தைய_முடிவு");
-அச்சு பெறு_புலம்(கணக்கிட்டவை, "B", "பிந்தைய_தொடக்கம்");
-அச்சு பெறு_புலம்(கணக்கிட்டவை, "B", "பிந்தைய_முடிவு");
+அச்சு peRu_pulam(kaNakkittavY, "B", "munqYya_qotakkam");
+அச்சு peRu_pulam(kaNakkittavY, "B", "munqYya_mutivu");
+அச்சு peRu_pulam(kaNakkittavY, "B", "pinqYya_qotakkam");
+அச்சு peRu_pulam(kaNakkittavY, "B", "pinqYya_mutivu");
 
 // __Anything else reads the float, which is the field most callers want.__
 // வேறு எதுவானாலும் மிதப்பே; பெரும்பாலானோர் தேடுவது அதுவே
-அச்சு பெறு_புலம்(கணக்கிட்டவை, "B", "மிதப்பு");
+அச்சு peRu_pulam(kaNakkittavY, "B", "miqappu");

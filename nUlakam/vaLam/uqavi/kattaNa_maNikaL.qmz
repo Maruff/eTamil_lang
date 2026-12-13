@@ -7,14 +7,14 @@
 இறக்கு "../nEraqqAL.qmz";
 இறக்கு "../paqivu.qmz";
 
-விகிதங்கள் = [விகிதப்_பதிவு("E1", 500, "2025-04-01", "")];
-தாள் = [நேர_உள்ளீடு("E1", "2026-03-30", "S2a", 8, மெய்),
-         நேர_உள்ளீடு("E1", "2026-03-31", "S2a", 8, மெய்),
-         நேர_உள்ளீடு("E1", "2026-04-02", "S2b", 8, பொய்)];
-வரிசைகள் = மதிப்பு(தாளைக்_கணக்கிடு(தாள், விகிதங்கள்))["உள்ளீடுகள்"];
+vikiqawkaL = [vikiqap_paqivu("E1", 500, "2025-04-01", "")];
+qAL = [nEra_uLLItu("E1", "2026-03-30", "S2a", 8, மெய்),
+         nEra_uLLItu("E1", "2026-03-31", "S2a", 8, மெய்),
+         nEra_uLLItu("E1", "2026-04-02", "S2b", 8, பொய்)];
+varicYkaL = மதிப்பு(qALYk_kaNakkitu(qAL, vikiqawkaL))["uLLItukaL"];
 
 // __Sixteen of the twenty-four hours are chargeable. The rest is real work that__
 // __costs real money and earns none — which is a fact about the project, not a__
 // __fault in the sheet.__
 // இருபத்து நான்கில் பதினாறு மட்டுமே கட்டணத்துக்கு உரியவை
-அச்சு கட்டண_மணிகள்(வரிசைகள்);
+அச்சு kattaNa_maNikaL(varicYkaL);

@@ -15,7 +15,7 @@
 // __Written off to the income statement rather than carried in the cost of the__
 // __good units, which is what makes it visible to somebody who can act on it.__
 // இது எழுதித் தள்ளப்படுகிறது; நல்ல அலகுகளின் செலவில் சுமக்கப்படுவதில்லை
-விடை = அசாதாரண_இழப்பின்_மதிப்பு(200, 51.58, 20);
-அச்சு விடை["மொத்த_மதிப்பு"];
-அச்சு விடை["கழிவு_மதிப்பு"];
-அச்சு விடை["எழுதித்_தள்ளுவது"];
+vitY = acAqAraNa_izappiZ_maqippu(200, 51.58, 20);
+அச்சு vitY["moqqa_maqippu"];
+அச்சு vitY["kazivu_maqippu"];
+அச்சு vitY["ezuqiq_qaLLuvaqu"];

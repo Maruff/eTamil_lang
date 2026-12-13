@@ -10,13 +10,13 @@
 இறக்கு "../muZvari.qmz";
 இறக்கு "../oqqivari.qmz";
 
-தலைப்புகள் = [தலைப்பு_ஆக்கு("சம்பளம்", 1200000),
-               தலைப்பு_ஆக்கு("பிற", 50000)];
+qalYppukaL = [qalYppu_Akku("சம்பளம்", 1200000),
+               qalYppu_Akku("பிற", 50000)];
 
-அச்சு மதிப்பு(தலைப்பைத்_தேடு(தலைப்புகள், "சம்பளம்"));
+அச்சு மதிப்பு(qalYppYq_qEtu(qalYppukaL, "சம்பளம்"));
 
 // __A head that is not in the computation is a தவறு naming it, rather than__
 // __zero — because zero income under a head and no such head are different,__
 // __and only one of them needs a return filed for it.__
 // இல்லாத தலைப்புக்கு பூஜ்ஜியம் அல்ல, தவறே
-அச்சு தவறு_மதிப்பு(தலைப்பைத்_தேடு(தலைப்புகள், "தொழில்"));
+அச்சு தவறு_மதிப்பு(qalYppYq_qEtu(qalYppukaL, "தொழில்"));

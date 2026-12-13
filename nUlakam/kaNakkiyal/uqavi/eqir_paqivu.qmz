@@ -19,7 +19,7 @@
 // __and nothing is spent, which is why it needs its own name: a transfer booked__
 // __as income doubles the revenue.__
 // ஒன்றும் ஈட்டப்படவில்லை, செலவிடப்படவில்லை
-நகர்வு = எதிர்_பதிவு(6, "2026-04-25", "வங்கியில் செலுத்தியது",
+nakarvu = eqir_paqivu(6, "2026-04-25", "வங்கியில் செலுத்தியது",
                       "1010", "1000", 25000);
-அச்சு சமநிலையா(நகர்வு);
-அச்சு நகர்வு["விவரம்"];
+அச்சு camanilYyA(nakarvu);
+அச்சு nakarvu["vivaram"];

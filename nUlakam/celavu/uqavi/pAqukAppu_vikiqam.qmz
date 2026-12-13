@@ -12,10 +12,10 @@
 இறக்கு "../ceyalmuRY.qmz";
 இறக்கு "../niyamam.qmz";
 
-அச்சு மதிப்பு(பாதுகாப்பு_விகிதம்(1000, 150000, 500, 300));
+அச்சு மதிப்பு(pAqukAppu_vikiqam(1000, 150000, 500, 300));
 
 // __Twenty-five per cent means sales can fall by a quarter before the business__
 // __starts losing money, and a business at five per cent is one bad quarter__
 // __from trouble.__
-// இருபத்தைந்து சதவீதம் என்றால் கால் பங்கு வீழ்ச்சியைத் தாங்கும்
-அச்சு தவறா(பாதுகாப்பு_விகிதம்(0, 150000, 500, 300));
+// __இருபத்தைந்து caqavIqam என்றால் கால் பங்கு வீழ்ச்சியைத் தாங்கும்__
+அச்சு தவறா(pAqukAppu_vikiqam(0, 150000, 500, 300));

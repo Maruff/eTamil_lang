@@ -20,147 +20,147 @@
 // __Where several paths are critical at once, one activity per path must be__
 // __crashed, or the paths that were not touched hold the duration exactly where__
 // __it was. An activity common to several paths is often cheaper than one on__
-// __each, and கூட்டுச்_சரிவு exists to price that comparison.__
+// __each, and kUttuc_carivu exists to price that comparison.__
 //
 // __The optimum is the minimum of **total** cost, direct plus indirect, not of__
 // __either alone: direct cost rises as the schedule shortens and indirect falls__
 // __with it. Always compute one step past the apparent minimum, because a__
 // __minimum you have not stepped over is only the last point you calculated.__
 
-// செயல்_நேர_செலவு(செயல்_குறி, இயல்பு_காலம், இயல்பு_செலவு, சுருக்க_காலம்,
+// __ceyal_nEra_celavu(செயல்_குறி, இயல்பு_காலம், இயல்பு_செலவு, சுருக்க_காலம்,__
 //                  சுருக்கச்_செலவு)
 //
 // __Normal time is the low-cost, efficient way of doing the work; crash time is__
 // __a **threshold**, the shortest the activity can go however much is spent.__
-// செயல்_நேர_செலவு(செயல்_குறி, இயல்பு_காலம், இயல்பு_செலவு, சுருக்க_காலம், சுருக்கச்_செலவு) — ஒரு செயலின் நேரமும் செலவும்
-செயல் செயல்_நேர_செலவு(செயல்_குறி, இயல்பு_காலம், இயல்பு_செலவு,
-                        சுருக்க_காலம், சுருக்கச்_செலவு) {
+// __ceyal_nEra_celavu(செயல்_குறி, இயல்பு_காலம், இயல்பு_செலவு, சுருக்க_காலம், சுருக்கச்_செலவு) — ஒரு செயலின் நேரமும் செலவும்__
+செயல் ceyal_nEra_celavu(ceyal_kuRi, iyalpu_kAlam, iyalpu_celavu,
+                        curukka_kAlam, curukkac_celavu) {
     திரும்பு {
-        செயல்_குறி: செயல்_குறி,
-        இயல்பு_காலம்: இயல்பு_காலம்,
-        இயல்பு_செலவு: இயல்பு_செலவு,
-        சுருக்க_காலம்: சுருக்க_காலம்,
-        சுருக்கச்_செலவு: சுருக்கச்_செலவு
+        ceyal_kuRi: ceyal_kuRi,
+        iyalpu_kAlam: iyalpu_kAlam,
+        iyalpu_celavu: iyalpu_celavu,
+        curukka_kAlam: curukka_kAlam,
+        curukkac_celavu: curukkac_celavu
     };
 }
 
 // __அதிகபட்ச_சுருக்கம்(நேரத்_தரவு) — how many units of time are for sale__
-// அதிகபட்ச_சுருக்கம்(நேரத்_தரவு) — விலைக்கு வாங்கக்கூடிய கால அலகுகள் எத்தனை
+// __aqikapatca_curukkam(நேரத்_தரவு) — விலைக்கு வாங்கக்கூடிய கால அலகுகள் எத்தனை__
 //
 // __The parameter is compound because தரவு on its own is a keyword in this__
 // __language; see celavu/README.md.__
-செயல் அதிகபட்ச_சுருக்கம்(நேரத்_தரவு) {
-    திரும்பு நேரத்_தரவு.இயல்பு_காலம் - நேரத்_தரவு.சுருக்க_காலம்;
+செயல் aqikapatca_curukkam(nEraq_qaravu) {
+    திரும்பு nEraq_qaravu.iyalpu_kAlam - nEraq_qaravu.curukka_kAlam;
 }
 
 // __செலவுச்_சரிவு(தரவு) — the cost of buying one unit of time__
-// செலவுச்_சரிவு(தரவு) — ஒரு கால அலகை வாங்கும் செலவு
+// __celavuc_carivu(தரவு) — ஒரு கால அலகை வாங்கும் செலவு__
 //
 //     __(crash cost − normal cost) / (normal time − crash time)__
 //
 // __An activity that cannot be shortened has no slope rather than an infinite__
 // __one, so it is a தவறு and can never be selected as cheapest by accident.__
-செயல் செலவுச்_சரிவு(நேரத்_தரவு) {
-    சுருக்கம் = அதிகபட்ச_சுருக்கம்(நேரத்_தரவு);
-    (சுருக்கம் <= 0) எனில் {
-        திரும்பு தவறு(நேரத்_தரவு.செயல்_குறி
+செயல் celavuc_carivu(nEraq_qaravu) {
+    curukkam = aqikapatca_curukkam(nEraq_qaravu);
+    (curukkam <= 0) எனில் {
+        திரும்பு தவறு(nEraq_qaravu.ceyal_kuRi
                       & ": சுருக்க முடியாது, சரிவு இல்லை");
     }
-    திரும்பு சரி((நேரத்_தரவு.சுருக்கச்_செலவு - நேரத்_தரவு.இயல்பு_செலவு)
-                 / சுருக்கம்);
+    திரும்பு சரி((nEraq_qaravu.curukkac_celavu - nEraq_qaravu.iyalpu_celavu)
+                 / curukkam);
 }
 
-// மலிவான_வேட்பாளர்(தரவுகள், கடுமையான_குறிகள்)
+// __malivAZa_vEtpALar(தரவுகள், கடுமையான_குறிகள்)__
 //
 // __The cheapest crashable activity that is also critical. Both conditions__
 // __matter and the second is the one that gets forgotten.__
-// மலிவான_வேட்பாளர்(தரவுகள், கடுமையான_குறிகள்) — சுருக்க மலிவான செயல்
-செயல் மலிவான_வேட்பாளர்(தரவுகள், கடுமையான_குறிகள்) {
-    சிறந்த_குறி = "";
-    சிறந்த_சரிவு = 0;
-    ஒவ்வொரு ஒரு_தரவு இல் தரவுகள் {
-        (கடுமையானதா(கடுமையான_குறிகள், ஒரு_தரவு.செயல்_குறி)) எனில் {
-            சரிவு = செலவுச்_சரிவு(ஒரு_தரவு);
-            (சரியா(சரிவு)) எனில் {
-                (சிறந்த_குறி == "") எனில் {
-                    சிறந்த_குறி = ஒரு_தரவு.செயல்_குறி;
-                    சிறந்த_சரிவு = மதிப்பு(சரிவு);
+// __malivAZa_vEtpALar(தரவுகள், கடுமையான_குறிகள்) — சுருக்க மலிவான செயல்__
+செயல் malivAZa_vEtpALar(qaravukaL, katumYyAZa_kuRikaL) {
+    ciRanqa_kuRi = "";
+    ciRanqa_carivu = 0;
+    ஒவ்வொரு oru_qaravu இல் qaravukaL {
+        (katumYyAZaqA(katumYyAZa_kuRikaL, oru_qaravu.ceyal_kuRi)) எனில் {
+            carivu = celavuc_carivu(oru_qaravu);
+            (சரியா(carivu)) எனில் {
+                (ciRanqa_kuRi == "") எனில் {
+                    ciRanqa_kuRi = oru_qaravu.ceyal_kuRi;
+                    ciRanqa_carivu = மதிப்பு(carivu);
                 } இன்றேல் {
-                    (மதிப்பு(சரிவு) < சிறந்த_சரிவு) எனில் {
-                        சிறந்த_குறி = ஒரு_தரவு.செயல்_குறி;
-                        சிறந்த_சரிவு = மதிப்பு(சரிவு);
+                    (மதிப்பு(carivu) < ciRanqa_carivu) எனில் {
+                        ciRanqa_kuRi = oru_qaravu.ceyal_kuRi;
+                        ciRanqa_carivu = மதிப்பு(carivu);
                     }
                 }
             }
         }
     }
-    (சிறந்த_குறி == "") எனில் {
+    (ciRanqa_kuRi == "") எனில் {
         திரும்பு தவறு("சுருக்கக்கூடிய கடுமையான செயல் இல்லை");
     }
-    திரும்பு சரி({ செயல்_குறி: சிறந்த_குறி, சரிவு: சிறந்த_சரிவு });
+    திரும்பு சரி({ ceyal_kuRi: ciRanqa_kuRi, carivu: ciRanqa_carivu });
 }
 
 // __கடுமையானதா(கடுமையான_குறிகள், செயல்_குறி) — is this activity on the critical path?__
-// கடுமையானதா(கடுமையான_குறிகள், செயல்_குறி) — இச்செயல் கடுமையான பாதையில் உள்ளதா
+// __katumYyAZaqA(கடுமையான_குறிகள், செயல்_குறி) — இச்செயல் கடுமையான பாதையில் uLLaqA__
 //
 // __Only critical activities are worth crashing: spending money to shorten an activity with float buys nothing, because the project still finishes when the critical path does. This is the test that stops that money being spent.__
-செயல் கடுமையானதா(கடுமையான_குறிகள், செயல்_குறி) {
-    திரும்பு உள்ளதா(கடுமையான_குறிகள், செயல்_குறி);
+செயல் katumYyAZaqA(katumYyAZa_kuRikaL, ceyal_kuRi) {
+    திரும்பு uLLaqA(katumYyAZa_kuRikaL, ceyal_kuRi);
 }
 
 // __கூட்டுச்_சரிவு(தரவுகள், குறிகள்) — the cost of crashing a whole set together__
-// கூட்டுச்_சரிவு(தரவுகள், குறிகள்) — பல செயல்களை ஒன்றாகச் சுருக்கும் செலவு
+// __kUttuc_carivu(தரவுகள், குறிகள்) — பல செயல்களை ஒன்றாகச் சுருக்கும் செலவு__
 //
 // __When several paths are critical, compare the sum of one activity per path__
 // __against a single shared activity that shortens all of them. The shared one__
 // __frequently wins, and only this comparison shows it.__
-செயல் கூட்டுச்_சரிவு(தரவுகள், குறிகள்) {
-    ஓடும்_கூட்டல் = 0;
-    ஒவ்வொரு ஒரு_குறி இல் குறிகள் {
-        ஒவ்வொரு ஒரு_தரவு இல் தரவுகள் {
-            (ஒரு_தரவு.செயல்_குறி == ஒரு_குறி) எனில் {
-                சரிவு = செலவுச்_சரிவு(ஒரு_தரவு);
-                (தவறா(சரிவு)) எனில் { திரும்பு சரிவு; }
-                ஓடும்_கூட்டல் = ஓடும்_கூட்டல் + மதிப்பு(சரிவு);
+செயல் kUttuc_carivu(qaravukaL, kuRikaL) {
+    Otum_kUttal = 0;
+    ஒவ்வொரு oru_kuRi இல் kuRikaL {
+        ஒவ்வொரு oru_qaravu இல் qaravukaL {
+            (oru_qaravu.ceyal_kuRi == oru_kuRi) எனில் {
+                carivu = celavuc_carivu(oru_qaravu);
+                (தவறா(carivu)) எனில் { திரும்பு carivu; }
+                Otum_kUttal = Otum_kUttal + மதிப்பு(carivu);
             }
         }
     }
-    திரும்பு சரி(ஓடும்_கூட்டல்);
+    திரும்பு சரி(Otum_kUttal);
 }
 
 // __--- Totals --------------------------------------------------------------__
 
 // __இயல்பு_நேரடிச்_செலவு(தரவுகள்) — the project's direct cost with nothing crashed__
-// இயல்பு_நேரடிச்_செலவு(தரவுகள்) — ஒன்றும் சுருக்காத நிலையில் திட்டத்தின் நேரடிச் செலவு
+// __iyalpu_nEratic_celavu(தரவுகள்) — ஒன்றும் சுருக்காத நிலையில் திட்டத்தின் நேரடிச் செலவு__
 //
 // __The baseline every crashing decision is measured against. Crashing raises direct cost and lowers indirect cost, and the optimum is where the two curves cross — which cannot be found without knowing where they started.__
-செயல் இயல்பு_நேரடிச்_செலவு(தரவுகள்) {
-    ஓடும்_கூட்டல் = 0;
-    ஒவ்வொரு ஒரு_தரவு இல் தரவுகள் {
-        ஓடும்_கூட்டல் = ஓடும்_கூட்டல் + ஒரு_தரவு.இயல்பு_செலவு;
+செயல் iyalpu_nEratic_celavu(qaravukaL) {
+    Otum_kUttal = 0;
+    ஒவ்வொரு oru_qaravu இல் qaravukaL {
+        Otum_kUttal = Otum_kUttal + oru_qaravu.iyalpu_celavu;
     }
-    திரும்பு ஓடும்_கூட்டல்;
+    திரும்பு Otum_kUttal;
 }
 
-// மொத்தச்_செலவு(நேரடிச்_செலவு, நாள்_மறைமுகச்_செலவு, காலம்)
+// __moqqac_celavu(நேரடிச்_செலவு, நாள்_மறைமுகச்_செலவு, காலம்)__
 //
 // __Direct plus indirect. Indirect runs with the calendar, so shortening the__
 // __project reduces it — which is why the optimum is not simply the cheapest__
 // __direct cost.__
-// மொத்தச்_செலவு(நேரடிச்_செலவு, நாள்_மறைமுகச்_செலவு, காலம்) — நேரடியும் மறைமுகமும் சேர்த்த செலவு
-செயல் மொத்தச்_செலவு(நேரடிச்_செலவு, நாள்_மறைமுகச்_செலவு, காலம்) {
-    திரும்பு நேரடிச்_செலவு + நாள்_மறைமுகச்_செலவு * காலம்;
+// __moqqac_celavu(நேரடிச்_செலவு, நாள்_மறைமுகச்_செலவு, காலம்) — நேரடியும் மறைமுகமும் சேர்த்த செலவு__
+செயல் moqqac_celavu(nEratic_celavu, nAL_maRYmukac_celavu, kAlam) {
+    திரும்பு nEratic_celavu + nAL_maRYmukac_celavu * kAlam;
 }
 
-// தாமதச்_செலவுடன்(நேரடிச்_செலவு, நாள்_மறைமுகச்_செலவு, நாள்_தாமதச்_செலவு, காலம்)
+// __qAmaqac_celavutaZ(நேரடிச்_செலவு, நாள்_மறைமுகச்_செலவு, நாள்_தாமதச்_செலவு, காலம்)__
 //
 // __The honest total. Project overhead is rarely the real cost of a day: a__
 // __delayed benefit, a penalty clause or a lost season usually dwarfs it, and__
 // __including it moves the optimum substantially earlier. Whose money is being__
 // __optimised is a decision to take consciously rather than by omission.__
-// தாமதச்_செலவுடன்(நேரடிச்_செலவு, நாள்_மறைமுகச்_செலவு, நாள்_தாமதச்_செலவு, காலம்) — தாமத அபராதமும் சேர்த்த மொத்தச் செலவு
-செயல் தாமதச்_செலவுடன்(நேரடிச்_செலவு, நாள்_மறைமுகச்_செலவு,
-                        நாள்_தாமதச்_செலவு, காலம்) {
-    திரும்பு நேரடிச்_செலவு
-             + (நாள்_மறைமுகச்_செலவு + நாள்_தாமதச்_செலவு) * காலம்;
+// __qAmaqac_celavutaZ(நேரடிச்_செலவு, நாள்_மறைமுகச்_செலவு, நாள்_தாமதச்_செலவு, காலம்) — தாமத அபராதமும் சேர்த்த மொத்தச் செலவு__
+செயல் qAmaqac_celavutaZ(nEratic_celavu, nAL_maRYmukac_celavu,
+                        nAL_qAmaqac_celavu, kAlam) {
+    திரும்பு nEratic_celavu
+             + (nAL_maRYmukac_celavu + nAL_qAmaqac_celavu) * kAlam;
 }

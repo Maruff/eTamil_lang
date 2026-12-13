@@ -10,7 +10,7 @@
 // __to reach the same ledger.__
 //
 // __Gateways do not agree on their paths, so the paths are configuration rather__
-// __than something baked in here. Give நுழைவு the shape yours uses.__
+// __than something baked in here. Give nuzYvu the shape yours uses.__
 //
 // __Two operations, and the difference between them is the whole of Fabric:__
 //
@@ -30,46 +30,46 @@
 இறக்கு "../atippatY/poruL.qmz";
 
 // __நுழைவு(முகவரிப்_பாதை, சேனல், நிரல்பொருள், தலைப்புகள்) — a gateway to talk to__
-// நுழைவு(முகவரிப்_பாதை, சேனல், நிரல்பொருள், தலைப்புகள்) — பேசுவதற்கான நுழைவாயிலை அமைக்கும்
+// __nuzYvu(முகவரிப்_பாதை, சேனல், நிரல்பொருள், தலைப்புகள்) — பேசுவதற்கான நுழைவாயிலை அமைக்கும்__
 //
 // __நிரல்பொருள் is the chaincode name. The two path templates carry {channel}__
 // __and {chaincode}, which are filled in per call.__
-செயல் நுழைவு(முகவரிப்_பாதை, சேனல், நிரல்பொருள், தலைப்புகள்) {
-    திரும்பு {"முகவரிப்_பாதை": முகவரிப்_பாதை,
-              "சேனல்": சேனல்,
-              "நிரல்பொருள்": நிரல்பொருள்,
-              "தலைப்புகள்": தலைப்புகள்,
-              "வினவல்_பாதை": "/channels/{channel}/chaincodes/{chaincode}/query",
-              "எழுதும்_பாதை": "/channels/{channel}/chaincodes/{chaincode}/invoke"};
+செயல் nuzYvu(mukavarip_pAqY, cEZal, niralporuL, qalYppukaL) {
+    திரும்பு {"mukavarip_pAqY": mukavarip_pAqY,
+              "cEZal": cEZal,
+              "niralporuL": niralporuL,
+              "qalYppukaL": qalYppukaL,
+              "viZaval_pAqY": "/channels/{channel}/chaincodes/{chaincode}/query",
+              "ezuqum_pAqY": "/channels/{channel}/chaincodes/{chaincode}/invoke"};
 }
 
-// __பாதையை_அமை(நுழைவு, வினவல், எழுதும்) — different gateway, different paths__
-// பாதையை_அமை(நுழைவு, வினவல், எழுதும்) — ஒவ்வொரு நுழைவாயிலுக்கும் பாதைகள் வேறு
-செயல் பாதையை_அமை(நுழைவுப்_பொருள், வினவல், எழுதும்) {
-    திரும்பு {"முகவரிப்_பாதை": நுழைவுப்_பொருள்["முகவரிப்_பாதை"],
-              "சேனல்": நுழைவுப்_பொருள்["சேனல்"],
-              "நிரல்பொருள்": நுழைவுப்_பொருள்["நிரல்பொருள்"],
-              "தலைப்புகள்": நுழைவுப்_பொருள்["தலைப்புகள்"],
-              "வினவல்_பாதை": வினவல்,
-              "எழுதும்_பாதை": எழுதும்};
+// __பாதையை_அமை(nuzYvu, வினவல், எழுதும்) — different gateway, different paths__
+// __pAqYyY_amY(nuzYvu, வினவல், எழுதும்) — ஒவ்வொரு நுழைவாயிலுக்கும் பாதைகள் வேறு__
+செயல் pAqYyY_amY(nuzYvup_poruL, viZaval, ezuqum) {
+    திரும்பு {"mukavarip_pAqY": nuzYvup_poruL["mukavarip_pAqY"],
+              "cEZal": nuzYvup_poruL["cEZal"],
+              "niralporuL": nuzYvup_poruL["niralporuL"],
+              "qalYppukaL": nuzYvup_poruL["qalYppukaL"],
+              "viZaval_pAqY": viZaval,
+              "ezuqum_pAqY": ezuqum};
 }
 
 // __முழு_முகவரி(நுழைவுப்_பொருள், பாதைப்_படிவம்) — build the gateway URL for one call__
-// முழு_முகவரி(நுழைவுப்_பொருள், பாதைப்_படிவம்) — ஒரு அழைப்புக்கான முழு முகவரியைக் கட்டும்
+// __muzu_mukavari(நுழைவுப்_பொருள், பாதைப்_படிவம்) — ஒரு அழைப்புக்கான முழு முகவரியைக் கட்டும்__
 //
 // __Substitutes the channel and chaincode into a path template. Kept as a template rather than concatenation so every route in this module reads the same way and a missing segment is visible in the template rather than hidden in string joins.__
-செயல் முழு_முகவரி(நுழைவுப்_பொருள், பாதைப்_படிவம்) {
-    பாதை = மாற்று(பாதைப்_படிவம், "{channel}", நுழைவுப்_பொருள்["சேனல்"]);
-    பாதை = மாற்று(பாதை, "{chaincode}", நுழைவுப்_பொருள்["நிரல்பொருள்"]);
-    திரும்பு நுழைவுப்_பொருள்["முகவரிப்_பாதை"] & பாதை;
+செயல் muzu_mukavari(nuzYvup_poruL, pAqYp_pativam) {
+    pAqY = மாற்று(pAqYp_pativam, "{channel}", nuzYvup_poruL["cEZal"]);
+    pAqY = மாற்று(pAqY, "{chaincode}", nuzYvup_poruL["niralporuL"]);
+    திரும்பு nuzYvup_poruL["mukavarip_pAqY"] & pAqY;
 }
 
 // __உடலைக்_கட்டு(செயற்பெயர், அளபுருக்கள்) — the JSON body of a chaincode invocation__
-// உடலைக்_கட்டு(செயற்பெயர், அளபுருக்கள்) — நிரல்பொருள் அழைப்புக்கான ஜேசான் உடல்
+// __utalYk_kattu(செயற்பெயர், அளபுருக்கள்) — நிரல்பொருள் அழைப்புக்கான ஜேசான் உடல்__
 //
 // __Fabric expects the function name and an array of string arguments, which is the shape every chaincode sees regardless of what it does. Built through ஜேசான்_ஆக்கு, so escaping is handled once and not per call site.__
-செயல் உடலைக்_கட்டு(செயற்பெயர், அளபுருக்கள்) {
-    திரும்பு ஜேசான்_ஆக்கு({"function": செயற்பெயர், "args": அளபுருக்கள்});
+செயல் utalYk_kattu(ceyaRpeyar, aLapurukkaL) {
+    திரும்பு ஜேசான்_ஆக்கு({"function": ceyaRpeyar, "args": aLapurukkaL});
 }
 
 // __--- what came back -------------------------------------------------------__
@@ -78,51 +78,51 @@
 // __it. That is an answer, not a transport failure, so it is unwrapped here into__
 // __something a program can look at rather than reported as though the network__
 // __broke.__
-// விடையைப்_படி(வலைப்_பதில்) — நுழைவாயிலின் பதிலிலிருந்து விடையைப் படிக்கும்
-செயல் விடையைப்_படி(வலைப்_பதில்) {
-    (தவறா(வலைப்_பதில்)) எனில் {
-        திரும்பு தவறு({"வகைப்பாடு": "வலை", "விவரம்": தவறு_மதிப்பு(வலைப்_பதில்)});
+// __vitYyYp_pati(வலைப்_பதில்) — நுழைவாயிலின் பதிலிலிருந்து விடையைப் படிக்கும்__
+செயல் vitYyYp_pati(valYp_paqil) {
+    (தவறா(valYp_paqil)) எனில் {
+        திரும்பு தவறு({"vakYppAtu": "வலை", "vivaram": தவறு_மதிப்பு(valYp_paqil)});
     }
 
-    ப = மதிப்பு(வலைப்_பதில்);
-    நிலைக்_குறி = ப["நிலைக்_குறி"];
-    உடற்_பாடம் = ப["உடலுரை"];
+    pa = மதிப்பு(valYp_paqil);
+    nilYk_kuRi = pa["nilYk_kuRi"];
+    utaR_pAtam = pa["utalurY"];
 
-    (நிலைக்_குறி >= 200 மற்றும் நிலைக்_குறி < 300) எனில் {
-        திரும்பு சரி(உடற்_பாடம்);
+    (nilYk_kuRi >= 200 மற்றும் nilYk_kuRi < 300) எனில் {
+        திரும்பு சரி(utaR_pAtam);
     }
-    திரும்பு தவறு({"வகைப்பாடு": "நிரல்பொருள்", "நிலைக்_குறி": நிலைக்_குறி,
-                   "விவரம்": உடற்_பாடம்});
+    திரும்பு தவறு({"vakYppAtu": "niralporuL", "nilYk_kuRi": nilYk_kuRi,
+                   "vivaram": utaR_pAtam});
 }
 
 // __--- reading --------------------------------------------------------------__
 //
-// __மதிப்பிடு(நுழைவு, செயற்பெயர், அளபுருக்கள்) — a query. Nothing is written,__
-// மதிப்பிடு(நுழைவு, செயற்பெயர், அளபுருக்கள்) — வினவல் மட்டும்; ஒன்றும் எழுதப்படுவதில்லை
+// __மதிப்பிடு(nuzYvu, செயற்பெயர், அளபுருக்கள்) — a query. Nothing is written,__
+// __maqippitu(nuzYvu, செயற்பெயர், அளபுருக்கள்) — வினவல் மட்டும்; ஒன்றும் எழுதப்படுவதில்லை__
 // __nothing is ordered, and no conflict can arise.__
-செயல் மதிப்பிடு(நுழைவுப்_பொருள், செயற்பெயர், அளபுருக்கள்) {
-    திரும்பு விடையைப்_படி(
-        வலை_பதி(முழு_முகவரி(நுழைவுப்_பொருள், நுழைவுப்_பொருள்["வினவல்_பாதை"]),
-                 உடலைக்_கட்டு(செயற்பெயர், அளபுருக்கள்),
-                 நுழைவுப்_பொருள்["தலைப்புகள்"]));
+செயல் maqippitu(nuzYvup_poruL, ceyaRpeyar, aLapurukkaL) {
+    திரும்பு vitYyYp_pati(
+        வலை_பதி(muzu_mukavari(nuzYvup_poruL, nuzYvup_poruL["viZaval_pAqY"]),
+                 utalYk_kattu(ceyaRpeyar, aLapurukkaL),
+                 nuzYvup_poruL["qalYppukaL"]));
 }
 
 // __--- writing --------------------------------------------------------------__
 //
-// __சமர்ப்பி(நுழைவு, செயற்பெயர், அளபுருக்கள்) — one attempt at a write.__
-// சமர்ப்பி(நுழைவு, செயற்பெயர், அளபுருக்கள்) — எழுதுவதற்கான ஒரு முயற்சி
+// __சமர்ப்பி(nuzYvu, செயற்பெயர், அளபுருக்கள்) — one attempt at a write.__
+// __camarppi(nuzYvu, செயற்பெயர், அளபுருக்கள்) — எழுதுவதற்கான ஒரு முயற்சி__
 //
-// __Use மீண்டும்_சமர்ப்பி unless you have a reason not to: a single attempt is__
+// __Use mINtum_camarppi unless you have a reason not to: a single attempt is__
 // __correct only for a transaction you would rather fail than retry.__
-செயல் சமர்ப்பி(நுழைவுப்_பொருள், செயற்பெயர், அளபுருக்கள்) {
-    திரும்பு விடையைப்_படி(
-        வலை_பதி(முழு_முகவரி(நுழைவுப்_பொருள், நுழைவுப்_பொருள்["எழுதும்_பாதை"]),
-                 உடலைக்_கட்டு(செயற்பெயர், அளபுருக்கள்),
-                 நுழைவுப்_பொருள்["தலைப்புகள்"]));
+செயல் camarppi(nuzYvup_poruL, ceyaRpeyar, aLapurukkaL) {
+    திரும்பு vitYyYp_pati(
+        வலை_பதி(muzu_mukavari(nuzYvup_poruL, nuzYvup_poruL["ezuqum_pAqY"]),
+                 utalYk_kattu(ceyaRpeyar, aLapurukkaL),
+                 nuzYvup_poruL["qalYppukaL"]));
 }
 
 // __மோதலா(பிழை) — is this the read-write conflict, or a real failure?__
-// மோதலா(பிழை) — இது படிப்பு-எழுத்து மோதலா, அல்லது உண்மையான தோல்வியா
+// __mOqalA(பிழை) — இது படிப்பு-ezuqqu mOqalA, அல்லது உண்மையான தோல்வியா__
 //
 // __The one Fabric error worth knowing by name. Two transactions that read the__
 // __same key and both write it cannot both commit: the second is rejected at__
@@ -131,16 +131,16 @@
 // __and the answer is to read again and redo the work.__
 //
 // __Retrying anything else would be retrying something that failed for a reason.__
-// மோதலா(பிழை) — ஒரே சாவியை இரு பரிமாற்றங்கள் எழுதியதால் வந்த மோதலா; ஆம் எனில் மீண்டும் படித்து வேலையை மீண்டும் செய்யவும்
-செயல் மோதலா(பிழை) {
-    (வகை(பிழை) != "a record") எனில் { திரும்பு பொய்; }
-    விவரம் = புலம்_அல்லது(பிழை, "விவரம்", "");
-    (வகை(விவரம்) != "a string") எனில் { திரும்பு பொய்; }
-    திரும்பு நீளம்(பிரி(விவரம், "MVCC_READ_CONFLICT")) > 1
-            அல்லது நீளம்(பிரி(விவரம், "PHANTOM_READ_CONFLICT")) > 1;
+// __mOqalA(பிழை) — ஒரே சாவியை இரு பரிமாற்றங்கள் எழுதியதால் வந்த mOqalA; ஆம் எனில் மீண்டும் படித்து வேலையை மீண்டும் செய்யவும்__
+செயல் mOqalA(pizY) {
+    (வகை(pizY) != "a record") எனில் { திரும்பு பொய்; }
+    vivaram = புலம்_அல்லது(pizY, "vivaram", "");
+    (வகை(vivaram) != "a string") எனில் { திரும்பு பொய்; }
+    திரும்பு நீளம்(பிரி(vivaram, "MVCC_READ_CONFLICT")) > 1
+            அல்லது நீளம்(பிரி(vivaram, "PHANTOM_READ_CONFLICT")) > 1;
 }
 
-// மீண்டும்_சமர்ப்பி(நுழைவு, செயற்பெயர், அளபுருக்கள், எத்தனை_முறை)
+// __mINtum_camarppi(nuzYvu, செயற்பெயர், அளபுருக்கள், eqqaZY_muRY)__
 //
 // __Submit, and on a read-write conflict try again — up to the given number of__
 // __attempts. Bounded, because a key under constant contention would otherwise__
@@ -149,18 +149,18 @@
 // __Only a conflict is retried. A chaincode that rejected the transaction will__
 // __reject it again, and retrying a business failure turns one refusal into__
 // __several.__
-// மீண்டும்_சமர்ப்பி(நுழைவு, செயற்பெயர், அளபுருக்கள், எத்தனை_முறை) — மோதல் வந்தால் மீண்டும் முயலும்
-செயல் மீண்டும்_சமர்ப்பி(நுழைவுப்_பொருள், செயற்பெயர், அளபுருக்கள், எத்தனை_முறை) {
-    முயற்சி = 0;
-    கடைசி = தவறு({"வகைப்பாடு": "முயற்சி", "விவரம்": "no attempt was made"});
+// __mINtum_camarppi(nuzYvu, செயற்பெயர், அளபுருக்கள், eqqaZY_muRY) — மோதல் வந்தால் மீண்டும் முயலும்__
+செயல் mINtum_camarppi(nuzYvup_poruL, ceyaRpeyar, aLapurukkaL, eqqaZY_muRY) {
+    muyaRci = 0;
+    katYci = தவறு({"vakYppAtu": "முயற்சி", "vivaram": "no attempt was made"});
 
-    (முயற்சி < எத்தனை_முறை) சுற்று {
-        விளைவு = சமர்ப்பி(நுழைவுப்_பொருள், செயற்பெயர், அளபுருக்கள்);
-        (சரியா(விளைவு)) எனில் { திரும்பு விளைவு; }
+    (muyaRci < eqqaZY_muRY) சுற்று {
+        viLYvu = camarppi(nuzYvup_poruL, ceyaRpeyar, aLapurukkaL);
+        (சரியா(viLYvu)) எனில் { திரும்பு viLYvu; }
 
-        கடைசி = விளைவு;
-        (மோதலா(தவறு_மதிப்பு(விளைவு)) == பொய்) எனில் { திரும்பு விளைவு; }
-        முயற்சி = முயற்சி + 1;
+        katYci = viLYvu;
+        (mOqalA(தவறு_மதிப்பு(viLYvu)) == பொய்) எனில் { திரும்பு viLYvu; }
+        muyaRci = muyaRci + 1;
     }
-    திரும்பு கடைசி;
+    திரும்பு katYci;
 }

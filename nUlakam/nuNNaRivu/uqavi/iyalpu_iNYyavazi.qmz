@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Mohammed Maruff (Esan Maruff) <esan@etamil.in>
 // __இயல்பு_இணையவழி() — where the local model listens__
-// உள்ளூர் மாதிரி கேட்கும் முகவரி
+// __உள்ளூர் mAqiri கேட்கும் முகவரி__
 
 இறக்கு "../coRpiri.qmz";
 இறக்கு "../eNNikkY.qmz";
@@ -19,4 +19,4 @@
 
 // __The loopback address, so nothing leaves the machine.__
 // இயந்திரத்தைவிட்டு ஒன்றும் வெளியே செல்வதில்லை
-அச்சு இயல்பு_இணையவழி();
+அச்சு iyalpu_iNYyavazi();

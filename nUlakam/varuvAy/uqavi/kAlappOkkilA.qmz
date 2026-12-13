@@ -13,13 +13,13 @@
 // __Any one of the three criteria is enough. The customer consuming as you__
 // __perform — a cleaning contract — is the clearest.__
 // மூன்றில் ஏதேனும் ஒன்று போதும்
-அச்சு காலப்போக்கிலா(மெய், பொய், பொய், பொய்);
-அச்சு காலப்போக்கிலா(பொய், மெய், பொய், பொய்);
+அச்சு kAlappOkkilA(மெய், பொய், பொய், பொய்);
+அச்சு kAlappOkkilA(பொய், மெய், பொய், பொய்);
 
 // __The third criterion is two conditions and needs both: an asset with no__
 // __alternative use AND an enforceable right to payment for work done. A__
 // __bespoke machine with no such right is not over time.__
 // மூன்றாவது நிபந்தனைக்கு இரண்டும் வேண்டும்
-அச்சு காலப்போக்கிலா(பொய், பொய், மெய், மெய்);
-அச்சு காலப்போக்கிலா(பொய், பொய், மெய், பொய்);
-அச்சு காலப்போக்கிலா(பொய், பொய், பொய், பொய்);
+அச்சு kAlappOkkilA(பொய், பொய், மெய், மெய்);
+அச்சு kAlappOkkilA(பொய், பொய், மெய், பொய்);
+அச்சு kAlappOkkilA(பொய், பொய், பொய், பொய்);

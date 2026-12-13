@@ -19,11 +19,11 @@
 
 // __A document's embedding from its chunks': a page too long to embed whole__
 // __can be embedded in pieces and averaged.__
-// நீளமான ஆவணத்தைத் துண்டுகளாகப் பொதித்து, சராசரி எடுக்கலாம்
-நடு = மதிப்பு(சராசரித்_திசையன்([[1, 0, 0], [0, 1, 0]]));
-அச்சு நடு[0];
-அச்சு நடு[1];
+// __நீளமான ஆவணத்தைத் துண்டுகளாகப் பொதித்து, carAcari எடுக்கலாம்__
+natu = மதிப்பு(carAcariq_qicYyaZ([[1, 0, 0], [0, 1, 0]]));
+அச்சு natu[0];
+அச்சு natu[1];
 
 // __An empty list has no midpoint.__
 // காலிப் பட்டியலுக்கு நடுப்புள்ளி இல்லை
-அச்சு தவறா(சராசரித்_திசையன்([]));
+அச்சு தவறா(carAcariq_qicYyaZ([]));

@@ -5,19 +5,19 @@
 
 இறக்கு "../ajUr.qmz";
 
-இணைப்பு = அஜூர்_இணைப்பு_ஆக்கு("http://127.0.0.1:9", "PMO Portal", "PAT", "fake-pat-000");
+iNYppu = ajUr_iNYppu_Akku("http://127.0.0.1:9", "PMO Portal", "PAT", "fake-pat-000");
 
 // __The path follows _apis/, with no leading slash; the space in the project__
 // __name is escaped.__
 // பாதை இடைமுக முன்னொட்டுக்குப் பின்; திட்டப் பெயரின் இடைவெளி குறியாக்கப்படும்
-அச்சு திட்ட_உரலி(இணைப்பு, "wit/wiql");
+அச்சு qitta_urali(iNYppu, "wit/wiql");
 
 // __A path that already has a query gets the version with & rather than a__
 // __second ?, which Azure DevOps would read as part of the value.__
 // ஏற்கனவே ? உள்ள பாதைக்கு & சேர்க்கப்படும்
-அச்சு திட்ட_உரலி(இணைப்பு, "wit/workitemtypes/Bug/states?$top=50");
+அச்சு qitta_urali(iNYppu, "wit/workitemtypes/Bug/states?$top=50");
 
 // __A leading slash is dropped, so a path copied from the REST reference with__
 // __its slash gives the same url, not one with _apis//wit in it.__
 // முன்னுள்ள சாய்வு நீக்கப்படும்; இரட்டைச் சாய்வு வராது
-அச்சு திட்ட_உரலி(இணைப்பு, "/wit/wiql") == திட்ட_உரலி(இணைப்பு, "wit/wiql");
+அச்சு qitta_urali(iNYppu, "/wit/wiql") == qitta_urali(iNYppu, "wit/wiql");

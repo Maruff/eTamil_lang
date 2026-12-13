@@ -12,9 +12,9 @@
 இறக்கு "../ceyalmuRY.qmz";
 இறக்கு "../niyamam.qmz";
 
-அச்சு மதிப்பு(சமமான_அலகின்_செலவு(500000, 9200));
+அச்சு மதிப்பு(camamAZa_alakiZ_celavu(500000, 9200));
 
 // __With no equivalent units there is nothing to divide by, which happens when__
 // __a process ran and produced nothing at all.__
 // சமமான அலகுகளே இல்லையெனில் வகுக்க ஒன்றுமில்லை
-அச்சு தவறா(சமமான_அலகின்_செலவு(500000, 0));
+அச்சு தவறா(camamAZa_alakiZ_celavu(500000, 0));

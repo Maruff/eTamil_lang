@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Mohammed Maruff (Esan Maruff) <esan@etamil.in>
-// __nUlakam/varuvAy/mARRam.qmz — மாற்றம், contract modifications__
+// __nUlakam/varuvAy/mARRam.qmz — mARRam, contract modifications__
 // ஒப்பந்த மாற்றங்கள்
 //
 // __A variation order is the commonest event in a project and the least__
@@ -26,17 +26,17 @@
 // __The three are not a spectrum and there is no discretion between them. The__
 // __first question is whether the added goods are distinct and priced at__
 // __standalone value; the second is whether what remains is distinct from what__
-// __has gone. மூன்று_வழியும் computes all three so the difference can be seen__
+// __has gone. mUZRu_vaziyum computes all three so the difference can be seen__
 // __rather than argued about — it is not an invitation to choose.__
 
 இறக்கு "../atippatY/kaNiqam.qmz";
 இறக்கு "../atippatY/poruL.qmz";
 
 // =========================================================================
-// __ஒரு மாற்றம் — the modification__
+// __ஒரு mARRam — the modification__
 // =========================================================================
 //
-// மாற்றம்_ஆக்கு(மாற்றக்_குறி, கூடுதல்_மதிப்பு, கூடுதல்_தனி_மதிப்பு,
+// __mARRam_Akku(மாற்றக்_குறி, கூடுதல்_மதிப்பு, கூடுதல்_தனி_மதிப்பு,__
 //                தனிப்_பொருட்களா, ஒப்புதல்_உண்டா)
 //
 // __கூடுதல்_மதிப்பு is what the customer agreed to pay for the change.__
@@ -44,17 +44,17 @@
 // __their own. The two being equal is what makes a modification a separate__
 // __contract, and they are almost never equal — a variation is usually priced__
 // __off the original contract's rates rather than off today's.__
-// மாற்றம்_ஆக்கு(மாற்றக்_குறி, கூடுதல்_மதிப்பு, கூடுதல்_தனி_மதிப்பு, ஏற்கப்பட்டதா) — ஒப்பந்த மாற்றப் பதிவை உருவாக்கும்
-செயல் மாற்றம்_ஆக்கு(மாற்றக்_குறி, கூடுதல்_மதிப்பு, கூடுதல்_தனி_மதிப்பு,
-                     தனிப்_பொருட்களா, ஒப்புதல்_உண்டா) {
-    திரும்பு {"குறி": மாற்றக்_குறி,
-              "கூடுதல்_மதிப்பு": வட்டமிடு(கூடுதல்_மதிப்பு, 2),
-              "கூடுதல்_தனி_மதிப்பு": வட்டமிடு(கூடுதல்_தனி_மதிப்பு, 2),
-              "தனிப்_பொருட்களா": தனிப்_பொருட்களா,
-              "ஒப்புதல்_உண்டா": ஒப்புதல்_உண்டா};
+// __mARRam_Akku(மாற்றக்_குறி, கூடுதல்_மதிப்பு, கூடுதல்_தனி_மதிப்பு, ஏற்கப்பட்டதா) — ஒப்பந்த மாற்றப் பதிவை உருவாக்கும்__
+செயல் mARRam_Akku(mARRak_kuRi, kUtuqal_maqippu, kUtuqal_qaZi_maqippu,
+                     qaZip_porutkaLA, oppuqal_uNtA) {
+    திரும்பு {"kuRi": mARRak_kuRi,
+              "kUtuqal_maqippu": வட்டமிடு(kUtuqal_maqippu, 2),
+              "kUtuqal_qaZi_maqippu": வட்டமிடு(kUtuqal_qaZi_maqippu, 2),
+              "qaZip_porutkaLA": qaZip_porutkaLA,
+              "oppuqal_uNtA": oppuqal_uNtA};
 }
 
-// மாற்றம்_ஏற்கப்பட்டதா(ஒரு_மாற்றம்)
+// __mARRam_ERkappattaqA(ஒரு_மாற்றம்)__
 //
 // __A modification exists for accounting only when the parties have **approved**__
 // __it — in writing, orally or by customary practice. Until then the work may be__
@@ -67,16 +67,16 @@
 // __and treating an unapproved variation as an approved modification is the way__
 // __a contractor recognises revenue for work the customer has not agreed to pay__
 // __for.__
-// மாற்றம்_ஏற்கப்பட்டதா(ஒரு_மாற்றம்) — இம்மாற்றம் இரு தரப்பாலும் ஏற்கப்பட்டதா
-செயல் மாற்றம்_ஏற்கப்பட்டதா(ஒரு_மாற்றம்) {
-    திரும்பு ஒரு_மாற்றம்["ஒப்புதல்_உண்டா"];
+// __mARRam_ERkappattaqA(ஒரு_மாற்றம்) — இம்மாற்றம் இரு தரப்பாலும் ஏற்கப்பட்டதா__
+செயல் mARRam_ERkappattaqA(oru_mARRam) {
+    திரும்பு oru_mARRam["oppuqal_uNtA"];
 }
 
 // =========================================================================
 // __எந்த வகை — which of the three__
 // =========================================================================
 //
-// தனி_ஒப்பந்தமா(ஒரு_மாற்றம்)
+// __qaZi_oppanqamA(ஒரு_மாற்றம்)__
 //
 // __Both conditions, and the second is the one that fails. The added goods must__
 // __be distinct, **and** the price must increase by their standalone selling__
@@ -85,14 +85,14 @@
 // __A variation priced at the original contract's rates when those rates are no__
 // __longer what the work would fetch is not at standalone selling price, and it__
 // __is not a separate contract however cleanly it could be invoiced separately.__
-// தனி_ஒப்பந்தமா(ஒரு_மாற்றம்) — இம்மாற்றத்தைத் தனி ஒப்பந்தமாகக் கொள்ள வேண்டுமா
-செயல் தனி_ஒப்பந்தமா(ஒரு_மாற்றம்) {
-    (இல்லை ஒரு_மாற்றம்["தனிப்_பொருட்களா"]) எனில் { திரும்பு பொய்; }
-    திரும்பு ஒரு_மாற்றம்["கூடுதல்_மதிப்பு"]
-             == ஒரு_மாற்றம்["கூடுதல்_தனி_மதிப்பு"];
+// __qaZi_oppanqamA(ஒரு_மாற்றம்) — இம்மாற்றத்தைத் தனி ஒப்பந்தமாகக் கொள்ள வேண்டுமா__
+செயல் qaZi_oppanqamA(oru_mARRam) {
+    (இல்லை oru_mARRam["qaZip_porutkaLA"]) எனில் { திரும்பு பொய்; }
+    திரும்பு oru_mARRam["kUtuqal_maqippu"]
+             == oru_mARRam["kUtuqal_qaZi_maqippu"];
 }
 
-// மாற்ற_வகை(ஒரு_மாற்றம், எஞ்சியவை_தனியா)
+// __mARRa_vakY(ஒரு_மாற்றம், எஞ்சியவை_தனியா)__
 //
 // __The decision, in the order the standard asks it.__
 //
@@ -103,24 +103,24 @@
 //
 // __Answers a தவறு for an unapproved modification rather than a kind, because__
 // __there is nothing to account for yet.__
-// மாற்ற_வகை(ஒரு_மாற்றம், எஞ்சியவை_தனியா) — மாற்றத்தை எவ்வாறு கணக்கிட வேண்டும்
-செயல் மாற்ற_வகை(ஒரு_மாற்றம், எஞ்சியவை_தனியா) {
-    (இல்லை மாற்றம்_ஏற்கப்பட்டதா(ஒரு_மாற்றம்)) எனில் {
+// __mARRa_vakY(ஒரு_மாற்றம், எஞ்சியவை_தனியா) — மாற்றத்தை எவ்வாறு கணக்கிட வேண்டும்__
+செயல் mARRa_vakY(oru_mARRam, eWciyavY_qaZiyA) {
+    (இல்லை mARRam_ERkappattaqA(oru_mARRam)) எனில் {
         திரும்பு தவறு("மாற்றம் ஒப்புக்கொள்ளப்படவில்லை  "
                        & "(the modification is not approved; unapproved work "
                        & "with an enforceable right is a claim, and a claim is "
                        & "variable consideration in the original contract)");
     }
-    (தனி_ஒப்பந்தமா(ஒரு_மாற்றம்)) எனில் { திரும்பு சரி("தனி_ஒப்பந்தம்"); }
-    (எஞ்சியவை_தனியா) எனில் { திரும்பு சரி("முடித்து_புதியது"); }
-    திரும்பு சரி("கூட்டுப்_பிடிப்பு");
+    (qaZi_oppanqamA(oru_mARRam)) எனில் { திரும்பு சரி("qaZi_oppanqam"); }
+    (eWciyavY_qaZiyA) எனில் { திரும்பு சரி("mutiqqu_puqiyaqu"); }
+    திரும்பு சரி("kUttup_pitippu");
 }
 
 // =========================================================================
 // __எதிர்நோக்கு — termination and a new contract__
 // =========================================================================
 //
-// எஞ்சிய_மதிப்பு(மூல_மதிப்பு, அங்கீகரித்த_வருவாய், கூடுதல்_மதிப்பு)
+// __eWciya_maqippu(மூல_மதிப்பு, அங்கீகரித்த_வருவாய், கூடுதல்_மதிப்பு)__
 //
 // __The consideration to spread over what is left: the unrecognised part of the__
 // __original transaction price, plus the modification.__
@@ -129,34 +129,34 @@
 // __as ended, so everything about it up to that date stands — which is what__
 // __makes this treatment prospective, and what makes it so much less disruptive__
 // __than the third one.__
-// எஞ்சிய_மதிப்பு(மூல_மதிப்பு, அங்கீகரித்த_வருவாய், கூடுதல்_மதிப்பு) — இன்னும் ஈட்டப்படாத மதிப்பு
-செயல் எஞ்சிய_மதிப்பு(மூல_மதிப்பு, அங்கீகரித்த_வருவாய், கூடுதல்_மதிப்பு) {
-    விடை = மூல_மதிப்பு - அங்கீகரித்த_வருவாய் + கூடுதல்_மதிப்பு;
-    (விடை < 0) எனில் { திரும்பு 0; }
-    திரும்பு வட்டமிடு(விடை, 2);
+// __eWciya_maqippu(மூல_மதிப்பு, அங்கீகரித்த_வருவாய், கூடுதல்_மதிப்பு) — இன்னும் ஈட்டப்படாத மதிப்பு__
+செயல் eWciya_maqippu(mUla_maqippu, awkIkariqqa_varuvAy, kUtuqal_maqippu) {
+    vitY = mUla_maqippu - awkIkariqqa_varuvAy + kUtuqal_maqippu;
+    (vitY < 0) எனில் { திரும்பு 0; }
+    திரும்பு வட்டமிடு(vitY, 2);
 }
 
-// எஞ்சிய_அலகு_மதிப்பு(எஞ்சிய_மொத்தம், எஞ்சிய_அலகுகள்)
+// __eWciya_alaku_maqippu(எஞ்சிய_மொத்தம், எஞ்சிய_அலகுகள்)__
 //
 // __The blended rate the rest of the contract is delivered at. It is neither the__
 // __original rate nor the modification's, which is the arithmetic consequence of__
 // __the treatment and the thing project managers find hardest to accept: after a__
 // __discounted variation, every remaining unit earns less than the contract said__
 // __it would, including the units that were never part of the variation.__
-// எஞ்சிய_அலகு_மதிப்பு(எஞ்சிய_மொத்தம், எஞ்சிய_அலகுகள்) — எஞ்சிய ஒரு அலகுக்கான மதிப்பு
-செயல் எஞ்சிய_அலகு_மதிப்பு(எஞ்சிய_மொத்தம், எஞ்சிய_அலகுகள்) {
-    (எஞ்சிய_அலகுகள் <= 0) எனில் {
+// __eWciya_alaku_maqippu(எஞ்சிய_மொத்தம், எஞ்சிய_அலகுகள்) — எஞ்சிய ஒரு அலகுக்கான மதிப்பு__
+செயல் eWciya_alaku_maqippu(eWciya_moqqam, eWciya_alakukaL) {
+    (eWciya_alakukaL <= 0) எனில் {
         திரும்பு தவறு("எஞ்சிய அலகுகள் இல்லை  "
                        & "(nothing remains to spread the consideration over)");
     }
-    திரும்பு சரி(வட்டமிடு(எஞ்சிய_மொத்தம் / எஞ்சிய_அலகுகள், 2));
+    திரும்பு சரி(வட்டமிடு(eWciya_moqqam / eWciya_alakukaL, 2));
 }
 
 // =========================================================================
 // __கூட்டுப் பிடிப்பு — the cumulative catch-up__
 // =========================================================================
 //
-// பிடிப்புத்_தொகை(புதிய_மொத்த_மதிப்பு, புதிய_முன்னேற்றம், அங்கீகரித்த_வருவாய்)
+// __pitippuq_qokY(புதிய_மொத்த_மதிப்பு, புதிய_முன்னேற்றம், அங்கீகரித்த_வருவாய்)__
 //
 // __Remeasure the whole contract at the new price and the new progress, and take__
 // __the difference now.__
@@ -167,30 +167,30 @@
 // __revenue to date falls with it. A variation order can therefore *reduce* this__
 // __period's revenue while increasing the contract's value, and both facts are__
 // __true at once.__
-// பிடிப்புத்_தொகை(புதிய_மொத்த_மதிப்பு, புதிய_முன்னேற்றம், அங்கீகரித்த_வருவாய்) — மாற்றத்தால் உடனே சரிசெய்ய வேண்டிய தொகை
-செயல் பிடிப்புத்_தொகை(புதிய_மொத்த_மதிப்பு, புதிய_முன்னேற்றம்,
-                       அங்கீகரித்த_வருவாய்) {
-    பயன்படும்_முன்னேற்றம் = புதிய_முன்னேற்றம்;
-    (பயன்படும்_முன்னேற்றம் < 0) எனில் { பயன்படும்_முன்னேற்றம் = 0; }
-    (பயன்படும்_முன்னேற்றம் > 1) எனில் { பயன்படும்_முன்னேற்றம் = 1; }
+// __pitippuq_qokY(புதிய_மொத்த_மதிப்பு, புதிய_முன்னேற்றம், அங்கீகரித்த_வருவாய்) — மாற்றத்தால் உடனே சரிசெய்ய வேண்டிய தொகை__
+செயல் pitippuq_qokY(puqiya_moqqa_maqippu, puqiya_muZZERRam,
+                       awkIkariqqa_varuvAy) {
+    payaZpatum_muZZERRam = puqiya_muZZERRam;
+    (payaZpatum_muZZERRam < 0) எனில் { payaZpatum_muZZERRam = 0; }
+    (payaZpatum_muZZERRam > 1) எனில் { payaZpatum_muZZERRam = 1; }
 
-    இதுவரை = வட்டமிடு(புதிய_மொத்த_மதிப்பு * பயன்படும்_முன்னேற்றம், 2);
-    திரும்பு {"இதுவரை_வருவாய்": இதுவரை,
-              "பிடிப்பு": வட்டமிடு(இதுவரை - அங்கீகரித்த_வருவாய், 2),
-              "முன்னேற்றம்": பயன்படும்_முன்னேற்றம்};
+    iquvarY = வட்டமிடு(puqiya_moqqa_maqippu * payaZpatum_muZZERRam, 2);
+    திரும்பு {"iquvarY_varuvAy": iquvarY,
+              "pitippu": வட்டமிடு(iquvarY - awkIkariqqa_varuvAy, 2),
+              "muZZERRam": payaZpatum_muZZERRam};
 }
 
 // =========================================================================
 // __மூன்று வழியும் — the same modification, three ways__
 // =========================================================================
 //
-// மூன்று_வழியும்(மூல_மதிப்பு, அங்கீகரித்த_வருவாய், ஒரு_மாற்றம்,
+// __mUZRu_vaziyum(மூல_மதிப்பு, அங்கீகரித்த_வருவாய், ஒரு_மாற்றம்,__
 //                 புதிய_முன்னேற்றம்)
 //
 // __What each treatment would recognise in the period of the modification, side__
 // __by side.__
 //
-// __**This is not a menu.** The treatment is decided by மாற்ற_வகை from facts__
+// __**This is not a menu.** The treatment is decided by mARRa_vakY from facts__
 // __about the goods, and the only reason to compute the other two is to see how__
 // __much turns on those facts. In the tests the same variation is worth nothing__
 // __now under two treatments and minus two thousand under the third, and a__
@@ -200,44 +200,44 @@
 // __A separate contract and a prospective modification both recognise **nothing__
 // __extra in the period of the change** — they differ in what happens to every__
 // __period after it.__
-// மூன்று_வழியும்(மூல_மதிப்பு, அங்கீகரித்த_வருவாய், ஒரு_மாற்றம்) — மூன்று கணக்கீட்டு வழிகளையும் ஒப்பிட்டுக் காட்டும்
-செயல் மூன்று_வழியும்(மூல_மதிப்பு, அங்கீகரித்த_வருவாய், ஒரு_மாற்றம்,
-                      புதிய_முன்னேற்றம்) {
-    புதிய_மொத்தம் = வட்டமிடு(மூல_மதிப்பு + ஒரு_மாற்றம்["கூடுதல்_மதிப்பு"], 2);
-    பிடிப்பு = பிடிப்புத்_தொகை(புதிய_மொத்தம், புதிய_முன்னேற்றம்,
-                                அங்கீகரித்த_வருவாய்);
+// __mUZRu_vaziyum(மூல_மதிப்பு, அங்கீகரித்த_வருவாய், ஒரு_மாற்றம்) — மூன்று கணக்கீட்டு வழிகளையும் ஒப்பிட்டுக் காட்டும்__
+செயல் mUZRu_vaziyum(mUla_maqippu, awkIkariqqa_varuvAy, oru_mARRam,
+                      puqiya_muZZERRam) {
+    puqiya_moqqam = வட்டமிடு(mUla_maqippu + oru_mARRam["kUtuqal_maqippu"], 2);
+    pitippu = pitippuq_qokY(puqiya_moqqam, puqiya_muZZERRam,
+                                awkIkariqqa_varuvAy);
 
-    திரும்பு {"தனி_ஒப்பந்தம்": {"இப்போதைய_வருவாய்": 0,
-                                 "எஞ்சிய_மதிப்பு":
-                                     வட்டமிடு(மூல_மதிப்பு - அங்கீகரித்த_வருவாய், 2),
-                                 "தனி_ஒப்பந்த_மதிப்பு":
-                                     ஒரு_மாற்றம்["கூடுதல்_மதிப்பு"]},
-              "முடித்து_புதியது": {"இப்போதைய_வருவாய்": 0,
-                                    "எஞ்சிய_மதிப்பு":
-                                        எஞ்சிய_மதிப்பு(மூல_மதிப்பு,
-                                                        அங்கீகரித்த_வருவாய்,
-                                                        ஒரு_மாற்றம்["கூடுதல்_மதிப்பு"])},
-              "கூட்டுப்_பிடிப்பு": {"இப்போதைய_வருவாய்": பிடிப்பு["பிடிப்பு"],
-                                     "இதுவரை_வருவாய்": பிடிப்பு["இதுவரை_வருவாய்"],
-                                     "முன்னேற்றம்": பிடிப்பு["முன்னேற்றம்"]}};
+    திரும்பு {"qaZi_oppanqam": {"ippOqYya_varuvAy": 0,
+                                 "eWciya_maqippu":
+                                     வட்டமிடு(mUla_maqippu - awkIkariqqa_varuvAy, 2),
+                                 "qaZi_oppanqa_maqippu":
+                                     oru_mARRam["kUtuqal_maqippu"]},
+              "mutiqqu_puqiyaqu": {"ippOqYya_varuvAy": 0,
+                                    "eWciya_maqippu":
+                                        eWciya_maqippu(mUla_maqippu,
+                                                        awkIkariqqa_varuvAy,
+                                                        oru_mARRam["kUtuqal_maqippu"])},
+              "kUttup_pitippu": {"ippOqYya_varuvAy": pitippu["pitippu"],
+                                     "iquvarY_varuvAy": pitippu["iquvarY_varuvAy"],
+                                     "muZZERRam": pitippu["muZZERRam"]}};
 }
 
-// மாற்றத்தைப்_பயன்படுத்து(மூல_மதிப்பு, அங்கீகரித்த_வருவாய், ஒரு_மாற்றம்,
+// __mARRaqqYp_payaZpatuqqu(மூல_மதிப்பு, அங்கீகரித்த_வருவாய், ஒரு_மாற்றம்,__
 //                          எஞ்சியவை_தனியா, புதிய_முன்னேற்றம்)
 //
 // __The decision and its consequence together: work out which treatment applies,__
 // __then report only that one. This is what a caller should use;__
 // __மூன்று_வழியும் is for understanding the choice, not for making it.__
-// மாற்றத்தைப்_பயன்படுத்து(மூல_மதிப்பு, அங்கீகரித்த_வருவாய், ஒரு_மாற்றம், எஞ்சியவை_தனியா) — மாற்றத்தை ஒப்பந்தத்தில் பயன்படுத்தும்
-செயல் மாற்றத்தைப்_பயன்படுத்து(மூல_மதிப்பு, அங்கீகரித்த_வருவாய், ஒரு_மாற்றம்,
-                                எஞ்சியவை_தனியா, புதிய_முன்னேற்றம்) {
-    வகை_விடை = மாற்ற_வகை(ஒரு_மாற்றம், எஞ்சியவை_தனியா);
-    (தவறா(வகை_விடை)) எனில் { திரும்பு வகை_விடை; }
+// __mARRaqqYp_payaZpatuqqu(மூல_மதிப்பு, அங்கீகரித்த_வருவாய், ஒரு_மாற்றம், எஞ்சியவை_தனியா) — மாற்றத்தை ஒப்பந்தத்தில் பயன்படுத்தும்__
+செயல் mARRaqqYp_payaZpatuqqu(mUla_maqippu, awkIkariqqa_varuvAy, oru_mARRam,
+                                eWciyavY_qaZiyA, puqiya_muZZERRam) {
+    vakY_vitY = mARRa_vakY(oru_mARRam, eWciyavY_qaZiyA);
+    (தவறா(vakY_vitY)) எனில் { திரும்பு vakY_vitY; }
 
-    வகைப்_பெயர் = மதிப்பு(வகை_விடை);
-    அனைத்தும் = மூன்று_வழியும்(மூல_மதிப்பு, அங்கீகரித்த_வருவாய், ஒரு_மாற்றம்,
-                                 புதிய_முன்னேற்றம்);
+    vakYp_peyar = மதிப்பு(vakY_vitY);
+    aZYqqum = mUZRu_vaziyum(mUla_maqippu, awkIkariqqa_varuvAy, oru_mARRam,
+                                 puqiya_muZZERRam);
 
-    திரும்பு சரி({"வகை": வகைப்_பெயர்,
-                  "விளைவு": அனைத்தும்[வகைப்_பெயர்]});
+    திரும்பு சரி({"vakY": vakYp_peyar,
+                  "viLYvu": aZYqqum[vakYp_peyar]});
 }

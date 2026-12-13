@@ -13,95 +13,95 @@
 // __dependency rather than an optimisation.__
 //
 // __The one distinction worth keeping: a key that is absent comes back as nil,__
-// __which is not the same as a key holding "". இருக்கிறதா asks the first__
-// __question; எடு answers with the value and lets nil mean absent.__
+// __which is not the same as a key holding "". irukkiRaqA asks the first__
+// __question; etu answers with the value and lets nil mean absent.__
 
 இறக்கு "../atippatY/poruL.qmz";
 
 // __--- keys -----------------------------------------------------------------__
 
 // __சேமி(சாவி, மதிப்புரு) — SET__
-// சேமி(சாவி, மதிப்புரு) — சாவிக்கு ஒரு மதிப்பைச் சேமிக்கும்
-செயல் சேமி(சாவி, மதிப்புரு) {
-    திரும்பு ரெடிஸ்_கட்டளை("SET", [சாவி, சொல்லாக்கு(மதிப்புரு)]);
+// __cEmi(சாவி, மதிப்புரு) — சாவிக்கு ஒரு மதிப்பைச் சேமிக்கும்__
+செயல் cEmi(cAvi, maqippuru) {
+    திரும்பு ரெடிஸ்_கட்டளை("SET", [cAvi, சொல்லாக்கு(maqippuru)]);
 }
 
 // __காலத்துடன்_சேமி(சாவி, மதிப்புரு, வினாடிகள்) — SET with an expiry__
-// காலத்துடன்_சேமி(சாவி, மதிப்புரு, வினாடிகள்) — சொன்ன வினாடிகளில் காலாவதியாகும்படிச் சேமிக்கும்
+// __kAlaqqutaZ_cEmi(சாவி, மதிப்புரு, வினாடிகள்) — சொன்ன வினாடிகளில் காலாவதியாகும்படிச் சேமிக்கும்__
 //
 // __What a cache is for: a value that stops being true after a while should stop__
 // __being served after a while, and saying so at write time is more reliable__
 // __than remembering to delete it.__
-செயல் காலத்துடன்_சேமி(சாவி, மதிப்புரு, வினாடிகள்) {
+செயல் kAlaqqutaZ_cEmi(cAvi, maqippuru, viZAtikaL) {
     திரும்பு ரெடிஸ்_கட்டளை("SET",
-        [சாவி, சொல்லாக்கு(மதிப்புரு), "EX", சொல்லாக்கு(வினாடிகள்)]);
+        [cAvi, சொல்லாக்கு(maqippuru), "EX", சொல்லாக்கு(viZAtikaL)]);
 }
 
 // __எடு(சாவி) — GET. A key that is not there answers சரி(nil), not a தவறு:__
-// எடு(சாவி) — சாவியின் மதிப்பை எடுக்கும்; சாவி இல்லாதது தவறு அல்ல, இன்மை
+// __etu(சாவி) — சாவியின் மதிப்பை எடுக்கும்; சாவி இல்லாதது தவறு அல்ல, இன்மை__
 // __a miss is the ordinary outcome of a cache read.__
-செயல் எடு(சாவி) {
-    திரும்பு ரெடிஸ்_கட்டளை("GET", [சாவி]);
+செயல் etu(cAvi) {
+    திரும்பு ரெடிஸ்_கட்டளை("GET", [cAvi]);
 }
 
 // __இருக்கிறதா(சாவி) — is the key there at all?__
-// இருக்கிறதா(சாவி) — இந்தச் சாவி இருக்கிறதா என்று பார்க்கும்
-செயல் இருக்கிறதா(சாவி) {
-    விளைவு = ரெடிஸ்_கட்டளை("EXISTS", [சாவி]);
-    (தவறா(விளைவு)) எனில் { திரும்பு விளைவு; }
-    திரும்பு சரி(மதிப்பு(விளைவு) > 0);
+// __irukkiRaqA(சாவி) — இந்தச் சாவி irukkiRaqA என்று பார்க்கும்__
+செயல் irukkiRaqA(cAvi) {
+    viLYvu = ரெடிஸ்_கட்டளை("EXISTS", [cAvi]);
+    (தவறா(viLYvu)) எனில் { திரும்பு viLYvu; }
+    திரும்பு சரி(மதிப்பு(viLYvu) > 0);
 }
 
 // __நீக்கு(சாவி) — DEL. Answers how many keys went.__
-// நீக்கு(சாவி) — சாவியை நீக்கும்; எத்தனை நீங்கின என்று சொல்லும்
-செயல் நீக்கு(சாவி) {
-    திரும்பு ரெடிஸ்_கட்டளை("DEL", [சாவி]);
+// __nIkku(சாவி) — சாவியை நீக்கும்; எத்தனை நீங்கின என்று சொல்லும்__
+செயல் nIkku(cAvi) {
+    திரும்பு ரெடிஸ்_கட்டளை("DEL", [cAvi]);
 }
 
 // __ஒன்று_கூட்டு(சாவி) — INCR, and the new value comes back a number__
-// ஒன்று_கூட்டு(சாவி) — மதிப்பை ஒன்று கூட்டி, புதிய மதிப்பை எண்ணாகத் தரும்
+// __oZRu_kUttu(சாவி) — மதிப்பை ஒன்று கூட்டி, புதிய மதிப்பை எண்ணாகத் தரும்__
 //
 // __Atomic at the server, which is the point: two requests counting the same__
 // __thing do not need a lock between them.__
-செயல் ஒன்று_கூட்டு(சாவி) {
-    திரும்பு ரெடிஸ்_கட்டளை("INCR", [சாவி]);
+செயல் oZRu_kUttu(cAvi) {
+    திரும்பு ரெடிஸ்_கட்டளை("INCR", [cAvi]);
 }
 
 // __--- lists ----------------------------------------------------------------__
 
 // __முன்_சேர்(சாவி, மதிப்புரு) — LPUSH, for a queue__
-// முன்_சேர்(சாவி, மதிப்புரு) — பட்டியலின் முன்னே சேர்க்கும்; வரிசைக்கு உதவும்
-செயல் முன்_சேர்(சாவி, மதிப்புரு) {
-    திரும்பு ரெடிஸ்_கட்டளை("LPUSH", [சாவி, சொல்லாக்கு(மதிப்புரு)]);
+// __muZ_cEr(சாவி, மதிப்புரு) — பட்டியலின் முன்னே சேர்க்கும்; வரிசைக்கு உதவும்__
+செயல் muZ_cEr(cAvi, maqippuru) {
+    திரும்பு ரெடிஸ்_கட்டளை("LPUSH", [cAvi, சொல்லாக்கு(maqippuru)]);
 }
 
 // __வரிசைப்_பகுதி(சாவி, தொடக்கம், முடிவு) — LRANGE. -1 as the end means to the end.__
-// வரிசைப்_பகுதி(சாவி, தொடக்கம், முடிவு) — பட்டியலின் ஒரு பகுதி; முடிவாக ஒன்று குறை என்றால் இறுதி வரை
-செயல் வரிசைப்_பகுதி(சாவி, தொடக்கம், முடிவு) {
+// __varicYp_pakuqi(சாவி, தொடக்கம், முடிவு) — பட்டியலின் ஒரு பகுதி; முடிவாக ஒன்று குறை என்றால் இறுதி வரை__
+செயல் varicYp_pakuqi(cAvi, qotakkam, mutivu) {
     திரும்பு ரெடிஸ்_கட்டளை("LRANGE",
-        [சாவி, சொல்லாக்கு(தொடக்கம்), சொல்லாக்கு(முடிவு)]);
+        [cAvi, சொல்லாக்கு(qotakkam), சொல்லாக்கு(mutivu)]);
 }
 
 // __--- the cache pattern ----------------------------------------------------__
 
 // __உயிர்ப்பா() — PING, to see whether it is there at all__
-// உயிர்ப்பா() — சேவை உயிரோடு இருக்கிறதா என்று பார்க்கும்
-செயல் உயிர்ப்பா() {
+// __uyirppA() — சேவை உயிரோடு irukkiRaqA என்று பார்க்கும்__
+செயல் uyirppA() {
     திரும்பு ரெடிஸ்_கட்டளை("PING", []);
 }
 
-// இல்லையெனில்_இயல்பு(சாவி, மாற்று_மதிப்பு)
+// __illYyeZil_iyalpu(சாவி, மாற்று_மதிப்பு)__
 //
 // __The value, or a fallback — for a miss, for a nil, and for the cache being__
 // __unreachable. All three are the same thing to a caller: no cached answer, so__
-// __compute it. Distinguishing them is possible with எடு and worth doing when__
+// __compute it. Distinguishing them is possible with etu and worth doing when__
 // __the cache is load-bearing, and this is for when it is not.__
-// இல்லையெனில்_இயல்பு(சாவி, மாற்று_மதிப்பு) — சாவி இல்லையெனில் மாற்று மதிப்பைத் தரும்
-செயல் இல்லையெனில்_இயல்பு(சாவி, மாற்று_மதிப்பு) {
-    விளைவு = எடு(சாவி);
-    (தவறா(விளைவு)) எனில் { திரும்பு மாற்று_மதிப்பு; }
+// __illYyeZil_iyalpu(சாவி, மாற்று_மதிப்பு) — சாவி இல்லையெனில் மாற்று மதிப்பைத் தரும்__
+செயல் illYyeZil_iyalpu(cAvi, mARRu_maqippu) {
+    viLYvu = etu(cAvi);
+    (தவறா(viLYvu)) எனில் { திரும்பு mARRu_maqippu; }
 
-    கிடைத்தது = மதிப்பு(விளைவு);
-    (வகை(கிடைத்தது) == "nil") எனில் { திரும்பு மாற்று_மதிப்பு; }
-    திரும்பு கிடைத்தது;
+    kitYqqaqu = மதிப்பு(viLYvu);
+    (வகை(kitYqqaqu) == "nil") எனில் { திரும்பு mARRu_maqippu; }
+    திரும்பு kitYqqaqu;
 }

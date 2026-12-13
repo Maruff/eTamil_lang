@@ -17,14 +17,14 @@
 இறக்கு "../urYyAkkam.qmz";
 இறக்கு "../utpoqippu.qmz";
 
-ஆவணங்கள் = [ஆவணம்_ஆக்கு("vari.md", தேடல்_பதங்கள்("income tax slab rates")),
-              ஆவணம்_ஆக்கு("paNam.md", தேடல்_பதங்கள்("money paise rupees format")),
-              ஆவணம்_ஆக்கு("vatti.md", தேடல்_பதங்கள்("simple and compound interest"))];
+AvaNawkaL = [AvaNam_Akku("vari.md", qEtal_paqawkaL("income tax slab rates")),
+              AvaNam_Akku("paNam.md", qEtal_paqawkaL("money paise rupees format")),
+              AvaNam_Akku("vatti.md", qEtal_paqawkaL("simple and compound interest"))];
 
 // __Built once and searched many times. The document frequencies and the__
 // __average length do not change between queries, and recomputing them per__
 // __query is the whole cost of a naive implementation.__
 // ஒரு முறை கட்டி, பல முறை தேடப்படுகிறது
-குறியீட்டு = குறியீட்டு_ஆக்கு(ஆவணங்கள்);
-அச்சு குறியீட்டு["மொத்த_ஆவணங்கள்"];
-அச்சு குறியீட்டு["சராசரி_நீளம்"];
+kuRiyIttu = kuRiyIttu_Akku(AvaNawkaL);
+அச்சு kuRiyIttu["moqqa_AvaNawkaL"];
+அச்சு kuRiyIttu["carAcari_nILam"];

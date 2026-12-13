@@ -14,9 +14,9 @@
 // __useful on their own, and are still one obligation because the contract is__
 // __for a working lift.__
 // இரண்டு சோதனைகளும் தேற வேண்டும்
-அச்சு தனிக்_கடமையா(மெய், மெய்);
-அச்சு தனிக்_கடமையா(மெய், பொய்);
-அச்சு தனிக்_கடமையா(பொய், மெய்);
+அச்சு qaZik_katamYyA(மெய், மெய்);
+அச்சு qaZik_katamYyA(மெய், பொய்);
+அச்சு qaZik_katamYyA(பொய், மெய்);
 
 // __Getting this wrong splits a contract into pieces and recognises revenue__
 // __on a delivery that has not produced anything the customer can use.__

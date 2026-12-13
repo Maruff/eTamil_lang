@@ -20,7 +20,7 @@
 இறக்கு "aZuppu_varicY.qmz";
 இறக்கு "ajUr.qmz";
 
-ஓட்டம் = சோதனை_தொடக்கம்("ஒருங்கிணைப்பு — Azure DevOps integration");
+Ottam = cOqaZY_qotakkam("ஒருங்கிணைப்பு — Azure DevOps integration");
 
 // =========================================================================
 // __வரைபடம் — states, priorities, types, progress__
@@ -28,167 +28,167 @@
 //
 // __A made-up process that renamed every state, so only the categories help.__
 
-விசித்திர_நிலைகள் = [{"name": "Idea", "category": "Proposed"},
+viciqqira_nilYkaL = [{"name": "Idea", "category": "Proposed"},
                      {"name": "Doing", "category": "InProgress"},
                      {"name": "Ready for UAT", "category": "InProgress"},
                      {"name": "Shipped", "category": "Completed"}];
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(வெளி_நிலை("நடப்பில்", விசித்திர_நிலைகள்)), "Doing", "a candidate name wins");
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(வெளி_நிலை("தீர்ந்தது", விசித்திர_நிலைகள்)), "Ready for UAT", "including a Ready state");
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(வெளி_நிலை("மூடியது", விசித்திர_நிலைகள்)), "Shipped", "else the category decides");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(வெளி_நிலை("கைவிட்டது", விசித்திர_நிலைகள்)),
+Ottam = camam(Ottam, மதிப்பு(veLi_nilY("நடப்பில்", viciqqira_nilYkaL)), "Doing", "a candidate name wins");
+Ottam = camam(Ottam, மதிப்பு(veLi_nilY("தீர்ந்தது", viciqqira_nilYkaL)), "Ready for UAT", "including a Ready state");
+Ottam = camam(Ottam, மதிப்பு(veLi_nilY("mUtiyaqu", viciqqira_nilYkaL)), "Shipped", "else the category decides");
+Ottam = uRuqicey(Ottam, தவறா(veLi_nilY("கைவிட்டது", viciqqira_nilYkaL)),
                   "a type with no Removed state cannot represent cancelled");
 
-ஓட்டம் = சமம்(ஓட்டம், உள்_நிலை("Ready for UAT", "InProgress"), "தீர்ந்தது", "a Ready state is resolved");
-ஓட்டம் = சமம்(ஓட்டம், உள்_நிலை("Shipped", "Completed"), "மூடியது", "Completed is closed");
-ஓட்டம் = சமம்(ஓட்டம், உள்_நிலை("Parked", "Mystery"), "நடப்பில்", "anything unknown is in progress");
-ஓட்டம் = சமம்(ஓட்டம், உள்_நிலை("Ready", "Proposed"), "செய்யவேண்டியது",
+Ottam = camam(Ottam, uL_nilY("Ready for UAT", "InProgress"), "தீர்ந்தது", "a Ready state is resolved");
+Ottam = camam(Ottam, uL_nilY("Shipped", "Completed"), "mUtiyaqu", "Completed is closed");
+Ottam = camam(Ottam, uL_nilY("Parked", "Mystery"), "நடப்பில்", "anything unknown is in progress");
+Ottam = camam(Ottam, uL_nilY("Ready", "Proposed"), "செய்யவேண்டியது",
               "a backlog state called Ready is still to do");
 
-ஓட்டம் = சமம்(ஓட்டம், முன்னுரிமை_எண்("மிக_உயர்"), 1, "critical is priority 1");
-ஓட்டம் = சமம்(ஓட்டம், முன்னுரிமை_எண்(""), 3, "unset is 3, not 1");
-ஓட்டம் = சமம்(ஓட்டம், எண்ணிலிருந்து_முன்னுரிமை(4), "குறைவு", "4 comes back as low");
+Ottam = camam(Ottam, muZZurimY_eN("மிக_உயர்"), 1, "critical is priority 1");
+Ottam = camam(Ottam, muZZurimY_eN(""), 3, "unset is 3, not 1");
+Ottam = camam(Ottam, eNNilirunqu_muZZurimY(4), "kuRYvu", "4 comes back as low");
 
-விதிகள் = [வகை_விதி_ஆக்கு("", "", "Task", 100), வகை_விதி_ஆக்கு("பணி_வகை", "மைல்கல்", "Feature", 10)];
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(பணியுருப்படி_வகை(விதிகள், {பணி_வகை: "மைல்கல்"})), "Feature",
+viqikaL = [vakY_viqi_Akku("", "", "Task", 100), vakY_viqi_Akku("paNi_vakY", "mYlkal", "Feature", 10)];
+Ottam = camam(Ottam, மதிப்பு(paNiyuruppati_vakY(viqikaL, {paNi_vakY: "mYlkal"})), "Feature",
               "the specific rule is tried before the default");
-ஓட்டம் = சமம்(ஓட்டம், மதிப்பு(பணியுருப்படி_வகை(விதிகள், {பணி_வகை: "பணி"})), "Task", "and the default catches the rest");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(பணியுருப்படி_வகை([விதிகள்[1]], {})), "with no default, no match is refused");
+Ottam = camam(Ottam, மதிப்பு(paNiyuruppati_vakY(viqikaL, {paNi_vakY: "paNi"})), "Task", "and the default catches the rest");
+Ottam = uRuqicey(Ottam, தவறா(paNiyuruppati_vakY([viqikaL[1]], {})), "with no default, no match is refused");
 
-ஓட்டம் = சமம்(ஓட்டம், மணியிலிருந்து_நிறைவு(6, 2), 75, "6 of 8 hours is 75%");
-ஓட்டம் = சமம்(ஓட்டம், மணியிலிருந்து_நிறைவு(0, 0), இன்மை, "no hours at all is no figure");
-ஓட்டம் = சமம்(ஓட்டம், மணியிலிருந்து_நிறைவு(6, இன்மை), இன்மை, "a blank remainder is no figure, not 100%");
-ஓட்டம் = சமம்(ஓட்டம், மணியிலிருந்து_நிறைவு(இன்மை, 8), 0, "a blank completed beside a remainder is 0");
+Ottam = camam(Ottam, maNiyilirunqu_niRYvu(6, 2), 75, "6 of 8 hours is 75%");
+Ottam = camam(Ottam, maNiyilirunqu_niRYvu(0, 0), இன்மை, "no hours at all is no figure");
+Ottam = camam(Ottam, maNiyilirunqu_niRYvu(6, இன்மை), இன்மை, "a blank remainder is no figure, not 100%");
+Ottam = camam(Ottam, maNiyilirunqu_niRYvu(இன்மை, 8), 0, "a blank completed beside a remainder is 0");
 
 // =========================================================================
 // __புல உரிமை — who owns what__
 // =========================================================================
 
-உரிமைகள் = இயல்பு_உரிமைகள்();
-பிரித்தது = வரவைப்_பிரி(உரிமைகள், {"தலைப்பு": "renamed", நிறைவு: 40, நடப்பு_நிலை: "நடப்பில்", புதியது: 1});
-ஓட்டம் = சமம்(ஓட்டம், பிரித்தது.ஏற்பவை.நிறைவு, 40, "their progress is accepted");
-ஓட்டம் = சமம்(ஓட்டம், பிரித்தது.ஏற்பவை.நடப்பு_நிலை, "நடப்பில்", "so is the shared status");
-ஓட்டம் = சமம்(ஓட்டம், நீளம்(பிரித்தது.மறுப்பவை), 2, "our title and an unknown field are refused");
-அனுப்ப = அனுப்பவேண்டியவை(உரிமைகள், {"தலைப்பு": "x", நிறைவு: 40, நடப்பு_நிலை: "நடப்பில்"});
-ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை புலம்_உள்ளதா(அனுப்ப, "நிறைவு"), "their field is never sent back");
-ஓட்டம் = சமம்(ஓட்டம், உரிமையாளர்(உரிமைகள், "பொருத்தமில்லாதது"), "யாருமில்லை", "an unlisted field belongs to nobody");
+urimYkaL = iyalpu_urimYkaL();
+piriqqaqu = varavYp_piri(urimYkaL, {"qalYppu": "renamed", niRYvu: 40, natappu_nilY: "நடப்பில்", puqiyaqu: 1});
+Ottam = camam(Ottam, piriqqaqu.ERpavY.niRYvu, 40, "their progress is accepted");
+Ottam = camam(Ottam, piriqqaqu.ERpavY.natappu_nilY, "நடப்பில்", "so is the shared status");
+Ottam = camam(Ottam, நீளம்(piriqqaqu.maRuppavY), 2, "our title and an unknown field are refused");
+aZuppa = aZuppavENtiyavY(urimYkaL, {"qalYppu": "x", niRYvu: 40, natappu_nilY: "நடப்பில்"});
+Ottam = uRuqicey(Ottam, இல்லை புலம்_உள்ளதா(aZuppa, "niRYvu"), "their field is never sent back");
+Ottam = camam(Ottam, urimYyALar(urimYkaL, "பொருத்தமில்லாதது"), "யாருமில்லை", "an unlisted field belongs to nobody");
 
 // =========================================================================
 // __மீட்சி and the outbox__
 // =========================================================================
 
-ஓட்டம் = உறுதிசெய்(ஓட்டம், மீள்_முயலத்தக்கதா(503), "503 is worth retrying");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், மீள்_முயலத்தக்கதா(0), "so is no response at all");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை மீள்_முயலத்தக்கதா(400), "400 is not");
-ஓட்டம் = சமம்(ஓட்டம், காத்திருப்பு_நொடிகள்(3, 1, 0), 8, "the third retry waits 8 seconds");
-ஓட்டம் = சமம்(ஓட்டம், காத்திருப்பு_நொடிகள்(12, 1, 0), 300, "capped at five minutes");
-ஓட்டம் = சமம்(ஓட்டம், காத்திருப்பு_நொடிகள்(3, 9, 0), 10, "jitter is held to 1.3");
-ஓட்டம் = சமம்(ஓட்டம், காத்திருப்பு_நொடிகள்(3, 1, 45), 45, "Retry-After wins");
-ஓட்டம் = சமம்(ஓட்டம், காத்திருப்பு_நொடிகள்(20, 1.3, 0), 300, "the cap holds after jitter");
-ஓட்டம் = சமம்(ஓட்டம், காத்திருப்பு_நொடிகள்(2, 1, 3600), 3600, "and Retry-After is not capped");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், கைவிடலாமா(8), "eight attempts is the last");
+Ottam = uRuqicey(Ottam, mIL_muyalaqqakkaqA(503), "503 is worth retrying");
+Ottam = uRuqicey(Ottam, mIL_muyalaqqakkaqA(0), "so is no response at all");
+Ottam = uRuqicey(Ottam, இல்லை mIL_muyalaqqakkaqA(400), "400 is not");
+Ottam = camam(Ottam, kAqqiruppu_notikaL(3, 1, 0), 8, "the third retry waits 8 seconds");
+Ottam = camam(Ottam, kAqqiruppu_notikaL(12, 1, 0), 300, "capped at five minutes");
+Ottam = camam(Ottam, kAqqiruppu_notikaL(3, 9, 0), 10, "jitter is held to 1.3");
+Ottam = camam(Ottam, kAqqiruppu_notikaL(3, 1, 45), 45, "Retry-After wins");
+Ottam = camam(Ottam, kAqqiruppu_notikaL(20, 1.3, 0), 300, "the cap holds after jitter");
+Ottam = camam(Ottam, kAqqiruppu_notikaL(2, 1, 3600), 3600, "and Retry-After is not capped");
+Ottam = uRuqicey(Ottam, kYvitalAmA(8), "eight attempts is the last");
 
-முதல்_உருப்படி = அனுப்பு_உருப்படி_ஆக்கு("T1", "பணி", "உருவாக்கு", 1, "k1");
-மைல்_உருப்படி = அனுப்பு_உருப்படி_ஆக்கு("M1", "மைல்கல்", "உருவாக்கு", 0, "k2");
-தோற்றது = தோல்வியைப்_பதி(முதல்_உருப்படி, 503, "busy", 1000, 1, 0);
-ஓட்டம் = சமம்(ஓட்டம், தோற்றது.அடுத்த_முயற்சி, 1002, "one failed attempt waits 2 seconds");
-ஓட்டம் = சமம்(ஓட்டம், தோல்வியைப்_பதி(முதல்_உருப்படி, 400, "bad", 1000, 1, 0).நடப்பு_நிலை, "தேங்கியது",
+muqal_uruppati = aZuppu_uruppati_Akku("T1", "paNi", "உருவாக்கு", 1, "k1");
+mYl_uruppati = aZuppu_uruppati_Akku("M1", "mYlkal", "உருவாக்கு", 0, "k2");
+qORRaqu = qOlviyYp_paqi(muqal_uruppati, 503, "busy", 1000, 1, 0);
+Ottam = camam(Ottam, qORRaqu.atuqqa_muyaRci, 1002, "one failed attempt waits 2 seconds");
+Ottam = camam(Ottam, qOlviyYp_paqi(muqal_uruppati, 400, "bad", 1000, 1, 0).natappu_nilY, "தேங்கியது",
               "a permanent failure is parked at once");
-தயார் = அனுப்பத்_தயாரானவை([முதல்_உருப்படி, மைல்_உருப்படி], 0);
-ஓட்டம் = சமம்(ஓட்டம், தயார்[0].பொருள்_குறி, "M1", "the milestone goes before the task under it");
-ஓட்டம் = சமம்(ஓட்டம், நீளம்(அனுப்பத்_தயாரானவை([தோற்றது], 1001)), 0, "a row waiting out its backoff is not ready");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், வரிசையில்_உள்ளதா([முதல்_உருப்படி], "k1"), "a waiting job is already queued");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை வரிசையில்_உள்ளதா([அனுப்பியதாகப்_பதி(முதல்_உருப்படி)], "k1"),
+qayAr = aZuppaq_qayArAZavY([muqal_uruppati, mYl_uruppati], 0);
+Ottam = camam(Ottam, qayAr[0].poruL_kuRi, "M1", "the milestone goes before the task under it");
+Ottam = camam(Ottam, நீளம்(aZuppaq_qayArAZavY([qORRaqu], 1001)), 0, "a row waiting out its backoff is not ready");
+Ottam = uRuqicey(Ottam, varicYyil_uLLaqA([muqal_uruppati], "k1"), "a waiting job is already queued");
+Ottam = uRuqicey(Ottam, இல்லை varicYyil_uLLaqA([aZuppiyaqAkap_paqi(muqal_uruppati)], "k1"),
                   "a sent one is history");
 
 // =========================================================================
 // __கைரேகை, ஒட்டு, வினா__
 // =========================================================================
 
-ஓட்டம் = சமம்(ஓட்டம், கைரேகை({அ: 1, ஆ: [5.0]}, "k"), கைரேகை({ஆ: [5], அ: 1}, "k"),
+Ottam = camam(Ottam, kYrEkY({a: 1, A: [5.0]}, "k"), kYrEkY({A: [5], a: 1}, "k"),
               "key order and trailing zeros do not change a fingerprint");
-ஓட்டம் = வேறுபடு(ஓட்டம், கைரேகை({அ: 1}, "k"), கைரேகை({அ: 2}, "k"), "a value does");
-ஓட்டம் = வேறுபடு(ஓட்டம், கைரேகை({அ: 1}, "k"), கைரேகை({அ: 1}, "j"), "and so does the key");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை கைரேகை_ஒன்றா("ab", "abc"), "fingerprints of different length differ");
-ஓட்டம் = சமம்(ஓட்டம், ஒருமுறைக்_குறி("c", "பணி", "திருத்து", {அ: 1}, "k"),
-              ஒருமுறைக்_குறி("c", "பணி", "திருத்து", {அ: 1}, "k"), "the same job has the same key");
+Ottam = vERupatu(Ottam, kYrEkY({a: 1}, "k"), kYrEkY({a: 2}, "k"), "a value does");
+Ottam = vERupatu(Ottam, kYrEkY({a: 1}, "k"), kYrEkY({a: 1}, "j"), "and so does the key");
+Ottam = uRuqicey(Ottam, இல்லை kYrEkY_oZRA("ab", "abc"), "fingerprints of different length differ");
+Ottam = camam(Ottam, orumuRYk_kuRi("c", "paNi", "திருத்து", {a: 1}, "k"),
+              orumuRYk_kuRi("c", "paNi", "திருத்து", {a: 1}, "k"), "the same job has the same key");
 
-ஓட்டம் = சமம்(ஓட்டம், குறிச்சொற்களை_இணை("WBS:1.2; team-x ;Phase:2", ["WBS:1.3"], ["WBS:", "Phase:"]),
+Ottam = camam(Ottam, kuRiccoRkaLY_iNY("WBS:1.2; team-x ;Phase:2", ["WBS:1.3"], ["WBS:", "Phase:"]),
               "team-x; WBS:1.3", "our tags are replaced and the team's kept");
-ஓட்டம் = சமம்(ஓட்டம், குறிச்சொற்களை_இணை("", ["Beak:on"], ["Beak:"]), "Beak:on", "an empty tag field");
+Ottam = camam(Ottam, kuRiccoRkaLY_iNY("", ["Beak:on"], ["Beak:"]), "Beak:on", "an empty tag field");
 
-ஒட்டுகள் = பணி_ஒட்டுகள்({"தலைப்பு": "Build API", விவரம்: "", மதிப்பீட்டு_மணி: 16},
-                        {"தலைப்பு": "System.Title", "விவரம்": "System.Description",
-                         "இறுதி_நாள்": "Microsoft.VSTS.Scheduling.DueDate"}, 7);
-ஓட்டம் = சமம்(ஓட்டம், ஒட்டுகள்[0]["op"], "test", "an update starts with the revision test");
-ஓட்டம் = சமம்(ஓட்டம், நீளம்(ஒட்டுகள்), 3, "a missing due date is left out, not cleared");
-ஓட்டம் = சமம்(ஓட்டம், ஒட்டுகள்[1]["value"], "Build API", "a blank description is sent as the title");
-ஓட்டம் = சமம்(ஓட்டம், பெற்றோர்_ஒட்டு("u")["value"]["rel"], "System.LinkTypes.Hierarchy-Reverse",
+ottukaL = paNi_ottukaL({"qalYppu": "Build API", vivaram: "", maqippIttu_maNi: 16},
+                        {"qalYppu": "System.Title", "vivaram": "System.Description",
+                         "iRuqi_nAL": "Microsoft.VSTS.Scheduling.DueDate"}, 7);
+Ottam = camam(Ottam, ottukaL[0]["op"], "test", "an update starts with the revision test");
+Ottam = camam(Ottam, நீளம்(ottukaL), 3, "a missing due date is left out, not cleared");
+Ottam = camam(Ottam, ottukaL[1]["value"], "Build API", "a blank description is sent as the title");
+Ottam = camam(Ottam, peRROr_ottu("u")["value"]["rel"], "System.LinkTypes.Hierarchy-Reverse",
               "the parent link type");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், சரியா(ஒட்டுகள்_சரியா(ஒட்டுகள்)), "a patch built by the helpers passes the check");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(ஒட்டுகள்_சரியா([புல_ஒட்டு("Remaining Work", 4)])),
+Ottam = uRuqicey(Ottam, சரியா(ottukaL_cariyA(ottukaL)), "a patch built by the helpers passes the check");
+Ottam = uRuqicey(Ottam, தவறா(ottukaL_cariyA([pula_ottu("Remaining Work", 4)])),
                   "a display name is refused");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(ஒட்டுகள்_சரியா([ஒட்டுச்_செயல்("put", "/rev", 1)])),
+Ottam = uRuqicey(Ottam, தவறா(ottukaL_cariyA([ottuc_ceyal("put", "/rev", 1)])),
                   "so is an op that is not JSON Patch");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(ஒட்டுகள்_சரியா([ஒட்டுச்_செயல்("add", "fields/System.Title", "x")])),
+Ottam = uRuqicey(Ottam, தவறா(ottukaL_cariyA([ottuc_ceyal("add", "fields/System.Title", "x")])),
                   "and a path without its leading slash");
 
-ஓட்டம் = சமம்(ஓட்டம், வினா_மேற்கோள்("O'Brien"), "'O''Brien'", "a quote inside a WIQL literal is doubled");
-ஓட்டம் = சமம்(ஓட்டம், தேடல்_தொடக்க_நாள்("", "2026-09-28"), "2026-08-29", "the first sweep looks back 30 days");
-ஓட்டம் = சமம்(ஓட்டம், தேடல்_தொடக்க_நாள்("2026-09-20", "2026-09-28"), "2026-09-19", "later ones overlap a day");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், கொண்டுள்ளதா(மாறியவை_வினா("P", "2026-09-19", "P\\A"), "UNDER 'P\\A'"),
+Ottam = camam(Ottam, viZA_mERkOL("O'Brien"), "'O''Brien'", "a quote inside a WIQL literal is doubled");
+Ottam = camam(Ottam, qEtal_qotakka_nAL("", "2026-09-28"), "2026-08-29", "the first sweep looks back 30 days");
+Ottam = camam(Ottam, qEtal_qotakka_nAL("2026-09-20", "2026-09-28"), "2026-09-19", "later ones overlap a day");
+Ottam = uRuqicey(Ottam, koNtuLLaqA(mARiyavY_viZA("P", "2026-09-19", "P\\A"), "UNDER 'P\\A'"),
                   "an area path narrows the sweep");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை கொண்டுள்ளதா(மாறியவை_வினா("P", "2026-09-19", ""), "UNDER"),
+Ottam = uRuqicey(Ottam, இல்லை koNtuLLaqA(mARiyavY_viZA("P", "2026-09-19", ""), "UNDER"),
                   "and no area path searches the project");
 
 // =========================================================================
 // __வரவு — echoes and hooks__
 // =========================================================================
 
-ஓட்டம் = சமம்(ஓட்டம், வரவு_முடிவு(5, 5, "a", "svc", "x", "y"), "எதிரொலி", "a revision we pushed is an echo");
-ஓட்டம் = சமம்(ஓட்டம், வரவு_முடிவு(6, 5, "svc", "svc", "x", "y"), "எதிரொலி", "so is a change by our identity");
-ஓட்டம் = சமம்(ஓட்டம், வரவு_முடிவு(6, 5, "a", "svc", "x", "x"), "மாற்றமில்லை", "same fingerprint, nothing new");
-ஓட்டம் = சமம்(ஓட்டம், வரவு_முடிவு(6, 5, "a", "svc", "x", "y"), "ஏற்கலாம்", "a real change is applied");
-ஓட்டம் = சமம்(ஓட்டம், வரவு_முடிவு(1, 0, "a", "", "x", ""), "ஏற்கலாம்", "never pushed, never applied: apply");
+Ottam = camam(Ottam, varavu_mutivu(5, 5, "a", "svc", "x", "y"), "எதிரொலி", "a revision we pushed is an echo");
+Ottam = camam(Ottam, varavu_mutivu(6, 5, "svc", "svc", "x", "y"), "எதிரொலி", "so is a change by our identity");
+Ottam = camam(Ottam, varavu_mutivu(6, 5, "a", "svc", "x", "x"), "மாற்றமில்லை", "same fingerprint, nothing new");
+Ottam = camam(Ottam, varavu_mutivu(6, 5, "a", "svc", "x", "y"), "ஏற்கலாம்", "a real change is applied");
+Ottam = camam(Ottam, varavu_mutivu(1, 0, "a", "", "x", ""), "ஏற்கலாம்", "never pushed, never applied: apply");
 
-ஓட்டம் = உறுதிசெய்(ஓட்டம், கொக்கிச்_சீட்டு_சரியா("tok", கைரேகை("tok", "k"), "k"), "the right hook token passes");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை கொக்கிச்_சீட்டு_சரியா("tok2", கைரேகை("tok", "k"), "k"), "a wrong one does not");
-மாற்றிய_கொக்கி = மதிப்பு(கொக்கி_நிகழ்வைப்_படி(
+Ottam = uRuqicey(Ottam, kokkic_cIttu_cariyA("tok", kYrEkY("tok", "k"), "k"), "the right hook token passes");
+Ottam = uRuqicey(Ottam, இல்லை kokkic_cIttu_cariyA("tok2", kYrEkY("tok", "k"), "k"), "a wrong one does not");
+mARRiya_kokki = மதிப்பு(kokki_nikazvYp_pati(
     "{\"id\": \"e1\", \"eventType\": \"workitem.updated\", \"resource\": {\"id\": 3, \"workItemId\": 42, \"rev\": 9}}"));
-ஓட்டம் = சமம்(ஓட்டம், மாற்றிய_கொக்கி.பணியுருப்படி_எண், 42, "an update hook names the item in workItemId");
-புதிய_கொக்கி = மதிப்பு(கொக்கி_நிகழ்வைப்_படி(
+Ottam = camam(Ottam, mARRiya_kokki.paNiyuruppati_eN, 42, "an update hook names the item in workItemId");
+puqiya_kokki = மதிப்பு(kokki_nikazvYp_pati(
     "{\"id\": \"e2\", \"eventType\": \"workitem.created\", \"resource\": {\"id\": 42, \"rev\": 1}}"));
-ஓட்டம் = சமம்(ஓட்டம், புதிய_கொக்கி.பணியுருப்படி_எண், 42, "a create hook names it in id");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(கொக்கி_நிகழ்வைப்_படி("{}")), "a hook with no resource is refused");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(கொக்கி_நிகழ்வைப்_படி("{\"resource\": {}}")),
+Ottam = camam(Ottam, puqiya_kokki.paNiyuruppati_eN, 42, "a create hook names it in id");
+Ottam = uRuqicey(Ottam, தவறா(kokki_nikazvYp_pati("{}")), "a hook with no resource is refused");
+Ottam = uRuqicey(Ottam, தவறா(kokki_nikazvYp_pati("{\"resource\": {}}")),
                   "a resource that names no item is refused, not read as item 0");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(கொக்கி_நிகழ்வைப்_படி("not json")), "and so is one that is not JSON");
+Ottam = uRuqicey(Ottam, தவறா(kokki_nikazvYp_pati("not json")), "and so is one that is not JSON");
 
 // =========================================================================
 // __அஜூர் — the REST client__
 // =========================================================================
 
-இணைப்பு = அஜூர்_இணைப்பு_ஆக்கு("https://dev.azure.com/beak/", "Beak PMO", "PAT", "abc");
-ஓட்டம் = சமம்(ஓட்டம், பணியுருப்படி_உரலி(இணைப்பு, 42),
+iNYppu = ajUr_iNYppu_Akku("https://dev.azure.com/beak/", "Beak PMO", "PAT", "abc");
+Ottam = camam(Ottam, paNiyuruppati_urali(iNYppu, 42),
               "https://dev.azure.com/beak/Beak%20PMO/_apis/wit/workitems/42?api-version=7.1",
               "a work item url, trailing slash and space handled");
-ஓட்டம் = சமம்(ஓட்டம், திட்ட_உரலி(இணைப்பு, "wit/wiql?x=1"),
+Ottam = camam(Ottam, qitta_urali(iNYppu, "wit/wiql?x=1"),
               "https://dev.azure.com/beak/Beak%20PMO/_apis/wit/wiql?x=1&api-version=7.1",
               "a path with a query string gets & not a second ?");
-ஓட்டம் = சமம்(ஓட்டம், புலம்_அல்லது(அஜூர்_தலைப்புகள்(இணைப்பு, ""), "Authorization", ""), "Basic OmFiYw==",
+Ottam = camam(Ottam, புலம்_அல்லது(ajUr_qalYppukaL(iNYppu, ""), "Authorization", ""), "Basic OmFiYw==",
               "a PAT is Basic with an empty user");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை புலம்_உள்ளதா(அஜூர்_தலைப்புகள்(இணைப்பு, ""), "Content-Type"),
+Ottam = uRuqicey(Ottam, இல்லை புலம்_உள்ளதா(ajUr_qalYppukaL(iNYppu, ""), "Content-Type"),
                   "a read sends no content type");
-தாங்கி = அஜூர்_இணைப்பு_ஆக்கு("https://dev.azure.com/beak", "P", "Bearer", "eyJ");
-ஓட்டம் = சமம்(ஓட்டம், புலம்_அல்லது(அஜூர்_தலைப்புகள்(தாங்கி, ""), "Authorization", ""), "Bearer eyJ", "an Entra token is Bearer");
-ஓட்டம் = சமம்(ஓட்டம், திட்ட_உரலி(இணைப்பு, "/wit/wiql"), திட்ட_உரலி(இணைப்பு, "wit/wiql"),
+qAwki = ajUr_iNYppu_Akku("https://dev.azure.com/beak", "P", "Bearer", "eyJ");
+Ottam = camam(Ottam, புலம்_அல்லது(ajUr_qalYppukaL(qAwki, ""), "Authorization", ""), "Bearer eyJ", "an Entra token is Bearer");
+Ottam = camam(Ottam, qitta_urali(iNYppu, "/wit/wiql"), qitta_urali(iNYppu, "wit/wiql"),
               "a leading slash is dropped");
-கெட்டது = பணியுருப்படியை_உருவாக்கு(அஜூர்_இணைப்பு_ஆக்கு("http://127.0.0.1:9", "p", "PAT", "x"), "Task",
-                                   [புல_ஒட்டு("Remaining Work", 4)]);
-ஓட்டம் = சமம்(ஓட்டம், தவறு_மதிப்பு(கெட்டது).நிலைக்_குறி, 400,
+kettaqu = paNiyuruppatiyY_uruvAkku(ajUr_iNYppu_Akku("http://127.0.0.1:9", "p", "PAT", "x"), "Task",
+                                   [pula_ottu("Remaining Work", 4)]);
+Ottam = camam(Ottam, தவறு_மதிப்பு(kettaqu).nilYk_kuRi, 400,
               "a malformed patch is refused as 400 before it is sent");
-ஓட்டம் = உறுதிசெய்(ஓட்டம், இல்லை மீள்_முயலத்தக்கதா(400), "which the outbox parks rather than retries");
-மறுத்தது = பணியுருப்படியைப்_பெறு(அஜூர்_இணைப்பு_ஆக்கு("http://127.0.0.1:9", "p", "PAT", "x"), 1);
-ஓட்டம் = உறுதிசெய்(ஓட்டம், தவறா(மறுத்தது), "an unreachable service is a தவறு");
-ஓட்டம் = சமம்(ஓட்டம், தவறு_மதிப்பு(மறுத்தது).நிலைக்_குறி, 0, "with status 0, which the outbox retries");
+Ottam = uRuqicey(Ottam, இல்லை mIL_muyalaqqakkaqA(400), "which the outbox parks rather than retries");
+maRuqqaqu = paNiyuruppatiyYp_peRu(ajUr_iNYppu_Akku("http://127.0.0.1:9", "p", "PAT", "x"), 1);
+Ottam = uRuqicey(Ottam, தவறா(maRuqqaqu), "an unreachable service is a தவறு");
+Ottam = camam(Ottam, தவறு_மதிப்பு(maRuqqaqu).nilYk_kuRi, 0, "with status 0, which the outbox retries");
 
-சோதனை_முடிவு(ஓட்டம்);
+cOqaZY_mutivu(Ottam);

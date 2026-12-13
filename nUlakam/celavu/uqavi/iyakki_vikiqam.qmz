@@ -12,13 +12,13 @@
 இறக்கு "../ceyalmuRY.qmz";
 இறக்கு "../niyamam.qmz";
 
-செயல்பாடு = செயல்பாடு_ஆக்கு("A1", "இயந்திரம் அமைத்தல்", 200000, "அமைப்புகள்", 500);
+ceyalpAtu = ceyalpAtu_Akku("A1", "இயந்திரம் அமைத்தல்", 200000, "அமைப்புகள்", 500);
 
 // __Four hundred rupees a set-up. A product made in small batches takes more__
 // __set-ups per unit, and this is where that finally shows up in its cost.__
-// ஒரு அமைப்புக்கு நானூறு ரூபாய்; சிறு தொகுதிகள் அதிக அமைப்புகளை எடுக்கும்
-அச்சு மதிப்பு(இயக்கி_விகிதம்(செயல்பாடு));
+// __ஒரு அமைப்புக்கு நானூறு rUpAy; சிறு தொகுதிகள் அதிக அமைப்புகளை எடுக்கும்__
+அச்சு மதிப்பு(iyakki_vikiqam(ceyalpAtu));
 
 // __An activity nobody performed has no rate.__
 // நடக்காத செயல்பாட்டுக்கு விகிதம் இல்லை
-அச்சு தவறா(இயக்கி_விகிதம்(செயல்பாடு_ஆக்கு("A9", "ஏதோ", 100000, "x", 0)));
+அச்சு தவறா(iyakki_vikiqam(ceyalpAtu_Akku("A9", "ஏதோ", 100000, "x", 0)));

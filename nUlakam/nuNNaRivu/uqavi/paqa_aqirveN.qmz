@@ -18,8 +18,8 @@
 இறக்கு "../utpoqippu.qmz";
 
 // __Within one document. A word used five times in a page is more of what the__
-// __page is about than one used once — up to a point, which is what கே1 caps.__
+// __page is about than one used once — up to a point, which is what kE1 caps.__
 // ஓர் ஆவணத்துக்குள்; ஒரு பதம் எத்தனை முறை
-அதிர்வெண் = பத_அதிர்வெண்(["வரி", "வீதம்", "வரி", "படி", "வரி"]);
-அச்சு அதிர்வெண்["வரி"];
-அச்சு அதிர்வெண்["வீதம்"];
+aqirveN = paqa_aqirveN(["வரி", "வீதம்", "வரி", "படி", "வரி"]);
+அச்சு aqirveN["vari"];
+அச்சு aqirveN["vIqam"];

@@ -17,7 +17,7 @@
 // __texts differ — some report the absolute figure with an F or A label — and a__
 // __mixed convention inside one system produces reports that add up to nothing.__
 // __சாதகமா() is provided so callers never have to remember which way it runs.__
-// சாதகமா(வேறுபாட்டுத்_தொகை) — இவ்வேறுபாடு சாதகமானதா
+// __cAqakamA(vERupAttuq_qokY) — இவ்வேறுபாடு சாதகமானதா__
 //
 // __Every variance here also obeys the reconciliation that gives the technique__
 // __its name: the sub-variances of a class sum exactly to that class's total.__

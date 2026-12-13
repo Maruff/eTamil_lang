@@ -15,5 +15,5 @@
 // __Budget against actual, and nothing else. Fixed overhead does not move with__
 // __volume, so there is no efficiency variance to compute on it.__
 // நிலையான மேல்நிலை அளவுடன் மாறாது; திறன் வேறுபாடு இதற்கு இல்லை
-அச்சு நிலையான_மேல்நிலை_செலவு_வேறுபாடு(600000, 620000);
-அச்சு நிலையான_மேல்நிலை_செலவு_வேறுபாடு(600000, 580000);
+அச்சு nilYyAZa_mElnilY_celavu_vERupAtu(600000, 620000);
+அச்சு nilYyAZa_mElnilY_celavu_vERupAtu(600000, 580000);

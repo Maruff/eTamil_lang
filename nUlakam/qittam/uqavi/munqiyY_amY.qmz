@@ -11,11 +11,11 @@
 இறக்கு "../Ittu_maqippu.qmz";
 இறக்கு "../oppanqa_vakY.qmz";
 
-முந்திகள் = [{"குறி": "P", "தொடக்கம்": 0, "முடிவு": 4}];
+munqikaL = [{"kuRi": "P", "qotakkam": 0, "mutivu": 4}];
 
 // __The finish is derived from the start and the duration rather than passed__
 // __in, so the two cannot disagree.__
 // முடிவு தொடக்கத்திலிருந்தே கணக்கிடப்படுகிறது; இரண்டும் முரண்பட முடியாது
-புதியது = முந்தியை_அமை(முந்திகள், "P", 2, 4);
-அச்சு முந்தியைப்_பெறு(புதியது, "P", "தொடக்கம்");
-அச்சு முந்தியைப்_பெறு(புதியது, "P", "முடிவு");
+puqiyaqu = munqiyY_amY(munqikaL, "P", 2, 4);
+அச்சு munqiyYp_peRu(puqiyaqu, "P", "qotakkam");
+அச்சு munqiyYp_peRu(puqiyaqu, "P", "mutivu");

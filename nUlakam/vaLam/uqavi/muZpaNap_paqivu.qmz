@@ -11,6 +11,6 @@
 // __obligation to do the work is still outstanding — treating it as income is__
 // __how a project looks profitable in its first month.__
 // முன்பணம் ஒரு பொறுப்பே; வருவாய் அல்ல
-பதிவு = முன்பணப்_பதிவு(7, "2026-02-01", "முன்பணம்", "BANK", "CL-SNG", 200000);
-அச்சு சமநிலையா(பதிவு);
-அச்சு பதிவு["வரிசைகள்"][0]["கணக்கு_குறி"];
+paqivu = muZpaNap_paqivu(7, "2026-02-01", "முன்பணம்", "BANK", "CL-SNG", 200000);
+அச்சு camanilYyA(paqivu);
+அச்சு paqivu["varicYkaL"][0]["kaNakku_kuRi"];

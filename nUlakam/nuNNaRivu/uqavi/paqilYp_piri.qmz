@@ -21,10 +21,10 @@
 // __they were sent and are matched to documents by position. A reply with one__
 // __missing silently shifts every document after it onto the wrong vector.__
 // எண்ணிக்கை சரிபார்க்கப்படுகிறது; ஒன்று குறைந்தால் அனைத்தும் தவறான ஆவணத்துடன் பொருந்தும்
-பதில்_சரம் = "{\"embeddings\": [[1, 0], [0, 1]]}";
-அச்சு நீளம்(மதிப்பு(பதிலைப்_பிரி(பதில்_சரம், 2)));
-அச்சு தவறா(பதிலைப்_பிரி(பதில்_சரம், 3));
+paqil_caram = "{\"embeddings\": [[1, 0], [0, 1]]}";
+அச்சு நீளம்(மதிப்பு(paqilYp_piri(paqil_caram, 2)));
+அச்சு தவறா(paqilYp_piri(paqil_caram, 3));
 
 // __And a reply that is not JSON is a தவறு.__
 // ஜேசான் அல்லாத பதில் தவறே
-அச்சு தவறா(பதிலைப்_பிரி("<html>502</html>", 2));
+அச்சு தவறா(paqilYp_piri("<html>502</html>", 2));

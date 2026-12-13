@@ -14,9 +14,9 @@
 // __actual repairs, insurance and collection costs are not deductible, whether__
 // __they were more or less than the percentage.__
 // நியமக் கழிவு ஒரு விழுக்காடே; உண்மைச் செலவுகள் கழிக்கப்படுவதில்லை
-அச்சு வாடகைச்_சொத்து_வருமானம்(348000, 30, 0);
+அச்சு vAtakYc_coqqu_varumAZam(348000, 30, 0);
 
 // __Interest on the loan has no cap on a let property, so a heavily mortgaged__
 // __one can show a large loss — which is the whole point of the set-off rules.__
 // வாடகை வீட்டின் கடன் வட்டிக்கு உச்ச வரம்பு இல்லை
-அச்சு வாடகைச்_சொத்து_வருமானம்(348000, 30, 400000);
+அச்சு vAtakYc_coqqu_varumAZam(348000, 30, 400000);

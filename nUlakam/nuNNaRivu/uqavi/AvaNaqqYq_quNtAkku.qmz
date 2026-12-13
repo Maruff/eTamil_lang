@@ -17,13 +17,13 @@
 இறக்கு "../urYyAkkam.qmz";
 இறக்கு "../utpoqippu.qmz";
 
-பாடம் = "தலைப்பு\n\nஒரு சிறு பத்தி.\n\nஇன்னொரு பத்தி, சற்று நீளமானது, "
+pAtam = "தலைப்பு\n\nஒரு சிறு பத்தி.\n\nஇன்னொரு பத்தி, சற்று நீளமானது, "
        & "ஆனால் இன்னும் எல்லைக்குள்.";
 
 // __Paragraphs first, merged up to the limit, and only what is still too long__
 // __is cut by size. Cutting by size alone is what produces chunks that begin__
 // __mid-word.__
 // முதலில் பத்திகள்; மிகவும் நீளமானதே அளவால் வெட்டப்படுகிறது
-ஒவ்வொரு ஒரு_துண்டு இல் ஆவணத்தைத்_துண்டாக்கு(பாடம், 200) { அச்சு ஒரு_துண்டு; }
-அச்சு நீளம்(ஆவணத்தைத்_துண்டாக்கு(பாடம், 200));
-அச்சு நீளம்(ஆவணத்தைத்_துண்டாக்கு(பாடம், 20)) > 1;
+ஒவ்வொரு oru_quNtu இல் AvaNaqqYq_quNtAkku(pAtam, 200) { அச்சு oru_quNtu; }
+அச்சு நீளம்(AvaNaqqYq_quNtAkku(pAtam, 200));
+அச்சு நீளம்(AvaNaqqYq_quNtAkku(pAtam, 20)) > 1;

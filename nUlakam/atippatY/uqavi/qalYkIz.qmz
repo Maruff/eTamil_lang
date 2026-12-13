@@ -8,10 +8,10 @@
 இறக்கு "../poruL.qmz";
 இறக்கு "../kaNiqam.qmz";
 
-பட்டியல் = [1, 2, 3];
-திருப்பியது = தலைகீழ்(பட்டியல்);
-அச்சு திருப்பியது[0];
+pattiyal = [1, 2, 3];
+qiruppiyaqu = qalYkIz(pattiyal);
+அச்சு qiruppiyaqu[0];
 
 // __The original is untouched — a new array comes back.__
 // மூல அணி மாறவில்லை; புதிய அணியே திரும்புகிறது
-அச்சு பட்டியல்[0];
+அச்சு pattiyal[0];

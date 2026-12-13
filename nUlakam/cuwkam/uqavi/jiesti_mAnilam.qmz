@@ -8,9 +8,9 @@
 // __Which is where the supply is from, and therefore whether a sale is within__
 // __the state or across it — and so whether it carries CGST and SGST or IGST.__
 // விநியோகம் எங்கிருந்து; அதுவே மாநிலத்துக்குள்ளா வெளியேவா என்பதைத் தீர்மானிக்கும்
-அச்சு ஜிஎஸ்டி_மாநிலம்("33ABCDE1234F1Z5");
-அச்சு ஜிஎஸ்டி_மாநிலம்("27ABCDE1234F1Z5");
+அச்சு jiesti_mAnilam("33ABCDE1234F1Z5");
+அச்சு jiesti_mAnilam("27ABCDE1234F1Z5");
 
 // __Comparing the two is the whole of the within-or-across question.__
 // இரண்டையும் ஒப்பிடுவதே அந்த வினாவின் முழு விடை
-அச்சு ஜிஎஸ்டி_மாநிலம்("33ABCDE1234F1Z5") == ஜிஎஸ்டி_மாநிலம்("33ZZZZZ9999Z9Z9");
+அச்சு jiesti_mAnilam("33ABCDE1234F1Z5") == jiesti_mAnilam("33ZZZZZ9999Z9Z9");

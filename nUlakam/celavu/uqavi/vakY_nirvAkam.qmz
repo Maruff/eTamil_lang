@@ -16,5 +16,5 @@
 // __rather than the factory, and costing a product with it inflates the cost__
 // __of production.__
 // நிர்வாகம் தொழிற்சாலைக்கு அல்ல, நிறுவனத்துக்கே சேவை செய்கிறது
-அச்சு வகை_நிர்வாகம்();
-அச்சு உற்பத்தி_நிலையமா(மதிப்பு(நிலையம்_ஆக்கு("A1", "நிர்வாகம்", வகை_நிர்வாகம்())));
+அச்சு vakY_nirvAkam();
+அச்சு uRpaqqi_nilYyamA(மதிப்பு(nilYyam_Akku("A1", "நிர்வாகம்", vakY_nirvAkam())));

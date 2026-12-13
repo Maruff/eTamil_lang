@@ -11,12 +11,12 @@
 இறக்கு "../Ittu_maqippu.qmz";
 இறக்கு "../oppanqa_vakY.qmz";
 
-பகிர்வுகள் = [காலப்_பகிர்வு(1, 100000),
-              காலப்_பகிர்வு(2, 250000),
-              காலப்_பகிர்வு(3, 400000)];
+pakirvukaL = [kAlap_pakirvu(1, 100000),
+              kAlap_pakirvu(2, 250000),
+              kAlap_pakirvu(3, 400000)];
 
 // __Which must equal the performance measurement baseline, and is computed from__
 // __the spread rather than held beside it so the two cannot drift apart.__
 // பரவலிலிருந்தே கணக்கிடப்படுகிறது; தனியே வைக்கப்படுவதில்லை
-அச்சு மொத்த_நிதி(பகிர்வுகள்);
-அச்சு மொத்த_நிதி([]);
+அச்சு moqqa_niqi(pakirvukaL);
+அச்சு moqqa_niqi([]);

@@ -12,10 +12,10 @@
 இறக்கு "../ceyalmuRY.qmz";
 இறக்கு "../niyamam.qmz";
 
-நிலையம் = சேவை_நிலையம்_ஆக்கு("S1", 100000,
-    [பகிர்வு_ஆக்கு("P1", 40), பகிர்வு_ஆக்கு("P2", 40), பகிர்வு_ஆக்கு("S2", 20)]);
+nilYyam = cEvY_nilYyam_Akku("S1", 100000,
+    [pakirvu_Akku("P1", 40), pakirvu_Akku("P2", 40), pakirvu_Akku("S2", 20)]);
 
 // __Worth checking against a hundred before anything is apportioned: shares__
 // __that do not add up leave cost in the service centre for ever.__
 // நூறாகக் கூடாத பங்குகள், செலவை நிரந்தரமாகச் சேவை நிலையத்திலேயே விட்டுவிடும்
-அச்சு பகிர்வு_மொத்தம்(நிலையம்);
+அச்சு pakirvu_moqqam(nilYyam);

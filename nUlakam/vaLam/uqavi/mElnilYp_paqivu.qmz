@@ -7,11 +7,11 @@
 இறக்கு "../nEraqqAL.qmz";
 இறக்கு "../paqivu.qmz";
 
-நடப்புக்_கணக்கு = நடப்புக்_கணக்குக்_குறி("SNG", "S2");
+natappuk_kaNakku = natappuk_kaNakkuk_kuRi("SNG", "S2");
 
 // __The credit goes to an absorption account rather than to the expense itself,__
 // __which is what makes over- and under-absorption visible at the year end.__
 // வரவு உள்வாங்கல் கணக்குக்கே; அதனால் ஆண்டிறுதியில் மிகை/குறை உள்வாங்கல் தெரியும்
-பதிவு = மேல்நிலைப்_பதிவு(4, "2026-04-02", "மேல்நிலை", நடப்புக்_கணக்கு,
+paqivu = mElnilYp_paqivu(4, "2026-04-02", "மேல்நிலை", natappuk_kaNakku,
                            "OH-ABS", 5000);
-அச்சு சமநிலையா(பதிவு);
+அச்சு camanilYyA(paqivu);

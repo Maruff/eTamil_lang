@@ -5,18 +5,18 @@
 
 இறக்கு "../mItci.qmz";
 
-அச்சு அதிக_முயற்சிகள்();
+அச்சு aqika_muyaRcikaL();
 
 // __Eight attempts with doubling waits of 2, 4 … 128 seconds between them__
 // __cover about four minutes of an outage before a person is asked to look.__
 // எட்டு முயற்சிகள் ஏறத்தாழ நான்கு நிமிடத் தடையைத் தாங்கும்
-மொத்தக்_காத்திருப்பு = 0;
-ஒவ்வொரு முன்_முயற்சி இல் [1, 2, 3, 4, 5, 6, 7] {
-    மொத்தக்_காத்திருப்பு = மொத்தக்_காத்திருப்பு + காத்திருப்பு_நொடிகள்(முன்_முயற்சி, 1, 0);
+moqqak_kAqqiruppu = 0;
+ஒவ்வொரு muZ_muyaRci இல் [1, 2, 3, 4, 5, 6, 7] {
+    moqqak_kAqqiruppu = moqqak_kAqqiruppu + kAqqiruppu_notikaL(muZ_muyaRci, 1, 0);
 }
-அச்சு மொத்தக்_காத்திருப்பு;
+அச்சு moqqak_kAqqiruppu;
 
 // __The count includes the first try, so the eighth failure is the last.__
 // முதல் முயற்சியும் எண்ணிக்கையில் அடங்கும்; எட்டாவது தோல்வியே கடைசி
-அச்சு கைவிடலாமா(அதிக_முயற்சிகள்() - 1);
-அச்சு கைவிடலாமா(அதிக_முயற்சிகள்());
+அச்சு kYvitalAmA(aqika_muyaRcikaL() - 1);
+அச்சு kYvitalAmA(aqika_muyaRcikaL());

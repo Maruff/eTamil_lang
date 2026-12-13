@@ -17,9 +17,9 @@
 இறக்கு "../urYyAkkam.qmz";
 இறக்கு "../utpoqippu.qmz";
 
-அச்சு (திசை_அளவு([3, 4]));
-அச்சு (திசை_அளவு([1, 0, 0]));
+அச்சு (qicY_aLavu([3, 4]));
+அச்சு (qicY_aLavu([1, 0, 0]));
 
 // __A vector of nothing has no length, and normalising it would divide by zero.__
 // பூஜ்ஜியத் திசையனுக்கு நீளம் இல்லை
-அச்சு (திசை_அளவு([0, 0, 0]));
+அச்சு (qicY_aLavu([0, 0, 0]));

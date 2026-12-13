@@ -10,10 +10,10 @@
 // __Not rounded, deliberately. This is a rate to accrue with, and rounding it__
 // __to paise before multiplying by 365 loses rupees over a year.__
 // இது வட்டமிடப்படவில்லை; இது சேர்த்துக்கொண்டே போகும் விகிதம்
-அச்சு நாளாந்த_வட்டி(100000, 12, உண்மை_365);
+அச்சு nALAnqa_vatti(100000, 12, uNmY_365);
 
-// __Ninety days of it comes to what எளிய_வட்டி says, which is the check worth__
+// __Ninety days of it comes to what eLiya_vatti says, which is the check worth__
 // __making whenever a daily accrual and a period figure sit in the same report.__
-// தொண்ணூறு நாட்கள் எளிய_வட்டி சொல்வதற்கே வரும்
-அச்சு வட்டமிடு(நாளாந்த_வட்டி(100000, 12, உண்மை_365) * 90, 2);
-அச்சு எளிய_வட்டி(100000, 12, 90, உண்மை_365);
+// __தொண்ணூறு nAtkaL eLiya_vatti சொல்வதற்கே வரும்__
+அச்சு வட்டமிடு(nALAnqa_vatti(100000, 12, uNmY_365) * 90, 2);
+அச்சு eLiya_vatti(100000, 12, 90, uNmY_365);

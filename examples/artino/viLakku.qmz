@@ -10,28 +10,28 @@
 
 இறக்கு "nUlakam/vaZporuL/vaZporuL.qmz";
 
-நிலை எண் விளக்குகள் = 8;
+nilY eN viLakkukaL = 8;
 
 // __Colours, as red, green, blue from 0 to 255__
-நிலை சிவப்பு = [255, 0, 0];
-நிலை பச்சை = [0, 160, 0];
-நிலை நீலம் = [0, 0, 255];
+நிலை civappu = [255, 0, 0];
+நிலை paccY = [0, 160, 0];
+நிலை nIlam = [0, 0, 255];
 
-விளக்குகள்_தொடங்கு();
-விளக்குகள்_ஒளி(40);
-இடத்தில் = 0;
-சுற்றுகள் = 0;
+viLakkukaL_qotawku();
+viLakkukaL_oLi(40);
+itaqqil = 0;
+cuRRukaL = 0;
 
 இடைவெளி 0.1 {
-    விளக்குகள்_அணை();
-    (சுற்றுகள் == 0) எனில் { விளக்கு_நிறம்(இடத்தில், சிவப்பு[0], சிவப்பு[1], சிவப்பு[2]); }
-    (சுற்றுகள் == 1) எனில் { விளக்கு_நிறம்(இடத்தில், பச்சை[0], பச்சை[1], பச்சை[2]); }
-    (சுற்றுகள் == 2) எனில் { விளக்கு_நிறம்(இடத்தில், நீலம்[0], நீலம்[1], நீலம்[2]); }
-    விளக்குகள்_காட்டு();
-    இடத்தில் = இடத்தில் + 1;
-    (இடத்தில் == விளக்குகள்) எனில் {
-        இடத்தில் = 0;
-        சுற்றுகள் = சுற்றுகள் + 1;
-        (சுற்றுகள் == 3) எனில் { சுற்றுகள் = 0; }
+    viLakkukaL_aNY();
+    (cuRRukaL == 0) எனில் { viLakku_niRam(itaqqil, civappu[0], civappu[1], civappu[2]); }
+    (cuRRukaL == 1) எனில் { viLakku_niRam(itaqqil, paccY[0], paccY[1], paccY[2]); }
+    (cuRRukaL == 2) எனில் { viLakku_niRam(itaqqil, nIlam[0], nIlam[1], nIlam[2]); }
+    viLakkukaL_kAttu();
+    itaqqil = itaqqil + 1;
+    (itaqqil == viLakkukaL) எனில் {
+        itaqqil = 0;
+        cuRRukaL = cuRRukaL + 1;
+        (cuRRukaL == 3) எனில் { cuRRukaL = 0; }
     }
 }

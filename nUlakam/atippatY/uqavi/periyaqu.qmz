@@ -8,8 +8,8 @@
 இறக்கு "../poruL.qmz";
 இறக்கு "../kaNiqam.qmz";
 
-அச்சு பெரியது(3, 8);
+அச்சு periyaqu(3, 8);
 
 // __Holding an allowance at or above zero is the same call.__
 // கழிவு பூஜ்ஜியத்துக்குக் கீழே இறங்காமல் வைப்பதும் இதே அழைப்பே
-அச்சு பெரியது(0 - 200, 0);
+அச்சு periyaqu(0 - 200, 0);

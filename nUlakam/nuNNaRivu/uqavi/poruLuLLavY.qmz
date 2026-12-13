@@ -17,11 +17,11 @@
 இறக்கு "../urYyAkkam.qmz";
 இறக்கு "../utpoqippu.qmz";
 
-அச்சு நீளம்(பொருளுள்ளவை(பதங்கள்("what is the tax rate")));
+அச்சு நீளம்(poruLuLLavY(paqawkaL("what is the tax rate")));
 
 // __A query made entirely of stop words keeps them all rather than becoming__
 // __empty. \"How do I do it\" is a poor query and an empty one is no query at__
 // __all — searching for nothing finds everything.__
 // முழுவதும் நிறுத்துப் பதங்களாக இருந்தால் அவையே தக்கவைக்கப்படும்
-அச்சு நீளம்(பொருளுள்ளவை(பதங்கள்("how do I do it")));
-அச்சு நீளம்(பொருளுள்ளவை([]));
+அச்சு நீளம்(poruLuLLavY(paqawkaL("how do I do it")));
+அச்சு நீளம்(poruLuLLavY([]));
